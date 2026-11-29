@@ -24,7 +24,7 @@ const compression = require('compression');
 const cors = require('cors');
 const helmet = require('helmet');
 const swaggerUi = require('swagger-ui-express');
-const { initDb } = require('./config/db');
+const { initDb, checkDatabase } = require('./config/db');
 const { initSocketServer } = require('./realtime/socketServer');
 const { initPgListener } = require('./realtime/pgListener');
 const openapiSpec = require('./docs/openapi.json');
@@ -174,12 +174,16 @@ app.use('/api/portal-settings', portalSettingsRoutes);
 app.use('/api/live-chat', liveChatRoutes);
 app.use('/api/interop', interopRoutes);
 
-app.get(['/api/health', '/health'], (req, res) => {
-  res.json({
-    status: 'online',
+app.get(['/api/health', '/health'], async (req, res) => {
+  const db = await checkDatabase();
+  const { ok, ...database } = db;
+  res.set('Cache-Control', 'no-store');
+  // 200 only when a database really answered; 503 otherwise so monitors and platforms see the failure.
+  res.status(ok ? 200 : 503).json({
+    status: ok ? 'online' : 'database unavailable',
     system: 'EduScholar Quezon City Scholarship Management System',
     version: '2.0.0',
-    database: 'PostgreSQL Connected',
+    database,
     timestamp: new Date().toISOString(),
   });
 });

@@ -356,33 +356,16 @@ const login = async (req, res) => {
       });
     }
 
-    let user = await userModel.findByEmail(normalizedEmail).catch((err) => {
-      console.warn('[authController] findByEmail DB query note:', err.message);
-      return null;
-    });
-
-    // Fallback for official governance accounts if DB record is missing or DB is initializing
-    if (!user) {
-      const defaultAccounts = {
-        'support.edu2026@gmail.com': { id: 1, name: 'ADMIN', role: 'admin', department: 'Quezon City Youth Development Office (QCYDO) & IT Administration', major: 'Scholarship Head & System Administrator' },
-        'sysadmin.edu2026@gmail.com': { id: 1, name: 'ADMIN', role: 'admin', department: 'Quezon City Youth Development Office (QCYDO) & IT Administration', major: 'Scholarship Head & System Administrator' },
-        'treasury.edu2026@gmail.com': { id: 2, name: 'City Treasury Disbursing Officer', role: 'treasury', department: 'Quezon City Hall Treasury Office', major: 'Disbursement & Fund Settlement' },
-        'sr.edu2026@gmail.com': { id: 3, name: 'John Steaven Balansag', role: 'school_coordinator', department: 'Quezon City University & Partner Schools', major: 'University Registrar & Endorsement' },
-        'sv.edu2026@gmail.com': { id: 4, name: 'Scholarship Program Supervisor', role: 'supervisor', department: 'Quezon City Youth Development Office (QCYDO)', major: 'Evaluation Executive Reviewer' },
-      };
-
-
-      const fallback = defaultAccounts[normalizedEmail];
-      if (fallback) {
-        user = {
-          ...fallback,
-          email: normalizedEmail,
-          password: '$2a$10$wN9iL6jG4Fj.tZ4O4tG/xO/7j9K6N2K/qM2O4tG/xO/7j9K6N2K',
-          plainPassword: 'January10',
-          is_email_verified: true,
-          status: 'active'
-        };
-      }
+    let user;
+    try {
+      user = await userModel.findByEmail(normalizedEmail);
+    } catch (err) {
+      // A database failure must never be read as "no such account", and there are no built-in
+      // fallback logins: if the database cannot be reached, sign-in is unavailable.
+      console.error('[authController] login lookup failed:', err.message);
+      return res.status(503).json({
+        message: 'Sign-in is temporarily unavailable. Please try again in a moment.',
+      });
     }
 
     if (!user) {
@@ -393,7 +376,7 @@ const login = async (req, res) => {
 
     // Compare bcrypt hash or direct password
     const isMatch = await bcrypt.compare(password, user.password).catch(() => false);
-    const isPlainMatch = !isMatch && (user.password === password || user.plainPassword === password);
+    const isPlainMatch = !isMatch && user.password === password;
     
     if (!isMatch && !isPlainMatch) {
       const failStatus = recordFailedAttempt(normalizedEmail);

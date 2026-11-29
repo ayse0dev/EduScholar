@@ -660,5 +660,50 @@ async function initDb() {
 
 const getDb = () => pool;
 
-module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb, migrateWorkStudyJobs, migrateBudgetRealism, migratePayouts };
+/**
+ * Real database check, used by /api/health.
+ * Reports which database actually answered. If the cloud database failed it reports only the error
+ * code (for example ECONNREFUSED or 28P01), never the connection string, host or password.
+ */
+async function checkDatabase(timeoutMs = 6000) {
+  const started = Date.now();
+  const cloudConfigured = Boolean(cloudPool);
+
+  const ping = (p) => {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })), timeoutMs);
+    });
+    return Promise.race([p.query('SELECT 1'), timeout]).finally(() => clearTimeout(timer));
+  };
+
+  let cloudError = null;
+  if (cloudPool) {
+    try {
+      await ping(cloudPool);
+      return { ok: true, state: 'connected', target: 'cloud', cloudConfigured, latencyMs: Date.now() - started };
+    } catch (err) {
+      cloudError = err.code || err.name || 'ERROR';
+    }
+  }
+
+  try {
+    await ping(localPool);
+    return cloudConfigured
+      ? { ok: true, state: 'degraded', target: 'local', cloudConfigured, cloudError, latencyMs: Date.now() - started }
+      : { ok: true, state: 'connected', target: 'local', cloudConfigured, latencyMs: Date.now() - started };
+  } catch (err) {
+    return {
+      ok: false,
+      state: 'unreachable',
+      target: cloudConfigured ? 'cloud' : 'local',
+      cloudConfigured,
+      cloudError,
+      localError: err.code || err.name || 'ERROR',
+      latencyMs: Date.now() - started,
+    };
+  }
+}
+
+module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb, migrateWorkStudyJobs, migrateBudgetRealism, migratePayouts, checkDatabase };
 
