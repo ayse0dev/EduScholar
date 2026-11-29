@@ -8,6 +8,8 @@ import {
   updateWorkStudyLogStatus 
 } from '../api/workStudy';
 import type { WorkStudyJob, WorkStudyLog } from '../api/workStudy';
+import { createApplication, getMyApplications } from '../api/applications';
+import { toast } from 'sonner';
 import { useAuth } from '../context/AuthContext';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -18,6 +20,7 @@ import { formatCurrency, formatDate } from '../utils/cn';
 export const WorkStudyPage: React.FC = () => {
   const { user } = useAuth();
   const isSupervisor = user?.role === 'supervisor' || user?.role === 'admin' || user?.role === 'system_admin';
+  const isStudent = user?.role === 'student';
 
   const [activeTab, setActiveTab] = useState<'jobs' | 'logs'>('jobs');
   const [jobs, setJobs] = useState<WorkStudyJob[]>([]);
@@ -28,6 +31,10 @@ export const WorkStudyPage: React.FC = () => {
 
   // Job Detail & Application Modal
   const [selectedJob, setSelectedJob] = useState<WorkStudyJob | null>(null);
+  // Student's own work-study applications, keyed by job id -> application status
+  const [myJobApps, setMyJobApps] = useState<Record<string, string>>({});
+  const [applyStatement, setApplyStatement] = useState('');
+  const [applying, setApplying] = useState(false);
   
   // New Time Log Modal
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
@@ -60,10 +67,47 @@ export const WorkStudyPage: React.FC = () => {
       ]);
       setJobs(jobsData || []);
       setLogs(logsData || []);
+      if (isStudent) await loadMyJobApplications();
     } catch (err) {
       console.error('Failed to load work-study data:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const loadMyJobApplications = async () => {
+    try {
+      const res = await getMyApplications({ type: 'Work-Study' });
+      const map: Record<string, string> = {};
+      ((res.data || []) as { status?: string; job_id?: number | string | null }[]).forEach((a) => {
+        const st = String(a.status || '').toLowerCase();
+        if (a.job_id != null && st !== 'rejected' && st !== 'cancelled') map[String(a.job_id)] = a.status || 'Under Review';
+      });
+      setMyJobApps(map);
+    } catch (err) {
+      console.warn('Could not load work-study applications:', err);
+    }
+  };
+
+  const handleApplyForJob = async (job: WorkStudyJob) => {
+    setApplying(true);
+    try {
+      await createApplication({
+        type: 'Work-Study',
+        jobId: String(job.id),
+        title: job.title,
+        programName: job.title,
+        notes: applyStatement.trim() ? `Statement: ${applyStatement.trim()}` : undefined,
+        formData: { statement: applyStatement.trim(), jobCode: job.job_code, department: job.department },
+      });
+      toast.success(`Application for "${job.title}" submitted! The supervisor will review it.`);
+      setSelectedJob(null);
+      setApplyStatement('');
+      await loadMyJobApplications();
+    } catch (err) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Could not submit your application. Please try again.');
+    } finally {
+      setApplying(false);
     }
   };
 
@@ -309,6 +353,22 @@ export const WorkStudyPage: React.FC = () => {
                     >
                       View Position Details
                     </Button>
+                    {isStudent && (
+                      myJobApps[String(job.id)] ? (
+                        <Badge className="bg-amber-100 text-amber-800 border-amber-300">
+                          Applied — {myJobApps[String(job.id)]}
+                        </Badge>
+                      ) : (
+                        <Button
+                          size="sm"
+                          className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                          disabled={job.status !== 'Open' || Number(job.slots_filled) >= Number(job.slots_available)}
+                          onClick={() => setSelectedJob(job)}
+                        >
+                          {job.status !== 'Open' || Number(job.slots_filled) >= Number(job.slots_available) ? 'Filled' : 'Apply'}
+                        </Button>
+                      )
+                    )}
                     <Button
                       size="sm"
                       className="bg-blue-600 hover:bg-blue-500 text-white"
@@ -539,10 +599,40 @@ export const WorkStudyPage: React.FC = () => {
               <p className="font-medium text-gray-800">{selectedJob.supervisor_name} ({selectedJob.supervisor_email})</p>
             </div>
 
+            {isStudent && !myJobApps[String(selectedJob.id)] && (
+              <div>
+                <h4 className="font-bold text-gray-900 uppercase tracking-wider mb-1 text-[11px]">Apply for this position</h4>
+                <textarea
+                  rows={3}
+                  placeholder="Optional: why are you a good fit for this role? (skills, availability)"
+                  value={applyStatement}
+                  onChange={(e) => setApplyStatement(e.target.value)}
+                  className="w-full p-2.5 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-blue-500"
+                />
+                <p className="text-[10px] text-gray-500 mt-1">
+                  One active work-study application per job. You can hold a work-study job together with your scholarship.
+                </p>
+              </div>
+            )}
+            {isStudent && myJobApps[String(selectedJob.id)] && (
+              <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-medium">
+                You have applied for this position — status: {myJobApps[String(selectedJob.id)]}.
+              </div>
+            )}
+
             <div className="flex justify-end gap-2 pt-3 border-t">
               <Button variant="outline" onClick={() => setSelectedJob(null)}>
                 Close
               </Button>
+              {isStudent && !myJobApps[String(selectedJob.id)] && (
+                <Button
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                  disabled={applying || selectedJob.status !== 'Open' || Number(selectedJob.slots_filled) >= Number(selectedJob.slots_available)}
+                  onClick={() => handleApplyForJob(selectedJob)}
+                >
+                  {applying ? 'Submitting...' : 'Submit Application'}
+                </Button>
+              )}
               <Button
                 className="bg-blue-600 hover:bg-blue-500 text-white"
                 onClick={() => {

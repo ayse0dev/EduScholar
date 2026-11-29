@@ -3,13 +3,16 @@ const express = require('express');
 const router = express.Router();
 const workStudyController = require('../controllers/workStudyController');
 const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
 
+router.get('/admin/overview', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.getOverview);
 router.get('/jobs', workStudyController.getJobs);
 router.get('/jobs/:id', workStudyController.getJobById);
-router.post('/jobs', authMiddleware, workStudyController.createJob);
+router.post('/jobs', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.createJob);
+router.put('/jobs/:id', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.updateJob);
 
 router.get('/logs', authMiddleware, workStudyController.getLogs);
 router.post('/logs', authMiddleware, workStudyController.logHours);
-router.put('/logs/:id/status', authMiddleware, workStudyController.updateLogStatus);
+router.put('/logs/:id/status', authMiddleware, requireRole(ROLES.STAFF), workStudyController.updateLogStatus);
 
 module.exports = router;

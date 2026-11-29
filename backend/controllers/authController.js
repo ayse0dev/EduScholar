@@ -6,7 +6,7 @@ const otpModel = require('../models/otpModel');
 const emailService = require('../services/emailService');
 const { validateStandardPassword } = require('../utils/passwordValidator');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'eduscholar_secure_jwt_production_secret_2026';
+const { JWT_SECRET } = require('../config/jwt');
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -416,6 +416,20 @@ const login = async (req, res) => {
       await userModel.verifyEmail(user.email);
       user.is_email_verified = true;
       user.status = 'active';
+    }
+
+    // DEV/TESTING ONLY: set DISABLE_OTP=true in backend/.env to skip the email OTP step.
+    // Remove the flag (or set it to false) to restore 2FA.
+    if (String(process.env.DISABLE_OTP).toLowerCase() === 'true') {
+      clearFailedAttempts(user.email);
+      return res.json({
+        success: true,
+        message: 'Authentication successful (OTP disabled for testing)',
+        requireOtp: false,
+        email: user.email,
+        token: generateToken(user),
+        user: formatUserResponse(user),
+      });
     }
 
     // Generate fresh OTP code in database for 2FA / Login Verification (Applies to all roles)

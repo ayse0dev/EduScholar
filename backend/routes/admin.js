@@ -5,9 +5,10 @@ const bcrypt = require('bcryptjs');
 const { pool } = require('../config/db');
 const { resetDatabase } = require('../db/reset');
 const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
 
 // POST /api/admin/reset-db - Reset and re-seed all tables in database
-router.post('/reset-db', async (req, res) => {
+router.post('/reset-db', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     await resetDatabase();
     res.json({
@@ -21,7 +22,7 @@ router.post('/reset-db', async (req, res) => {
 });
 
 // GET /api/admin/users - List all users in PostgreSQL database
-router.get('/users', authMiddleware, async (req, res) => {
+router.get('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const checkCount = await pool.query('SELECT COUNT(*)::int as count FROM users');
     if (checkCount.rows[0].count < 7) {
@@ -55,7 +56,7 @@ router.get('/users', authMiddleware, async (req, res) => {
 });
 
 // POST /api/admin/users/sync-passwords - Synchronize all designated role passwords to January10
-router.post('/users/sync-passwords', authMiddleware, async (req, res) => {
+router.post('/users/sync-passwords', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const defaultPassHash = await bcrypt.hash('January10', 10);
     const officialAccounts = [
@@ -87,7 +88,7 @@ router.post('/users/sync-passwords', authMiddleware, async (req, res) => {
 });
 
 // PUT /api/admin/users/:id/password - Reset or set custom password for any user
-router.put('/users/:id/password', authMiddleware, async (req, res) => {
+router.put('/users/:id/password', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { newPassword } = req.body;
     const targetId = req.params.id;
@@ -118,7 +119,7 @@ router.put('/users/:id/password', authMiddleware, async (req, res) => {
 });
 
 // GET /api/admin/stats - System and table row statistics
-router.get('/stats', authMiddleware, async (req, res) => {
+router.get('/stats', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const userCount = await pool.query('SELECT COUNT(*)::int as count FROM users');
     const appCount = await pool.query('SELECT COUNT(*)::int as count FROM applications');
@@ -143,7 +144,7 @@ router.get('/stats', authMiddleware, async (req, res) => {
 });
 
 // GET /api/admin/audit-logs - List audit logs with user info
-router.get('/audit-logs', authMiddleware, async (req, res) => {
+router.get('/audit-logs', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { entityType, actorId, limit = 100, offset = 0 } = req.query;
     const auditLogModel = require('../models/auditLogModel');
@@ -161,7 +162,7 @@ router.get('/audit-logs', authMiddleware, async (req, res) => {
 });
 
 // POST /api/admin/users - Create new system user account with audit logging
-router.post('/users', authMiddleware, async (req, res) => {
+router.post('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { name, email, role, department, password } = req.body;
     if (!name || !email || !role) {
@@ -203,7 +204,7 @@ router.post('/users', authMiddleware, async (req, res) => {
 });
 
 // PUT /api/admin/users/:id/status - Toggle lock/active status with audit log
-router.put('/users/:id/status', authMiddleware, async (req, res) => {
+router.put('/users/:id/status', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const targetId = req.params.id;
     const { status, rationale } = req.body;
@@ -244,7 +245,7 @@ router.put('/users/:id/status', authMiddleware, async (req, res) => {
 });
 
 // DELETE /api/admin/users/:id - Delete user with audit log
-router.delete('/users/:id', authMiddleware, async (req, res) => {
+router.delete('/users/:id', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const targetId = req.params.id;
     const userCheck = await pool.query('SELECT id, name, email, role FROM users WHERE id = $1', [targetId]);

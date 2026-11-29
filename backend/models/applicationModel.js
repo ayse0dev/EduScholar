@@ -60,15 +60,19 @@ const findByUser = async (userId, filters = {}) => {
   }
 };
 
-const findActiveByUserId = async (userId) => {
+// Returns the student's newest non-rejected application. When `types` is given, only
+// applications of those types count (so a scholar can still hold e.g. a work-study job).
+const findActiveByUserId = async (userId, types = null) => {
   try {
+    const typeFilter = Array.isArray(types) && types.length > 0;
     const result = await pool.query(
-      `SELECT * FROM applications 
-       WHERE user_id = $1 
+      `SELECT * FROM applications
+       WHERE user_id = $1
          AND LOWER(status) NOT IN ('rejected', 'cancelled')
+         ${typeFilter ? 'AND LOWER(type) = ANY($2::text[])' : ''}
        ORDER BY submission_date DESC, id DESC
        LIMIT 1`,
-      [userId]
+      typeFilter ? [userId, types.map((t) => String(t).toLowerCase())] : [userId]
     );
     return result.rows[0] || null;
   } catch (err) {

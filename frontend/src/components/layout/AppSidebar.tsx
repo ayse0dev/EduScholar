@@ -6,6 +6,8 @@ import {
   DollarSign,
   CheckSquare,
   Star,
+  HandCoins,
+  Briefcase,
   FileText,
   Building2,
   Users,
@@ -67,17 +69,19 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
   {
     label: 'Student Campus Aid Portal',
     items: [
-      { label: 'Scholarship Programs', to: '/scholarships', icon: GraduationCap, roles: ['student', 'admin', 'supervisor', 'school_coordinator', 'treasury', 'system_admin'] as const },
-      { label: 'Bursary & Need-Based Aid', to: '/bursaries', icon: DollarSign, roles: ['student', 'admin', 'supervisor', 'school_coordinator', 'treasury', 'system_admin'] as const },
-      { label: 'Work-Study Opportunities', to: '/work-study', icon: Clock, roles: ['student', 'admin', 'supervisor', 'school_coordinator', 'treasury', 'system_admin'] as const },
-      { label: 'My Applications', to: '/applications', icon: CheckSquare, roles: ['student', 'admin', 'supervisor', 'school_coordinator', 'treasury', 'system_admin'] as const },
-      { label: 'Document Vault', to: '/documents', icon: FileText, roles: ['student', 'admin', 'supervisor', 'school_coordinator', 'treasury', 'system_admin'] as const },
+      { label: 'Scholarship Programs', to: '/scholarships', icon: GraduationCap, roles: ['student'] as const },
+      { label: 'Bursary & Need-Based Aid', to: '/bursaries', icon: DollarSign, roles: ['student'] as const },
+      { label: 'Work-Study Opportunities', to: '/work-study', icon: Clock, roles: ['student'] as const },
+      { label: 'My Applications', to: '/applications', icon: CheckSquare, roles: ['student'] as const },
+      { label: 'Document Vault', to: '/documents', icon: FileText, roles: ['student'] as const },
     ],
   },
   {
     label: 'Admin Portal (QCYDO)',
     items: [
       { label: 'Scholarship Application Portal', to: '/admin/scholarships', icon: GraduationCap, roles: ['admin', 'system_admin'] as const },
+      { label: 'Bursary Management', to: '/admin/bursaries', icon: HandCoins, roles: ['admin', 'system_admin'] as const },
+      { label: 'Work-Study Management', to: '/admin/work-study', icon: Briefcase, roles: ['admin', 'system_admin'] as const },
       { label: 'School Aid Distribution', to: '/admin/school-aid-distribution', icon: DollarSign, roles: ['admin', 'system_admin'] as const },
       { label: 'Student Registry', to: '/admin/student-registry', icon: ShieldCheck, roles: ['admin', 'system_admin'] as const },
       { label: 'Partner School Database', to: '/admin/partner-schools', icon: Building2, roles: ['admin', 'system_admin'] as const },
@@ -106,6 +110,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     items: [
       { label: 'Payroll Authorization', to: '/treasury/payroll', icon: CheckSquare, roles: ['treasury'] as const },
       { label: 'Budget Management', to: '/treasury/budget', icon: DollarSign, roles: ['treasury'] as const },
+      { label: 'Payout Ledger', to: '/treasury/payouts', icon: DollarSign, roles: ['treasury'] as const },
       { label: 'Reconciliation', to: '/treasury/reconciliation', icon: FileText, roles: ['treasury'] as const },
     ],
   },

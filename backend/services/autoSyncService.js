@@ -14,7 +14,8 @@
 const { Pool } = require('pg');
 
 const localUrl = process.env.LOCAL_DATABASE_URL || 'postgresql://postgres:January10@localhost:5432/eduscholar';
-const railwayUrl = process.env.RAILWAY_DATABASE_URL || process.env.DATABASE_URL || null;
+const LOCAL_ONLY = String(process.env.LOCAL_ONLY || '').toLowerCase() === 'true';
+const railwayUrl = LOCAL_ONLY ? null : (process.env.RAILWAY_DATABASE_URL || process.env.DATABASE_URL || null);
 
 const TABLES_TO_SYNC = [
   'users',
@@ -187,7 +188,7 @@ async function executeSyncCycle() {
  */
 function startAutoSync(intervalSeconds = 12) {
   if (!railwayUrl) {
-    console.log('[AutoSync] RAILWAY_DATABASE_URL not detected in .env. Auto-sync daemon idle.');
+    console.log(LOCAL_ONLY ? '[AutoSync] LOCAL_ONLY=true. Auto-sync daemon idle.' : '[AutoSync] RAILWAY_DATABASE_URL not detected in .env. Auto-sync daemon idle.');
     return;
   }
 

@@ -1,5 +1,31 @@
 // backend/controllers/workStudyController.js
 const workStudyModel = require('../models/workStudyModel');
+const { pool } = require('../config/db');
+
+const JOB_STATUSES = ['Open', 'Closed', 'Filled'];
+const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
+
+// Returns an error message, or null when the payload is valid. `partial` skips required checks.
+const validateJob = (j, partial = false) => {
+  if (!partial || j.title !== undefined) {
+    if (!String(j.title || '').trim()) return 'Job title is required.';
+  }
+  if (!partial || j.department !== undefined) {
+    if (!String(j.department || '').trim()) return 'Department is required.';
+  }
+  if (!partial || j.description !== undefined) {
+    if (!String(j.description || '').trim()) return 'Description is required.';
+  }
+  if (j.hourly_rate !== undefined && !(Number(j.hourly_rate) > 0)) return 'Hourly rate must be greater than zero.';
+  if (j.max_hours_per_week !== undefined && !(Number(j.max_hours_per_week) > 0 && Number(j.max_hours_per_week) <= 40)) {
+    return 'Max hours per week must be between 1 and 40.';
+  }
+  if (j.slots_available !== undefined && !(Number.isInteger(Number(j.slots_available)) && Number(j.slots_available) >= 0)) {
+    return 'Slots must be a whole number, zero or more.';
+  }
+  if (j.status !== undefined && !JOB_STATUSES.includes(j.status)) return `Status must be one of: ${JOB_STATUSES.join(', ')}.`;
+  return null;
+};
 
 // @desc   Get all available work-study jobs
 // @route  GET /api/work-study/jobs
@@ -35,14 +61,63 @@ const getJobById = async (req, res) => {
 // @route  POST /api/work-study/jobs
 const createJob = async (req, res) => {
   try {
-    if (!req.body.title || !req.body.department || !req.body.description) {
-      return res.status(400).json({ message: 'Title, department, and description are required.' });
-    }
+    const problem = validateJob(req.body);
+    if (problem) return res.status(400).json({ message: problem });
     const job = await workStudyModel.createJob(req.body);
     res.status(201).json(job);
   } catch (error) {
     console.error('[workStudyController] createJob error:', error);
     res.status(500).json({ message: 'Failed to create work-study opportunity' });
+  }
+};
+
+// @desc   Update a work-study job (set status 'Closed' to stop applications; nothing is deleted)
+// @route  PUT /api/work-study/jobs/:id
+const updateJob = async (req, res) => {
+  try {
+    if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Work-study opportunity not found' });
+    const problem = validateJob(req.body, true);
+    if (problem) return res.status(400).json({ message: problem });
+    const existing = await pool.query('SELECT id, slots_filled FROM work_study_jobs WHERE id = $1', [req.params.id]);
+    if (!existing.rows[0]) return res.status(404).json({ message: 'Work-study opportunity not found' });
+    const filled = await pool.query(
+      `SELECT COUNT(*)::int AS n FROM applications
+       WHERE job_id = $1 AND LOWER(status) = ANY($2::text[])`,
+      [req.params.id, AWARDED]
+    );
+    if (req.body.slots_available !== undefined && Number(req.body.slots_available) < filled.rows[0].n) {
+      return res.status(409).json({ message: `${filled.rows[0].n} student(s) are already awarded this job, so slots cannot go below ${filled.rows[0].n}.` });
+    }
+    const updated = await workStudyModel.updateJob(req.params.id, req.body);
+    res.json(updated);
+  } catch (error) {
+    console.error('[workStudyController] updateJob error:', error);
+    res.status(500).json({ message: 'Failed to update work-study opportunity' });
+  }
+};
+
+// @desc   Admin overview: every job with applicant / awarded / pending-hours counts
+// @route  GET /api/work-study/admin/overview
+const getOverview = async (req, res) => {
+  try {
+    const jobs = await pool.query(
+      `SELECT j.*,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) NOT IN ('draft','cancelled')) AS applicants,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) IN ('under review','pending','submitted','pending review')) AS to_review,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = ANY($1::text[])) AS awarded_count,
+         (SELECT COUNT(*) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Pending Approval') AS pending_logs,
+         (SELECT COALESCE(SUM(l.hours_logged), 0) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Approved' AND l.disbursement_id IS NULL) AS unpaid_hours
+       FROM work_study_jobs j ORDER BY j.id ASC`,
+      [AWARDED]
+    );
+    const pools = await pool.query(
+      `SELECT id, name, total_budget, disbursed_amount, committed_amount, paid_out_amount
+       FROM treasury_fund_pools WHERE purpose = 'work_study' ORDER BY id`
+    );
+    res.json({ jobs: jobs.rows, fundPools: pools.rows });
+  } catch (error) {
+    console.error('[workStudyController] overview error:', error);
+    res.status(500).json({ message: 'Failed to load work-study overview' });
   }
 };
 
@@ -117,6 +192,8 @@ module.exports = {
   getJobs,
   getJobById,
   createJob,
+  updateJob,
+  getOverview,
   logHours,
   getLogs,
   updateLogStatus,

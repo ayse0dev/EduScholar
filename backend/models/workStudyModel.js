@@ -138,6 +138,30 @@ const createJob = async (jobData) => {
   }
 };
 
+const JOB_FIELDS = ['title', 'department', 'location', 'hourly_rate', 'max_hours_per_week', 'slots_available',
+  'supervisor_name', 'supervisor_email', 'description', 'status'];
+
+// Partial update: only fields present in `data` change. Throws on DB errors.
+const updateJob = async (id, data) => {
+  const sets = [];
+  const values = [];
+  JOB_FIELDS.forEach((f) => {
+    if (data[f] !== undefined) {
+      values.push(data[f]);
+      sets.push(`${f} = $${values.length}`);
+    }
+  });
+  if (data.requirements !== undefined) {
+    values.push(JSON.stringify(Array.isArray(data.requirements) ? data.requirements : []));
+    sets.push(`requirements = $${values.length}`);
+  }
+  if (!sets.length) return getJobById(id);
+  sets.push('updated_at = NOW()');
+  values.push(id);
+  const result = await pool.query(`UPDATE work_study_jobs SET ${sets.join(', ')} WHERE id = $${values.length} RETURNING *`, values);
+  return result.rows[0] || null;
+};
+
 const logHours = async (logData) => {
   try {
     const logCode = `LOG-WS-${Date.now().toString().slice(-6)}`;
@@ -227,6 +251,7 @@ module.exports = {
   getJobs,
   getJobById,
   createJob,
+  updateJob,
   logHours,
   getLogs,
   updateLogStatus,

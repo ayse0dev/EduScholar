@@ -10,6 +10,14 @@ if (fs.existsSync(envLocalPath)) {
   require('dotenv').config({ path: envLocalPath });
 }
 require('dotenv').config();
+// LOCAL_ONLY=true: ../.env.local (loaded first) points DATABASE_URL at an online database. Put it back to the
+// local one from backend/.env so nothing (queries, realtime listener, sync) reaches the cloud while testing.
+if (String(process.env.LOCAL_ONLY || '').toLowerCase() === 'true') {
+  const localEnv = require('dotenv').parse(fs.readFileSync(path.join(__dirname, '.env')));
+  process.env.DATABASE_URL = localEnv.DATABASE_URL || `postgresql://localhost:5432/${localEnv.DB_NAME || 'eduscholar'}`;
+  delete process.env.RAILWAY_DATABASE_URL;
+  delete process.env.DATABASE_URL_UNPOOLED;
+}
 const http = require('http');
 const express = require('express');
 const compression = require('compression');
@@ -133,6 +141,7 @@ const adminRoutes = require('./routes/admin');
 const qcidRoutes = require('./routes/qcid');
 const schoolSyncRoutes = require('./routes/schoolSync');
 const fundRoutes = require('./routes/funds');
+const disbursementRoutes = require('./routes/disbursements');
 const communicationRoutes = require('./routes/communication');
 const calendarRoutes = require('./routes/calendar');
 const ticketRoutes = require('./routes/tickets');
@@ -157,6 +166,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/qcid', qcidRoutes);
 app.use('/api/schools-sync', schoolSyncRoutes);
 app.use('/api/funds', fundRoutes);
+app.use('/api/disbursements', disbursementRoutes);
 app.use('/api/communication', communicationRoutes);
 app.use('/api/calendar', calendarRoutes);
 app.use('/api/tickets', ticketRoutes);

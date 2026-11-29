@@ -133,6 +133,23 @@ const updateScholarStatus = async (req, res) => {
     const { status, disbursementStatus, gwa } = req.body;
     const targetId = req.params.id;
 
+    // Money-moving changes go through the payout ledger first (two-person rule, vault balance, one payout per term).
+    // If the ledger refuses, the registry is left untouched.
+    if (disbursementStatus) {
+      const payoutService = require('../services/disbursementService');
+      const moneyStatuses = ['Approved for Payout', 'Authorized', 'Disbursed', 'On-Hold', 'Reconciled', 'Scheduled', 'Pending'];
+      const role = String(req.user?.role || '').toLowerCase();
+      if (moneyStatuses.includes(disbursementStatus) && !['admin', 'system_admin', 'treasury'].includes(role)) {
+        return res.status(403).json({ message: 'Only Treasury or administrators can authorize, hold or release payouts.' });
+      }
+      try {
+        await payoutService.syncFromRegistry(targetId, disbursementStatus, req.user);
+      } catch (payoutErr) {
+        if (payoutErr.status) return res.status(payoutErr.status).json({ message: payoutErr.message });
+        throw payoutErr;
+      }
+    }
+
     const result = await pool.query(
       `UPDATE student_registry 
        SET status = COALESCE($2, status),

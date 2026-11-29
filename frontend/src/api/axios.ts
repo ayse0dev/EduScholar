@@ -32,7 +32,12 @@ api.interceptors.response.use(
       error.code === 'ECONNABORTED' ||
       [502, 503, 504].includes(error.response?.status);
 
-    if (isNetworkOrServerError && originalRequest && !originalRequest._retryFailover) {
+    // Failover only makes sense while developing on this machine. On a deployed site (e.g. Vercel) the
+    // same-origin /api is the only backend, and retrying elsewhere would send the login token to another host.
+    const isLocalDev =
+      typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    if (isLocalDev && isNetworkOrServerError && originalRequest && !originalRequest._retryFailover) {
       originalRequest._retryFailover = true;
 
       // Reroute between Localhost and Railway
@@ -56,7 +61,9 @@ api.interceptors.response.use(
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => {
     console.log('[Connection] Internet connection restored. Triggering auto-sync...');
-    axios.post('http://localhost:5000/api/sync/trigger').catch(() => {});
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      axios.post('http://localhost:5000/api/sync/trigger').catch(() => {});
+    }
     api.post('/sync/trigger').catch(() => {});
   });
 }

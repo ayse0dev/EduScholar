@@ -191,13 +191,14 @@ CREATE TABLE applications (
   district VARCHAR(100),
   barangay VARCHAR(100),
   amount NUMERIC(12,2) DEFAULT 0,
-  status VARCHAR(50) NOT NULL DEFAULT 'Under Review' CHECK (status IN ('Draft', 'Submitted', 'Under Review', 'Interview Scheduled', 'Approved', 'Rejected', 'Paid', 'Renewal Processing')),
+  status VARCHAR(50) NOT NULL DEFAULT 'Under Review',   -- free-form workflow status (Waitlisted, School Endorsed, Needs Revision, ...)
   submission_date DATE DEFAULT CURRENT_DATE,
   disbursement_date DATE,
   progress INTEGER DEFAULT 40,
   requirements_count INTEGER DEFAULT 4,
   completed_requirements INTEGER DEFAULT 4,
   job_id INTEGER,
+  awarded_by_user_id INTEGER,
   notes TEXT,
   form_data JSONB DEFAULT '{}',
   documents_submitted JSONB DEFAULT '[]',
@@ -439,6 +440,8 @@ CREATE TABLE IF NOT EXISTS treasury_fund_pools (
   status VARCHAR(50) DEFAULT 'Active',
   contact_person VARCHAR(150),
   tranches_released INTEGER DEFAULT 0,
+  paid_out_amount NUMERIC(14,2) DEFAULT 0,       -- already paid out of the vault (vault = disbursed - paid_out)
+  purpose VARCHAR(30) DEFAULT 'scholarship',   -- scholarship | bursary | work_study
   last_drawdown_date DATE,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -459,6 +462,8 @@ CREATE TABLE IF NOT EXISTS treasury_drawdown_requests (
   approved_date DATE,
   voucher_number VARCHAR(100),
   disbursed_to_vault BOOLEAN DEFAULT FALSE,
+  requested_by_user_id INTEGER,
+  approved_by_user_id INTEGER,
   approval_notes TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()

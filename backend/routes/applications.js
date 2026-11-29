@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const applicationController = require('../controllers/applicationController');
 const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
 
 /**
  * @swagger
@@ -35,9 +36,9 @@ const authMiddleware = require('../middleware/auth');
 router.get('/', authMiddleware, applicationController.getMyApplications);
 router.get('/:id', authMiddleware, applicationController.getApplicationById);
 router.post('/', authMiddleware, applicationController.createApplication);
-router.patch('/:id/status', authMiddleware, applicationController.updateStatus);
-router.post('/:id/send-certificate', authMiddleware, applicationController.sendAwardCertificate);
+router.patch('/:id/status', authMiddleware, requireRole(ROLES.STAFF), applicationController.updateStatus);
+router.post('/:id/send-certificate', authMiddleware, requireRole(ROLES.STAFF), applicationController.sendAwardCertificate);
 router.post('/:id/resubmit-document', authMiddleware, applicationController.resubmitDocument);
-router.post('/:id/send-school-verification', authMiddleware, applicationController.sendSchoolVerificationNotice);
+router.post('/:id/send-school-verification', authMiddleware, requireRole(ROLES.STAFF), applicationController.sendSchoolVerificationNotice);
 
 module.exports = router;

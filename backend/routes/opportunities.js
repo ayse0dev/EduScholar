@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const opportunityController = require('../controllers/opportunityController');
 const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
 
 /**
  * @swagger
@@ -35,6 +36,6 @@ const authMiddleware = require('../middleware/auth');
  */
 router.get('/', opportunityController.getOpportunities);
 router.get('/:id', opportunityController.getOpportunity);
-router.post('/', authMiddleware, opportunityController.createOpportunity);
+router.post('/', authMiddleware, requireRole(ROLES.ADMINS), opportunityController.createOpportunity);
 
 module.exports = router;

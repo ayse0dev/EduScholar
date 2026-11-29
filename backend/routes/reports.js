@@ -2,9 +2,12 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../config/db');
+const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
+
 
 // GET /api/reports/monitoring - Education monitoring reports dataset
-router.get('/monitoring', async (req, res) => {
+router.get('/monitoring', authMiddleware, async (req, res) => {
   try {
     const auditsResult = await pool.query('SELECT * FROM education_monitoring_reports ORDER BY id ASC');
     const statsResult = await pool.query(
@@ -15,9 +18,9 @@ router.get('/monitoring', async (req, res) => {
     );
     const budgetResult = await pool.query(
       `SELECT 
-         SUM(total_allocation)::numeric as total_allocated,
-         SUM(disbursed_amount)::numeric as total_disbursed
-       FROM treasury_budgets`
+         COALESCE(SUM(total_budget), 0)::numeric as total_allocated,
+         COALESCE(SUM(disbursed_amount), 0)::numeric as total_disbursed
+       FROM treasury_fund_pools`
     );
 
     const stats = statsResult.rows[0] || { total_active_scholars: 0, average_gpa: 0 };
@@ -42,7 +45,7 @@ router.get('/monitoring', async (req, res) => {
 });
 
 // PATCH /api/reports/monitoring/:id/status - Update retention status
-router.patch('/monitoring/:id/status', async (req, res) => {
+router.patch('/monitoring/:id/status', authMiddleware, requireRole(ROLES.STAFF), async (req, res) => {
   const { id } = req.params;
   const { retentionStatus } = req.body;
   try {

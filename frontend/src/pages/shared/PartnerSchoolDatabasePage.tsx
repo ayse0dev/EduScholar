@@ -262,7 +262,8 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
     user?.role === 'admin' ||
     user?.role === 'system_admin' ||
     user?.role === 'school_coordinator' ||
-    user?.role === 'supervisor';
+    user?.role === 'supervisor' ||
+    user?.role === 'treasury';
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState<string>('All');
   const [expandedSchools, setExpandedSchools] = useState<Record<string, boolean>>({});
@@ -294,12 +295,14 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
             <Badge variant="primary">LGU Verified</Badge>
           </div>
           <p className="text-xs text-slate-600 font-medium mt-1">
-            Explore accredited Quezon City partner universities, view verified institutional scholarships, and apply for financial aid tailored to your school.
+            {isStaffOrAdmin ? 'Accredited Quezon City partner universities and their verified institutional scholarships.' : 'Explore accredited Quezon City partner universities, view verified institutional scholarships, and apply for financial aid tailored to your school.'}
           </p>
         </div>
-        <Button variant="primary" size="sm" onClick={() => navigate('/scholarships')} className="font-bold shrink-0">
-          Browse All Scholarships →
-        </Button>
+        {!isStaffOrAdmin && (
+          <Button variant="primary" size="sm" onClick={() => navigate('/scholarships')} className="font-bold shrink-0">
+            Browse All Scholarships →
+          </Button>
+        )}
       </div>
 
       {/* Search & Filter Options */}

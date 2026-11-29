@@ -233,6 +233,12 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
         return;
       }
 
+      // Server skipped OTP (DISABLE_OTP testing flag): session is already set, go straight in.
+      if (result.requireOtp === false && result.token && result.user) {
+        navigateAfterLogin((result.user.role as UserRole) || getRoleFromEmail(email));
+        return;
+      }
+
       // Enforce OTP stage for all accounts (Student, Admin, System Admin, Supervisor, School Coordinator, Treasury)
       setStage('otp');
       setOtpDigits(['', '', '', '', '', '']);

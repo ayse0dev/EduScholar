@@ -9,8 +9,15 @@ import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
 import { formatCurrency, formatDate } from '../utils/cn';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { createApplication, getMyApplications } from '../api/applications';
 
-const QC_BURSARIES: Bursary[] = [
+// Only bursaries from the city catalog (database) can be applied for here.
+// Provider listings (external opportunities) and offline samples are informational.
+type AppRow = { status?: string; program_id?: string };
+type BursaryItem = Bursary & { source?: 'catalog' | 'provider' | 'sample'; requirement_notes?: string };
+
+const QC_BURSARIES: BursaryItem[] = [
   {
     id: 'bur-01',
     title: 'Quezon City Special Higher Education Emergency Aid (SHEA)',
@@ -21,6 +28,7 @@ const QC_BURSARIES: Bursary[] = [
     funds_available: 120,
     description: 'City emergency support for continuous collegiate enrollment during unforeseen family emergencies or financial hardship.',
     status: 'Open',
+    source: 'sample',
   },
   {
     id: 'bur-02',
@@ -32,6 +40,7 @@ const QC_BURSARIES: Bursary[] = [
     funds_available: 250,
     description: 'Direct allowance for educational technology, laptops, textbooks, and digital connectivity supplies.',
     status: 'Open',
+    source: 'sample',
   },
   {
     id: 'bur-03',
@@ -43,15 +52,20 @@ const QC_BURSARIES: Bursary[] = [
     funds_available: 85,
     description: 'Rapid 48-hour approval relief stipend provided through the QC Crisis Relief Desk.',
     status: 'Open',
+    source: 'sample',
   },
 ];
 
 export const BursariesPage: React.FC = () => {
   const navigate = useNavigate();
-  const [items, setItems] = useState<Bursary[]>(QC_BURSARIES);
+  const [items, setItems] = useState<BursaryItem[]>(QC_BURSARIES);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('All');
-  const [selected, setSelected] = useState<Bursary | null>(null);
+  const [selected, setSelected] = useState<BursaryItem | null>(null);
+  const [needStatement, setNeedStatement] = useState('');
+  const [householdIncome, setHouseholdIncome] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [appliedIds, setAppliedIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<'federal' | 'hardship' | 'emergency'>('federal');
 
@@ -68,7 +82,7 @@ export const BursariesPage: React.FC = () => {
         const bData: any[] = bursariesRes.data || [];
         const oppData: any[] = oppRes.data || [];
 
-        const combined: Bursary[] = [
+        const combined: BursaryItem[] = [
           ...oppData.map((o) => ({
             id: o.id ?? `bur-opp-${Math.random()}`,
             title: o.title ?? 'Bursary Opportunity',
@@ -78,9 +92,12 @@ export const BursariesPage: React.FC = () => {
             eligibility: o.eligibility_badge ?? 'See description',
             description: o.description,
             status: o.status === 'closed' ? 'Closed' : o.status === 'closing_soon' ? 'Closing Soon' : 'Open',
+            source: 'provider' as const,
           })),
           ...bData.map((b) => ({
-            id: b.id ?? `bur-${Math.random()}`,
+            id: String(b.id ?? `bur-${Math.random()}`),
+            source: 'catalog' as const,
+            requirement_notes: b.requirement_notes,
             title: b.title,
             type: b.type ?? 'General Bursary',
             amount: b.amount ?? 0,
@@ -88,7 +105,7 @@ export const BursariesPage: React.FC = () => {
             eligibility: b.eligibility,
             funds_available: b.funds_available,
             description: b.description,
-            status: b.status ?? 'Open',
+            status: b.status === 'Ongoing' ? 'Open' : (b.status ?? 'Open'),
           })),
         ];
         if (mounted) setItems(combined.length ? combined : QC_BURSARIES);
@@ -96,7 +113,19 @@ export const BursariesPage: React.FC = () => {
         if (mounted) setItems(QC_BURSARIES);
       }
     };
+    const loadMine = async () => {
+      try {
+        const res = await getMyApplications({ type: 'Bursary' });
+        const ids = ((res.data || []) as AppRow[])
+          .filter((a) => !['rejected', 'cancelled'].includes(String(a.status || '').toLowerCase()))
+          .map((a) => String(a.program_id || '').replace(/^bursary-/, ''));
+        if (mounted) setAppliedIds(ids);
+      } catch {
+        // not signed in or offline: leave empty
+      }
+    };
     load();
+    loadMine();
     return () => { mounted = false; };
   }, []);
 
@@ -119,9 +148,49 @@ export const BursariesPage: React.FC = () => {
     return matchesSearch && matchesType && matchesTab;
   });
 
-  const handleApply = (id: string) => {
-    if (!appliedIds.includes(id)) setAppliedIds([...appliedIds, id]);
+  const closeModal = () => {
     setSelected(null);
+    setNeedStatement('');
+    setHouseholdIncome('');
+    setConsent(false);
+  };
+
+  const handleApply = async (b: BursaryItem) => {
+    if (b.source !== 'catalog') return;
+    if (needStatement.trim().length < 20) {
+      toast.error('Please describe your financial need (at least 20 characters).');
+      return;
+    }
+    if (!householdIncome || Number(householdIncome) < 0) {
+      toast.error('Please enter your household monthly income.');
+      return;
+    }
+    if (!consent) {
+      toast.error('Please accept the data privacy consent to continue.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await createApplication({
+        type: 'Bursary',
+        programId: b.id,
+        title: b.title,
+        programName: b.title,
+        notes: `Statement of need: ${needStatement.trim()}`,
+        formData: {
+          statement: needStatement.trim(),
+          householdMonthlyIncome: Number(householdIncome),
+          privacyConsent: true,
+        },
+      });
+      setAppliedIds((prev) => (prev.includes(b.id) ? prev : [...prev, b.id]));
+      toast.success(`Application for "${b.title}" submitted! It will be reviewed by the scholarship office.`);
+      closeModal();
+    } catch (err) {
+      toast.error((err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Could not submit your application. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -230,7 +299,7 @@ export const BursariesPage: React.FC = () => {
                   className="w-full font-bold"
                   rightIcon={!isApplied && <ArrowRight className="h-4 w-4" />}
                 >
-                  {isApplied ? 'Application Submitted' : 'Review & Apply'}
+                  {isApplied ? 'Application Submitted' : b.source === 'catalog' ? 'Review & Apply' : 'View Details'}
                 </Button>
               </CardFooter>
             </Card>
@@ -241,24 +310,26 @@ export const BursariesPage: React.FC = () => {
       {selected && (
         <Modal
           isOpen={!!selected}
-          onClose={() => setSelected(null)}
+          onClose={closeModal}
           title={selected.title}
           description={`${selected.type} | ${formatCurrency(selected.amount)}`}
           maxWidth="lg"
           footer={
             <>
-              <Button variant="outline" size="sm" onClick={() => setSelected(null)}>
+              <Button variant="outline" size="sm" onClick={closeModal}>
                 Cancel
               </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => handleApply(selected.id)}
-                disabled={appliedIds.includes(selected.id)}
-                className="font-bold"
-              >
-                {appliedIds.includes(selected.id) ? 'Already Applied' : 'Submit Bursary Application'}
-              </Button>
+              {selected.source === 'catalog' && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => handleApply(selected)}
+                  disabled={appliedIds.includes(selected.id) || submitting}
+                  className="font-bold"
+                >
+                  {appliedIds.includes(selected.id) ? 'Already Applied' : submitting ? 'Submitting...' : 'Submit Bursary Application'}
+                </Button>
+              )}
             </>
           }
         >
@@ -292,7 +363,47 @@ export const BursariesPage: React.FC = () => {
             <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800">
               <h4 className="font-bold text-blue-900 dark:text-blue-200 mb-1">Eligibility</h4>
               <p className="text-blue-800 dark:text-blue-300 font-medium">{selected.eligibility}</p>
+              {selected.requirement_notes && (
+                <p className="text-blue-800/80 dark:text-blue-300/80 mt-2"><span className="font-bold">Requirements:</span> {selected.requirement_notes}</p>
+              )}
             </div>
+
+            {selected.source !== 'catalog' && (
+              <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 font-medium">
+                {selected.source === 'provider'
+                  ? 'This is a listing from an outside provider. Please apply through the provider directly.'
+                  : 'This is a sample listing shown because the live bursary catalog could not be loaded. Please try again later.'}
+              </div>
+            )}
+
+            {selected.source === 'catalog' && !appliedIds.includes(selected.id) && (
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Statement of financial need</label>
+                  <textarea
+                    rows={3}
+                    value={needStatement}
+                    onChange={(e) => setNeedStatement(e.target.value)}
+                    placeholder="Briefly describe your situation and why you need this assistance..."
+                    className="w-full p-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Household monthly income (PHP)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={householdIncome}
+                    onChange={(e) => setHouseholdIncome(e.target.value)}
+                    className="w-full h-10 px-3 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                  />
+                </div>
+                <label className="flex items-start gap-2 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+                  <span>I consent to the processing of my data under RA 10173 (Data Privacy Act) and certify that the information above is true. Supporting documents (e.g. Barangay Indigency Certificate) will be requested during review.</span>
+                </label>
+              </div>
+            )}
           </div>
         </Modal>
       )}

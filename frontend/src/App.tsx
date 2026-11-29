@@ -50,6 +50,7 @@ import { AcademicMonitoringPage } from './pages/school/AcademicMonitoringPage';
 import { BudgetPage } from './pages/treasury/BudgetPage';
 import { ReconciliationPage } from './pages/treasury/ReconciliationPage';
 import { PayrollAuthorizationPage } from './pages/treasury/PayrollAuthorizationPage';
+import { PayoutLedgerPage } from './pages/treasury/PayoutLedgerPage';
 
 // Student TODO.md Specific Pages
 import { BasicFormPage } from './pages/student/BasicFormPage';
@@ -73,6 +74,8 @@ import { SystemConfigPage } from './pages/admin/SystemConfigPage';
 import { MasterStudentDatabasePage } from './pages/admin/MasterStudentDatabasePage';
 import { EmployerManagementPage } from './pages/admin/EmployerManagementPage';
 import { FundPoolsManagementPage } from './pages/admin/FundPoolsManagementPage';
+import { BursaryManagementPage } from './pages/admin/BursaryManagementPage';
+import { WorkStudyManagementPage } from './pages/admin/WorkStudyManagementPage';
 import { SystemWorkflowsPage } from './pages/admin/SystemWorkflowsPage';
 import { ApiIntegrationsPage } from './pages/admin/ApiIntegrationsPage';
 import { SystemLogsPage } from './pages/admin/SystemLogsPage';
@@ -152,18 +155,21 @@ export function App() {
               <Route path="/system-admin/dashboard" element={<DashboardPage />} />
               <Route path="/basic-form" element={<BasicFormPage />} />
               <Route path="/apply" element={<OpportunitiesPage />} />
-              <Route path="/apply/scholarship" element={<ScholarshipApplyPage />} />
-              <Route path="/scholarships" element={<ScholarshipsPage />} />
-              <Route path="/bursaries" element={<BursariesPage />} />
-              <Route path="/bursary" element={<BursariesPage />} />
-              <Route path="/work-study" element={<WorkStudyPage />} />
-              <Route path="/workstudy" element={<WorkStudyPage />} />
-              <Route path="/apply/work-study" element={<WorkStudyPage />} />
               <Route path="/reports" element={<ReportsModulePage />} />
-              <Route path="/applications" element={<ApplicationsPage />} />
-              <Route path="/applications/certificate" element={<ApplicationsPage />} />
-              <Route path="/certificate" element={<ApplicationsPage />} />
-              <Route path="/documents" element={<DocumentVaultPage />} />
+              {/* Student-only pages: staff use their own portal screens */}
+              <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+                <Route path="/apply/scholarship" element={<ScholarshipApplyPage />} />
+                <Route path="/scholarships" element={<ScholarshipsPage />} />
+                <Route path="/bursaries" element={<BursariesPage />} />
+                <Route path="/bursary" element={<BursariesPage />} />
+                <Route path="/work-study" element={<WorkStudyPage />} />
+                <Route path="/workstudy" element={<WorkStudyPage />} />
+                <Route path="/apply/work-study" element={<WorkStudyPage />} />
+                <Route path="/applications" element={<ApplicationsPage />} />
+                <Route path="/applications/certificate" element={<ApplicationsPage />} />
+                <Route path="/certificate" element={<ApplicationsPage />} />
+                <Route path="/documents" element={<DocumentVaultPage />} />
+              </Route>
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/support" element={<SupportPage />} />
               <Route path="/messages" element={<MessagesPage />} />
@@ -240,6 +246,7 @@ export function App() {
                 <Route path="/treasury/payroll" element={<PayrollAuthorizationPage />} />
                 <Route path="/treasury/authorization" element={<PayrollAuthorizationPage />} />
                 <Route path="/treasury/budget" element={<BudgetPage />} />
+                <Route path="/treasury/payouts" element={<PayoutLedgerPage />} />
                 <Route path="/treasury/reports" element={<ReportsModulePage />} />
                 <Route path="/treasury/reconciliation" element={<ReconciliationPage />} />
               </Route>
@@ -257,6 +264,8 @@ export function App() {
                 <Route path="/admin/master-students" element={<MasterStudentDatabasePage />} />
                 <Route path="/admin/master-student-db" element={<MasterStudentDatabasePage />} />
                 <Route path="/admin/employers" element={<EmployerManagementPage />} />
+                <Route path="/admin/bursaries" element={<BursaryManagementPage />} />
+                <Route path="/admin/work-study" element={<WorkStudyManagementPage />} />
                 <Route path="/admin/funds" element={<FundPoolsManagementPage />} />
                 <Route path="/admin/fund-pools" element={<FundPoolsManagementPage />} />
                 <Route path="/admin/workflows" element={<SystemWorkflowsPage />} />

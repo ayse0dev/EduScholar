@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, CheckCircle2, XCircle, AlertTriangle, Eye, ShieldAlert, FileText, Send, Layers, ArrowLeft, Inbox, X, User, Award } from 'lucide-react';
+import { Search, CheckCircle2, XCircle, AlertTriangle, Eye, ShieldAlert, FileText, Send, Layers, ArrowLeft, Inbox, X, User, Award, Clock } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardContent } from '../../components/ui/Card';
@@ -37,7 +37,7 @@ export interface ReviewApplication {
   scholarshipTitle: string;
   amount: number;
   submissionDate: string;
-  status: 'Submitted' | 'Under Review' | 'Approved' | 'Rejected';
+  status: 'Submitted' | 'Under Review' | 'Approved' | 'Rejected' | 'Waitlisted';
   complianceFlags: string[];
   documentsUploaded: ReviewDocItem[];
   notes?: string;
@@ -97,12 +97,14 @@ function mapDbApplicationToReview(app: Application): ReviewApplication {
       }))
     : [];
 
-  let status: 'Submitted' | 'Under Review' | 'Approved' | 'Rejected' = 'Submitted';
+  let status: 'Submitted' | 'Under Review' | 'Approved' | 'Rejected' | 'Waitlisted' = 'Submitted';
   const rawStatus = String(app.status || '');
   if (app.status === 'Approved' || app.status === 'Paid') {
     status = 'Approved';
   } else if (app.status === 'Rejected') {
     status = 'Rejected';
+  } else if (rawStatus === 'Waitlisted') {
+    status = 'Waitlisted';
   } else if (app.status === 'Under Review' || app.status === 'Interview Scheduled' || rawStatus.includes('Endorsed')) {
     status = 'Under Review';
   }
@@ -191,7 +193,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
   const [applications, setApplications] = useState<ReviewApplication[]>(INITIAL_REVIEW_QUEUE);
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'pending' | 'flagged' | 'Approved' | 'Rejected' | 'all'>('pending');
+  const [statusFilter, setStatusFilter] = useState<'pending' | 'flagged' | 'Approved' | 'Rejected' | 'Waitlisted' | 'all'>('pending');
   const [programFilter, setProgramFilter] = useState<string>(() => {
     if (initialProgramFilter) return initialProgramFilter;
     if (urlProgram) return urlProgram;
@@ -264,7 +266,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
       statusFilter === 'all'
         ? true
         : statusFilter === 'pending'
-        ? (app.status !== 'Approved' && app.status !== 'Rejected')
+        ? (app.status !== 'Approved' && app.status !== 'Rejected' && app.status !== 'Waitlisted')
         : statusFilter === 'flagged'
         ? app.complianceFlags.length > 0
         : app.status === statusFilter;
@@ -274,7 +276,8 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     return matchesSearch && matchesStatus && matchesProg;
   });
 
-  const pendingCount = applications.filter((a) => a.status !== 'Approved' && a.status !== 'Rejected').length;
+  const pendingCount = applications.filter((a) => a.status !== 'Approved' && a.status !== 'Rejected' && a.status !== 'Waitlisted').length;
+  const waitlistedCount = applications.filter((a) => a.status === 'Waitlisted').length;
   const approvedCount = applications.filter((a) => a.status === 'Approved').length;
   const rejectedCount = applications.filter((a) => a.status === 'Rejected').length;
   const flaggedCount = applications.filter((a) => a.complianceFlags.length > 0).length;
@@ -304,7 +307,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
     if (appRecord?.dbId) {
       try {
-        await updateApplicationStatus(
+        const approveRes = await updateApplicationStatus(
           appRecord.dbId,
           'Approved',
           approvedNotes,
@@ -321,9 +324,20 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             : `Applicant ${appRecord.studentName} has been enrolled into the Student Registry. System notification & award certificate email dispatched.`,
           duration: 8000,
         });
+        // Advisory: the student already holds an awarded scholarship/bursary of the other type
+        const doubleDipping = (approveRes.data as { doubleDippingWarning?: string } | undefined)?.doubleDippingWarning;
+        if (doubleDipping) {
+          toast.warning('Possible double-dipping', { description: doubleDipping, duration: 15000 });
+        }
       } catch (err) {
         console.error(err);
-        toast.error('Failed to update status in PostgreSQL');
+        // e.g. 409: the program's slots or the budget are used up -> waitlist instead
+        const serverMessage = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+        toast.error(serverMessage ? 'Cannot approve this application' : 'Failed to update status in PostgreSQL', {
+          description: serverMessage,
+          duration: 12000,
+        });
+        return; // do not mark it Approved on screen when the server refused
       }
     }
 
@@ -418,6 +432,30 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     setReviewNotes('');
   };
 
+  // Qualified but no slot/budget available: keep the applicant on the waitlist.
+  // Approving a waitlisted application later (when a slot opens) goes through the normal Approve path.
+  const handleWaitlist = async (id: string) => {
+    const appToWait = applications.find((a) => a.id === id);
+    if (!appToWait?.dbId) return;
+    const waitNotes = reviewNotes || 'Qualified, but all available slots or funds for this program are currently allocated. Placed on the waitlist; will be awarded if a slot opens.';
+    try {
+      await updateApplicationStatus(appToWait.dbId, 'Waitlisted', waitNotes, waitNotes);
+      toast.info(`Application #${id} placed on the waitlist`, {
+        description: `${appToWait.studentName} was notified. Approve them later if a slot opens.`,
+        duration: 8000,
+      });
+    } catch (err) {
+      console.error(err);
+      const serverMessage = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      toast.error('Could not waitlist this application', { description: serverMessage, duration: 8000 });
+      return;
+    }
+    setApplications((prev) => prev.map((app) => (app.id === id ? { ...app, status: 'Waitlisted', notes: waitNotes } : app)));
+    setSelectedApp(null);
+    setDocViewerApp(null);
+    setReviewNotes('');
+  };
+
   // Phase 4: Request 5-Day Document Amendment / Resubmission
   const handleRequestRevision = async () => {
     if (!selectedApp) return;
@@ -498,7 +536,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             </Button>
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider hidden sm:inline">Status:</span>
-              <Badge variant={selectedApp.status === 'Approved' ? 'success' : selectedApp.status === 'Rejected' ? 'destructive' : 'warning'} className="text-xs px-2.5 py-0.5 font-bold">
+              <Badge variant={selectedApp.status === 'Approved' ? 'success' : selectedApp.status === 'Rejected' ? 'destructive' : selectedApp.status === 'Waitlisted' ? 'info' : 'warning'} className="text-xs px-2.5 py-0.5 font-bold">
                 {selectedApp.status}
               </Badge>
             </div>
@@ -562,6 +600,15 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 leftIcon={<XCircle className="h-4 w-4" />}
               >
                 Reject
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => handleWaitlist(selectedApp.id)}
+                className="font-bold text-xs text-violet-700 dark:text-violet-300 border-violet-300 hover:bg-violet-50"
+                leftIcon={<Clock className="h-4 w-4" />}
+              >
+                Waitlist
               </Button>
               <Button
                 variant="primary"
@@ -901,7 +948,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                     </Button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -910,6 +957,15 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                       leftIcon={<XCircle className="h-4 w-4" />}
                     >
                       Reject Application
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleWaitlist(selectedApp.id)}
+                      className="font-bold text-xs text-violet-700 dark:text-violet-300 border-violet-300 hover:bg-violet-50 justify-center"
+                      leftIcon={<Clock className="h-4 w-4" />}
+                    >
+                      Waitlist
                     </Button>
                     <Button
                       variant="primary"
@@ -1111,6 +1167,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             {[
               { id: 'pending', label: `Pending Queue (${pendingCount})` },
               { id: 'Approved', label: `Approved (${approvedCount})` },
+              { id: 'Waitlisted', label: `Waitlisted (${waitlistedCount})` },
               { id: 'Rejected', label: `Rejected (${rejectedCount})` },
               { id: 'flagged', label: `Flagged (${flaggedCount})` },
               { id: 'all', label: `All (${applications.length})` },
@@ -1189,6 +1246,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                           <span className={`inline-block text-[10px] font-bold px-1.5 py-0.2 rounded-md ${
                             app.status === 'Approved' ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300' :
                             app.status === 'Rejected' ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300' :
+                            app.status === 'Waitlisted' ? 'bg-violet-100 dark:bg-violet-950/80 text-violet-800 dark:text-violet-300' :
                             app.status === 'Under Review' ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300' :
                             'bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300'
                           }`}>
@@ -1267,6 +1325,13 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                             className="p-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-all cursor-pointer shadow-xs"
                           >
                             <CheckCircle2 className="h-4 w-4" />
+                          </button>
+                          <button
+                            onClick={() => handleWaitlist(app.id)}
+                            title="Waitlist"
+                            className="p-1.5 rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-all cursor-pointer shadow-xs"
+                          >
+                            <Clock className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => handleReject(app.id)}

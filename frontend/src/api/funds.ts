@@ -17,6 +17,9 @@ export interface FundPoolItem {
   contact_person?: string;
   tranches_released: number;
   last_drawdown_date?: string;
+  purpose?: 'scholarship' | 'bursary' | 'work_study';
+  paid_out_amount?: number;
+  vault_balance?: number;
 }
 
 export interface DrawdownRequestItem {

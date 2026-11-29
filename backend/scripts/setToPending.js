@@ -1,8 +1,4 @@
-/**
- * backend/scripts/setToPending.js
- * Updates student_registry records to 'Scheduled' (Pending Treasury Review)
- * so the Treasury Disbursing Officer can test authorization manually.
- */
+
 
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
@@ -25,7 +21,7 @@ async function setTargetToPending(url, name) {
     await pool.query('SELECT 1');
     console.log(`✅ Connected to ${name}`);
 
-    // Update student_registry records to 'Scheduled'
+
     const regRes = await pool.query(
       `UPDATE student_registry SET disbursement_status = 'Scheduled' RETURNING student_id, full_name, disbursement_status`
     );

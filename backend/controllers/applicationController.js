@@ -2,6 +2,199 @@
 const applicationModel = require('../models/applicationModel');
 const { pool } = require('../config/db');
 
+// ---------------------------------------------------------------------------
+// Server-side program validation (never trust program / amount sent by client)
+// ---------------------------------------------------------------------------
+
+// Find a scholarship in the catalog by program_code or numeric id.
+const resolveScholarship = async (...keys) => {
+  for (const key of keys) {
+    if (key === undefined || key === null || String(key).trim() === '') continue;
+    const k = String(key).trim();
+    const result = /^\d+$/.test(k)
+      ? await pool.query('SELECT * FROM scholarships WHERE program_code = $1 OR id = $2 LIMIT 1', [k, Number(k)])
+      : await pool.query('SELECT * FROM scholarships WHERE program_code = $1 LIMIT 1', [k]);
+    if (result.rows[0]) return result.rows[0];
+  }
+  return null;
+};
+
+// Find a bursary in the catalog by numeric id.
+const resolveBursary = async (...keys) => {
+  for (const key of keys) {
+    if (!/^\d+$/.test(String(key ?? '').trim())) continue;
+    const result = await pool.query('SELECT * FROM bursaries WHERE id = $1 LIMIT 1', [Number(key)]);
+    if (result.rows[0]) return result.rows[0];
+  }
+  return null;
+};
+
+// Which application types block each other at APPLY time. Programs are independent: a student
+// may pick any of them, so each type only blocks a second active application of its own type.
+// Receiving both a scholarship and a bursary is handled at AWARD time instead (see
+// findDoubleDippingWarning), so a student who is unsure about one program is never locked out of another.
+const CONFLICTING_TYPES = {
+  'Scholarship': ['Scholarship'],
+  'Bursary': ['Bursary'],
+  'Work-Study': ['Work-Study'],
+  'Renewal': ['Renewal'],
+};
+
+const AWARDED_STATUSES = ['approved', 'granted', 'paid', 'awarded', 'disbursed', 'released'];
+
+// When an admin awards a Scholarship or Bursary, warn if the same student already holds an awarded
+// application of the other aid type. Returns a message or null. Advisory only: the admin decides.
+const findDoubleDippingWarning = async (application) => {
+  const type = String(application?.type || '');
+  const other = type === 'Scholarship' ? 'Bursary' : type === 'Bursary' ? 'Scholarship' : null;
+  if (!other || !application.user_id) return null;
+  if (!AWARDED_STATUSES.includes(String(application.status || '').toLowerCase())) return null;
+  const r = await pool.query(
+    `SELECT program_name, status FROM applications
+     WHERE user_id = $1 AND LOWER(type) = $2 AND id <> $3 AND LOWER(status) = ANY($4::text[]) LIMIT 1`,
+    [application.user_id, other.toLowerCase(), application.id, AWARDED_STATUSES]
+  );
+  if (!r.rows[0]) return null;
+  return `Double-dipping check: this student already holds an awarded ${other} ("${r.rows[0].program_name}", ${r.rows[0].status}). Confirm the combined aid is allowed before releasing funds.`;
+};
+
+const isPastDeadline = (deadline) => {
+  const enforce = String(process.env.ENFORCE_PROGRAM_DEADLINE ?? 'true').toLowerCase() !== 'false';
+  if (!enforce || !deadline) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(deadline) < today;
+};
+
+// Find a work-study job by numeric id or job_code.
+const resolveWorkStudyJob = async (...keys) => {
+  for (const key of keys) {
+    if (key === undefined || key === null || String(key).trim() === '') continue;
+    const k = String(key).trim();
+    const result = /^\d+$/.test(k)
+      ? await pool.query('SELECT * FROM work_study_jobs WHERE id = $1 OR job_code = $2 LIMIT 1', [Number(k), k])
+      : await pool.query('SELECT * FROM work_study_jobs WHERE job_code = $1 LIMIT 1', [k]);
+    if (result.rows[0]) return result.rows[0];
+  }
+  return null;
+};
+
+// Returns a human-readable rejection reason, or null when the student may apply.
+// GWA scales in the catalog are mixed: values > 5 are percentages (higher is better),
+// values <= 5 are the PH 1.0-5.0 scale (lower is better). When the student's GWA is
+// on a different scale than the program (or missing) we skip the check and leave it
+// to the human reviewer instead of wrongly rejecting.
+const checkScholarshipEligibility = async (scholarship, studentGwa) => {
+  if (!['Open', 'Ongoing'].includes(scholarship.status)) {
+    return `"${scholarship.title}" is not accepting applications (status: ${scholarship.status}).`;
+  }
+
+  const enforceDeadline = String(process.env.ENFORCE_PROGRAM_DEADLINE ?? 'true').toLowerCase() !== 'false';
+  if (enforceDeadline && scholarship.deadline) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (new Date(scholarship.deadline) < today) {
+      return `The deadline for "${scholarship.title}" has passed (${new Date(scholarship.deadline).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}).`;
+    }
+  }
+
+  const gwa = Number(studentGwa);
+  const minGwa = Number(scholarship.min_gwa_number);
+  if (Number.isFinite(gwa) && gwa > 0 && Number.isFinite(minGwa) && minGwa > 0) {
+    if (minGwa > 5 && gwa > 5 && gwa < minGwa) {
+      return `Your GWA (${gwa}%) is below the minimum required for "${scholarship.title}" (${scholarship.min_gwa_text || minGwa + '%'}).`;
+    }
+    if (minGwa <= 5 && gwa <= 5 && gwa > minGwa) {
+      return `Your GWA (${gwa}) does not meet the minimum required for "${scholarship.title}" (${scholarship.min_gwa_text || minGwa}).`;
+    }
+  }
+
+  const usedSlots = await pool.query(
+    `SELECT COUNT(*)::int AS cnt FROM applications
+     WHERE program_id = $1 AND LOWER(status) NOT IN ('draft', 'rejected', 'cancelled')`,
+    [scholarship.program_code]
+  );
+  if (scholarship.slots != null && usedSlots.rows[0].cnt >= Number(scholarship.slots)) {
+    return `All ${scholarship.slots} slots for "${scholarship.title}" are already taken.`;
+  }
+
+  return null;
+};
+
+// ---------------------------------------------------------------------------
+// Award capacity: how LGU programs really work. The budget is appropriated first and the number of
+// slots is sized to fit it. Once a program's slots or the pool budget are used up, further qualified
+// applicants are waitlisted instead of awarded.
+// ---------------------------------------------------------------------------
+const AWARD_STATUSES = ['approved', 'granted', 'awarded'];
+
+// Sum of awarded money + remaining pool budget for a purpose ('scholarship' | 'bursary').
+// Returns a rejection message, or null when there is room (or no pool is configured).
+const checkPoolBudget = async (purpose, awardedType, amount, label) => {
+  const pools = await pool.query(
+    `SELECT COALESCE(SUM(total_budget), 0)::numeric AS budget, COUNT(*)::int AS n
+     FROM treasury_fund_pools WHERE purpose = $1 AND COALESCE(status, 'Active') = 'Active'`,
+    [purpose]
+  );
+  if (!pools.rows[0].n) return null; // no pool configured for this purpose: nothing to enforce
+  const budget = Number(pools.rows[0].budget);
+  const used = await pool.query(
+    `SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM applications
+     WHERE LOWER(type) = $1 AND LOWER(status) = ANY($2::text[])`,
+    [awardedType.toLowerCase(), AWARDED_STATUSES]
+  );
+  const awarded = Number(used.rows[0].total);
+  if (awarded + amount > budget) {
+    const left = Math.max(0, budget - awarded);
+    return `The ${label} budget is used up: ₱${awarded.toLocaleString()} of ₱${budget.toLocaleString()} is already awarded and only ₱${left.toLocaleString()} remains (this award needs ₱${amount.toLocaleString()}). Set the application to "Waitlisted" instead, or ask Treasury to raise the fund.`;
+  }
+  return null;
+};
+
+// Returns a rejection message when the award would exceed the program's slots or the budget.
+const checkAwardCapacity = async (id, { assignedProgramId, assignedAmount }) => {
+  const existing = await applicationModel.findById(id);
+  if (!existing) return null; // the model returns the 404
+  if (AWARDED_STATUSES.includes(String(existing.status || '').toLowerCase())) return null; // already awarded: re-save
+
+  const type = String(existing.type || '');
+  const programId = assignedProgramId || existing.program_id;
+  const amount = Number(assignedAmount ?? existing.amount) || 0;
+
+  if (type === 'Scholarship') {
+    const scholarship = await resolveScholarship(programId);
+    if (scholarship && scholarship.slots != null) {
+      const awarded = await pool.query(
+        `SELECT COUNT(*)::int AS cnt FROM applications
+         WHERE LOWER(type) = 'scholarship' AND program_id = $1 AND LOWER(status) = ANY($2::text[])`,
+        [scholarship.program_code, AWARDED_STATUSES]
+      );
+      if (awarded.rows[0].cnt >= Number(scholarship.slots)) {
+        return `All ${scholarship.slots} awards for "${scholarship.title}" have been granted. Set this application to "Waitlisted" instead.`;
+      }
+    }
+    return checkPoolBudget('scholarship', 'Scholarship', amount, 'scholarship');
+  }
+
+  if (type === 'Bursary') {
+    const bursary = await resolveBursary(String(programId || '').replace(/^bursary-/, ''));
+    if (bursary && bursary.funds_available != null) {
+      const used = await pool.query(
+        `SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM applications
+         WHERE LOWER(type) = 'bursary' AND program_id = $1 AND LOWER(status) = ANY($2::text[])`,
+        [`bursary-${bursary.id}`, AWARDED_STATUSES]
+      );
+      const awarded = Number(used.rows[0].total);
+      if (awarded + amount > Number(bursary.funds_available)) {
+        return `The funds for "${bursary.title}" are used up (₱${awarded.toLocaleString()} of ₱${Number(bursary.funds_available).toLocaleString()} awarded). Set this application to "Waitlisted" instead.`;
+      }
+    }
+    return checkPoolBudget('bursary', 'Bursary', amount, 'bursary');
+  }
+
+  return null;
+};
+
 // @desc   Get applications (role-aware: student gets own, admin/staff get all)
 // @route  GET /api/applications
 const getMyApplications = async (req, res) => {
@@ -54,12 +247,18 @@ const createApplication = async (req, res) => {
         });
       }
 
-      // Enforce single active application constraint per student (Gap #31: Duplicate Detection)
-      const activeExisting = await applicationModel.findActiveByUserId(req.user.id);
+      // Enforce one active application per conflict group (Gap #31: Duplicate Detection).
+      // A scholar may also hold a work-study job; merit scholarship and need-based bursary exclude each other.
+      const requestedType = req.body.type || 'Scholarship';
+      const conflictTypes = CONFLICTING_TYPES[requestedType] || [requestedType];
+      const activeExisting = await applicationModel.findActiveByUserId(req.user.id, conflictTypes);
       if (activeExisting) {
+        const sameType = String(activeExisting.type).toLowerCase() === String(requestedType).toLowerCase();
         return res.status(409).json({
           success: false,
-          message: 'Duplicate Application Conflict Detected: You already have an active application on file. Applicants may only hold one active submission per academic cycle.',
+          message: sameType
+            ? `Duplicate Application Conflict Detected: You already have an active ${activeExisting.type} application on file. Applicants may only hold one active ${requestedType} submission per academic cycle.`
+            : `Application Conflict Detected: You already have an active ${activeExisting.type} application ("${activeExisting.program_name || activeExisting.title}"). A ${requestedType} cannot be held together with a ${activeExisting.type}.`,
           activeApplication: {
             id: activeExisting.reference_id || activeExisting.application_code || activeExisting.id,
             programName: activeExisting.program_name || activeExisting.title,
@@ -70,7 +269,6 @@ const createApplication = async (req, res) => {
       }
 
       // Gap #34: Scholarship Conflict & Double-Dipping Prevention Check
-      const requestedType = req.body.type || 'Scholarship';
       if (requestedType === 'Scholarship') {
         const registryCheck = await pool.query(
           `SELECT * FROM student_registry WHERE (user_id = $1 OR LOWER(email) = LOWER($2)) AND LOWER(status) LIKE '%active%'`,
@@ -97,20 +295,90 @@ const createApplication = async (req, res) => {
       formData, documentsSubmitted, remarks
     } = req.body;
 
+    // Resolve program + amount from the catalog; the client-supplied amount is never trusted.
+    const appType = type || 'Scholarship';
+    const isStudentRequest = req.user?.role === 'student';
+    let finalProgramId = programId || 'tertiary-academic';
+    let finalProgramName = programName || title || 'Quezon City Scholarship Program (QCSP)';
+    let finalAmount = isStudentRequest ? 0 : (Number(amount) || 0);
+    let resolvedJobId = jobId || null;
+
+    if (appType === 'Scholarship') {
+      const scholarship = await resolveScholarship(programId, referenceId);
+      if (scholarship) {
+        if (isStudentRequest) {
+          let studentGwa = formData?.gwa;
+          if (!studentGwa) {
+            const u = await pool.query('SELECT gpa FROM users WHERE id = $1', [req.user.id]);
+            studentGwa = u.rows[0]?.gpa;
+          }
+          const rejection = await checkScholarshipEligibility(scholarship, studentGwa);
+          if (rejection) {
+            return res.status(422).json({ success: false, message: `Not eligible: ${rejection}`, programId: scholarship.program_code });
+          }
+        }
+        finalProgramId = scholarship.program_code;
+        finalProgramName = scholarship.title;
+        finalAmount = Number(scholarship.amount) || 0;
+      }
+    } else if (appType === 'Bursary') {
+      const bursary = await resolveBursary(programId, referenceId);
+      if (bursary) {
+        if (isStudentRequest) {
+          if (bursary.status !== 'Ongoing') {
+            return res.status(422).json({ success: false, message: `Not eligible: "${bursary.title}" is not accepting applications (status: ${bursary.status}).` });
+          }
+          if (isPastDeadline(bursary.deadline)) {
+            return res.status(422).json({ success: false, message: `Not eligible: The deadline for "${bursary.title}" has passed.` });
+          }
+        }
+        finalProgramId = `bursary-${bursary.id}`;
+        finalProgramName = bursary.title;
+        finalAmount = Number(bursary.amount) || 0;
+      }
+    } else if (appType === 'Work-Study') {
+      // Work-study pays per approved hour, so the application itself carries no fixed amount.
+      const job = await resolveWorkStudyJob(jobId, programId, referenceId);
+      if (!job && isStudentRequest) {
+        return res.status(400).json({ success: false, message: 'Please choose a valid work-study job to apply for.' });
+      }
+      if (job) {
+        if (isStudentRequest) {
+          if (job.status !== 'Open') {
+            return res.status(422).json({ success: false, message: `Not eligible: "${job.title}" is ${job.status} and not accepting applicants.` });
+          }
+          if (Number(job.slots_filled) >= Number(job.slots_available)) {
+            return res.status(409).json({ success: false, message: `All ${job.slots_available} work-study slots for "${job.title}" are already filled.` });
+          }
+          const sameJob = await pool.query(
+            `SELECT 1 FROM applications WHERE user_id = $1 AND job_id = $2 AND LOWER(status) NOT IN ('rejected', 'cancelled') LIMIT 1`,
+            [req.user.id, job.id]
+          );
+          if (sameJob.rows.length > 0) {
+            return res.status(409).json({ success: false, message: `You have already applied for "${job.title}".` });
+          }
+        }
+        finalProgramId = job.job_code;
+        finalProgramName = job.title;
+        finalAmount = 0;
+        resolvedJobId = job.id;
+      }
+    }
+
     const application = await applicationModel.create({
       user_id: req.user.id,
-      type: type || 'Scholarship',
-      program_id: programId || 'tertiary-academic',
-      program_name: programName || title || 'Quezon City Scholarship Program (QCSP)',
+      type: appType,
+      program_id: finalProgramId,
+      program_name: finalProgramName,
       reference_id: referenceId || null,
       title: title || programName || 'Scholarship Application',
-      amount: amount || 0,
+      amount: finalAmount,
       status: 'Under Review',
       submission_date: new Date().toISOString().split('T')[0],
       progress: progress || 50,
       requirements_count: requirementsCount || 4,
       completed_requirements: completedRequirements || 4,
-      job_id: jobId || null,
+      job_id: resolvedJobId,
       district: req.body.district || formData?.district || null,
       barangay: req.body.barangay || formData?.barangay || null,
       address: req.body.address || formData?.address || null,
@@ -264,6 +532,15 @@ const createApplication = async (req, res) => {
 const updateStatus = async (req, res) => {
   try {
     const { status, notes, remarks, assignedProgramId, assignedProgramName, assignedAmount } = req.body;
+
+    // Block awards beyond the program's slots or the budget (waitlist instead)
+    if (AWARD_STATUSES.includes(String(status || '').toLowerCase())) {
+      const capacityMessage = await checkAwardCapacity(req.params.id, { assignedProgramId, assignedAmount });
+      if (capacityMessage) {
+        return res.status(409).json({ success: false, budgetExhausted: true, message: capacityMessage });
+      }
+    }
+
     const application = await applicationModel.updateStatus(req.params.id, status, notes, remarks, {
       assignedProgramId,
       assignedProgramName,
@@ -293,7 +570,38 @@ const updateStatus = async (req, res) => {
       // non-fatal
     }
 
-    res.json(application);
+    if (String(status || '').toLowerCase() === 'waitlisted' && application.user_id) {
+      try {
+        await pool.query(
+          `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
+           VALUES ($1, $2, $3, 'info', false, 'application_status', '/applications')`,
+          [
+            application.user_id,
+            'You are on the waitlist',
+            `Your application for "${application.program_name || application.title}" is qualified but all slots or funds are currently allocated. You will be notified if a slot opens.`,
+          ]
+        );
+      } catch (notifErr) {
+        console.warn('[applicationController] waitlist notification note:', notifErr.message);
+      }
+    }
+
+    if (AWARD_STATUSES.includes(String(status || '').toLowerCase()) && application.id && req.user?.id != null) {
+      try {
+        await pool.query('UPDATE applications SET awarded_by_user_id = $1 WHERE id = $2', [req.user.id, application.id]);
+      } catch (awardErr) {
+        console.warn('[applicationController] awarded_by note:', awardErr.message);
+      }
+    }
+
+    let doubleDippingWarning = null;
+    try {
+      doubleDippingWarning = await findDoubleDippingWarning(application);
+    } catch (warnErr) {
+      console.warn('[applicationController] double-dipping check note:', warnErr.message);
+    }
+
+    res.json(doubleDippingWarning ? { ...application, doubleDippingWarning } : application);
   } catch (error) {
     console.error('[applicationController] updateStatus error:', error);
     res.status(500).json({ message: 'Server error updating application status' });

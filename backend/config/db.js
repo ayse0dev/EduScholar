@@ -46,7 +46,10 @@ localPool.on('error', (err) => {
 });
 
 // 2. Create Cloud Pool (if URL exists)
-const cloudUrl = getCloudDatabaseUrl();
+// LOCAL_ONLY=true: never connect to any online database (Neon/Railway/etc.), whatever URLs other env files hold.
+const LOCAL_ONLY = String(process.env.LOCAL_ONLY || '').toLowerCase() === 'true';
+const cloudUrl = LOCAL_ONLY ? null : getCloudDatabaseUrl();
+if (LOCAL_ONLY) console.log('[db] LOCAL_ONLY=true: using the local PostgreSQL database only (no cloud connection).');
 let cloudPool = null;
 if (cloudUrl) {
   const isLocal = cloudUrl.includes('localhost') || cloudUrl.includes('127.0.0.1');
@@ -204,6 +207,92 @@ async function ensureDatabaseExists() {
     }
   } catch (err) {
     console.warn(`[db] ensureDatabaseExists warning: ${err.message}`);
+  }
+}
+
+/**
+ * Upgrade a legacy work_study_jobs table (spots_available / supervisor / no job_code) to the
+ * current shape. Additive only: nothing is dropped, and slot counts are only backfilled the
+ * first time the new column is added (so later edits are never overwritten).
+ */
+async function migrateWorkStudyJobs(targetPool) {
+  const cols = await targetPool.query(
+    `SELECT column_name FROM information_schema.columns WHERE table_name = 'work_study_jobs'`
+  );
+  const has = new Set(cols.rows.map((r) => r.column_name));
+  if (has.size === 0) return; // table not created yet
+
+  if (!has.has('slots_available')) {
+    await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN slots_available INTEGER DEFAULT 5');
+    if (has.has('spots_available')) {
+      await targetPool.query('UPDATE work_study_jobs SET slots_available = COALESCE(spots_available, 5)');
+    }
+  }
+  if (!has.has('slots_filled')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN slots_filled INTEGER DEFAULT 0');
+  if (!has.has('supervisor_name')) {
+    await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN supervisor_name VARCHAR(150)');
+    if (has.has('supervisor')) await targetPool.query('UPDATE work_study_jobs SET supervisor_name = supervisor');
+  }
+  if (!has.has('supervisor_email')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN supervisor_email VARCHAR(200)');
+  if (!has.has('requirements')) await targetPool.query("ALTER TABLE work_study_jobs ADD COLUMN requirements JSONB DEFAULT '[]'");
+  if (!has.has('created_at')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN created_at TIMESTAMPTZ DEFAULT NOW()');
+  if (!has.has('updated_at')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN updated_at TIMESTAMPTZ DEFAULT NOW()');
+  if (!has.has('job_code')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN job_code VARCHAR(50)');
+
+  await targetPool.query(`UPDATE work_study_jobs SET job_code = 'WS-QC-' || LPAD(id::text, 3, '0') WHERE job_code IS NULL`);
+  await targetPool.query('CREATE UNIQUE INDEX IF NOT EXISTS idx_work_study_jobs_job_code ON work_study_jobs(job_code)');
+}
+
+/**
+ * Budget realism (idempotent, never overwrites admin edits):
+ *  1. fund pools get a `purpose` so awards are checked against the right budget
+ *     (scholarship vs bursary); the calamity fund is the bursary pool.
+ *  2. scholarship slots seeded at the old oversized values (full cohort = PHP 520.5M against a
+ *     PHP 235M budget) are resized to fit the budget with a ~7% reserve. A row is only changed
+ *     while it still holds its original seeded slot count.
+ */
+async function migrateBudgetRealism(targetPool) {
+  const cols = await targetPool.query(
+    `SELECT column_name FROM information_schema.columns WHERE table_name = 'treasury_fund_pools'`
+  );
+  if (cols.rows.length === 0) return;
+  if (!cols.rows.some((r) => r.column_name === 'purpose')) {
+    await targetPool.query(`ALTER TABLE treasury_fund_pools ADD COLUMN purpose VARCHAR(30) DEFAULT 'scholarship'`);
+    await targetPool.query(`UPDATE treasury_fund_pools SET purpose = 'bursary' WHERE id = 'FUND-CALAMITY-2026'`);
+  }
+
+  const plan = [
+    ['shs-academic', 1500, 628],
+    ['shs-specialized', 500, 209],
+    ['shs-athletic', 400, 167],
+    ['shs-youth-leaders', 400, 167],
+    ['tertiary-excel', 600, 251],
+    ['tertiary-academic', 2000, 838],
+    ['tertiary-economic', 3500, 1466],
+    ['tertiary-filipino', 200, 83],
+    ['postgrad-thesis', 300, 125],
+    ['continuing-vocational', 800, 335],
+  ];
+  for (const [code, oldSlots, newSlots] of plan) {
+    await targetPool.query('UPDATE scholarships SET slots = $3 WHERE program_code = $1 AND slots = $2', [code, oldSlots, newSlots]);
+  }
+}
+
+/**
+ * Payout ledger support (idempotent, additive):
+ *  - disbursements table (+ new columns)
+ *  - treasury_fund_pools.paid_out_amount: money already paid out of the vault
+ *    (vault balance = disbursed/credited amount - paid_out_amount)
+ *  - applications.awarded_by_user_id: who awarded it (the "initiator" in the two-person rule)
+ *  - work_study_logs.disbursement_id: which payroll run paid a time log (prevents double payment)
+ */
+async function migratePayouts(targetPool) {
+  await require('../models/disbursementModel').ensureDisbursementTable(targetPool);
+  await targetPool.query('ALTER TABLE treasury_fund_pools ADD COLUMN IF NOT EXISTS paid_out_amount NUMERIC(14,2) DEFAULT 0');
+  await targetPool.query('ALTER TABLE applications ADD COLUMN IF NOT EXISTS awarded_by_user_id INTEGER');
+  const logs = await targetPool.query(`SELECT 1 FROM information_schema.tables WHERE table_name = 'work_study_logs'`);
+  if (logs.rows.length) {
+    await targetPool.query('ALTER TABLE work_study_logs ADD COLUMN IF NOT EXISTS disbursement_id INTEGER');
   }
 }
 
@@ -390,6 +479,9 @@ async function ensureTablesForPool(targetPool, label) {
           updated_at TIMESTAMPTZ DEFAULT NOW()
         );
 
+        ALTER TABLE treasury_drawdown_requests ADD COLUMN IF NOT EXISTS requested_by_user_id INTEGER;
+        ALTER TABLE treasury_drawdown_requests ADD COLUMN IF NOT EXISTS approved_by_user_id INTEGER;
+
         ALTER TABLE bursaries ADD COLUMN IF NOT EXISTS income_tier VARCHAR(50) DEFAULT 'Tier 1 (< ₱15,000/mo)';
         ALTER TABLE bursaries ADD COLUMN IF NOT EXISTS required_documents JSONB DEFAULT '["Certificate of Indigency", "Proof of Household Income", "Student ID"]';
 
@@ -433,6 +525,14 @@ async function ensureTablesForPool(targetPool, label) {
         CREATE INDEX IF NOT EXISTS idx_work_study_logs_user ON work_study_logs(user_id, status);
         CREATE INDEX IF NOT EXISTS idx_work_study_logs_job ON work_study_logs(job_id, status);
       `);
+
+      await migrateBudgetRealism(targetPool);
+      await migratePayouts(targetPool);
+
+      // Ensure the official fund pools exist (idempotent; never overwrites existing pools)
+      await require('../db/seed').seedFundPools(targetPool);
+
+      await migrateWorkStudyJobs(targetPool);
 
       // Seed initial Work-Study jobs catalog if empty
       const wsCheck = await targetPool.query(`SELECT COUNT(*)::int as count FROM work_study_jobs`);
@@ -560,5 +660,5 @@ async function initDb() {
 
 const getDb = () => pool;
 
-module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb };
+module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb, migrateWorkStudyJobs, migrateBudgetRealism, migratePayouts };
 

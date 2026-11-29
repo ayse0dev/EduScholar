@@ -1,10 +1,14 @@
 // backend/routes/qcid.js
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
+
+router.use(authMiddleware);
 const qcIdService = require('../services/qcIdService');
 
 // GET /api/qcid/directory - Search or list registered QC citizens
-router.get('/directory', async (req, res) => {
+router.get('/directory', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   try {
     const { query } = req.query;
     const results = await qcIdService.searchResidents(query);

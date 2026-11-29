@@ -96,5 +96,23 @@ const create = async (data) => {
   }
 };
 
-module.exports = { findAll, findById, create };
+const UPDATABLE = ['title', 'type', 'amount', 'deadline', 'eligibility', 'funds_available', 'description', 'requirement_notes', 'status'];
+
+// Partial update: only the fields present in `data` are changed. Throws on DB errors (no silent mock).
+const update = async (id, data) => {
+  const sets = [];
+  const values = [];
+  UPDATABLE.forEach((f) => {
+    if (data[f] !== undefined) {
+      values.push(data[f] === '' && f === 'deadline' ? null : data[f]);
+      sets.push(`${f} = $${values.length}`);
+    }
+  });
+  if (!sets.length) return findById(id);
+  values.push(id);
+  const result = await pool.query(`UPDATE bursaries SET ${sets.join(', ')} WHERE id = $${values.length} RETURNING *`, values);
+  return result.rows[0] || null;
+};
+
+module.exports = { findAll, findById, create, update };
 

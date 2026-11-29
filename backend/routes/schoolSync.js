@@ -1,6 +1,10 @@
 // backend/routes/schoolSync.js
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
+
+router.use(authMiddleware, requireRole(ROLES.ALL_STAFF));
 const schoolSyncService = require('../services/schoolSyncService');
 
 // GET /api/schools-sync/verify/:schoolCode/:studentId - Verify student enrollment with registrar
@@ -28,7 +32,7 @@ router.get('/soa/:schoolCode/:studentId', async (req, res) => {
 });
 
 // POST /api/schools-sync/remit - Transmit scholarship grant remittance voucher to school
-router.post('/remit', async (req, res) => {
+router.post('/remit', requireRole(ROLES.FINANCE), async (req, res) => {
   try {
     const result = await schoolSyncService.submitRemittanceVoucher(req.body);
     res.json(result);

@@ -150,7 +150,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === 'get_treasury_budget_summary') {
       const year = args?.fiscal_year || '2026';
-      const budgets = await pool.query('SELECT * FROM treasury_budgets WHERE fiscal_year = $1', [year]);
+      const budgets = await pool.query("SELECT * FROM treasury_fund_pools WHERE fiscal_year ILIKE '%' || $1 || '%'", [year]);
       const distributions = await pool.query('SELECT SUM(total_amount)::numeric AS total_disbursed, COUNT(*)::int AS total_batches FROM school_aid_distributions');
       
       const summary = {
