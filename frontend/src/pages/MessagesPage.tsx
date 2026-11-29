@@ -377,99 +377,53 @@ export const MessagesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Live Support Operating Schedule Banner */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div
-            className={`h-11 w-11 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 ${
-              phtInfo.isOpen
-                ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 border border-emerald-200 dark:border-emerald-800'
-                : 'bg-rose-50 dark:bg-rose-950 text-rose-600 border border-rose-200 dark:border-rose-800'
-            }`}
-          >
-            {phtInfo.isOpen ? '🟢' : '🛑'}
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-extrabold text-sm text-slate-900 dark:text-white">
-                {phtInfo.isOpen ? 'Live Support Chat is ONLINE' : 'Live Support Chat is CLOSED'}
-              </span>
-              <Badge variant={phtInfo.isOpen ? 'success' : 'destructive'} size="sm">
-                {phtInfo.isOpen ? 'Live Desk Active (8:00 AM – 5:00 PM)' : 'Closed • Reopens 8:00 AM PHT'}
-              </Badge>
-              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                🕒 PHT: {phtInfo.formattedTime}
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-              Live Support Operating Hours: <strong>8:00 AM to 5:00 PM Philippine Standard Time (PHT)</strong>. Channels automatically close at 5:00 PM and reopen at 8:00 AM PHT.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
-              }`}
-            />
-            {isConnected ? 'Real-Time Sync Active' : 'Connecting...'}
+      {/* Live support status: one quiet line */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-2">
+          <span className={`h-2 w-2 rounded-full ${phtInfo.isOpen ? 'bg-emerald-500' : 'bg-rose-500'}`} />
+          <span className="font-semibold text-slate-700 dark:text-slate-200">
+            {phtInfo.isOpen ? 'Live chat is open' : 'Live chat is closed'}
+          </span>
+          <span>
+            {phtInfo.isOpen ? 'until 5:00 PM' : 'reopens 8:00 AM'} · {phtInfo.formattedTime} PHT
           </span>
         </div>
+        <span className="flex items-center gap-1.5">
+          <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+          {isConnected ? 'Connected' : 'Connecting…'}
+        </span>
       </div>
 
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
-          {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 mb-1.5">
-            <Link
-              to={backNav.path}
-              className="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1 transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> {backNav.label}
-            </Link>
-            <span className="text-slate-400 text-xs">/</span>
-            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
-              Live Support Chat
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
-              {isTreasury
-                ? 'Treasury Communications & Inter-Agency Hotlines'
-                : isSupervisor
-                ? 'Academic Evaluation & Supervisor Hotlines'
-                : isSchoolCoordinator
-                ? 'School Coordinator & Institutional Communications'
-                : isScholarshipAdmin
-                ? 'Official Live Support Desk & Communications'
-                : 'Help Desk & Live Support Chat'}
-            </h1>
-            <Badge variant="primary" size="sm">
-              {isTreasury
-                ? 'Treasury Desk'
-                : isSupervisor
-                ? 'Supervisor Desk'
-                : isSchoolCoordinator
-                ? 'Coordinator Desk'
-                : isScholarshipAdmin
-                ? 'Live Helpdesk'
-                : 'Live Support'}
-            </Badge>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+      {/* Header: one title, one line of context */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0">
+          <Link
+            to={backNav.path}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" /> {backNav.label}
+          </Link>
+          <h1 className="font-heading font-bold text-xl text-slate-900 dark:text-white mt-1">
             {isTreasury
-              ? 'Direct coordination hotlines with the Scholarship Board Administration, COA Audit Office, and University Bursars regarding budget drawdowns and disbursement reconciliations.'
+              ? 'Treasury communications'
               : isSupervisor
-              ? 'Direct coordination hotlines with Scholarship Administration, School Registrars, and Evaluation Advisory Desks.'
+              ? 'Supervisor communications'
               : isSchoolCoordinator
-              ? 'Direct coordination hotlines with Scholarship Administration and City Treasury for certified masterlists and institutional billing.'
+              ? 'School coordinator communications'
               : isScholarshipAdmin
-              ? 'Manage live applicant inquiries, answer real-time student messages, and broadcast citywide scholarship advisories.'
-              : 'Direct real-time communication hotline with the Quezon City Scholarship Helpdesk and financial aid counselors.'}
+              ? 'Live support'
+              : 'Help desk'}
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            {isTreasury
+              ? 'Coordinate with scholarship administration and school bursars on drawdowns and reconciliations.'
+              : isSupervisor
+              ? 'Coordinate with scholarship administration and school registrars.'
+              : isSchoolCoordinator
+              ? 'Coordinate with scholarship administration and City Treasury on masterlists and billing.'
+              : isScholarshipAdmin
+              ? 'Answer student chats and post announcements.'
+              : 'Chat with the Quezon City scholarship helpdesk.'}
           </p>
         </div>
 
@@ -479,10 +433,10 @@ export const MessagesPage: React.FC = () => {
               variant="primary"
               size="sm"
               onClick={() => setShowBulkModal(true)}
-              className="bg-blue-600 hover:bg-blue-700 font-bold text-xs shadow-xs"
+              className="bg-blue-600 hover:bg-blue-700 text-xs"
               leftIcon={<Megaphone className="h-4 w-4" />}
             >
-              Post Announcement
+              Post announcement
             </Button>
           )}
 
@@ -494,35 +448,35 @@ export const MessagesPage: React.FC = () => {
               loadConversations();
             }}
             leftIcon={<RefreshCw className="h-3.5 w-3.5 text-slate-500" />}
-            className="font-bold text-xs cursor-pointer"
+            className="text-xs cursor-pointer"
           >
             Refresh
           </Button>
         </div>
       </div>
 
-      {/* View Switcher Tabs for Admin/Staff */}
+      {/* View switcher for admin/staff: plain underline tabs */}
       {isAdminOrStaff && (
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/60 dark:bg-slate-800/80 rounded-2xl w-fit text-xs font-bold">
+        <div className="flex gap-6 border-b border-slate-200 dark:border-slate-800 text-sm">
           <button
             onClick={() => setMainTab('live_dashboard')}
-            className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`pb-2.5 -mb-px border-b-2 font-medium transition-colors cursor-pointer ${
               mainTab === 'live_dashboard'
-                ? 'bg-blue-600 text-white shadow-md font-extrabold'
-                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-blue-600 text-slate-900 dark:text-white'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            🟢 Live Chat Queue & Statuses
+            Live chats
           </button>
           <button
             onClick={() => setMainTab('direct_chat')}
-            className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`pb-2.5 -mb-px border-b-2 font-medium transition-colors cursor-pointer ${
               mainTab === 'direct_chat'
-                ? 'bg-blue-600 text-white shadow-md font-extrabold'
-                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'border-blue-600 text-slate-900 dark:text-white'
+                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
-            💬 Inter-Agency Channels & Announcements
+            Channels &amp; announcements
           </button>
         </div>
       )}

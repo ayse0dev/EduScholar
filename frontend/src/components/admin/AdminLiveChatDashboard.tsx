@@ -11,7 +11,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Card, CardHeader, CardTitle, CardContent } from '../ui/Card';
+import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { useAuth } from '../../context/AuthContext';
@@ -214,135 +214,116 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
+  const filters = [
+    { id: 'Active', label: 'Active', count: stats.active_count },
+    { id: 'Waiting', label: 'Waiting', count: stats.waiting_count },
+    { id: 'Resolved', label: 'Resolved', count: stats.resolved_count },
+    { id: 'Expired/Closed', label: 'Closed', count: stats.expired_count },
+  ] as const;
+  const activeLabel = filters.find((f) => f.id === activeTab)?.label ?? 'Active';
+
+  const statusDot = (status: string) =>
+    status === 'Active'
+      ? 'bg-emerald-500'
+      : status === 'Waiting'
+      ? 'bg-amber-500'
+      : status === 'Resolved'
+      ? 'bg-blue-500'
+      : 'bg-slate-400';
+
+  const isClosedStatus = (status: string) =>
+    status === 'Resolved' || status === 'Expired' || status === 'Closed';
+
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
-          <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white flex items-center gap-2.5">
-            <MessageSquare className="h-7 w-7 text-blue-600 dark:text-blue-400" />
-            Live Chat Support Queue
-          </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">
-            Real-time queuing system, student/guest inquiries, officer chat acceptance, and administrative archiving.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchSessionsList}
-            leftIcon={<RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />}
-            className="font-bold"
-          >
-            Refresh Queue
-          </Button>
-        </div>
-      </div>
-
-      {/* Filter Tabs matching Requirement 25: Active, Waiting, Resolved, Expired/Closed */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {[
-          { id: 'Active', label: '🟢 Active Chats', count: stats.active_count },
-          { id: 'Waiting', label: '🟡 Waiting', count: stats.waiting_count },
-          { id: 'Resolved', label: '🔵 Resolved', count: stats.resolved_count },
-          { id: 'Expired/Closed', label: '🔴 Expired / Closed', count: stats.expired_count },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
-            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-              activeTab === tab.id
-                ? 'bg-blue-600 text-white border-blue-600 shadow-md font-bold'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold">{tab.label}</span>
-              <span
-                className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                  activeTab === tab.id ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200'
-                }`}
-              >
-                {tab.count}
+    <div className="space-y-4 animate-in fade-in duration-300">
+      {/* One quiet row: filters on the left, search + refresh on the right */}
+      <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setActiveTab(f.id)}
+              className={`h-9 px-3.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
+                activeTab === f.id
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              {f.label}
+              <span className={`ml-1.5 text-xs ${activeTab === f.id ? 'opacity-70' : 'text-slate-400'}`}>
+                {f.count}
               </span>
-            </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 lg:ml-auto lg:w-96">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search by name, code or concern"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full h-9 pl-9 pr-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600"
+            />
+          </div>
+          <button
+            onClick={fetchSessionsList}
+            aria-label="Refresh chats"
+            title="Refresh"
+            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
-        ))}
+        </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-        <input
-          type="text"
-          placeholder="Search chat by student name, session code, or concern category..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full h-11 pl-10 pr-4 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-2xl focus:outline-none focus:border-blue-600 font-medium shadow-xs"
-        />
-      </div>
+      {/* Queue (left) + conversation (right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Chat list */}
+        <div className="lg:col-span-5">
+          <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200">
+              {activeLabel} chats <span className="font-normal text-slate-400">· {sessions.length}</span>
+            </div>
 
-      {/* Main Grid: Sessions List + Chat Conversation Window */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Sessions List Cards (Requirement 25) */}
-        <div className="lg:col-span-5 space-y-3">
-          <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-            <CardHeader className="p-4 border-b border-slate-100 dark:border-slate-800">
-              <CardTitle className="text-sm text-slate-900 dark:text-white">
-                Chat Queue ({sessions.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-3 space-y-3 max-h-[600px] overflow-y-auto">
+            <div className="max-h-[560px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
               {sessions.length === 0 ? (
-                <div className="p-8 text-center text-slate-400 text-xs font-medium">
-                  No {activeTab} chat sessions found.
+                <div className="px-6 py-14 text-center">
+                  <MessageSquare className="h-8 w-8 mx-auto text-slate-300 dark:text-slate-600" />
+                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                    No {activeLabel.toLowerCase()} chats right now.
+                  </p>
                 </div>
               ) : (
                 sessions.map((sess) => (
                   <div
                     key={sess.id}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleSelectSession(sess)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                    onKeyDown={(e) => e.key === 'Enter' && handleSelectSession(sess)}
+                    className={`px-4 py-3 cursor-pointer transition-colors ${
                       selectedSession?.id === sess.id
-                        ? 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-600 dark:border-blue-500 shadow-sm'
-                        : 'bg-white dark:bg-slate-900/90 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'bg-blue-50 dark:bg-blue-950/30'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 className="font-extrabold text-xs text-slate-900 dark:text-white">
-                          Student Name: <span className="text-blue-600 dark:text-blue-400">{sess.guest_name}</span>
-                        </h4>
-                        <p className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">
-                          Concern: <span className="font-bold">{sess.category}</span>
-                        </p>
-                      </div>
-
-                      <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
-                          sess.status === 'Active'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                            : sess.status === 'Waiting'
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                            : sess.status === 'Resolved'
-                            ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
-                            : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
-                        }`}
-                      >
-                        {sess.status === 'Waiting' ? `Waiting (#${sess.queue_position})` : sess.status}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                        {sess.guest_name}
+                      </span>
+                      <span className="text-xs text-slate-400 shrink-0">{formatStartedTime(sess.created_at)}</span>
+                    </div>
+                    <div className="mt-0.5 flex items-center justify-between gap-3">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{sess.category}</span>
+                      <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                        <span className={`h-1.5 w-1.5 rounded-full ${statusDot(sess.status)}`} />
+                        {sess.status === 'Waiting' ? `Waiting · #${sess.queue_position}` : sess.status}
                       </span>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                      <span>Started: <strong>{formatStartedTime(sess.created_at)}</strong></span>
-                      <span className="font-mono text-[10px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
-                        {sess.session_code}
-                      </span>
-                    </div>
-
-                    {/* Quick Admin Accept Button for Waiting Chats */}
                     {sess.status === 'Waiting' && (
                       <Button
                         variant="primary"
@@ -352,46 +333,37 @@ export const AdminLiveChatDashboard: React.FC = () => {
                           handleAcceptChat(sess.id);
                         }}
                         leftIcon={<UserCheck className="h-3.5 w-3.5" />}
-                        className="w-full mt-3 font-bold text-xs py-1.5"
+                        className="w-full mt-2.5 text-xs"
                       >
-                        Accept Chat
+                        Accept chat
                       </Button>
                     )}
                   </div>
                 ))
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
-        {/* Selected Session Conversation Panel (Requirement 26 & 27) */}
+        {/* Conversation */}
         <div className="lg:col-span-7">
           {!selectedSession ? (
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 h-[600px] flex items-center justify-center text-slate-400 text-xs font-medium">
-              Select a chat card on the left to view messages and respond.
+            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 h-[560px] flex flex-col items-center justify-center text-center px-6">
+              <MessageSquare className="h-9 w-9 text-slate-300 dark:text-slate-600" />
+              <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Select a chat to read and reply.</p>
             </Card>
           ) : (
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex flex-col h-[600px]">
-              {/* Card Header & Admin Action Toolbar (Requirement 26) */}
-              <CardHeader className="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
-                      {selectedSession.guest_name}
-                    </h3>
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                      Queuer ID: {selectedSession.user_id ? `STU-${selectedSession.user_id}` : 'PUBLIC-GUEST'}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      ({selectedSession.category})
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                    📧 Email: <span className="font-semibold text-slate-700 dark:text-slate-300">{selectedSession.guest_email || 'No Email Provided'}</span> • Session Code: <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{selectedSession.session_code}</span> • Started: {formatStartedTime(selectedSession.created_at)}
+            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex flex-col h-[560px] overflow-hidden">
+              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                    {selectedSession.guest_name}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    {selectedSession.category} · {selectedSession.guest_email || 'No email'} · {selectedSession.session_code}
                   </p>
                 </div>
 
-                {/* Admin Action Buttons (Requirement 26) */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   {selectedSession.status === 'Waiting' && (
                     <Button
@@ -399,20 +371,15 @@ export const AdminLiveChatDashboard: React.FC = () => {
                       size="sm"
                       onClick={() => handleAcceptChat(selectedSession.id)}
                       leftIcon={<UserCheck className="h-3.5 w-3.5" />}
-                      className="font-bold text-xs"
+                      className="text-xs"
                     >
-                      Accept Chat
+                      Accept chat
                     </Button>
                   )}
 
                   {(selectedSession.status === 'Active' || selectedSession.status === 'Waiting') && (
                     <>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setShowTransferModal(true)}
-                        className="text-xs font-bold"
-                      >
+                      <Button variant="outline" size="sm" onClick={() => setShowTransferModal(true)} className="text-xs">
                         Transfer
                       </Button>
                       <Button
@@ -420,61 +387,52 @@ export const AdminLiveChatDashboard: React.FC = () => {
                         size="sm"
                         onClick={() => handleMarkResolved(selectedSession.id)}
                         leftIcon={<CheckCircle2 className="h-3.5 w-3.5" />}
-                        className="font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
+                        className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
                       >
-                        Mark as Resolved
+                        Resolve
                       </Button>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => handleEndChat(selectedSession.id)}
                         leftIcon={<XCircle className="h-3.5 w-3.5 text-rose-500" />}
-                        className="font-bold text-xs text-rose-600 border-rose-200 dark:border-rose-900"
+                        className="text-xs text-rose-600 border-rose-200 dark:border-rose-900"
                       >
-                        End Chat
+                        End
                       </Button>
                     </>
                   )}
                 </div>
-              </CardHeader>
+              </div>
 
-              {/* Requirement 27 Archiving Notice */}
-              {(selectedSession.status === 'Resolved' || selectedSession.status === 'Expired' || selectedSession.status === 'Closed') && (
-                <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border-b border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200 text-xs font-medium flex items-center gap-2">
-                  <Archive className="h-4 w-4 text-blue-600 shrink-0" />
-                  <span>
-                    Closed conversations are <strong>archived for administrative reference</strong> rather than permanently deleted.
-                  </span>
+              {isClosedStatus(selectedSession.status) && (
+                <div className="px-4 py-2 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                  <Archive className="h-3.5 w-3.5 shrink-0" />
+                  Archived for reference.
                 </div>
               )}
 
-              {/* Messages Stream */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-xs">
+              <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-sm">
                 {messages.map((m) => {
                   const isAdmin = m.sender_type === 'admin';
                   const isSystem = m.sender_type === 'system';
 
                   if (isSystem) {
                     return (
-                      <div key={m.id} className="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] text-center font-medium border border-slate-300/50 dark:border-slate-700">
+                      <p key={m.id} className="text-center text-xs text-slate-400">
                         {m.message}
-                      </div>
+                      </p>
                     );
                   }
 
                   return (
-                    <div
-                      key={m.id}
-                      className={`flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`}
-                    >
-                      <span className="text-[10px] font-bold text-slate-400 mb-0.5 px-1">
-                        {m.sender_name} ({m.sender_type})
-                      </span>
+                    <div key={m.id} className={`flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`}>
+                      <span className="text-[11px] text-slate-400 mb-0.5 px-1">{m.sender_name}</span>
                       <div
-                        className={`p-3 rounded-2xl max-w-[85%] leading-relaxed ${
+                        className={`px-3.5 py-2.5 rounded-2xl max-w-[85%] leading-relaxed ${
                           isAdmin
-                            ? 'bg-blue-600 text-white rounded-br-xs font-medium shadow-xs'
-                            : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-xs shadow-xs'
+                            ? 'bg-blue-600 text-white rounded-br-md'
+                            : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-md'
                         }`}
                       >
                         {m.message}
@@ -485,22 +443,21 @@ export const AdminLiveChatDashboard: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              {/* Admin Reply Bar */}
               <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                 <input
                   type="text"
                   placeholder={
                     selectedSession.status === 'Waiting'
-                      ? 'Click "Accept Chat" above to start replying...'
-                      : selectedSession.status === 'Resolved' || selectedSession.status === 'Expired' || selectedSession.status === 'Closed'
-                      ? 'This chat is archived for reference.'
-                      : 'Type officer response...'
+                      ? 'Accept the chat to start replying'
+                      : isClosedStatus(selectedSession.status)
+                      ? 'This chat is archived'
+                      : 'Type your reply'
                   }
                   disabled={selectedSession.status !== 'Active'}
                   value={adminReplyText}
                   onChange={(e) => setAdminReplyText(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendReply()}
-                  className="flex-1 h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium disabled:opacity-50"
+                  className="flex-1 h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:outline-none focus:border-blue-600 disabled:opacity-50"
                 />
                 <Button
                   variant="primary"
@@ -508,9 +465,8 @@ export const AdminLiveChatDashboard: React.FC = () => {
                   onClick={handleSendReply}
                   disabled={!adminReplyText.trim() || selectedSession.status !== 'Active'}
                   leftIcon={<Send className="h-4 w-4" />}
-                  className="font-bold"
                 >
-                  Reply
+                  Send
                 </Button>
               </div>
             </Card>
