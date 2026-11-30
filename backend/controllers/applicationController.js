@@ -724,7 +724,8 @@ const sendSchoolVerificationNotice = async (req, res) => {
 
     const crypto = require('crypto');
     const token = crypto.randomBytes(16).toString('hex');
-    const verifyUrl = `https://eduscholar.up.railway.app/verify-school/${token}`;
+    const { resolveClientUrl } = require('../utils/clientUrl');
+    const verifyUrl = `${resolveClientUrl(req)}/verify-school/${token}`;
 
     const { sendSchoolVerificationRequest } = require('../services/brevoService');
     const dispatchResult = await sendSchoolVerificationRequest({
@@ -735,6 +736,7 @@ const sendSchoolVerificationNotice = async (req, res) => {
       course,
       referenceNumber,
       token,
+      verifyUrl,
       deadlineHours: 72,
     });
 

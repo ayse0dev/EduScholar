@@ -1059,6 +1059,8 @@ async function sendScholarshipRejectionEmail({
 }
 
 module.exports = {
+  sendViaBrevoApi,
+  logEmailToDatabase,
   sendVerificationLinkEmail,
   generateVerificationLinkEmailHtml,
   sendOtpEmail,

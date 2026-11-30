@@ -1,4 +1,5 @@
 const { sendViaBrevoApi, logEmailToDatabase } = require('./emailService');
+const { PUBLIC_APP_URL } = require('../utils/clientUrl');
 const { pool } = require('../config/db');
 
 const CONFIDENTIALITY_NOTICE = `
@@ -40,7 +41,7 @@ async function sendStudentConfirmation({ studentEmail, studentName, referenceNum
           <ul>
             <li>Your application has been routed to your school registrar / coordinator for enrollment and grade verification.</li>
             <li>Once verified by your institution, the QCYDO Screening Board will render the final evaluation.</li>
-            <li>You can track your application status anytime on your <a href="https://eduscholar.up.railway.app/applications">EduScholar Applicant Portal</a>.</li>
+            <li>You can track your application status anytime on your <a href="${PUBLIC_APP_URL}/applications">EduScholar Applicant Portal</a>.</li>
           </ul>
         </div>
         <div class="footer">
@@ -75,8 +76,7 @@ async function sendStudentConfirmation({ studentEmail, studentName, referenceNum
   }
 }
 
-async function sendSchoolVerificationRequest({ schoolEmail, schoolName, studentName, studentId, course, referenceNumber, token, deadlineHours = 72 }) {
-  const verifyUrl = `https://eduscholar.up.railway.app/verify-school/${token}`;
+async function sendSchoolVerificationRequest({ schoolEmail, schoolName, studentName, studentId, course, referenceNumber, token, verifyUrl = `${PUBLIC_APP_URL}/verify-school/${token}`, deadlineHours = 72 }) {
   const subject = `[URGENT] Student Enrollment Verification Required: ${studentName} (${referenceNumber})`;
   
   const htmlContent = `
