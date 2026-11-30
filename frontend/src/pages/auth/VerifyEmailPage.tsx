@@ -62,21 +62,21 @@ export function VerifyEmailPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans relative">
+    <div className="auth-split">
       <AuthBrandPanel />
 
-      <div className="flex w-full flex-col items-center justify-center p-4 md:w-1/2 md:p-10">
-        <div className="w-full max-w-md mb-3 flex items-center justify-between">
+      <div className="auth-pane flex-col items-center justify-center-safe">
+        <div className="w-full max-w-[400px] mb-3 flex items-center justify-between">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:text-blue-600 hover:bg-blue-50 text-xs font-extrabold shadow-sm border border-slate-200/80 transition-all cursor-pointer group"
+            className="btn btn-ghost btn-sm group"
           >
             <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
             <span>Back to Sign In</span>
           </Link>
         </div>
 
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 md:p-10 shadow-xl border border-slate-100/50 space-y-6">
+        <div className="auth-card w-full max-w-[400px] space-y-6">
           
           {/* VERIFYING STATE */}
           {status === 'verifying' && (
@@ -85,7 +85,7 @@ export function VerifyEmailPage() {
                 <Loader2 className="h-8 w-8 animate-spin" />
               </div>
               <div className="space-y-1.5">
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Verifying Account...</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Verifying Account...</h2>
                 <p className="text-xs text-slate-500">
                   Please wait while we verify your email address with the system.
                 </p>
@@ -100,7 +100,7 @@ export function VerifyEmailPage() {
                 <CheckCircle2 className="h-9 w-9" />
               </div>
               <div className="space-y-2">
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Account Verified! 🎉</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Account Verified! 🎉</h2>
                 <p className="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
                   Your email address has been successfully verified in the Quezon City Campus Aid Hub. Your student account is now active!
                 </p>
@@ -115,7 +115,7 @@ export function VerifyEmailPage() {
 
               <Button
                 onClick={() => navigate(`/login?email=${encodeURIComponent(email)}`)}
-                className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="h-12 w-full cursor-pointer flex items-center justify-center gap-2"
               >
                 Proceed to Sign In →
               </Button>
@@ -150,7 +150,7 @@ export function VerifyEmailPage() {
                   <Button
                     type="submit"
                     isLoading={isResending}
-                    className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="h-12 w-full py-2.5 text-xs cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Send className="h-3.5 w-3.5" />
                     Resend Verification Link
@@ -173,7 +173,7 @@ export function VerifyEmailPage() {
                 <Mail className="h-8 w-8" />
               </div>
               <div className="space-y-2">
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Verify Your Email</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Verify Your Email</h2>
                 <p className="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
                   We've sent a verification link to {email ? <strong className="text-slate-800">{email}</strong> : 'your email address'}.
                 </p>

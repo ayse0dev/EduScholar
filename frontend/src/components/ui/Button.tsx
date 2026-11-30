@@ -10,40 +10,39 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   rightIcon?: React.ReactNode;
 }
 
+/**
+ * GOVSERVE `.btn`: pill shape, semibold label, quiet brightness hover (no lift), focus ring from --focus-ring,
+ * a 2px nudge on the trailing icon. Primary follows --primary so the accent-colour setting still works
+ * (its default is the kit's civic blue). Classes passed by a page still win.
+ */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    {
-      className,
-      children,
-      variant = 'primary',
-      size = 'md',
-      isLoading = false,
-      disabled,
-      leftIcon,
-      rightIcon,
-      type = 'button',
-      ...props
-    },
+    { className, children, variant = 'primary', size = 'md', isLoading = false, disabled, leftIcon, rightIcon, type = 'button', ...props },
     ref
   ) => {
-    const baseStyles =
-      'inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.97] hover-lift select-none rounded-xl';
+    const base =
+      'relative inline-flex items-center justify-center whitespace-nowrap rounded-full border font-semibold leading-tight select-none cursor-pointer ' +
+      'transition-[background-color,color,border-color,box-shadow,transform,filter] duration-150 ease-[cubic-bezier(.4,0,.2,1)] ' +
+      'hover:brightness-[.97] active:scale-[0.985] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] ' +
+      'disabled:opacity-50 disabled:pointer-events-none disabled:shadow-none ' +
+      '[&>svg]:shrink-0 [&>svg]:transition-transform [&>svg]:duration-200 hover:[&>svg:last-child]:translate-x-0.5';
 
     const variants = {
-      primary: 'bg-primary text-primary-foreground hover:opacity-90 shadow-md shadow-primary/25 border border-primary font-bold',
-      secondary: 'bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 shadow-xs font-bold',
-      outline:
-        'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-800 font-bold',
-      ghost:
-        'bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 shadow-xs hover:bg-slate-200/80 dark:hover:bg-slate-700/80 font-bold',
-      destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-md shadow-red-600/30 border border-red-600 font-bold',
-      link: 'text-primary underline-offset-4 hover:underline p-0 h-auto font-bold',
+      primary:
+        'border-transparent bg-primary text-primary-foreground shadow-[0_6px_18px_-6px_color-mix(in_srgb,var(--primary)_55%,transparent)] ' +
+        'hover:bg-[color-mix(in_srgb,var(--primary)_88%,#000)] hover:shadow-[0_12px_26px_-10px_color-mix(in_srgb,var(--primary)_60%,transparent)]',
+      secondary: 'border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--surface-3)]',
+      outline: 'border-[var(--line)] bg-[var(--surface)] text-[var(--brand-dark)] hover:border-[var(--accent)] hover:bg-[var(--brand-soft)]',
+      ghost: 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)] hover:border-[var(--ink-soft)]',
+      destructive:
+        'border-[color-mix(in_srgb,var(--danger)_28%,transparent)] bg-[var(--danger-soft)] text-[var(--danger)] hover:bg-[var(--danger)] hover:text-white',
+      link: 'h-auto border-transparent bg-transparent p-0 text-[var(--brand)] underline-offset-4 hover:underline hover:brightness-100 active:scale-100',
     };
 
     const sizes = {
-      sm: 'h-9 px-3 text-xs gap-1.5',
-      md: 'h-11 px-5 text-sm gap-2',
-      lg: 'h-12 px-6 text-base gap-2.5',
+      sm: 'h-9 px-3.5 text-[0.82rem] gap-1.5',
+      md: 'h-11 px-5 text-[0.93rem] gap-2',
+      lg: 'h-12 px-7 text-base gap-2.5',
       icon: 'h-10 w-10 p-0 text-sm',
     };
 
@@ -52,14 +51,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         disabled={disabled || isLoading}
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
+        className={cn(base, variants[variant], variant !== 'link' && sizes[size], className)}
         {...props}
       >
-        {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          leftIcon
-        )}
+        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : leftIcon}
         {children}
         {!isLoading && rightIcon}
       </button>

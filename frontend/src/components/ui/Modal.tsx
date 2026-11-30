@@ -13,16 +13,11 @@ interface ModalProps {
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl';
 }
 
-export const Modal: React.FC<ModalProps> = ({
-  isOpen,
-  onClose,
-  title,
-  description,
-  children,
-  footer,
-  maxWidth,
-  size = 'md',
-}) => {
+/**
+ * GOVSERVE dialog: navy-tinted backdrop, surface panel with an 18px radius and the kit's large shadow,
+ * a plain header (navy title, muted description) and a pop-in entrance on the motion ladder.
+ */
+export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, description, children, footer, maxWidth, size = 'md' }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -52,39 +47,39 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={title}>
       <div
-        className="fixed inset-0 bg-slate-950/75 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[color-mix(in_srgb,var(--navy)_50%,transparent)] backdrop-blur-[3px] animate-[gs-fade_180ms_cubic-bezier(.4,0,.2,1)_both]"
         onClick={onClose}
       />
 
-      {/* Modal Dialog */}
       <div
         className={cn(
-          'relative w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-2xl shadow-large overflow-hidden z-10 animate-in zoom-in-95 duration-200',
+          'relative z-10 w-full overflow-hidden rounded-[var(--gs-radius-lg)] border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--shadow-lg)] ' +
+            'animate-[gs-pop-in_280ms_cubic-bezier(.22,1,.36,1)_both]',
           widthClasses[maxWidth || size || 'md']
         )}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-slate-50/70 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800">
-          <div>
-            <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
-            {description && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{description}</p>}
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--line-soft)] px-6 pb-3.5 pt-5">
+          <div className="min-w-0">
+            <h3 className="text-lg font-semibold leading-tight tracking-[-0.02em] text-[var(--heading)]">{title}</h3>
+            {description && <p className="mt-1 text-[0.82rem] leading-normal text-[var(--ink-soft)]">{description}</p>}
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Close"
+            className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line)] text-[var(--ink-soft)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-6 max-h-[75vh] overflow-y-auto">{children}</div>
+        <div className="max-h-[75vh] overflow-y-auto p-6">{children}</div>
 
-        {/* Footer */}
-        {footer && <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">{footer}</div>}
+        {footer && (
+          <div className="flex justify-end gap-3 border-t border-[var(--line-soft)] bg-[var(--surface-2)] px-6 py-3.5">{footer}</div>
+        )}
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ export interface ACCENT_COLOR_OPTION {
 }
 
 export const ACCENT_COLOR_PRESETS: ACCENT_COLOR_OPTION[] = [
-  { id: 'blue', name: 'QC Royal Blue', hex: '#2563eb', darkHex: '#3b82f6', bgClass: 'bg-blue-600', borderClass: 'border-blue-600', ringClass: 'ring-blue-500' },
+  { id: 'blue', name: 'GOVSERVE Civic Blue', hex: '#1870d5', darkHex: '#1f6feb', bgClass: 'bg-blue-600', borderClass: 'border-blue-600', ringClass: 'ring-blue-500' },
   { id: 'emerald', name: 'Emerald Tech', hex: '#10b981', darkHex: '#34d399', bgClass: 'bg-emerald-600', borderClass: 'border-emerald-600', ringClass: 'ring-emerald-500' },
   { id: 'indigo', name: 'Indigo Elite', hex: '#6366f1', darkHex: '#818cf8', bgClass: 'bg-indigo-600', borderClass: 'border-indigo-600', ringClass: 'ring-indigo-500' },
   { id: 'rose', name: 'Rose Crimson', hex: '#f43f5e', darkHex: '#fb7185', bgClass: 'bg-rose-600', borderClass: 'border-rose-600', ringClass: 'ring-rose-500' },
@@ -46,7 +46,7 @@ export interface UIPreferences {
 const DEFAULT_PREFERENCES: UIPreferences = {
   theme: 'light',
   accentColor: 'blue',
-  customHex: '#2563eb',
+  customHex: '#1870d5',
   fontSize: 'md',
   animationsEnabled: true,
 };

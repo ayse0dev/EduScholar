@@ -519,17 +519,17 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans relative">
+    <div className="auth-split">
       <AuthBrandPanel />
       
       {/* Right Side Container */}
-      <div className="flex w-full flex-col items-center justify-center p-4 sm:p-6 md:w-1/2 md:p-10">
+      <div className="auth-pane flex-col items-center justify-center-safe">
         
         {/* Top Back to Home Navigation */}
-        <div className="w-full max-w-md mb-3 flex items-center justify-between">
+        <div className="w-full max-w-[400px] mb-3 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:text-blue-600 hover:bg-blue-50 text-xs font-extrabold shadow-sm border border-slate-200/80 transition-all cursor-pointer group"
+            className="btn btn-ghost btn-sm group"
           >
             <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
             <span>Back to Home</span>
@@ -537,7 +537,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
         </div>
 
         {/* Card */}
-        <div className="w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 md:p-10 shadow-xl border border-slate-100/50 space-y-6">
+        <div className="auth-card w-full max-w-[400px] space-y-6">
           
           {/* Post-Registration Banner */}
           {registeredParam && stage === 'credentials' && (
@@ -559,7 +559,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             <>
               {/* Header */}
               <div className="space-y-1">
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Welcome Back</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Welcome Back</h2>
                 <p className="text-xs text-slate-500">
                   Sign in to access your student portal or coordinator workspace
                 </p>
@@ -601,7 +601,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 
                 {/* Email Address */}
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="email" className="block text-sm font-semibold text-[var(--ink)]">
                     Email Address
                   </label>
                   <Input
@@ -615,7 +615,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     autoComplete="off"
                     data-lpignore="true"
                     leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
-                    className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="disabled:opacity-60 disabled:cursor-not-allowed"
                     required
                   />
                 </div>
@@ -623,7 +623,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 {/* Password */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                    <label htmlFor="password" className="block text-sm font-semibold text-[var(--ink)]">
                       Password
                     </label>
                     <button
@@ -651,7 +651,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       data-lpignore="true"
                       data-form-type="other"
                       leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                      className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="pr-11 disabled:opacity-60 disabled:cursor-not-allowed"
                       required
                     />
                     <button
@@ -682,7 +682,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     type="submit"
                     isLoading={isLoading}
                     disabled={lockoutRemaining > 0}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="h-12 w-full cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span>{lockoutRemaining > 0 ? `Locked (${Math.floor(lockoutRemaining / 60)}:${String(lockoutRemaining % 60).padStart(2, '0')})` : 'Sign In to Account'}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -702,7 +702,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60 shadow-xs mb-2">
                   <KeyRound className="h-5 w-5" />
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Reset Password</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Reset Password</h2>
                 <p className="text-xs text-slate-500">
                   Enter your account email and we will send a password reset link to your inbox.
                 </p>
@@ -717,7 +717,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
               {/* Form */}
               <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="forgot_email" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="forgot_email" className="block text-sm font-semibold text-[var(--ink)]">
                     Registered Email Address
                   </label>
                   <Input
@@ -727,7 +727,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     onChange={(e) => handleEmailChange(e.target.value)}
                     placeholder="e.g. yourname@example.com"
                     leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
-                    className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11"
+                    className=""
                     required
                     autoFocus
                   />
@@ -737,7 +737,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   <Button
                     type="submit"
                     isLoading={isLoading}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="h-12 w-full cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>Send Password Reset Link</span>
                     <ArrowRight className="h-4 w-4" />
@@ -767,7 +767,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 <CheckCircle2 className="h-7 w-7" />
               </div>
               <div className="space-y-1.5">
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Check Your Email</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Check Your Email</h2>
                 <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
                   We've dispatched a password reset link to <strong className="text-slate-900">{email}</strong>. Please check your inbox (and spam folder) to set your new password.
                 </p>
@@ -780,7 +780,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     setStage('credentials');
                     setError('');
                   }}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer"
+                  className="h-12 w-full cursor-pointer"
                 >
                   ← Return to Sign In
                 </Button>
@@ -798,7 +798,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-200/60 shadow-xs">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Enter Verification Code</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Enter Verification Code</h2>
                 <p className="text-xs text-slate-500 max-w-xs mx-auto">
                   We sent a 6-digit OTP code to <strong className="text-slate-700">{maskEmail(email)}</strong>
                 </p>
@@ -899,7 +899,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   type="submit"
                   isLoading={isLoading}
                   disabled={lockoutRemaining > 0}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-12 w-full cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>{lockoutRemaining > 0 ? `Locked (${Math.floor(lockoutRemaining / 60)}:${String(lockoutRemaining % 60).padStart(2, '0')})` : 'Verify & Sign In'}</span>
@@ -922,7 +922,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   <Sparkles className="h-3 w-3" />
                   <span>Security Standard Update</span>
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Create New Password</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Create New Password</h2>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Your account was created before our enhanced password security policy was enforced. Please create a new password meeting the updated standard to secure your profile and proceed.
                 </p>
@@ -945,7 +945,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 
                 {/* New Password */}
                 <div className="space-y-1.5">
-                  <label htmlFor="new_password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="new_password" className="block text-sm font-semibold text-[var(--ink)]">
                     New Standard Password
                   </label>
                   <div className="relative">
@@ -956,7 +956,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new strong password"
                       leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                      className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11"
+                      className="pr-11"
                       required
                       autoFocus
                     />
@@ -979,7 +979,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
 
                 {/* Confirm New Password */}
                 <div className="space-y-1.5">
-                  <label htmlFor="confirm_password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="confirm_password" className="block text-sm font-semibold text-[var(--ink)]">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -990,7 +990,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
                       leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                      className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11"
+                      className="pr-11"
                       required
                     />
                     <button
@@ -1008,7 +1008,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   <Button
                     type="submit"
                     isLoading={isLoading}
-                    className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="h-12 w-full cursor-pointer flex items-center justify-center gap-2"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     <span>Update Password & Sign In</span>
@@ -1044,7 +1044,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   <CheckCircle2 className="h-3 w-3" />
                   <span>Identity Verified</span>
                 </div>
-                <h2 className="font-heading text-2xl font-bold text-slate-900">Set New Password</h2>
+                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Set New Password</h2>
                 <p className="text-xs text-slate-500">
                   {email || searchParams.get('email') ? (
                     <>Creating new password for <strong className="text-slate-800">{email || searchParams.get('email')}</strong>.</>
@@ -1080,7 +1080,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 
                 {/* New Password */}
                 <div className="space-y-1.5">
-                  <label htmlFor="token_new_password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="token_new_password" className="block text-sm font-semibold text-[var(--ink)]">
                     New Standard Password
                   </label>
                   <div className="relative">
@@ -1091,7 +1091,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new strong password"
                       leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                      className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11"
+                      className="pr-11"
                       required
                       autoFocus
                     />
@@ -1114,7 +1114,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
 
                 {/* Confirm New Password */}
                 <div className="space-y-1.5">
-                  <label htmlFor="token_confirm_password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+                  <label htmlFor="token_confirm_password" className="block text-sm font-semibold text-[var(--ink)]">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -1125,7 +1125,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
                       leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                      className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11"
+                      className="pr-11"
                       required
                     />
                     <button
@@ -1143,7 +1143,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   <Button
                     type="submit"
                     isLoading={isLoading}
-                    className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="h-12 w-full cursor-pointer flex items-center justify-center gap-2"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     <span>Save New Password & Sign In</span>
@@ -1192,7 +1192,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   variant="primary"
                   size="lg"
                   rightIcon={<ArrowRight className="h-4 w-4" />}
-                  className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md rounded-xl cursor-pointer"
+                  className="h-12 w-full cursor-pointer"
                 >
                   Proceed to Sign In
                 </Button>

@@ -57,17 +57,17 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans relative">
+    <div className="auth-split">
       <AuthBrandPanel />
       
       {/* Right Side Container */}
-      <div className="flex w-full flex-col items-center justify-center p-4 md:w-1/2 md:p-10">
+      <div className="auth-pane flex-col items-center justify-center-safe">
         
         {/* Top Back to Home Navigation */}
-        <div className="w-full max-w-md mb-3 flex items-center justify-between">
+        <div className="w-full max-w-[400px] mb-3 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-700 hover:text-blue-600 hover:bg-blue-50 text-xs font-extrabold shadow-sm border border-slate-200/80 transition-all cursor-pointer group"
+            className="btn btn-ghost btn-sm group"
           >
             <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
             <span>Back to Home</span>
@@ -75,7 +75,7 @@ export function RegisterPage() {
         </div>
 
         {/* Card */}
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 md:p-10 shadow-xl border border-slate-100/50 space-y-6">
+        <div className="auth-card w-full max-w-[400px] space-y-6">
           
           {/* Header */}
           <div className="space-y-1">
@@ -83,7 +83,7 @@ export function RegisterPage() {
               <Sparkles className="h-3 w-3" />
               <span>Student Registration</span>
             </div>
-            <h2 className="font-heading text-2xl font-bold text-slate-900">Create Account</h2>
+            <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Create Account</h2>
             <p className="text-xs text-slate-500">
               Register your student applicant portal account. A verification link will be sent to your email to activate your account.
             </p>
@@ -118,7 +118,7 @@ export function RegisterPage() {
             
             {/* Full Name */}
             <div className="space-y-1.5">
-              <label htmlFor="name" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+              <label htmlFor="name" className="block text-sm font-semibold text-[var(--ink)]">
                 Full Name
               </label>
               <Input
@@ -127,14 +127,14 @@ export function RegisterPage() {
                 onChange={(e) => update('name', e.target.value)}
                 placeholder="e.g. Juan Dela Cruz"
                 leftIcon={<UserRound className="h-4 w-4 text-slate-400" />}
-                className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11"
+                className=""
                 required
               />
             </div>
 
             {/* Email Address */}
             <div className="space-y-1.5">
-              <label htmlFor="email" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+              <label htmlFor="email" className="block text-sm font-semibold text-[var(--ink)]">
                 Email Address
               </label>
               <Input
@@ -144,14 +144,14 @@ export function RegisterPage() {
                 onChange={(e) => update('email', e.target.value)}
                 placeholder="student@university.edu"
                 leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
-                className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11"
+                className=""
                 required
               />
             </div>
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label htmlFor="password" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+              <label htmlFor="password" className="block text-sm font-semibold text-[var(--ink)]">
                 Password
               </label>
               <div className="relative">
@@ -162,7 +162,7 @@ export function RegisterPage() {
                   onChange={(e) => update('password', e.target.value)}
                   placeholder="••••••••••••"
                   leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
-                  className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11 pr-11"
+                  className="pr-11"
                   required
                 />
                 <button
@@ -182,7 +182,7 @@ export function RegisterPage() {
 
             {/* Confirm Password */}
             <div className="space-y-1.5">
-              <label htmlFor="confirm" className="block text-[10px] font-bold tracking-wider uppercase text-slate-400">
+              <label htmlFor="confirm" className="block text-sm font-semibold text-[var(--ink)]">
                 Confirm Password
               </label>
               <Input
@@ -191,7 +191,7 @@ export function RegisterPage() {
                 value={form.confirm}
                 onChange={(e) => update('confirm', e.target.value)}
                 placeholder="••••••••••••"
-                className="bg-[#EEF2F6] border-none shadow-none focus:bg-white focus:ring-2 focus:ring-blue-500/20 text-slate-800 rounded-xl h-11"
+                className=""
                 required
               />
             </div>
@@ -220,7 +220,7 @@ export function RegisterPage() {
               <Button
                 type="submit"
                 isLoading={isLoading}
-                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold border-none shadow-xs transition-all cursor-pointer flex items-center justify-center"
+                className="h-12 w-full cursor-pointer flex items-center justify-center"
               >
                 Register & Proceed to Sign In
               </Button>

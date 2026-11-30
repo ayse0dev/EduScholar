@@ -1,11 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+/* GOVSERVE UI standard (govserve-ui-standard). Kit load order: tokens -> globals -> components ->
+   public-and-auth -> theme-dark -> chrome -> pages-public, then the EduScholar bridge. All in the
+   Tailwind "components" layer, so Tailwind utilities on a page still win where both apply. */
+@import "./styles/govserve/tokens.css" layer(components);
+@import "./styles/govserve/globals.css" layer(components);
+@import "./styles/govserve/components.css" layer(components);
+@import "./styles/govserve/public-and-auth.css" layer(components);
+@import "./styles/govserve/theme-dark.css" layer(components);
+@import "./styles/govserve/chrome.css" layer(components);
+@import "./styles/govserve/pages-public.css" layer(components);
+@import "./styles/govserve/eduscholar-bridge.css" layer(components);
+@import "./styles/govserve/eduscholar-landing.css" layer(components);
 
 @variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   --shadow-soft: 0 4px 18px rgba(11, 22, 41, 0.05);
   --shadow-medium: 0 10px 30px rgba(11, 22, 41, 0.08);
@@ -114,7 +127,7 @@
   [data-accent="amber"] { --primary: #d97706; --ring: #d97706; }
   [data-accent="purple"] { --primary: #a855f7; --ring: #a855f7; }
   [data-accent="cyan"] { --primary: #06b6d4; --ring: #06b6d4; }
-  [data-accent="blue"] { --primary: #2563eb; --ring: #2563eb; }
+  [data-accent="blue"] { --primary: #1870d5; --ring: #1870d5; } /* GOVSERVE civic blue (kit --brand) */
 
   .dark[data-accent="emerald"] { --primary: #34d399; --ring: #34d399; }
   .dark[data-accent="indigo"] { --primary: #818cf8; --ring: #818cf8; }
@@ -122,7 +135,7 @@
   .dark[data-accent="amber"] { --primary: #fbbf24; --ring: #fbbf24; }
   .dark[data-accent="purple"] { --primary: #c084fc; --ring: #c084fc; }
   .dark[data-accent="cyan"] { --primary: #22d3ee; --ring: #22d3ee; }
-  .dark[data-accent="blue"] { --primary: #3b82f6; --ring: #3b82f6; }
+  .dark[data-accent="blue"] { --primary: #1f6feb; --ring: #1f6feb; } /* kit dark .btn-primary */
 
   html {
     background-color: var(--background);
@@ -156,7 +169,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
 }
 

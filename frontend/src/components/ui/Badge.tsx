@@ -6,32 +6,30 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md';
 }
 
-export const Badge: React.FC<BadgeProps> = ({
-  className,
-  variant = 'primary',
-  size = 'md',
-  children,
-  ...props
-}) => {
+/**
+ * GOVSERVE `.badge`: a soft pill. State colours come only from the kit's semantic tokens
+ * (--ok, --warn, --danger, --brand), so they follow light and dark automatically.
+ */
+export const Badge: React.FC<BadgeProps> = ({ className, variant = 'primary', size = 'md', children, ...props }) => {
   const variants = {
-    primary: 'bg-primary/15 text-primary border-primary/30 dark:bg-primary/20 dark:text-primary dark:border-primary/40 font-bold',
-    secondary: 'bg-slate-100 text-slate-800 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60',
-    warning: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60',
-    info: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60',
-    destructive: 'bg-red-50 text-red-700 border-red-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60',
-    outline: 'bg-transparent border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300',
+    primary: 'bg-[var(--brand-soft)] text-[var(--brand-dark)]',
+    info: 'bg-[var(--brand-soft)] text-[var(--brand-dark)]',
+    secondary: 'bg-[var(--surface-2)] text-[var(--ink-soft)]',
+    success: 'bg-[var(--ok-soft)] text-[var(--ok)]',
+    warning: 'bg-[var(--warn-soft)] text-[var(--warn)]',
+    destructive: 'bg-[var(--danger-soft)] text-[var(--danger)]',
+    outline: 'bg-transparent border-[var(--line)] text-[var(--ink-soft)]',
   };
 
   const sizes = {
-    sm: 'px-2 py-0.5 text-[11px] font-medium rounded-full',
-    md: 'px-2.5 py-1 text-xs font-semibold rounded-full',
+    sm: 'px-2 py-0.5 text-[0.7rem]',
+    md: 'px-[0.65rem] py-[0.15rem] text-[0.74rem]',
   };
 
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 border transition-colors',
+        'inline-flex items-center gap-1 rounded-full border border-transparent font-semibold leading-normal whitespace-nowrap transition-colors',
         variants[variant],
         sizes[size],
         className

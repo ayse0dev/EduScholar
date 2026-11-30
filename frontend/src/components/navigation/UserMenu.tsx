@@ -1,0 +1,98 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Bell, FileText, Home, Lock, LogOut, Palette, UserRound } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+
+function initials(name?: string): string {
+  if (!name) return 'U';
+  const words = name.trim().split(/\s+/).filter((w) => !w.endsWith('.'));
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return (name[0] || 'U').toUpperCase();
+}
+
+type MaybeCodes = { application_code?: string; reference_id?: string; applicationId?: string; application_id?: string };
+
+/** Second line under the name: a student's application code, otherwise the role. */
+function subtitleFor(user: ReturnType<typeof useAuth>['user']): string {
+  if (!user) return '';
+  if (user.role === 'student') {
+    const u = user as typeof user & MaybeCodes;
+    return u.application_code || u.reference_id || u.applicationId || u.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : '');
+  }
+  return user.role ? user.role.replace('_', ' ') : '';
+}
+
+/**
+ * The signed-in identity chip in the top bar (GOVSERVE UserMenu) with the account menu that the previous
+ * header offered: profile, theme, security, notifications, Citizen's Charter, home and sign out.
+ */
+export default function UserMenu() {
+  const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const name = user?.name || user?.email?.split('@')[0] || 'Account';
+  const sub = subtitleFor(user);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [open]);
+
+  const close = () => setOpen(false);
+
+  return (
+    <div className="topbar-anchor" ref={rootRef}>
+      <button type="button" className="topbar-user" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="topbar-user-id">
+          <b>{name}</b>
+          <small>{sub || user?.email}</small>
+        </span>
+        <span className="avatar avatar-brand">{user?.avatar ? <img src={user.avatar} alt="" aria-hidden="true" /> : initials(name)}</span>
+      </button>
+
+      {open && (
+        <div className="gs-pop" role="menu" style={{ width: 'min(280px, calc(100vw - 1.5rem))' }}>
+          <div className="gs-pop-head" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '.1rem' }}>
+            <strong>{name}</strong>
+            {user?.email && <span className="text-caption">{user.email}</span>}
+          </div>
+          <Link role="menuitem" className="gs-pop-link" to="/profile-management" onClick={close}>
+            <UserRound size={16} /> My profile & account
+          </Link>
+          <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=appearance" onClick={close}>
+            <Palette size={16} /> Appearance & theme
+          </Link>
+          <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=security" onClick={close}>
+            <Lock size={16} /> Security & password
+          </Link>
+          <Link role="menuitem" className="gs-pop-link" to="/notifications" onClick={close}>
+            <Bell size={16} /> Notification center
+          </Link>
+          <div className="gs-pop-divider" />
+          <a role="menuitem" className="gs-pop-link" href="/citizens_charter.pdf" target="_blank" rel="noopener noreferrer" onClick={close}>
+            <FileText size={16} /> Citizen's Charter
+          </a>
+          <Link role="menuitem" className="gs-pop-link" to="/" onClick={close}>
+            <Home size={16} /> GOVSERVE home
+          </Link>
+          <div className="gs-pop-divider" />
+          <button
+            type="button"
+            role="menuitem"
+            className="gs-pop-link is-danger"
+            onClick={() => {
+              close();
+              logout();
+            }}
+          >
+            <LogOut size={16} /> Sign out
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
