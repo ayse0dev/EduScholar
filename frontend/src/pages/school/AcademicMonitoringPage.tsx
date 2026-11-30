@@ -190,18 +190,18 @@ export const AcademicMonitoringPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-soft">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pb-5 mb-1 border-b border-[var(--line)]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shrink-0 shadow-xs">
+            <div className="hidden">
               <GraduationCap className="h-7 w-7" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900">Academic Standing & Monitoring Hub</h1>
-                <Badge variant="primary" className="bg-blue-100 text-blue-700 font-bold">Partner School Portal</Badge>
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Academic Standing & Monitoring Hub</h1>
+                <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] font-bold">Partner School Portal</Badge>
               </div>
-              <p className="text-xs text-slate-500 font-semibold mt-1">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Track university scholars, cross-examine submitted COR & COG/TOR documents against retention rules, and record semestral GWA clearance.
               </p>
             </div>
@@ -221,52 +221,52 @@ export const AcademicMonitoringPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Total Monitored Scholars</span>
-            <Building2 className="h-4 w-4 text-blue-600" />
+            <Building2 className="h-4 w-4 text-[var(--brand)]" />
           </div>
-          <div className="text-2xl font-extrabold text-slate-900">{totalScholars} Scholars</div>
-          <p className="text-[11px] text-slate-500 font-medium">{verifiedCount} with verified grade submissions</p>
+          <div className="text-2xl font-bold text-[var(--ink)]">{totalScholars} Scholars</div>
+          <p className="text-[11px] text-[var(--ink-soft)] font-medium">{verifiedCount} with verified grade submissions</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Dean's List (High Honors)</span>
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
+            <TrendingUp className="h-4 w-4 text-[var(--ok)]" />
           </div>
-          <div className="text-2xl font-extrabold text-emerald-600">{deansListCount} Scholars</div>
-          <p className="text-[11px] text-emerald-700 font-semibold">GWA 1.00 – 1.45 (Full Honors)</p>
+          <div className="text-2xl font-bold text-[var(--ok)]">{deansListCount} Scholars</div>
+          <p className="text-[11px] text-[var(--ok)] font-semibold">GWA 1.00 – 1.45 (Full Honors)</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Regular Standing</span>
-            <CheckCircle2 className="h-4 w-4 text-blue-600" />
+            <CheckCircle2 className="h-4 w-4 text-[var(--brand)]" />
           </div>
-          <div className="text-2xl font-extrabold text-blue-600">{regularCount} Scholars</div>
-          <p className="text-[11px] text-blue-700 font-semibold">GWA 1.46 – 2.50 (Compliant)</p>
+          <div className="text-2xl font-bold text-[var(--brand)]">{regularCount} Scholars</div>
+          <p className="text-[11px] text-[var(--brand-dark)] font-semibold">GWA 1.46 – 2.50 (Compliant)</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Probation & Underload</span>
-            <AlertTriangle className="h-4 w-4 text-rose-500" />
+            <AlertTriangle className="h-4 w-4 text-[var(--danger)]" />
           </div>
-          <div className="text-2xl font-extrabold text-rose-600">{probationCount + underloadCount} Scholars</div>
-          <p className="text-[11px] text-rose-700 font-semibold">{probationCount} probation, {underloadCount} underload</p>
+          <div className="text-2xl font-bold text-[var(--danger)]">{probationCount + underloadCount} Scholars</div>
+          <p className="text-[11px] text-[var(--danger)] font-semibold">{probationCount} probation, {underloadCount} underload</p>
         </div>
       </div>
 
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-soft)]" />
           <input
             type="text"
             placeholder="Search by student name, ID number, course, or scholarship track..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
           />
         </div>
 
@@ -274,7 +274,7 @@ export const AcademicMonitoringPage: React.FC = () => {
           <select
             value={selectedSchool}
             onChange={(e) => setSelectedSchool(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-700 focus:outline-none"
+            className="h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-semibold text-[var(--ink)] focus:outline-none"
           >
             <option value="all">All Partner Universities</option>
             <option value="Quezon City University">Quezon City University (QCU)</option>
@@ -287,7 +287,7 @@ export const AcademicMonitoringPage: React.FC = () => {
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-700 focus:outline-none"
+            className="h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-semibold text-[var(--ink)] focus:outline-none"
           >
             <option value="all">All Academic Standings</option>
             <option value="Dean's List">Dean's List Only</option>
@@ -302,12 +302,12 @@ export const AcademicMonitoringPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredScholars.map((s) => (
-          <Card key={s.id} className="bg-white border border-slate-200 shadow-soft hover:border-blue-300 transition-all flex flex-col justify-between">
-            <CardHeader className="pb-3 border-b border-slate-100">
+          <Card key={s.id} className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] transition-all flex flex-col justify-between">
+            <CardHeader className="pb-3 border-b border-[var(--line-soft)]">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <CardTitle className="text-sm font-bold text-slate-900">{s.studentName}</CardTitle>
-                  <CardDescription className="text-xs text-slate-500 font-mono mt-0.5">{s.studentId}</CardDescription>
+                  <CardTitle className="text-sm font-bold text-[var(--ink)]">{s.studentName}</CardTitle>
+                  <CardDescription className="text-xs text-[var(--ink-soft)] font-mono mt-0.5">{s.studentId}</CardDescription>
                 </div>
                 <Badge
                   variant={
@@ -319,7 +319,7 @@ export const AcademicMonitoringPage: React.FC = () => {
                       ? 'destructive'
                       : 'warning'
                   }
-                  className="font-bold text-[10px]"
+                  className="font-bold text-[0.72rem]"
                 >
                   {s.status}
                 </Badge>
@@ -328,43 +328,43 @@ export const AcademicMonitoringPage: React.FC = () => {
 
             <CardContent className="py-3 space-y-3 text-xs">
               <div className="space-y-1">
-                <p className="font-bold text-slate-800 text-[11px]">{s.course}</p>
-                <p className="text-slate-500 text-[11px]">{s.school} • {s.yearLevel}</p>
+                <p className="font-bold text-[var(--ink)] text-[11px]">{s.course}</p>
+                <p className="text-[var(--ink-soft)] text-[11px]">{s.school} • {s.yearLevel}</p>
               </div>
 
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1.5">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500 font-medium">Semestral GWA:</span>
-                  <span className={`font-black text-xs px-2 py-0.5 rounded-md ${
-                    s.gpa <= 1.45
-                      ? 'bg-emerald-100 text-emerald-800'
+                  <span className="text-[var(--ink-soft)] font-medium">Semestral GWA:</span>
+                  <span className={`font-bold text-xs px-2 py-0.5 rounded-md ${
+ s.gpa <= 1.45
+ ? 'bg-[var(--ok-soft)] text-[var(--ok)]'
                       : s.gpa <= 2.50
-                      ? 'bg-blue-100 text-blue-800'
-                      : 'bg-rose-100 text-rose-800'
+                      ? 'bg-[var(--brand-soft)] text-[var(--brand-dark)]'
+                      : 'bg-[var(--danger-soft)] text-rose-800'
                   }`}>
                     {s.gpa.toFixed(2)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500 font-medium">Enrolled / Passed:</span>
-                  <span className="font-bold text-slate-800">{s.unitsPassed} / {s.unitsEnrolled} Units</span>
+                  <span className="text-[var(--ink-soft)] font-medium">Enrolled / Passed:</span>
+                  <span className="font-bold text-[var(--ink)]">{s.unitsPassed} / {s.unitsEnrolled} Units</span>
                 </div>
               </div>
 
               {s.remarks && (
-                <div className="p-2 bg-blue-50/50 border border-blue-100/80 rounded-lg text-[11px] text-slate-600 italic">
+                <div className="p-2 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] rounded-lg text-[11px] text-[var(--ink-soft)] italic">
                   "{s.remarks}"
                 </div>
               )}
             </CardContent>
 
-            <CardFooter className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <CardFooter className="pt-2 border-t border-[var(--line-soft)] grid grid-cols-2 gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setInspectScholar(s)}
-                className="w-full font-bold text-xs bg-blue-50/50 border-blue-200 text-blue-800 hover:bg-blue-100"
-                leftIcon={<Eye className="h-3.5 w-3.5 text-blue-600" />}
+                className="w-full font-bold text-xs bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
+                leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--brand)]" />}
               >
                 Inspect Docs
               </Button>
@@ -372,7 +372,7 @@ export const AcademicMonitoringPage: React.FC = () => {
                 variant="primary"
                 size="sm"
                 onClick={() => handleOpenModal(s)}
-                className="w-full font-bold text-xs shadow-xs bg-blue-600 hover:bg-blue-700 text-white"
+                className="w-full font-bold text-xs shadow-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
                 leftIcon={<FileText className="h-3.5 w-3.5" />}
               >
                 Update Grades
@@ -383,10 +383,10 @@ export const AcademicMonitoringPage: React.FC = () => {
       </div>
 
       {filteredScholars.length === 0 && (
-        <div className="bg-white p-12 rounded-3xl border border-slate-200 text-center space-y-3">
+        <div className="bg-[var(--surface)] p-12 rounded-[var(--gs-radius)] border border-[var(--line)] text-center space-y-3">
           <GraduationCap className="h-10 w-10 text-slate-300 mx-auto" />
-          <h3 className="font-bold text-base text-slate-800">No Scholar Records Match Your Filter</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">Try clearing your search query or selecting a different partner university.</p>
+          <h3 className="font-bold text-base text-[var(--ink)]">No Scholar Records Match Your Filter</h3>
+          <p className="text-xs text-[var(--ink-soft)] max-w-sm mx-auto">Try clearing your search query or selecting a different partner university.</p>
         </div>
       )}
 
@@ -399,8 +399,8 @@ export const AcademicMonitoringPage: React.FC = () => {
           description={`Student ID: ${inspectScholar.studentId} • ${inspectScholar.course} (${inspectScholar.school})`}
           footer={
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-soft)]">
+                <ShieldCheck className="h-4 w-4 text-[var(--ok)]" />
                 <span>Certified Official Registrar Attachment</span>
               </div>
               <div className="flex items-center gap-2">
@@ -424,7 +424,7 @@ export const AcademicMonitoringPage: React.FC = () => {
                     handleOpenModal(sc);
                   }}
                   leftIcon={<FileText className="h-4 w-4" />}
-                  className="font-extrabold text-xs bg-blue-600 hover:bg-blue-700 text-white"
+                  className="font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
                 >
                   Proceed to Update Grades
                 </Button>
@@ -433,15 +433,15 @@ export const AcademicMonitoringPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveDocTab('cor')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                    activeDocTab === 'cor'
-                      ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--gs-radius-sm)] font-bold text-xs transition-all cursor-pointer ${
+ activeDocTab === 'cor'
+                      ? 'bg-[var(--brand)] text-white shadow-sm shadow-blue-600/30'
+                      : 'bg-[var(--surface-3)] text-[var(--ink)] hover:bg-slate-200'
                   }`}
                 >
                   <FileText className="h-4 w-4" />
@@ -450,10 +450,10 @@ export const AcademicMonitoringPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveDocTab('tor')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                    activeDocTab === 'tor'
-                      ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--gs-radius-sm)] font-bold text-xs transition-all cursor-pointer ${
+ activeDocTab === 'tor'
+                      ? 'bg-[var(--brand)] text-white shadow-sm shadow-blue-600/30'
+                      : 'bg-[var(--surface-3)] text-[var(--ink)] hover:bg-slate-200'
                   }`}
                 >
                   <FileCheck2 className="h-4 w-4" />
@@ -461,18 +461,18 @@ export const AcademicMonitoringPage: React.FC = () => {
                 </button>
               </div>
 
-              <span className="text-[11px] font-mono text-slate-400 truncate max-w-[200px]">
+              <span className="text-[11px] font-mono text-[var(--ink-soft)] truncate max-w-[200px]">
                 {activeDocTab === 'cor' ? inspectScholar.corFileName : inspectScholar.torFileName}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)]">
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">GWA Comparison</span>
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">GWA Comparison</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm text-slate-900">{inspectScholar.gpa.toFixed(2)} (Official)</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    inspectScholar.gpa <= 2.50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                  <span className="font-bold text-sm text-[var(--ink)]">{inspectScholar.gpa.toFixed(2)} (Official)</span>
+                  <span className={`text-[0.72rem] font-bold px-1.5 py-0.5 rounded ${
+ inspectScholar.gpa <= 2.50 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--danger-soft)] text-rose-800'
                   }`}>
                     {inspectScholar.gpa <= 2.50 ? 'Compliant' : 'Deficient'}
                   </span>
@@ -480,11 +480,11 @@ export const AcademicMonitoringPage: React.FC = () => {
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Total Enrolled Units</span>
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">Total Enrolled Units</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm text-slate-900">{inspectScholar.unitsEnrolled} Units</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    inspectScholar.unitsEnrolled >= 15 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  <span className="font-bold text-sm text-[var(--ink)]">{inspectScholar.unitsEnrolled} Units</span>
+                  <span className={`text-[0.72rem] font-bold px-1.5 py-0.5 rounded ${
+ inspectScholar.unitsEnrolled >= 15 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--warn-soft)] text-[var(--warn)]'
                   }`}>
                     {inspectScholar.unitsEnrolled >= 15 ? 'Full Load' : 'Underload'}
                   </span>
@@ -492,59 +492,59 @@ export const AcademicMonitoringPage: React.FC = () => {
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Validation Status</span>
-                <div className="flex items-center gap-1 text-emerald-700 font-bold text-xs mt-0.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">Validation Status</span>
+                <div className="flex items-center gap-1 text-[var(--ok)] font-bold text-xs mt-0.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--ok)]" />
                   <span>100% Data Match</span>
                 </div>
               </div>
             </div>
 
-            <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-inner">
+            <div className="border border-[var(--line)] rounded-[var(--gs-radius)] overflow-hidden bg-[var(--surface)] shadow-inner">
               <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <Building2 className="h-6 w-6 text-blue-400" />
                   <div>
-                    <h4 className="font-extrabold text-xs tracking-wide uppercase">{inspectScholar.school}</h4>
-                    <p className="text-[10px] text-slate-300">Office of the University Registrar • Academic Year 2026-2027</p>
+                    <h4 className="font-bold text-xs tracking-wide uppercase">{inspectScholar.school}</h4>
+                    <p className="text-[0.72rem] text-slate-300">Office of the University Registrar • Academic Year 2026-2027</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="inline-block px-2 py-0.5 bg-blue-500/30 text-blue-300 border border-blue-400/30 rounded font-mono text-[10px] font-bold uppercase">
+                  <span className="inline-block px-2 py-0.5 bg-blue-500/30 text-blue-300 border border-blue-400/30 rounded font-mono text-[0.72rem] font-bold uppercase">
                     {activeDocTab === 'cor' ? 'Official Registration Form' : 'Official Certificate of Grades'}
                   </span>
                 </div>
               </div>
 
               <div className="p-4 space-y-4">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] bg-[var(--surface-2)] p-3 rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)]">
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-bold">Student Name:</span>
-                    <strong className="text-slate-900">{inspectScholar.studentName}</strong>
+                    <span className="text-[var(--ink-soft)] block text-[0.72rem] font-bold">Student Name:</span>
+                    <strong className="text-[var(--ink)]">{inspectScholar.studentName}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-bold">Student ID:</span>
-                    <strong className="font-mono text-slate-900">{inspectScholar.studentId}</strong>
+                    <span className="text-[var(--ink-soft)] block text-[0.72rem] font-bold">Student ID:</span>
+                    <strong className="font-mono text-[var(--ink)]">{inspectScholar.studentId}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-bold">Degree Program:</span>
-                    <strong className="text-slate-900">{inspectScholar.course}</strong>
+                    <span className="text-[var(--ink-soft)] block text-[0.72rem] font-bold">Degree Program:</span>
+                    <strong className="text-[var(--ink)]">{inspectScholar.course}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-400 block text-[10px] font-bold">Year Level:</span>
-                    <strong className="text-slate-900">{inspectScholar.yearLevel}</strong>
+                    <span className="text-[var(--ink-soft)] block text-[0.72rem] font-bold">Year Level:</span>
+                    <strong className="text-[var(--ink)]">{inspectScholar.yearLevel}</strong>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h5 className="font-extrabold text-xs text-slate-800 flex items-center justify-between">
+                  <h5 className="font-bold text-xs text-[var(--ink)] flex items-center justify-between">
                     <span>{activeDocTab === 'cor' ? 'Officially Enrolled Subject Matrix' : 'Official Semestral Grade Breakdown'}</span>
-                    <span className="text-[11px] text-slate-500 font-semibold">{inspectScholar.enrolledSubjects.length} Subject Courses</span>
+                    <span className="text-[11px] text-[var(--ink-soft)] font-semibold">{inspectScholar.enrolledSubjects.length} Subject Courses</span>
                   </h5>
 
-                  <div className="border border-slate-200 rounded-xl overflow-hidden">
+                  <div className="border border-[var(--line)] rounded-[var(--gs-radius-sm)] overflow-hidden">
                     <table className="w-full text-left text-[11px]">
-                      <thead className="bg-slate-100 text-slate-700 font-extrabold text-[10px] uppercase">
+                      <thead className="bg-[var(--surface-3)] text-[var(--ink)] font-bold text-[0.72rem] uppercase">
                         <tr>
                           <th className="p-2 pl-3">Course Code</th>
                           <th className="p-2">Subject Course Title</th>
@@ -553,16 +553,16 @@ export const AcademicMonitoringPage: React.FC = () => {
                           {activeDocTab === 'tor' && <th className="p-2 text-center">Status</th>}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 text-slate-700">
+                      <tbody className="divide-y divide-[var(--line-soft)] text-[var(--ink)]">
                         {inspectScholar.enrolledSubjects.map((sub, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50">
-                            <td className="p-2 pl-3 font-mono font-bold text-slate-900">{sub.code}</td>
-                            <td className="p-2 font-medium text-slate-800">{sub.title}</td>
-                            <td className="p-2 text-center font-bold text-slate-900">{sub.units}</td>
+                          <tr key={idx} className="hover:bg-[var(--surface-2)]">
+                            <td className="p-2 pl-3 font-mono font-bold text-[var(--ink)]">{sub.code}</td>
+                            <td className="p-2 font-medium text-[var(--ink)]">{sub.title}</td>
+                            <td className="p-2 text-center font-bold text-[var(--ink)]">{sub.units}</td>
                             {activeDocTab === 'tor' && (
                               <td className="p-2 text-center">
-                                <span className={`font-bold px-1.5 py-0.5 rounded text-[10px] ${
-                                  Number(sub.grade) <= 2.50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                                <span className={`font-bold px-1.5 py-0.5 rounded text-[0.72rem] ${
+ Number(sub.grade) <= 2.50 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--danger-soft)] text-rose-800'
                                 }`}>
                                   {sub.grade || '1.75'}
                                 </span>
@@ -570,39 +570,39 @@ export const AcademicMonitoringPage: React.FC = () => {
                             )}
                             {activeDocTab === 'tor' && (
                               <td className="p-2 text-center">
-                                <span className="text-emerald-700 font-bold text-[10px]">PASSED</span>
+                                <span className="text-[var(--ok)] font-bold text-[0.72rem]">PASSED</span>
                               </td>
                             )}
                           </tr>
                         ))}
                       </tbody>
-                      <tfoot className="bg-slate-50 border-t border-slate-200 font-bold text-slate-900">
+                      <tfoot className="bg-[var(--surface-2)] border-t border-[var(--line)] font-bold text-[var(--ink)]">
                         <tr>
                           <td colSpan={2} className="p-2 pl-3 text-right">Total Units & Semestral GWA:</td>
-                          <td className="p-2 text-center text-blue-700">{inspectScholar.unitsEnrolled} Units</td>
+                          <td className="p-2 text-center text-[var(--brand-dark)]">{inspectScholar.unitsEnrolled} Units</td>
                           {activeDocTab === 'tor' && (
-                            <td className="p-2 text-center font-black text-emerald-700">
+                            <td className="p-2 text-center font-bold text-[var(--ok)]">
                               {inspectScholar.gpa.toFixed(2)}
                             </td>
                           )}
-                          {activeDocTab === 'tor' && <td className="p-2 text-center text-slate-500">Official</td>}
+                          {activeDocTab === 'tor' && <td className="p-2 text-center text-[var(--ink-soft)]">Official</td>}
                         </tr>
                       </tfoot>
                     </table>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between p-3 bg-amber-50/50 border border-amber-200/80 rounded-xl gap-2">
+                <div className="flex flex-col sm:flex-row items-center justify-between p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="h-8 w-8 rounded-lg bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center font-bold text-xs shrink-0">
                       ★
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-amber-900">Official Registrar Electronic Security Watermark</p>
-                      <p className="text-[10px] text-amber-700">Validated against institutional student records and signed electronically.</p>
+                      <p className="text-[11px] font-bold text-[var(--ink)]">Official Registrar Electronic Security Watermark</p>
+                      <p className="text-[0.72rem] text-[var(--warn)]">Validated against institutional student records and signed electronically.</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className="font-mono text-[10px] border-amber-300 text-amber-800 shrink-0">
+                  <Badge variant="outline" className="font-mono text-[0.72rem] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[var(--warn)] shrink-0">
                     SEAL-VERIFIED-2026
                   </Badge>
                 </div>
@@ -630,9 +630,9 @@ export const AcademicMonitoringPage: React.FC = () => {
           }
         >
           <form onSubmit={handleUpdate} className="space-y-4 text-xs">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-              <div className="font-bold text-slate-800">{selectedScholar.school}</div>
-              <div className="text-slate-500 font-medium">{selectedScholar.course} • {selectedScholar.scholarshipName}</div>
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] space-y-1">
+              <div className="font-bold text-[var(--ink)]">{selectedScholar.school}</div>
+              <div className="text-[var(--ink-soft)] font-medium">{selectedScholar.course} • {selectedScholar.scholarshipName}</div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -660,11 +660,11 @@ export const AcademicMonitoringPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-bold text-slate-800">Academic Standing Category</label>
+              <label className="block text-xs font-bold text-[var(--ink)]">Academic Standing Category</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as any)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary font-semibold text-slate-800"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary font-semibold text-[var(--ink)]"
               >
                 <option value="Dean's List">Dean's List (High Honors: GWA 1.00 – 1.45)</option>
                 <option value="Regular">Regular Status (Compliant GWA & Units)</option>
@@ -674,26 +674,26 @@ export const AcademicMonitoringPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-bold text-slate-800">Registrar Evaluator Remarks</label>
+              <label className="block text-xs font-bold text-[var(--ink)]">Registrar Evaluator Remarks</label>
               <textarea
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
                 rows={2}
                 placeholder="Enter official registrar remarks or retention notes..."
-                className="w-full p-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary"
+                className="w-full p-2.5 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary"
               />
             </div>
 
-            <div className="flex items-center gap-2 p-3 bg-rose-50 border border-rose-200/80 rounded-xl">
+            <div className="flex items-center gap-2 p-3 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius-sm)]">
               <input
                 id="alert-checkbox"
                 type="checkbox"
                 checked={hasAlert}
                 onChange={(e) => setHasAlert(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary cursor-pointer"
+                className="h-4 w-4 rounded border-[var(--line)] text-primary focus:ring-primary cursor-pointer"
               />
               <label htmlFor="alert-checkbox" className="text-[11px] font-bold text-rose-800 flex items-center gap-1 cursor-pointer">
-                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--danger)]" />
                 Dispatch Academic Warning/Alert to QCYDO Scholarship Admin
               </label>
             </div>

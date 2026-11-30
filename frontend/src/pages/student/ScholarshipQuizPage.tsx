@@ -78,13 +78,13 @@ export const ScholarshipQuizPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">Scholarship Matching Quiz</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Scholarship Matching Quiz</h1>
             <Badge variant="primary">AI Matcher</Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Answer 3 quick questions to discover your highest matching scholarship & bursary opportunities.
           </p>
         </div>
@@ -95,10 +95,10 @@ export const ScholarshipQuizPage: React.FC = () => {
         </div>
       </div>
 
-      <Card className="bg-white border border-slate-200 shadow-soft max-w-3xl mx-auto">
-        <CardHeader className="border-b border-slate-100 pb-4">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] max-w-3xl mx-auto">
+        <CardHeader className="border-b border-[var(--line-soft)] pb-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[var(--ink-soft)] uppercase tracking-wider">
               Step {step} of 3
             </span>
             <div className="flex gap-1.5">
@@ -106,13 +106,13 @@ export const ScholarshipQuizPage: React.FC = () => {
                 <div
                   key={s}
                   className={`h-2 rounded-full transition-all ${
-                    s <= step ? 'w-8 bg-primary' : 'w-2 bg-slate-200'
+ s <= step ? 'w-8 bg-primary' : 'w-2 bg-slate-200'
                   }`}
                 />
               ))}
             </div>
           </div>
-          <CardTitle className="text-lg font-bold text-slate-900 mt-2">
+          <CardTitle className="text-lg font-bold text-[var(--ink)] mt-2">
             {step === 1 && 'Academic Profile & Course'}
             {step === 2 && 'Financial & Household Status'}
             {step === 3 && 'Residency & Special Designations'}
@@ -124,22 +124,22 @@ export const ScholarshipQuizPage: React.FC = () => {
           {step === 1 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1">Cumulative GWA / GPA</label>
+                <label className="block text-xs font-bold text-[var(--ink)] mb-1">Cumulative GWA / GPA</label>
                 <input
                   type="text"
                   value={gwa}
                   onChange={(e) => setGwa(e.target.value)}
                   placeholder="e.g. 1.50"
-                  className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary"
+                  className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1">Field of Study / Course</label>
+                <label className="block text-xs font-bold text-[var(--ink)] mb-1">Field of Study / Course</label>
                 <select
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
-                  className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary font-medium"
+                  className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary font-medium"
                 >
                   <option value="Computer Science">BS Computer Science & IT</option>
                   <option value="Engineering">BS Civil / Industrial Engineering</option>
@@ -153,11 +153,11 @@ export const ScholarshipQuizPage: React.FC = () => {
           {step === 2 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1">Annual Household Income</label>
+                <label className="block text-xs font-bold text-[var(--ink)] mb-1">Annual Household Income</label>
                 <select
                   value={income}
                   onChange={(e) => setIncome(e.target.value)}
-                  className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary font-medium"
+                  className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary font-medium"
                 >
                   <option value="Low (Below ₱250,000/yr)">Low (Below ₱250,000 / year)</option>
                   <option value="Middle (₱250,000 - ₱500,000/yr)">Middle (₱250,000 - ₱500,000 / year)</option>
@@ -170,27 +170,27 @@ export const ScholarshipQuizPage: React.FC = () => {
           {step === 3 && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-1">Quezon City Barangay</label>
+                <label className="block text-xs font-bold text-[var(--ink)] mb-1">Quezon City Barangay</label>
                 <input
                   type="text"
                   value={barangay}
                   onChange={(e) => setBarangay(e.target.value)}
-                  className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary"
+                  className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 mb-2">Special Criteria Designations</label>
+                <label className="block text-xs font-bold text-[var(--ink)] mb-2">Special Criteria Designations</label>
                 <div className="grid grid-cols-2 gap-2">
                   {['QC Resident', 'First-Gen Student', 'PWD Student', 'Solo Parent Dependent'].map((tag) => (
                     <button
                       key={tag}
                       type="button"
                       onClick={() => toggleSpecialGroup(tag)}
-                      className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-between transition-all ${
-                        specialGroup.includes(tag)
-                          ? 'bg-blue-50 border-primary text-primary'
-                          : 'bg-slate-50 border-slate-200 text-slate-700'
+                      className={`p-3 rounded-[var(--gs-radius-sm)] border text-xs font-bold flex items-center justify-between transition-all ${
+ specialGroup.includes(tag)
+ ? 'bg-[var(--brand-soft)] border-primary text-primary'
+                          : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink)]'
                       }`}
                     >
                       <span>{tag}</span>
@@ -204,26 +204,26 @@ export const ScholarshipQuizPage: React.FC = () => {
 
           {step === 4 && results && (
             <div className="space-y-4 animate-in fade-in duration-300">
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-3">
-                <Sparkles className="h-5 w-5 text-emerald-600 shrink-0" />
-                <p className="text-xs text-emerald-900 font-semibold">
+              <div className="p-3 bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] rounded-[var(--gs-radius)] flex items-center gap-3">
+                <Sparkles className="h-5 w-5 text-[var(--ok)] shrink-0" />
+                <p className="text-xs text-[var(--ink)] font-semibold">
                   Found <strong className="font-bold">{results.length} matched grant opportunities</strong> based on your academic & financial profile.
                 </p>
               </div>
 
               <div className="space-y-3">
                 {results.map((res, i) => (
-                  <div key={i} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                  <div key={i} className="p-4 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] space-y-2">
                     <div className="flex items-center justify-between">
                       <Badge variant="primary">{res.category}</Badge>
-                      <span className="text-xs font-black text-emerald-600 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2.5 py-0.5 rounded-full">
                         {res.matchScore}% Match
                       </span>
                     </div>
                     <div className="flex items-start justify-between">
                       <div>
-                        <h4 className="font-bold text-sm text-slate-900">{res.title}</h4>
-                        <span className="text-xs font-heading font-extrabold text-primary block mt-0.5">
+                        <h4 className="font-bold text-sm text-[var(--ink)]">{res.title}</h4>
+                        <span className="text-xs font-heading font-bold text-primary block mt-0.5">
                           {formatCurrency(res.amount)}
                         </span>
                       </div>
@@ -233,10 +233,10 @@ export const ScholarshipQuizPage: React.FC = () => {
                         </Button>
                       </Link>
                     </div>
-                    <div className="pt-2 border-t border-slate-200/60 space-y-1">
+                    <div className="pt-2 border-t border-[var(--line)] space-y-1">
                       {res.reasons.map((r, idx) => (
-                        <p key={idx} className="text-[11px] text-slate-600 flex items-center gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" /> {r}
+                        <p key={idx} className="text-[11px] text-[var(--ink-soft)] flex items-center gap-1.5">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)] shrink-0" /> {r}
                         </p>
                       ))}
                     </div>
@@ -247,7 +247,7 @@ export const ScholarshipQuizPage: React.FC = () => {
           )}
         </CardContent>
 
-        <CardFooter className="flex justify-between border-t border-slate-100 pt-4">
+        <CardFooter className="flex justify-between border-t border-[var(--line-soft)] pt-4">
           {step > 1 && step < 4 && (
             <Button variant="outline" size="sm" onClick={() => setStep(step - 1)} leftIcon={<ArrowLeft className="h-4 w-4" />}>
               Back
@@ -261,7 +261,7 @@ export const ScholarshipQuizPage: React.FC = () => {
           )}
 
           {step === 3 && (
-            <Button variant="primary" size="sm" onClick={handleCalculateMatch} className="ml-auto font-bold bg-emerald-600 hover:bg-emerald-700" leftIcon={<Sparkles className="h-4 w-4" />}>
+            <Button variant="primary" size="sm" onClick={handleCalculateMatch} className="ml-auto font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)]" leftIcon={<Sparkles className="h-4 w-4" />}>
               Calculate Matches
             </Button>
           )}

@@ -26,13 +26,13 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
     return (
       <div className="w-full space-y-1">
         {label && (
-          <label htmlFor={id} className="block text-xs font-bold text-slate-700 dark:text-slate-200">
-            {label} {required && <span className="text-red-500">*</span>}
+          <label htmlFor={id} className="block text-xs font-bold text-[var(--ink)] ">
+            {label} {required && <span className="text-[var(--danger)]">*</span>}
           </label>
         )}
 
         <div className="relative flex items-center">
-          <div className="absolute left-3 flex items-center gap-1.5 pointer-events-none text-xs font-bold text-slate-500 dark:text-slate-400 select-none">
+          <div className="absolute left-3 flex items-center gap-1.5 pointer-events-none text-xs font-bold text-[var(--ink-soft)] select-none">
             <span role="img" aria-label="Philippines Flag" className="text-sm">
               🇵🇭
             </span>
@@ -47,23 +47,23 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             onChange={handleInputChange}
             placeholder="+63 917 123 4567"
             maxLength={17}
-            className={`w-full pl-10 pr-14 py-2.5 rounded-xl text-xs font-medium outline-none transition-all border ${
-              error
-                ? 'border-red-500 focus:ring-2 focus:ring-red-500/20 bg-red-50/20'
-                : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
-            } ${disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 dark:bg-slate-900' : ''} ${className}`}
+            className={`w-full pl-10 pr-14 py-2.5 rounded-[var(--gs-radius-sm)] text-xs font-medium outline-none transition-all border ${
+ error
+ ? 'border-red-500 focus:ring-2 focus:ring-red-500/20 bg-[var(--danger-soft)]'
+                : 'border-[var(--line)]  bg-[var(--surface)]  text-[var(--ink)]  focus:ring-2 focus:ring-blue-500 focus:border-[var(--brand)]'
+            } ${disabled ? 'opacity-60 cursor-not-allowed bg-[var(--surface-3)] ' : ''} ${className}`}
             {...props}
           />
 
-          <div className="absolute right-3 text-[10px] font-semibold text-slate-400 dark:text-slate-500 pointer-events-none select-none">
+          <div className="absolute right-3 text-[0.72rem] font-semibold text-[var(--ink-soft)] pointer-events-none select-none">
             {digitsCount}/10
           </div>
         </div>
 
         {error ? (
-          <p className="text-red-500 text-[11px] font-semibold mt-0.5">{error}</p>
+          <p className="text-[var(--danger)] text-[11px] font-semibold mt-0.5">{error}</p>
         ) : helperText ? (
-          <p className="text-slate-400 text-[10px] mt-0.5">{helperText}</p>
+          <p className="text-[var(--ink-soft)] text-[0.72rem] mt-0.5">{helperText}</p>
         ) : null}
       </div>
     );

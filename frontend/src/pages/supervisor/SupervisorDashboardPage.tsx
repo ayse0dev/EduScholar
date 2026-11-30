@@ -18,11 +18,11 @@ export const SupervisorDashboardPage: React.FC = () => {
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Assigned Scholars</p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 mt-0.5">14 Students</p>
-              <p className="text-[11px] text-slate-500 mt-1">Across 2 Departments</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Assigned Scholars</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">14 Students</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Across 2 Departments</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
               <Users className="h-6 w-6" />
             </div>
           </CardContent>
@@ -31,11 +31,11 @@ export const SupervisorDashboardPage: React.FC = () => {
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Pending Verifications</p>
-              <p className="font-heading font-extrabold text-2xl text-amber-600 mt-0.5">6 Records</p>
-              <p className="text-[11px] text-slate-500 mt-1">Requires Validation</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Pending Verifications</p>
+              <p className="font-heading font-bold text-2xl text-[var(--warn)] mt-0.5">6 Records</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Requires Validation</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-200">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--warn)_30%,transparent)]">
               <ShieldCheck className="h-6 w-6" />
             </div>
           </CardContent>
@@ -44,11 +44,11 @@ export const SupervisorDashboardPage: React.FC = () => {
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Pending Evaluations</p>
-              <p className="font-heading font-extrabold text-2xl text-indigo-600 mt-0.5">3 Reviews</p>
-              <p className="text-[11px] text-slate-500 mt-1">Mid-Semester Rubric</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Pending Evaluations</p>
+              <p className="font-heading font-bold text-2xl text-[var(--brand)] mt-0.5">3 Reviews</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Mid-Semester Rubric</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 border border-indigo-200">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
               <Star className="h-6 w-6" />
             </div>
           </CardContent>
@@ -57,11 +57,11 @@ export const SupervisorDashboardPage: React.FC = () => {
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Verified Enrolled</p>
-              <p className="font-heading font-extrabold text-2xl text-emerald-600 mt-0.5">11 Active</p>
-              <p className="text-[11px] text-slate-500 mt-1">All Credentials Clean</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Verified Enrolled</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ok)] mt-0.5">11 Active</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">All Credentials Clean</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
               <UserCheck className="h-6 w-6" />
             </div>
           </CardContent>
@@ -72,25 +72,25 @@ export const SupervisorDashboardPage: React.FC = () => {
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <UserCheck className="h-5 w-5 text-emerald-600" />
+              <UserCheck className="h-5 w-5 text-[var(--ok)]" />
               Enrollment Status
             </CardTitle>
             <CardDescription>Real-time verification audit</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 pt-2">
-            <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 flex justify-between items-center text-xs">
-              <span className="font-bold text-emerald-900">Verified Enrolled</span>
-              <span className="font-bold text-emerald-700 bg-white px-2 py-0.5 rounded-md border border-emerald-200">11 Scholars</span>
+            <div className="p-3 bg-[var(--ok-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex justify-between items-center text-xs">
+              <span className="font-bold text-[var(--ink)]">Verified Enrolled</span>
+              <span className="font-bold text-[var(--ok)] bg-[var(--surface)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">11 Scholars</span>
             </div>
 
-            <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 flex justify-between items-center text-xs">
-              <span className="font-bold text-amber-900">Pending Review</span>
-              <span className="font-bold text-amber-700 bg-white px-2 py-0.5 rounded-md border border-amber-200">2 Scholars</span>
+            <div className="p-3 bg-[var(--warn-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] flex justify-between items-center text-xs">
+              <span className="font-bold text-[var(--ink)]">Pending Review</span>
+              <span className="font-bold text-[var(--warn)] bg-[var(--surface)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--warn)_30%,transparent)]">2 Scholars</span>
             </div>
 
-            <div className="p-3 bg-rose-50 rounded-xl border border-rose-200 flex justify-between items-center text-xs">
-              <span className="font-bold text-rose-900">Action Required</span>
-              <span className="font-bold text-rose-700 bg-white px-2 py-0.5 rounded-md border border-rose-200">1 Scholar</span>
+            <div className="p-3 bg-[var(--danger-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] flex justify-between items-center text-xs">
+              <span className="font-bold text-[var(--ink)]">Action Required</span>
+              <span className="font-bold text-[var(--danger)] bg-[var(--surface)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--danger)_30%,transparent)]">1 Scholar</span>
             </div>
 
             <Link to="/supervisor/assigned-students" className="block pt-2">
@@ -114,12 +114,12 @@ export const SupervisorDashboardPage: React.FC = () => {
           <CardContent className="pt-2">
             <div className="space-y-3">
               {[].map((act: any, i: number) => (
-                <div key={i} className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3 text-xs">
+                <div key={i} className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-start justify-between gap-3 text-xs">
                   <div className="flex items-start gap-2.5">
                     <div className="h-2 w-2 rounded-full bg-primary mt-1.5 shrink-0" />
                     <div>
-                      <p className="font-semibold text-slate-800 dark:text-slate-200">{act.text}</p>
-                      <span className="text-[11px] text-slate-400 font-medium">{act.time}</span>
+                      <p className="font-semibold text-[var(--ink)] ">{act.text}</p>
+                      <span className="text-[11px] text-[var(--ink-soft)] font-medium">{act.time}</span>
                     </div>
                   </div>
                   <Badge variant={act.status === 'Completed' || act.status === 'Verified' ? 'success' : 'warning'} size="sm">
@@ -127,7 +127,7 @@ export const SupervisorDashboardPage: React.FC = () => {
                   </Badge>
                 </div>
               ))}
-              <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
+              <div className="p-8 text-center text-[var(--ink-soft)] text-sm">
                 No recent activity logged for verification or evaluation requests.
               </div>
             </div>

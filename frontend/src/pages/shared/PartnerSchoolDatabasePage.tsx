@@ -285,15 +285,15 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-soft border border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-slate-900">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               Partner School Database & Verified Scholarships
             </h1>
             <Badge variant="primary">LGU Verified</Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             {isStaffOrAdmin ? 'Accredited Quezon City partner universities and their verified institutional scholarships.' : 'Explore accredited Quezon City partner universities, view verified institutional scholarships, and apply for financial aid tailored to your school.'}
           </p>
         </div>
@@ -310,7 +310,7 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
             placeholder="Search school name, description, or scholarship grant..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            leftIcon={<Search className="h-4 w-4 text-slate-400" />}
+            leftIcon={<Search className="h-4 w-4 text-[var(--ink-soft)]" />}
           />
         </div>
 
@@ -319,10 +319,10 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
             <button
               key={t}
               onClick={() => setFilterType(t)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                filterType === t
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+              className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all ${
+ filterType === t
+ ? 'bg-[var(--brand)] text-white shadow-xs'
+                  : 'bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)]'
               }`}
             >
               {t}
@@ -335,17 +335,17 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
         {filteredSchools.map((school) => {
           const isExpanded = !!expandedSchools[school.id];
           return (
-            <Card key={school.id} hoverEffect className="bg-white border border-slate-200 shadow-soft flex flex-col justify-between overflow-hidden">
+            <Card key={school.id} hoverEffect className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] flex flex-col justify-between overflow-hidden">
               <div>
-                <CardHeader className="pb-3 border-b border-slate-100">
+                <CardHeader className="pb-3 border-b border-[var(--line-soft)]">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-base shrink-0 border border-blue-200">
+                      <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold text-base shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
                         <Building2 className="h-6 w-6" />
                       </div>
                       <div>
-                        <CardTitle className="text-base text-slate-900 line-clamp-1">{school.name}</CardTitle>
-                        <span className="text-[11px] font-semibold text-slate-500">{school.type}</span>
+                        <CardTitle className="text-base text-[var(--ink)] line-clamp-1">{school.name}</CardTitle>
+                        <span className="text-[11px] font-semibold text-[var(--ink-soft)]">{school.type}</span>
                       </div>
                     </div>
                     <Badge variant="success" size="sm" className="shrink-0">
@@ -355,40 +355,40 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                   </div>
                 </CardHeader>
 
-                <CardContent className="space-y-4 text-xs text-slate-600 pt-4 pb-2">
-                  <p className="text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80 font-normal">
+                <CardContent className="space-y-4 text-xs text-[var(--ink-soft)] pt-4 pb-2">
+                  <p className="text-[var(--ink-soft)] leading-relaxed bg-[var(--surface-2)] p-3 rounded-[var(--gs-radius-sm)] border border-[var(--line)] font-normal">
                     {school.description}
                   </p>
 
-                  <div className="space-y-1.5 text-slate-600">
+                  <div className="space-y-1.5 text-[var(--ink-soft)]">
                     <div className="flex items-start gap-2">
-                      <MapPin className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+                      <MapPin className="h-4 w-4 text-[var(--ink-soft)] shrink-0 mt-0.5" />
                       <span className="line-clamp-2">{school.address}</span>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <Mail className="h-4 w-4 text-slate-400 shrink-0" />
-                      <a href={`mailto:${school.email}`} className="text-blue-600 hover:underline truncate">
+                      <Mail className="h-4 w-4 text-[var(--ink-soft)] shrink-0" />
+                      <a href={`mailto:${school.email}`} className="text-[var(--brand)] hover:underline truncate">
                         {school.email}
                       </a>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <Phone className="h-4 w-4 text-slate-400 shrink-0" />
+                      <Phone className="h-4 w-4 text-[var(--ink-soft)] shrink-0" />
                       <span>{school.phone}</span>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100 space-y-2">
+                  <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-800">Active QC Scholars Enrolled:</span>
-                      <span className="font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
+                      <span className="font-bold text-[var(--ink)]">Active QC Scholars Enrolled:</span>
+                      <span className="font-bold text-[var(--brand-dark)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-md">
                         {school.activeScholars} Scholars
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-1 pt-1">
                       {school.programs.map((prog, idx) => (
-                        <span key={idx} className="bg-white px-2 py-0.5 rounded-md border border-slate-200 text-[10px] font-semibold text-slate-700">
+                        <span key={idx} className="bg-[var(--surface)] px-2 py-0.5 rounded-md border border-[var(--line)] text-[0.72rem] font-semibold text-[var(--ink)]">
                           {prog}
                         </span>
                       ))}
@@ -398,17 +398,17 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                   <div className="space-y-2.5 pt-1">
                     <button
                       onClick={() => setExpandedSchools((prev) => ({ ...prev, [school.id]: !prev[school.id] }))}
-                      className="w-full flex items-center justify-between text-slate-900 font-extrabold text-xs bg-slate-50 hover:bg-slate-100/80 p-2.5 rounded-xl border border-slate-200 transition-all cursor-pointer"
+                      className="w-full flex items-center justify-between text-[var(--ink)] font-bold text-xs bg-[var(--surface-2)] hover:bg-[var(--surface-2)] p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] transition-all cursor-pointer"
                     >
                       <div className="flex items-center gap-1.5">
-                        <GraduationCap className="h-4 w-4 text-blue-600" />
+                        <GraduationCap className="h-4 w-4 text-[var(--brand)]" />
                         <span>Verified Partnered Scholarships</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                        <span className="text-[0.72rem] font-bold text-[var(--brand)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-md">
                           {school.partneredScholarships.length} Available
                         </span>
-                        <ChevronDown className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`h-4 w-4 text-[var(--ink-soft)] transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                       </div>
                     </button>
 
@@ -417,35 +417,35 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                         {school.partneredScholarships.map((sch) => (
                           <div
                             key={sch.id}
-                            className="p-3 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-xs transition-all space-y-2"
+                            className="p-3 rounded-[var(--gs-radius)] bg-[var(--surface)] border border-[var(--line)] hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] shadow-xs transition-all space-y-2"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <h4 className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                                  <Sparkles className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                                <h4 className="font-bold text-[var(--ink)] text-xs flex items-center gap-1.5">
+                                  <Sparkles className="h-3.5 w-3.5 text-[var(--warn)] shrink-0" />
                                   {sch.title}
                                 </h4>
-                                <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
+                                <span className="text-[0.72rem] text-[var(--ink-soft)] font-medium block mt-0.5">
                                   {sch.coverage}
                                 </span>
                               </div>
-                              <span className="font-extrabold text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded-lg border border-blue-100 shrink-0">
+                              <span className="font-bold text-xs text-[var(--brand)] bg-[var(--brand-soft)] px-2 py-1 rounded-lg border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] shrink-0">
                                 {formatCurrency(sch.amount)}
                               </span>
                             </div>
 
-                            <p className="text-[11px] text-slate-600 leading-relaxed">
+                            <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">
                               {sch.description}
                             </p>
 
                             <div className="pt-1 flex items-center justify-between">
-                              <span className="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+                              <span className="text-[0.72rem] font-bold text-[var(--ink)] bg-[var(--surface-3)] px-2 py-0.5 rounded-md">
                                 {sch.type}
                               </span>
                               {!isStaffOrAdmin && (
                                 <button
                                   onClick={() => handleApplyScholarship(sch.title)}
-                                  className="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] hover:underline cursor-pointer"
                                 >
                                   Apply for Scholarship
                                   <ArrowRight className="h-3 w-3" />
@@ -460,16 +460,16 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                 </CardContent>
               </div>
 
-              <div className="p-4 pt-2 border-t border-slate-100 mt-2">
+              <div className="p-4 pt-2 border-t border-[var(--line-soft)] mt-2">
                 <a
                   href={school.website}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-all border border-slate-200 shadow-xs"
+                  className="w-full flex items-center justify-center gap-1.5 py-2.5 px-3 bg-[var(--surface-3)] hover:bg-slate-200 text-[var(--ink)] font-bold text-xs rounded-[var(--gs-radius-sm)] transition-all border border-[var(--line)] shadow-xs"
                 >
-                  <Globe className="h-3.5 w-3.5 text-slate-600" />
+                  <Globe className="h-3.5 w-3.5 text-[var(--ink-soft)]" />
                   Visit {school.shortName} Official Website
-                  <ExternalLink className="h-3 w-3 text-slate-400" />
+                  <ExternalLink className="h-3 w-3 text-[var(--ink-soft)]" />
                 </a>
               </div>
             </Card>

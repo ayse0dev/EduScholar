@@ -334,7 +334,7 @@ export const FundPoolsManagementPage: React.FC = () => {
                       </div>
                       <div className="w-full bg-[var(--surface-3)] h-2 rounded-full overflow-hidden">
                         <div
-                          className="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full transition-all"
+                          className="bg-[linear-gradient(120deg,var(--brand),var(--brand-dark))] h-2 rounded-full transition-all"
                           style={{ width: `${Math.min(100, pct)}%` }}
                         />
                       </div>

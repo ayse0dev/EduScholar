@@ -56,28 +56,53 @@ export const SchoolVerificationPage: React.FC = () => {
     }, 1000);
   };
 
+  const shell = (children: React.ReactNode) => (
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+      <header className="gs site-header">
+        <div className="gs-container header-bar">
+          <Link to="/" className="brand" aria-label="EduScholar home">
+            <img className="brand-logo" src="/logo-system.webp" alt="" />
+            <span>
+              <strong>GOVSERVE</strong>
+              <span className="block text-[0.78rem] font-medium text-[var(--ink-soft)]">Partner School Verification</span>
+            </span>
+          </Link>
+          {applicantData?.referenceNumber && (
+            <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 font-mono text-[0.78rem] font-semibold text-[var(--brand-dark)]">
+              Ref: {applicantData.referenceNumber}
+            </span>
+          )}
+        </div>
+      </header>
+      <main className="flex-1 w-full">{children}</main>
+      <footer className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-6 text-center text-xs text-[var(--ink-soft)]">
+        © 2026 Local Government Unit of Quezon City • Youth Development Office
+      </footer>
+    </div>
+  );
+
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-        <div className="text-center space-y-3">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500 mx-auto"></div>
-          <p className="text-sm font-semibold text-slate-400">Authenticating verification token...</p>
+    return shell(
+      <div className="flex min-h-[60vh] items-center justify-center p-4">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-b-2 border-[var(--brand)]" />
+          <p className="text-sm font-semibold text-[var(--ink-soft)]">Authenticating verification token...</p>
         </div>
       </div>
     );
   }
 
   if (!isValidToken) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-        <Card className="max-w-md w-full p-8 bg-slate-900 border-slate-800 text-center space-y-6 rounded-3xl shadow-2xl">
-          <div className="h-16 w-16 rounded-3xl bg-red-950/60 text-red-400 flex items-center justify-center mx-auto border border-red-800">
+    return shell(
+      <div className="flex min-h-[60vh] items-center justify-center p-4">
+        <Card className="w-full max-w-md space-y-6 p-8 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[var(--gs-radius)] bg-[var(--danger-soft)] text-[var(--danger)]">
             <XCircle className="h-8 w-8" />
           </div>
           <div className="space-y-2">
             <Badge variant="destructive" size="md">Invalid or Expired Link</Badge>
-            <h1 className="text-xl font-black">Verification Link Expired</h1>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <h1 className="m-0 text-xl font-bold text-[var(--heading)]">Verification Link Expired</h1>
+            <p className="text-sm leading-relaxed text-[var(--ink-soft)]">
               This school verification token link is invalid, expired, or has already been consumed.
             </p>
           </div>
@@ -89,177 +114,135 @@ export const SchoolVerificationPage: React.FC = () => {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col justify-between selection:bg-blue-600/30">
-      <header className="w-full border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <img src="/logo-system.webp" alt="GovServe Logo" className="h-9 w-9 object-contain bg-blue-900/40 p-1 rounded-full border border-blue-800" />
-            <div>
-              <span className="font-heading font-extrabold text-lg leading-none block text-white">EduScholar</span>
-              <span className="text-[10px] text-blue-400 font-semibold">Partner School Verification Portal</span>
-            </div>
-          </Link>
+  const TONES = {
+    ok: { on: 'bg-[var(--ok-soft)] border-[var(--ok)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--ok)_18%,transparent)]', text: 'text-[var(--ok)]' },
+    warn: { on: 'bg-[var(--warn-soft)] border-[var(--warn)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--warn)_18%,transparent)]', text: 'text-[var(--warn)]' },
+    danger: { on: 'bg-[var(--danger-soft)] border-[var(--danger)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--danger)_18%,transparent)]', text: 'text-[var(--danger)]' },
+  } as const;
 
-          <Badge variant="primary" className="bg-blue-950 text-blue-300 border-blue-800 font-mono text-xs">
-            Ref: {applicantData?.referenceNumber}
-          </Badge>
+  const choice = (value: 'APPROVE' | 'REQUEST_MORE_INFO' | 'REJECT', tone: keyof typeof TONES, label: string, hint: string, Icon: typeof CheckCircle2) => {
+    const selected = decision === value;
+    return (
+      <button
+        type="button"
+        onClick={() => setDecision(value)}
+        aria-pressed={selected}
+        className={`cursor-pointer rounded-[var(--gs-radius)] border p-4 text-left transition-[border-color,box-shadow,background-color] duration-150 ${
+          selected ? TONES[tone].on : 'bg-[var(--surface)] border-[var(--line)] hover:border-[color-mix(in_srgb,var(--brand)_40%,var(--line))]'
+        }`}
+      >
+        <div className="mb-1 flex items-center justify-between">
+          <span className={`text-xs font-bold ${selected ? TONES[tone].text : 'text-[var(--ink)]'}`}>{label}</span>
+          <Icon className={`h-4 w-4 ${TONES[tone].text}`} />
         </div>
-      </header>
+        <p className="m-0 text-[0.78rem] leading-snug text-[var(--ink-soft)]">{hint}</p>
+      </button>
+    );
+  };
 
-      <main className="max-w-3xl mx-auto w-full px-4 py-8 space-y-6">
-        <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/80 text-amber-200 text-xs leading-relaxed space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-300">
-            <Lock className="h-4 w-4" />
-            <span>LEGAL & FERPA CONFIDENTIALITY NOTICE</span>
+  return shell(
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
+      <div className="space-y-2 rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] p-4 text-xs leading-relaxed">
+        <div className="flex items-center gap-2 font-bold text-[var(--warn)]">
+          <Lock className="h-4 w-4" />
+          <span>LEGAL & FERPA CONFIDENTIALITY NOTICE</span>
+        </div>
+        <p className="m-0 text-[0.8rem] text-[var(--ink)]">
+          This verification link contains student education records intended solely for designated partner school officials. Authorized under Republic Act No. 10173 (Data Privacy Act of 2012).
+        </p>
+      </div>
+
+      {submittedVerdict ? (
+        <Card className="space-y-6 p-8 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)]">
+            <CheckCircle2 className="h-8 w-8" />
           </div>
-          <p className="text-[11px] text-amber-200/90 font-mono">
-            This verification link contains student education records intended solely for designated partner school officials. Authorized under Republic Act No. 10173 (Data Privacy Act of 2012).
-          </p>
-        </div>
-
-        {submittedVerdict ? (
-          <Card className="p-8 bg-slate-900 border-slate-800 text-center space-y-6 rounded-3xl shadow-xl">
-            <div className="h-16 w-16 rounded-3xl bg-emerald-950 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-800">
-              <CheckCircle2 className="h-8 w-8" />
+          <div className="space-y-2">
+            <Badge variant="success" size="md">Coordinator Review Submitted</Badge>
+            <h1 className="m-0 text-2xl font-bold text-[var(--heading)]">Verification Complete</h1>
+            <p className="mx-auto max-w-md text-sm leading-relaxed text-[var(--ink-soft)]">
+              Thank you. Your official verification verdict <strong>({submittedVerdict})</strong> has been logged for applicant <strong>{applicantData.studentName}</strong> and routed to the QCYDO Admin Board for Stage 5 Final Verdict.
+            </p>
+          </div>
+          <div className="space-y-1 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface-2)] p-4 font-mono text-xs text-[var(--ink-soft)]">
+            <div>Reference: {applicantData.referenceNumber}</div>
+            <div>Status Updated: PENDING_ADMIN_REVIEW</div>
+            <div>Timestamp: {new Date().toLocaleString()}</div>
+          </div>
+        </Card>
+      ) : (
+        <Card className="space-y-6 p-6 sm:p-8">
+          <div className="space-y-1 border-b border-[var(--line)] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge variant="warning">Stage 4: School Coordinator Review</Badge>
+              <span className="font-mono text-xs text-[var(--ink-soft)]">Expiring Token Authentication</span>
             </div>
-            <div className="space-y-2">
-              <Badge variant="success" size="md">Coordinator Review Submitted</Badge>
-              <h1 className="text-2xl font-black text-white">Verification Complete</h1>
-              <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
-                Thank you. Your official verification verdict <strong>({submittedVerdict})</strong> has been logged for applicant <strong>{applicantData.studentName}</strong> and routed to the QCYDO Admin Board for Stage 5 Final Verdict.
-              </p>
+            <h1 className="m-0 pt-2 text-[clamp(1.35rem,2.2vw,1.7rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
+              Enrollment & Academic Credential Verification
+            </h1>
+            <p className="m-0 text-sm text-[var(--ink-soft)]">
+              Please verify that the student is currently enrolled in good standing at <strong>{applicantData.schoolName}</strong>.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface-2)] p-5 text-xs sm:grid-cols-2">
+            <div>
+              <span className="block font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Student Name</span>
+              <span className="text-sm font-bold text-[var(--ink)]">{applicantData.studentName}</span>
+            </div>
+            <div>
+              <span className="block font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Student ID / LR Number</span>
+              <span className="font-mono text-sm font-bold text-[var(--ink)]">{applicantData.studentId}</span>
+            </div>
+            <div>
+              <span className="block font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Degree Program & Year</span>
+              <span className="font-semibold text-[var(--ink)]">{applicantData.course} ({applicantData.yearLevel})</span>
+            </div>
+            <div>
+              <span className="block font-semibold uppercase tracking-wide text-[var(--ink-soft)]">Cumulative GWA</span>
+              <span className="font-semibold text-[var(--ok)]">{applicantData.gpa}</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmitVerification} className="space-y-6">
+            <fieldset className="m-0 space-y-2 border-0 p-0">
+              <legend className="mb-2 block text-sm font-semibold text-[var(--ink)]">
+                Official Verification Verdict <span className="text-[var(--danger)]">*</span>
+              </legend>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {choice('APPROVE', 'ok', 'APPROVE', 'Student is enrolled & in good academic standing.', CheckCircle2)}
+                {choice('REQUEST_MORE_INFO', 'warn', 'REQUEST INFO', 'Requires updated grades / Certificate of Registration.', AlertCircle)}
+                {choice('REJECT', 'danger', 'REJECT', 'Student not enrolled or ineligible.', XCircle)}
+              </div>
+            </fieldset>
+
+            <div className="space-y-2 pt-3">
+              <label htmlFor="coordinator-notes" className="block text-sm font-semibold text-[var(--ink)]">
+                Coordinator Remarks & Rationale <span className="font-normal text-[var(--ink-soft)]">(Optional)</span>
+              </label>
+              <textarea
+                id="coordinator-notes"
+                rows={3}
+                value={coordinatorNotes}
+                onChange={(e) => setCoordinatorNotes(e.target.value)}
+                placeholder="Enter any official verification notes or document references..."
+                className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] p-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:border-[var(--brand)] focus:shadow-[var(--focus-ring)] focus:outline-none"
+              />
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-400 space-y-1">
-              <div>Reference: {applicantData.referenceNumber}</div>
-              <div>Status Updated: PENDING_ADMIN_REVIEW</div>
-              <div>Timestamp: {new Date().toLocaleString()}</div>
-            </div>
-          </Card>
-        ) : (
-          <Card className="p-6 sm:p-8 bg-slate-900 border-slate-800 text-white rounded-3xl shadow-xl space-y-6">
-            <div className="space-y-1 pb-4 border-b border-slate-800">
-              <div className="flex items-center justify-between">
-                <Badge variant="warning" className="bg-amber-950 text-amber-300 border-amber-800 font-bold text-xs">
-                  Stage 4: School Coordinator Review
-                </Badge>
-                <span className="text-xs text-slate-400 font-mono">Expiring Token Authentication</span>
-              </div>
-              <h1 className="text-2xl font-black text-white pt-2">
-                Enrollment & Academic Credential Verification
-              </h1>
-              <p className="text-xs text-slate-400">
-                Please verify that the student is currently enrolled in good standing at <strong>{applicantData.schoolName}</strong>.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-slate-950 border border-slate-800 text-xs">
-              <div>
-                <span className="text-slate-500 block font-semibold">Student Name</span>
-                <span className="font-bold text-sm text-white">{applicantData.studentName}</span>
-              </div>
-              <div>
-                <span className="text-slate-500 block font-semibold">Student ID / LR Number</span>
-                <span className="font-bold text-sm text-white font-mono">{applicantData.studentId}</span>
-              </div>
-              <div>
-                <span className="text-slate-500 block font-semibold">Degree Program & Year</span>
-                <span className="font-semibold text-slate-300">{applicantData.course} ({applicantData.yearLevel})</span>
-              </div>
-              <div>
-                <span className="text-slate-500 block font-semibold">Cumulative GWA</span>
-                <span className="font-semibold text-emerald-400">{applicantData.gpa}</span>
-              </div>
-            </div>
-
-            <form onSubmit={handleSubmitVerification} className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-300 block">
-                  Official Verification Verdict <span className="text-red-400">*</span>
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setDecision('APPROVE')}
-                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                      decision === 'APPROVE'
-                        ? 'bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-2 ring-emerald-500/30'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-xs">APPROVE</span>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    </div>
-                    <p className="text-[11px] text-slate-400 leading-tight">Student is enrolled & in good academic standing.</p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setDecision('REQUEST_MORE_INFO')}
-                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                      decision === 'REQUEST_MORE_INFO'
-                        ? 'bg-amber-950/80 border-amber-500 text-amber-200 ring-2 ring-amber-500/30'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-xs">REQUEST INFO</span>
-                      <AlertCircle className="h-4 w-4 text-amber-400" />
-                    </div>
-                    <p className="text-[11px] text-slate-400 leading-tight">Requires updated grades / Certificate of Registration.</p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setDecision('REJECT')}
-                    className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                      decision === 'REJECT'
-                        ? 'bg-red-950/80 border-red-500 text-red-200 ring-2 ring-red-500/30'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-xs">REJECT</span>
-                      <XCircle className="h-4 w-4 text-red-400" />
-                    </div>
-                    <p className="text-[11px] text-slate-400 leading-tight">Student not enrolled or ineligible.</p>
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-300 block">
-                  Coordinator Remarks & Rationale <span className="text-slate-500 font-normal">(Optional)</span>
-                </label>
-                <textarea
-                  rows={3}
-                  value={coordinatorNotes}
-                  onChange={(e) => setCoordinatorNotes(e.target.value)}
-                  placeholder="Enter any official verification notes or document references..."
-                  className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="lg"
-                disabled={isSubmitting || !decision}
-                rightIcon={<ArrowRight className="h-4 w-4" />}
-                className="w-full font-black text-sm bg-blue-600 hover:bg-blue-700 text-white py-3.5 shadow-lg shadow-blue-600/30 cursor-pointer"
-              >
-                {isSubmitting ? 'Submitting Coordinator Decision...' : 'Submit Verification Verdict →'}
-              </Button>
-            </form>
-          </Card>
-        )}
-      </main>
-
-      <footer className="py-6 px-4 text-center text-xs text-slate-500 border-t border-slate-800 bg-slate-900/60">
-        © 2026 Local Government Unit of Quezon City • Youth Development Office
-      </footer>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={isSubmitting || !decision}
+              rightIcon={<ArrowRight className="h-4 w-4" />}
+              className="w-full"
+            >
+              {isSubmitting ? 'Submitting Coordinator Decision...' : 'Submit Verification Verdict'}
+            </Button>
+          </form>
+        </Card>
+      )}
     </div>
   );
 };

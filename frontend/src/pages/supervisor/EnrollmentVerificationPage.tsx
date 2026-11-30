@@ -160,10 +160,10 @@ export const EnrollmentVerificationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Enrollment Verification Portal</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Enrollment Verification Portal</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Verify official University Certificate of Registration (COR) documents and confirm active student status.
           </p>
         </div>
@@ -176,13 +176,13 @@ export const EnrollmentVerificationPage: React.FC = () => {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex items-center gap-2">
-            <Search className="h-4 w-4 text-slate-400" />
+            <Search className="h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder="Search student or university..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+              className="w-full sm:w-64 h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
             />
           </div>
 
@@ -196,10 +196,10 @@ export const EnrollmentVerificationPage: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id as any)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                  statusFilter === tab.id
-                    ? 'bg-primary text-white shadow-md border border-transparent font-bold'
-                    : 'bg-white text-slate-700 border border-slate-200 shadow-xs hover:bg-slate-50'
+                className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all ${
+ statusFilter === tab.id
+ ? 'bg-primary text-white shadow-[var(--shadow-sm)] border border-transparent font-bold'
+                    : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-xs hover:bg-[var(--surface-2)]'
                 }`}
               >
                 {tab.label}
@@ -211,7 +211,7 @@ export const EnrollmentVerificationPage: React.FC = () => {
         <CardContent className="pt-4">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase group-label border-b border-border">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-border">
                 <tr>
                   <th className="p-3">Record ID & Student</th>
                   <th className="p-3">University / School</th>
@@ -221,20 +221,20 @@ export const EnrollmentVerificationPage: React.FC = () => {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-sans">
+              <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                 {filteredRecords.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50/70">
+                  <tr key={r.id} className="hover:bg-[var(--surface-2)]">
                     <td className="p-3">
                       <div>
                         <span className="font-mono font-bold text-primary block">{r.id}</span>
-                        <span className="font-bold text-slate-900">{r.studentName}</span>
-                        <span className="text-[11px] text-slate-400 block">{r.studentId}</span>
+                        <span className="font-bold text-[var(--ink)]">{r.studentName}</span>
+                        <span className="text-[11px] text-[var(--ink-soft)] block">{r.studentId}</span>
                       </div>
                     </td>
-                    <td className="p-3 font-semibold text-slate-800">{r.school}</td>
+                    <td className="p-3 font-semibold text-[var(--ink)]">{r.school}</td>
                     <td className="p-3">
-                      <span className="font-medium text-slate-800 block">{r.course}</span>
-                      <span className="text-[11px] text-slate-500">{r.yearLevel}</span>
+                      <span className="font-medium text-[var(--ink)] block">{r.course}</span>
+                      <span className="text-[11px] text-[var(--ink-soft)]">{r.yearLevel}</span>
                     </td>
                     <td className="p-3">
                       <button
@@ -243,12 +243,12 @@ export const EnrollmentVerificationPage: React.FC = () => {
                         className="group text-left inline-flex flex-col cursor-pointer transition-transform hover:translate-x-0.5"
                         title="Click to view and inspect submitted Certificate of Registration"
                       >
-                        <span className="font-semibold text-blue-600 dark:text-blue-400 group-hover:text-blue-800 dark:group-hover:text-blue-300 underline flex items-center gap-1.5">
-                          <FileText className="h-3.5 w-3.5 shrink-0 text-blue-500" />
+                        <span className="font-semibold text-[var(--brand)] group-hover:text-[var(--brand-dark)] underline flex items-center gap-1.5">
+                          <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--brand)]" />
                           <span className="truncate max-w-[220px]">{r.corDocument}</span>
-                          <Eye className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-blue-600" />
+                          <Eye className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-[var(--brand)]" />
                         </span>
-                        <span className="text-[10px] text-slate-400 block mt-0.5">{formatDate(r.submissionDate)}</span>
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">{formatDate(r.submissionDate)}</span>
                       </button>
                     </td>
                     <td className="p-3">
@@ -258,7 +258,7 @@ export const EnrollmentVerificationPage: React.FC = () => {
                         {r.status}
                       </Badge>
                       {r.rejectionReason && (
-                        <p className="text-[10px] text-rose-600 mt-1 max-w-[140px]">{r.rejectionReason}</p>
+                        <p className="text-[0.72rem] text-[var(--danger)] mt-1 max-w-[140px]">{r.rejectionReason}</p>
                       )}
                     </td>
                     <td className="p-3 text-right">
@@ -267,8 +267,8 @@ export const EnrollmentVerificationPage: React.FC = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => setSelectedDocRecord(r)}
-                          leftIcon={<Eye className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />}
-                          className="text-xs font-semibold text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-50"
+                          leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--brand)] " />}
+                          className="text-xs font-semibold text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] hover:bg-[var(--brand-soft)]"
                         >
                           View COR
                         </Button>
@@ -326,26 +326,26 @@ export const EnrollmentVerificationPage: React.FC = () => {
           }
         >
           <div className="space-y-3 text-xs">
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+            <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] space-y-1">
               <div className="flex justify-between">
-                <span className="text-slate-500">Submitted Document:</span>
-                <span className="font-bold text-blue-600">{targetRecord.corDocument}</span>
+                <span className="text-[var(--ink-soft)]">Submitted Document:</span>
+                <span className="font-bold text-[var(--brand)]">{targetRecord.corDocument}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Submission Date:</span>
-                <span className="font-bold text-slate-800">{formatDate(targetRecord.submissionDate)}</span>
+                <span className="text-[var(--ink-soft)]">Submission Date:</span>
+                <span className="font-bold text-[var(--ink)]">{formatDate(targetRecord.submissionDate)}</span>
               </div>
             </div>
 
             {actionType === 'reject' && (
               <div>
-                <label className="block font-bold text-slate-800 mb-1">Rejection Reason</label>
+                <label className="block font-bold text-[var(--ink)] mb-1">Rejection Reason</label>
                 <textarea
                   rows={3}
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
                   placeholder="Explain why the certificate of registration was rejected..."
-                  className="w-full p-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
+                  className="w-full p-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
                 />
               </div>
             )}

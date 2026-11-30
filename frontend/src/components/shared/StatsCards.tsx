@@ -15,26 +15,26 @@ export function StatsCards() {
       {stats.map((stat) => {
         const Icon = iconMap[stat.tone];
         return (
-          <div key={stat.label} className="rounded-2xl border border-border bg-white p-5 shadow-soft">
+          <div key={stat.label} className="rounded-[var(--gs-radius)] border border-border bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
             <div className="mb-5 flex items-center justify-between">
               <div
-                className={`rounded-xl p-2.5 ${
-                  stat.tone === 'primary'
-                    ? 'bg-blue-50 text-primary'
+                className={`rounded-[var(--gs-radius-sm)] p-2.5 ${
+ stat.tone === 'primary'
+                    ? 'bg-[var(--brand-soft)] text-primary'
                     : stat.tone === 'success'
-                    ? 'bg-green-50 text-success'
+                    ? 'bg-[var(--ok-soft)] text-success'
                     : stat.tone === 'warning'
-                    ? 'bg-amber-50 text-warning'
-                    : 'bg-sky-50 text-info'
+                    ? 'bg-[var(--warn-soft)] text-warning'
+                    : 'bg-[var(--brand-soft)] text-info'
                 }`}
               >
                 <Icon className="h-5 w-5" />
               </div>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowUpRight className="h-4 w-4 text-[var(--ink-soft)]" />
             </div>
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
+            <p className="text-sm text-[var(--ink-soft)]">{stat.label}</p>
             <p className="mt-1 font-heading text-2xl font-bold">{stat.value}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{stat.detail}</p>
+            <p className="mt-1 text-xs text-[var(--ink-soft)]">{stat.detail}</p>
           </div>
         );
       })}

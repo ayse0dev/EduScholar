@@ -518,10 +518,10 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                   {selectedApp.id}
                 </code>
               </div>
-              <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                 {selectedApp.studentName}
               </h1>
-              <p className="text-xs text-[var(--ink-soft)] flex items-center gap-2 flex-wrap">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 <span>Scholarship Program:</span>
                 <strong className="text-[var(--ink)] font-semibold">{selectedApp.scholarshipTitle}</strong>
               </p>

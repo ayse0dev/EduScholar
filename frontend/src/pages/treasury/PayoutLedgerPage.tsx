@@ -104,12 +104,12 @@ export const PayoutLedgerPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white flex items-center gap-2">
-            <Banknote className="h-6 w-6 text-emerald-600" /> Payout Ledger & Work-Study Payroll
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)] flex items-center gap-2">
+            <Banknote className="h-6 w-6 text-[var(--ok)]" /> Payout Ledger & Work-Study Payroll
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium max-w-2xl">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Every payout is recorded here. The officer who initiates a payout cannot approve it, and money is only released
             when the fund vault (credited drawdowns) can cover it.
           </p>
@@ -121,26 +121,26 @@ export const PayoutLedgerPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {pools.map((p) => (
-          <div key={p.id} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
-            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+          <div key={p.id} className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+            <div className="flex items-center gap-1.5 text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">
               <Landmark className="h-3.5 w-3.5" /> {(p.purpose || 'scholarship').replace('_', '-')} vault
             </div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 line-clamp-1">{p.name}</div>
-            <div className="font-heading font-extrabold text-lg text-emerald-700 dark:text-emerald-300 mt-1">
+            <div className="text-[11px] text-[var(--ink-soft)] mt-1 line-clamp-1">{p.name}</div>
+            <div className="font-heading font-bold text-lg text-[var(--ok)] mt-1">
               {formatCurrency(Number(p.vault_balance ?? 0))}
             </div>
-            <div className="text-[10px] text-slate-500">available to pay out (credited {formatCurrency(Number(p.disbursed_amount) || 0)})</div>
+            <div className="text-[0.72rem] text-[var(--ink-soft)]">available to pay out (credited {formatCurrency(Number(p.disbursed_amount) || 0)})</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-3">
+      <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-bold text-slate-900 dark:text-white flex items-center gap-2 text-sm">
-              <Briefcase className="h-4 w-4 text-blue-600" /> Approved work-study hours awaiting payroll
+            <h2 className="font-bold text-[var(--ink)] flex items-center gap-2 text-sm">
+              <Briefcase className="h-4 w-4 text-[var(--brand)]" /> Approved work-study hours awaiting payroll
             </h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">
               Hours approved by supervisors that have not been paid yet (hours × the job's hourly rate).
             </p>
           </div>
@@ -149,19 +149,19 @@ export const PayoutLedgerPage: React.FC = () => {
           </Button>
         </div>
         {pendingHours.length === 0 ? (
-          <p className="text-xs text-slate-500 italic">Nothing waiting. Approved time logs will appear here.</p>
+          <p className="text-xs text-[var(--ink-soft)] italic">Nothing waiting. Approved time logs will appear here.</p>
         ) : (
           <table className="w-full text-xs text-left">
-            <thead className="text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] border-b border-[var(--line)] ">
               <tr><th className="py-2">Student</th><th>Time logs</th><th>Hours</th><th className="text-right">Amount due</th></tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[var(--line-soft)] ">
               {pendingHours.map((r) => (
                 <tr key={r.user_id}>
-                  <td className="py-2 font-semibold text-slate-800 dark:text-slate-200">{r.student_name || `User ${r.user_id}`}</td>
+                  <td className="py-2 font-semibold text-[var(--ink)] ">{r.student_name || `User ${r.user_id}`}</td>
                   <td>{r.logs}</td>
                   <td>{r.hours}</td>
-                  <td className="text-right font-bold text-emerald-700">{formatCurrency(r.amount)}</td>
+                  <td className="text-right font-bold text-[var(--ok)]">{formatCurrency(r.amount)}</td>
                 </tr>
               ))}
             </tbody>
@@ -169,13 +169,13 @@ export const PayoutLedgerPage: React.FC = () => {
         )}
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-3">
+      <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-bold text-slate-900 dark:text-white text-sm mr-auto">Payout ledger</h2>
+          <h2 className="font-bold text-[var(--ink)] text-sm mr-auto">Payout ledger</h2>
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="h-8 px-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800"
+            className="h-8 px-2 text-xs border border-[var(--line)] rounded-lg bg-[var(--surface)] "
           >
             <option value="All">All types</option>
             <option value="SCHOLARSHIP">Scholarship</option>
@@ -185,7 +185,7 @@ export const PayoutLedgerPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 px-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800"
+            className="h-8 px-2 text-xs border border-[var(--line)] rounded-lg bg-[var(--surface)] "
           >
             {['All', 'PENDING', 'SCHEDULED', 'ON_HOLD', 'RELEASED', 'RECONCILED', 'CANCELLED'].map((s) => (
               <option key={s} value={s}>{s === 'All' ? 'All statuses' : s.replace('_', ' ')}</option>
@@ -194,40 +194,40 @@ export const PayoutLedgerPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <p className="text-xs text-slate-500 py-6 text-center">Loading payouts...</p>
+          <p className="text-xs text-[var(--ink-soft)] py-6 text-center">Loading payouts...</p>
         ) : payouts.length === 0 ? (
-          <p className="text-xs text-slate-500 py-6 text-center italic">
+          <p className="text-xs text-[var(--ink-soft)] py-6 text-center italic">
             No payouts yet. Scholar payouts appear when Treasury authorizes them in Payroll Authorization; work-study payouts appear after you generate payroll above.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+              <thead className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] border-b border-[var(--line)] ">
                 <tr>
                   <th className="py-2">Ref</th><th>Student</th><th>Type / term</th><th className="text-right">Amount</th>
                   <th>Initiated by</th><th>Approved by</th><th>Status</th><th className="text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[var(--line-soft)] ">
                 {payouts.map((d) => {
                   const busy = busyId === d.disbursement_id;
                   return (
                     <tr key={d.disbursement_id} className="align-top">
                       <td className="py-2 font-mono font-bold text-primary">{d.disbursement_id}</td>
                       <td>
-                        <div className="font-semibold text-slate-800 dark:text-slate-200">{d.student_name || d.student_id}</div>
-                        <div className="text-[10px] text-slate-400">{d.student_id}</div>
+                        <div className="font-semibold text-[var(--ink)] ">{d.student_name || d.student_id}</div>
+                        <div className="text-[0.72rem] text-[var(--ink-soft)]">{d.student_id}</div>
                       </td>
                       <td>
                         <div>{TYPE_LABEL[d.type] || d.type}</div>
-                        <div className="text-[10px] text-slate-400">{d.term}</div>
+                        <div className="text-[0.72rem] text-[var(--ink-soft)]">{d.term}</div>
                       </td>
                       <td className="text-right font-bold">{formatCurrency(d.amount)}</td>
                       <td>{d.initiated_by_name || (d.initiated_by === 'SYSTEM' ? 'System (award)' : d.initiated_by)}</td>
                       <td>{d.approved_by_name || d.approved_by || '—'}</td>
                       <td>
                         <Badge variant={STATUS_VARIANT[d.status] || 'secondary'} size="sm">{d.status.replace('_', ' ')}</Badge>
-                        {d.bank_reference && <div className="text-[10px] text-slate-400 mt-0.5">Ref {d.bank_reference}</div>}
+                        {d.bank_reference && <div className="text-[0.72rem] text-[var(--ink-soft)] mt-0.5">Ref {d.bank_reference}</div>}
                       </td>
                       <td className="text-right">
                         <div className="flex flex-wrap gap-1 justify-end">
@@ -251,7 +251,7 @@ export const PayoutLedgerPage: React.FC = () => {
                           )}
                           {['PENDING', 'SCHEDULED', 'PROCESSING', 'ON_HOLD'].includes(d.status) && (
                             <Button size="sm" variant="outline" disabled={busy}
-                              className="text-rose-600 border-rose-200"
+                              className="text-[var(--danger)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)]"
                               onClick={() => { if (window.confirm(`Cancel payout ${d.disbursement_id}?`)) setStatus(d, 'CANCELLED', `${d.disbursement_id} cancelled`); }}>
                               Cancel
                             </Button>

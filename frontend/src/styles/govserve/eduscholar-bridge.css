@@ -242,3 +242,9 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 
 .footer-link-item .footer-channel-value { font-size: 0.88rem; line-height: 1.4; color: #94a3b8; align-items: flex-start; }
 .footer-link-item .footer-channel-value svg { color: #64748b; flex: 0 0 auto; margin-top: .2rem; }
+
+/* Buttons inside the public header keep their own colours (.site-header a would otherwise win). */
+.site-header a.btn-primary,
+.site-header a.btn-primary:hover { color: #fff; }
+.site-header a.btn-outline,
+.site-header a.btn-ghost { color: var(--brand-dark); }

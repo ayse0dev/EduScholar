@@ -189,30 +189,30 @@ export const QCeServicesHomePage: React.FC = () => {
   ];
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-primary/20 transition-colors duration-300 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-white text-slate-900'}`}>
-      <header className={`w-full shadow-lg relative z-30 transition-colors duration-300 ${isDark ? 'bg-slate-900' : 'bg-white'}`}>
+    <div className={`min-h-screen font-sans selection:bg-primary/20 transition-colors duration-300 bg-[var(--surface)] text-[var(--ink)]`}>
+      <header className={`w-full shadow-[var(--shadow)] relative z-30 transition-colors duration-300 bg-[var(--surface)]`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+              className="lg:hidden p-2 rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-3)] transition-all cursor-pointer"
               title="Toggle Menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <img src="/logo-system.webp" alt="GovServe Logo" className={`h-9 w-9 object-contain p-1 rounded-full shadow-sm shrink-0 ${isDark ? 'bg-slate-800' : 'bg-blue-50'}`} />
+              <img src="/logo-system.webp" alt="GovServe Logo" className={`h-9 w-9 object-contain p-1 rounded-full shadow-sm shrink-0 bg-[var(--brand-soft)]`} />
               <div className="min-w-0">
-                <span className={`font-heading font-extrabold text-base sm:text-lg leading-none block truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>GovServe</span>
-                <span className={`text-[10px] font-semibold truncate block ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>QC eServices Hub</span>
+                <span className={`font-heading font-bold text-base sm:text-lg leading-none block truncate text-[var(--ink)]`}>GovServe</span>
+                <span className={`text-[0.72rem] font-semibold truncate block text-[var(--ink-soft)]`}>QC eServices Hub</span>
               </div>
             </Link>
 
             <nav className="hidden lg:flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
-                className={`flex items-center px-3 py-2 rounded-xl text-xs font-extrabold shadow-sm transition-all ${isDark ? 'bg-blue-950/80 text-blue-300' : 'bg-blue-50 text-blue-600'}`}
+                className={`flex items-center px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold shadow-sm transition-all bg-[var(--brand-soft)] text-[var(--brand)]`}
               >
                 <span>{t('nav.home')}</span>
               </Link>
@@ -221,28 +221,28 @@ export const QCeServicesHomePage: React.FC = () => {
                 <div className="relative home-eservices-dropdown">
                   <button
                     onClick={() => setEservicesOpen(!eservicesOpen)}
-                    className={`flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isDark ? 'text-slate-300 hover:text-blue-400 hover:bg-slate-800' : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100'}`}
+                    className={`flex items-center gap-1 px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
                   >
                     <span>{t('nav.eservices')}</span>
-                    <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-soft)]" />
                   </button>
 
                   {eservicesOpen && (
-                    <div className={`absolute left-0 top-11 w-80 rounded-2xl shadow-2xl overflow-hidden z-50 p-2 animate-in fade-in duration-150 border border-slate-200 dark:border-slate-800 ${isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}`}>
-                      <div className={`px-3 py-2 rounded-xl mb-1 ${isDark ? 'bg-slate-800/80' : 'bg-slate-50/80'}`}>
-                        <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">{t('nav.available')}</p>
+                    <div className={`absolute left-0 top-11 w-80 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] overflow-hidden z-50 p-2 animate-in fade-in duration-150 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]`}>
+                      <div className={`px-3 py-2 rounded-[var(--gs-radius-sm)] mb-1 bg-[var(--surface-2)]`}>
+                        <p className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)]">{t('nav.available')}</p>
                       </div>
 
                       <Link
                         to="/login?redirect=%2Feducation-scholarship"
                         onClick={() => setEservicesOpen(false)}
-                        className={`block p-2.5 rounded-xl shadow-sm transition-all group ${isDark ? 'bg-blue-950/50 hover:bg-blue-900/60' : 'bg-blue-50/80 hover:bg-blue-100/80'}`}
+                        className={`block p-2.5 rounded-[var(--gs-radius-sm)] shadow-sm transition-all group bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)]`}
                       >
                         <div className="flex items-center gap-1.5">
-                          <p className={`text-xs font-extrabold group-hover:text-blue-600 ${isDark ? 'text-blue-300' : 'text-blue-900'}`}>{t('nav.eduScholarTitle')}</p>
-                          <span className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">{t('nav.primary')}</span>
+                          <p className={`text-xs font-bold group-hover:text-[var(--brand)] text-[var(--heading)]`}>{t('nav.eduScholarTitle')}</p>
+                          <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.2 rounded-full">{t('nav.primary')}</span>
                         </div>
-                        <p className={`text-[10px] font-medium mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('nav.eduScholarDesc')}</p>
+                        <p className={`text-[0.72rem] font-medium mt-0.5 text-[var(--ink-soft)]`}>{t('nav.eduScholarDesc')}</p>
                       </Link>
                     </div>
                   )}
@@ -253,7 +253,7 @@ export const QCeServicesHomePage: React.FC = () => {
                 href="/citizens_charter.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isDark ? 'text-slate-300 hover:text-blue-400 hover:bg-slate-800' : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100'}`}
+                className={`flex items-center px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
               >
                 <span className="hidden md:inline">{t('nav.charter')}</span>
                 <span className="md:hidden">{isTagalog ? 'KARTA' : 'CHARTER'}</span>
@@ -261,7 +261,7 @@ export const QCeServicesHomePage: React.FC = () => {
 
               <Link
                 to="/contact"
-                className={`flex items-center px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isDark ? 'text-slate-300 hover:text-blue-400 hover:bg-slate-800' : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100'}`}
+                className={`flex items-center px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
               >
                 <span className="hidden md:inline">{t('nav.contact')}</span>
                 <span className="md:hidden">{isTagalog ? 'KONTAK' : 'CONTACT'}</span>
@@ -275,54 +275,54 @@ export const QCeServicesHomePage: React.FC = () => {
             <button
               onClick={toggleTheme}
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`rounded-xl p-2.5 shadow-md transition-all cursor-pointer ${isDark ? 'bg-slate-800 text-slate-200 hover:bg-slate-700' : 'bg-white text-slate-700 hover:bg-slate-50'}`}
+              className={`rounded-[var(--gs-radius-sm)] p-2.5 shadow-[var(--shadow-sm)] transition-all cursor-pointer bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-2)]`}
             >
-              {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
+              {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--ink-soft)]" />}
             </button>
 
             {user ? (
               <div className="relative home-user-dropdown">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 rounded-2xl p-1.5 pl-2.5 pr-2 transition-all cursor-pointer hover:bg-slate-100/80 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 group"
+                  className="flex items-center gap-2.5 rounded-[var(--gs-radius)] p-1.5 pl-2.5 pr-2 transition-all cursor-pointer hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] group"
                 >
                   <div className="text-right hidden md:block leading-tight">
-                    <p className="text-xs font-black tracking-tight text-slate-900 dark:text-white uppercase font-heading">
+                    <p className="text-xs font-bold tracking-tight text-[var(--ink)] uppercase font-heading">
                       {user.name || 'PIA MARIE FANER'}
                     </p>
-                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                    <p className="text-[0.72rem] font-semibold text-[var(--ink-soft)] font-mono mt-0.5">
                       {user.role === 'student'
                         ? (user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001'))
                         : (user.role ? user.role.replace('_', ' ') : 'Administrator')}
                     </p>
                   </div>
 
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 font-extrabold text-xs text-white shadow-xs ring-2 ring-blue-600/20 shrink-0">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] font-bold text-xs text-white shadow-xs ring-2 ring-blue-600/20 shrink-0">
                     {user.name ? (user.name.split(/\s+/).filter(w => !w.endsWith('.')).length >= 2 ? (user.name.split(/\s+/).filter(w => !w.endsWith('.'))[0][0] + user.name.split(/\s+/).filter(w => !w.endsWith('.'))[1][0]).toUpperCase() : user.name.substring(0, 2).toUpperCase()) : 'PM'}
                   </div>
 
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors shrink-0" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-soft)] group-hover:text-[var(--ink-soft)] transition-colors shrink-0" />
                 </button>
                 {userDropdownOpen && (
-                  <div className={`absolute right-0 top-12 w-56 rounded-2xl border shadow-xl z-50 p-2 animate-in fade-in duration-150 ${
-                    isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+                  <div className={`absolute right-0 top-12 w-56 rounded-[var(--gs-radius)] border shadow-[var(--shadow)] z-50 p-2 animate-in fade-in duration-150 ${
+ 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]'
                   }`}>
-                    <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 mb-1">
-                      <p className="text-xs font-black uppercase truncate">{user.name}</p>
-                      <p className="text-[10px] text-slate-400 font-semibold font-mono">
+                    <div className="px-3 py-2 border-b border-[var(--line-soft)] mb-1">
+                      <p className="text-xs font-bold uppercase truncate">{user.name}</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-semibold font-mono">
                         {user.role === 'student'
                           ? `Application ID: ${user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001')}`
                           : user.role.replace('_', ' ')}
                       </p>
                       {user.email && (
-                        <p className="text-[10px] text-slate-400 truncate mt-0.5">{user.email}</p>
+                        <p className="text-[0.72rem] text-[var(--ink-soft)] truncate mt-0.5">{user.email}</p>
                       )}
                     </div>
                     <Link
                       to="/education-scholarship"
                       onClick={() => setUserDropdownOpen(false)}
-                      className={`w-full flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
-                        isDark ? 'hover:bg-slate-800 text-slate-300' : 'hover:bg-slate-100 text-slate-700'
+                      className={`w-full flex items-center gap-2 rounded-[var(--gs-radius-sm)] px-3 py-2 text-left text-xs font-semibold transition-colors ${
+ 'hover:bg-[var(--surface-3)] text-[var(--ink)]'
                       }`}
                     >
                       <span>{t('nav.eduScholarTitle')}</span>
@@ -332,7 +332,7 @@ export const QCeServicesHomePage: React.FC = () => {
                         setUserDropdownOpen(false);
                         logout();
                       }}
-                      className="w-full flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-extrabold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer border-t border-slate-100 dark:border-slate-800 mt-1 pt-2"
+                      className="w-full flex items-center gap-2 rounded-[var(--gs-radius-sm)] px-3 py-2 text-left text-xs font-bold text-[var(--danger)] hover:bg-[var(--danger-soft)] transition-colors cursor-pointer border-t border-[var(--line-soft)] mt-1 pt-2"
                     >
                       <span>{t('nav.signout')}</span>
                     </button>
@@ -342,12 +342,12 @@ export const QCeServicesHomePage: React.FC = () => {
             ) : (
               <>
                 <Link to="/signup" className="hidden sm:inline-flex">
-                  <Button variant="outline" size="sm" className="font-bold border-slate-300 dark:border-slate-700">
+                  <Button variant="outline" size="sm" className="font-bold border-[var(--line)] ">
                     {t('nav.signup')}
                   </Button>
                 </Link>
                 <Link to="/login">
-                  <Button variant="primary" size="sm" className="font-extrabold shadow-lg shadow-blue-600/30">
+                  <Button variant="primary" size="sm" className="font-bold shadow-[var(--shadow)] shadow-blue-600/30">
                     {t('nav.signin')}
                   </Button>
                 </Link>
@@ -357,12 +357,12 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-150 shadow-xl">
+          <div className="lg:hidden border-t border-[var(--line)] bg-[var(--surface)] px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-150 shadow-[var(--shadow)]">
             <div className="flex flex-col space-y-1">
               <Link
                 to="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60"
+                className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--brand)] bg-[var(--brand-soft)] "
               >
                 {t('nav.home')}
               </Link>
@@ -370,10 +370,10 @@ export const QCeServicesHomePage: React.FC = () => {
                 <Link
                   to="/login?redirect=%2Feducation-scholarship"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between"
+                  className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] flex items-center justify-between"
                 >
                   <span>{t('nav.eduScholarTitle')}</span>
-                  <span className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">{t('nav.primary')}</span>
+                  <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.5 rounded-full">{t('nav.primary')}</span>
                 </Link>
               )}
               <a
@@ -381,28 +381,28 @@ export const QCeServicesHomePage: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] "
               >
                 {t('nav.charter')}
               </a>
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] "
               >
                 {t('nav.contact')}
               </Link>
             </div>
 
             {!user && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+              <div className="pt-2 border-t border-[var(--line-soft)] flex gap-2">
                 <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="flex-1">
                   <Button variant="primary" size="sm" className="w-full font-bold">
                     {t('nav.signin')}
                   </Button>
                 </Link>
                 <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="flex-1">
-                  <Button variant="outline" size="sm" className="w-full font-bold border-slate-300 dark:border-slate-700">
+                  <Button variant="outline" size="sm" className="w-full font-bold border-[var(--line)] ">
                     {t('nav.signup')}
                   </Button>
                 </Link>
@@ -413,14 +413,14 @@ export const QCeServicesHomePage: React.FC = () => {
       </header>
 
       <section
-        className="w-full relative overflow-hidden bg-center bg-cover bg-no-repeat shadow-2xl py-16 sm:py-24 text-center transition-all duration-500 animate-fade-in-up"
+        className="w-full relative overflow-hidden bg-center bg-cover bg-no-repeat shadow-[var(--shadow-lg)] py-16 sm:py-24 text-center transition-all duration-500 animate-fade-in-up"
         style={{
           backgroundImage: isDark ? "url('/gabi.webp')" : "url('/umaga.webp')",
         }}
       >
-        <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${isDark ? 'bg-slate-950/45' : 'bg-slate-950/20'}`} />
+        <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 bg-slate-950/20`} />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-          <h1 className="font-heading font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-tight max-w-4xl mx-auto drop-shadow-md animate-scale-in">
+          <h1 className="font-heading font-bold text-4xl sm:text-6xl tracking-tight text-white leading-tight max-w-4xl mx-auto drop-shadow-md animate-scale-in">
             {t('home.heroTitle')}
           </h1>
           <p className="text-slate-100 text-base sm:text-xl font-semibold max-w-3xl mx-auto leading-relaxed italic drop-shadow-sm">
@@ -429,25 +429,25 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
       </section>
 
-      <section className={`w-full py-12 px-4 sm:px-6 relative z-10 shadow-xl transition-colors duration-300 ${isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}`}>
+      <section className={`w-full py-12 px-4 sm:px-6 relative z-10 shadow-[var(--shadow)] transition-colors duration-300 bg-[var(--surface)] text-[var(--ink)]`}>
         <div className="max-w-7xl mx-auto space-y-4">
-          <div className={`font-extrabold text-xs uppercase tracking-widest ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
+          <div className={`font-bold text-xs uppercase tracking-widest text-[var(--brand)]`}>
             {t('home.aboutTag')}
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl">
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl">
             {t('home.aboutTitle')}
           </h2>
-          <p className={`text-sm sm:text-base leading-relaxed font-medium max-w-5xl ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+          <p className={`text-sm sm:text-base leading-relaxed font-medium max-w-5xl text-[var(--ink)]`}>
             {t('home.aboutBody')}
           </p>
         </div>
       </section>
 
-      <section className={`py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-8 transition-colors duration-300 ${isDark ? 'bg-slate-950' : 'bg-white'}`}>
+      <section className={`py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-8 transition-colors duration-300 bg-[var(--surface)]`}>
         <div className="text-center space-y-2">
-          <Badge variant="primary" size="sm" className={`font-bold shadow-md ${isDark ? 'bg-blue-950 text-amber-300' : 'bg-slate-900 text-amber-300'}`}>{t('home.dirTag')}</Badge>
-          <h2 className={`font-heading font-extrabold text-2xl sm:text-4xl ${isDark ? 'text-white' : 'text-slate-900'}`}>{t('home.dirTitle')}</h2>
-          <p className={`text-xs sm:text-sm max-w-2xl mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t('home.dirSubtitle')}</p>
+          <Badge variant="primary" size="sm" className={`font-bold shadow-[var(--shadow-sm)] bg-slate-900 text-amber-300`}>{t('home.dirTag')}</Badge>
+          <h2 className={`font-heading font-bold text-2xl sm:text-4xl text-[var(--ink)]`}>{t('home.dirTitle')}</h2>
+          <p className={`text-xs sm:text-sm max-w-2xl mx-auto text-[var(--ink-soft)]`}>{t('home.dirSubtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -467,66 +467,66 @@ export const QCeServicesHomePage: React.FC = () => {
               const isCyan = theme === 'cyan';
 
               const borderHoverClass = isRose
-                ? 'border-rose-200/80 dark:border-rose-900/50 hover:shadow-rose-500/25 hover:ring-2 hover:ring-rose-500'
+                ? 'border-[color-mix(in_srgb,var(--danger)_30%,transparent)]  hover:shadow-rose-500/25 hover:ring-2 hover:ring-rose-500'
                 : isAmber
-                ? 'border-amber-200/80 dark:border-amber-900/50 hover:shadow-amber-500/25 hover:ring-2 hover:ring-amber-500'
+                ? 'border-[color-mix(in_srgb,var(--warn)_30%,transparent)]  hover:shadow-amber-500/25 hover:ring-2 hover:ring-amber-500'
                 : isIndigo
-                ? 'border-indigo-200/80 dark:border-indigo-900/50 hover:shadow-indigo-500/25 hover:ring-2 hover:ring-indigo-500'
+                ? 'border-[color-mix(in_srgb,var(--brand)_30%,transparent)]  hover:shadow-indigo-500/25 hover:ring-2 hover:ring-indigo-500'
                 : isEmerald
-                ? 'border-emerald-200/80 dark:border-emerald-900/50 hover:shadow-emerald-500/25 hover:ring-2 hover:ring-emerald-500'
+                ? 'border-[color-mix(in_srgb,var(--ok)_30%,transparent)]  hover:shadow-emerald-500/25 hover:ring-2 hover:ring-emerald-500'
                 : isSky
-                ? 'border-sky-200/80 dark:border-sky-900/50 hover:shadow-sky-500/25 hover:ring-2 hover:ring-sky-500'
+                ? 'border-[color-mix(in_srgb,var(--brand)_30%,transparent)]  hover:shadow-sky-500/25 hover:ring-2 hover:ring-sky-500'
                 : isViolet
-                ? 'border-violet-200/80 dark:border-violet-900/50 hover:shadow-violet-500/25 hover:ring-2 hover:ring-violet-500'
+                ? 'border-[color-mix(in_srgb,var(--brand)_30%,transparent)]  hover:shadow-violet-500/25 hover:ring-2 hover:ring-violet-500'
                 : isCyan
-                ? 'border-cyan-200/80 dark:border-cyan-900/50 hover:shadow-cyan-500/25 hover:ring-2 hover:ring-cyan-500'
-                : 'border-blue-200/80 dark:border-blue-900/50 hover:shadow-blue-500/25 hover:ring-2 hover:ring-blue-500';
+                ? 'border-[color-mix(in_srgb,var(--brand)_30%,transparent)]  hover:shadow-cyan-500/25 hover:ring-2 hover:ring-cyan-500'
+                : 'border-[color-mix(in_srgb,var(--brand)_30%,transparent)]  hover:shadow-blue-500/25 hover:ring-2 hover:ring-blue-500';
 
               const kickerColorClass = isRose
-                ? 'text-rose-600 dark:text-rose-400'
+                ? 'text-[var(--danger)] '
                 : isAmber
-                ? 'text-amber-600 dark:text-amber-400'
+                ? 'text-[var(--warn)] '
                 : isIndigo
-                ? 'text-indigo-600 dark:text-indigo-400'
+                ? 'text-[var(--brand)] '
                 : isEmerald
-                ? 'text-emerald-600 dark:text-emerald-400'
+                ? 'text-[var(--ok)] '
                 : isSky
-                ? 'text-sky-600 dark:text-sky-400'
+                ? 'text-[var(--brand)] '
                 : isViolet
-                ? 'text-violet-600 dark:text-violet-400'
+                ? 'text-[var(--brand)] '
                 : isCyan
-                ? 'text-cyan-600 dark:text-cyan-400'
-                : 'text-blue-600 dark:text-blue-400';
+                ? 'text-[var(--brand)] '
+                : 'text-[var(--brand)] ';
 
               const pulseDotClass = isRose
                 ? 'bg-rose-500'
                 : isAmber
-                ? 'bg-amber-500'
+                ? 'bg-[var(--warn)]'
                 : isIndigo
-                ? 'bg-indigo-500'
+                ? 'bg-[var(--brand)]'
                 : isEmerald
-                ? 'bg-emerald-500'
+                ? 'bg-[var(--ok)]'
                 : isSky
                 ? 'bg-sky-500'
                 : isViolet
                 ? 'bg-violet-500'
                 : isCyan
                 ? 'bg-cyan-500'
-                : 'bg-blue-500';
+                : 'bg-[var(--brand)]';
 
               const titleHoverColor = isDark
                 ? (isRose ? 'group-hover:text-rose-400' : isAmber ? 'group-hover:text-amber-400' : isIndigo ? 'group-hover:text-indigo-400' : isEmerald ? 'group-hover:text-emerald-400' : isSky ? 'group-hover:text-sky-400' : isViolet ? 'group-hover:text-violet-400' : isCyan ? 'group-hover:text-cyan-400' : 'group-hover:text-blue-400')
-                : (isRose ? 'group-hover:text-rose-600' : isAmber ? 'group-hover:text-amber-600' : isIndigo ? 'group-hover:text-indigo-600' : isEmerald ? 'group-hover:text-emerald-600' : isSky ? 'group-hover:text-sky-600' : isViolet ? 'group-hover:text-violet-600' : isCyan ? 'group-hover:text-cyan-600' : 'group-hover:text-blue-600');
+                : (isRose ? 'group-hover:text-[var(--danger)]' : isAmber ? 'group-hover:text-[var(--warn)]' : isIndigo ? 'group-hover:text-[var(--brand)]' : isEmerald ? 'group-hover:text-[var(--ok)]' : isSky ? 'group-hover:text-[var(--brand)]' : isViolet ? 'group-hover:text-[var(--brand)]' : isCyan ? 'group-hover:text-[var(--brand)]' : 'group-hover:text-[var(--brand)]');
 
               return (
                 <div
                   key={idx}
                   onClick={() => handleCardClick(card.title, card.path, (card as any).externalUrl)}
-                  className={`group relative overflow-hidden rounded-2xl cursor-pointer shadow-lg transition-all duration-300 p-6 flex flex-col justify-between border ${borderHoverClass} ${
-                    isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'
-                  } hover:shadow-2xl hover:scale-[1.02] min-h-[230px]`}
+                  className={`group relative overflow-hidden rounded-[var(--gs-radius)] cursor-pointer shadow-[var(--shadow)] transition-all duration-300 p-6 flex flex-col justify-between border ${borderHoverClass} ${
+ 'bg-[var(--surface)] text-[var(--ink)]'
+                  } hover:shadow-[var(--shadow-lg)] hover:scale-[1.02] min-h-[230px]`}
                 >
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950">
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 ">
                     <img
                       src={(card as any).bgImage}
                       alt={card.title}
@@ -543,9 +543,7 @@ export const QCeServicesHomePage: React.FC = () => {
                     />
                     <div
                       className={`absolute inset-0 transition-all duration-300 ${
-                        isDark
-                          ? 'bg-gradient-to-br from-slate-950/92 via-slate-950/80 to-slate-900/50 backdrop-blur-[0.5px]'
-                          : 'bg-gradient-to-br from-white/80 via-white/60 to-white/20 backdrop-blur-[0.5px]'
+ 'bg-gradient-to-br from-white/80 via-white/60 to-white/20 backdrop-blur-[0.5px]'
                       }`}
                     />
                   </div>
@@ -553,26 +551,26 @@ export const QCeServicesHomePage: React.FC = () => {
                   <div className="space-y-2 relative z-10">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-[10px] font-black uppercase tracking-widest ${kickerColorClass}`}
+                        className={`text-[0.72rem] font-bold uppercase tracking-widest ${kickerColorClass}`}
                       >
                         {(card as any).kicker}
                       </span>
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          card.active ? `animate-pulse ${pulseDotClass}` : 'bg-slate-400 dark:bg-slate-500'
+ card.active ? `animate-pulse ${pulseDotClass}` : 'bg-slate-400 '
                         }`}
                       />
                     </div>
                     <h3
-                      className={`text-lg sm:text-xl font-heading font-black tracking-tight leading-snug transition-colors ${
-                        isDark ? 'text-white' : 'text-slate-900'
+                      className={`text-lg sm:text-xl font-heading font-bold tracking-tight leading-snug transition-colors ${
+ 'text-[var(--ink)]'
                       } ${titleHoverColor}`}
                     >
                       {card.title}
                     </h3>
                     <p
                       className={`text-xs leading-relaxed font-semibold ${
-                        isDark ? 'text-slate-300' : 'text-slate-700'
+ 'text-[var(--ink)]'
                       }`}
                     >
                       {card.description}
@@ -586,46 +584,46 @@ export const QCeServicesHomePage: React.FC = () => {
               <div
                 key={idx}
                 onClick={() => handleCardClick(card.title, card.path, (card as any).externalUrl)}
-                className={`group p-6 rounded-2xl transition-all duration-300 cursor-pointer shadow-lg flex flex-col justify-between border border-slate-200/80 dark:border-slate-800 ${
-                  isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'
+                className={`group p-6 rounded-[var(--gs-radius)] transition-all duration-300 cursor-pointer shadow-[var(--shadow)] flex flex-col justify-between border border-[var(--line)] ${
+ 'bg-[var(--surface)] text-[var(--ink)]'
                 } ${
                   isExternal
-                    ? 'hover:shadow-2xl hover:shadow-amber-500/20 hover:ring-2 hover:ring-amber-500 hover:scale-[1.02]'
+                    ? 'hover:shadow-[var(--shadow-lg)] hover:shadow-amber-500/20 hover:ring-2 hover:ring-amber-500 hover:scale-[1.02]'
                     : card.active
-                    ? 'hover:shadow-2xl hover:shadow-blue-500/20 hover:ring-2 hover:ring-blue-500 hover:scale-[1.02]'
-                    : 'hover:shadow-2xl hover:scale-[1.01]'
+                    ? 'hover:shadow-[var(--shadow-lg)] hover:shadow-blue-500/20 hover:ring-2 hover:ring-blue-500 hover:scale-[1.02]'
+                    : 'hover:shadow-[var(--shadow-lg)] hover:scale-[1.01]'
                 }`}
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div
-                      className={`h-12 w-12 rounded-2xl flex items-center justify-center font-bold shrink-0 shadow-md ${
-                        card.active ? (isExternal ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/30' : 'bg-blue-600 text-white shadow-lg') : (card as any).color
+                      className={`h-12 w-12 rounded-[var(--gs-radius)] flex items-center justify-center font-bold shrink-0 shadow-[var(--shadow-sm)] ${
+ card.active ? (isExternal ? 'bg-[var(--warn)] text-white shadow-[var(--shadow)] shadow-amber-500/30' : 'bg-[var(--brand)] text-white shadow-[var(--shadow)]') : (card as any).color
                       }`}
                     >
                       {IconComponent && <IconComponent className="h-6 w-6" />}
                     </div>
                     {isExternal ? (
-                      <Badge variant="primary" size="sm" className="bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-[10px] px-2.5 py-1 shadow-md flex items-center gap-1">
+                      <Badge variant="primary" size="sm" className="bg-[var(--warn)] hover:bg-[var(--warn)] text-white font-bold text-[0.72rem] px-2.5 py-1 shadow-[var(--shadow-sm)] flex items-center gap-1">
                         <span>Live DRRM Portal</span>
                         <ExternalLink className="h-3 w-3" />
                       </Badge>
                     ) : card.active ? (
-                      <Badge variant="primary" size="sm" className="bg-blue-600 text-white font-extrabold text-[10px] px-2.5 py-1 shadow-md">
+                      <Badge variant="primary" size="sm" className="bg-[var(--brand)] text-white font-bold text-[0.72rem] px-2.5 py-1 shadow-[var(--shadow-sm)]">
                         {t('home.activePortal')}
                       </Badge>
                     ) : (
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs ${isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
+                      <span className={`text-[0.72rem] font-bold px-2 py-0.5 rounded-full shadow-xs bg-[var(--surface-3)] text-[var(--ink-soft)]`}>
                         {t('home.qcService')}
                       </span>
                     )}
                   </div>
                   <div>
-                    <h3 className={`text-base font-extrabold transition-colors flex items-center gap-1.5 ${isDark ? 'text-white group-hover:text-amber-400' : 'text-slate-900 group-hover:text-blue-600'}`}>
+                    <h3 className={`text-base font-bold transition-colors flex items-center gap-1.5 text-[var(--ink)] group-hover:text-[var(--brand)]`}>
                       <span>{card.title}</span>
-                      {isExternal && <ExternalLink className="h-4 w-4 opacity-75 group-hover:opacity-100 text-amber-500 shrink-0" />}
+                      {isExternal && <ExternalLink className="h-4 w-4 opacity-75 group-hover:opacity-100 text-[var(--warn)] shrink-0" />}
                     </h3>
-                    <p className={`text-xs leading-relaxed mt-2 font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    <p className={`text-xs leading-relaxed mt-2 font-medium text-[var(--ink-soft)]`}>
                       {card.description}
                     </p>
                   </div>
@@ -636,13 +634,13 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-900 text-white py-16 sm:py-20 shadow-2xl relative z-10">
+      <section className="w-full bg-[linear-gradient(120deg,var(--brand-dark),var(--navy))] text-white py-16 sm:py-20 shadow-[var(--shadow-lg)] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-300 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-300 block">
               {isTagalog ? 'Manatiling Konektado' : 'Stay Connected'}
             </span>
-            <h3 className="font-heading font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+            <h3 className="font-heading font-bold text-2xl sm:text-4xl text-white leading-tight">
               {isTagalog ? 'Sundan ang QC eServices sa Social Media' : 'Follow QC eServices on Social Media'}
             </h3>
             <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
@@ -661,7 +659,7 @@ export const QCeServicesHomePage: React.FC = () => {
               variant="primary"
               size="lg"
               rightIcon={<ExternalLink className="h-5 w-5" />}
-              className="font-extrabold bg-white text-blue-900 hover:bg-blue-50 shadow-xl text-base px-8 py-4 rounded-2xl"
+              className="font-bold bg-[var(--surface)] text-[var(--heading)] hover:bg-[var(--brand-soft)] shadow-[var(--shadow)] text-base px-8 py-4 rounded-[var(--gs-radius)]"
             >
               📱 Facebook: QC eServices Page
             </Button>

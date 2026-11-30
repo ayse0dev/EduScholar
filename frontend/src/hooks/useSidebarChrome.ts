@@ -23,7 +23,7 @@ export function useSidebarChrome() {
   const [narrow, setNarrow] = useState<boolean>(() => matches(NARROW));
   const portalRef = useRef<HTMLDivElement>(null);
   const asideRef = useRef<HTMLElement>(null);
-  const initialMount = useRef(true);
+  const lastAnimated = useRef(collapsed);
 
   useEffect(() => {
     try {
@@ -47,10 +47,8 @@ export function useSidebarChrome() {
     const aside = asideRef.current;
     const portal = portalRef.current;
     if (!aside || !portal) return;
-    if (initialMount.current) {
-      initialMount.current = false;
-      return;
-    }
+    if (lastAnimated.current === collapsed) return;
+    lastAnimated.current = collapsed;
     if (matches(NARROW)) return;
 
     const textEls = aside.querySelectorAll('.side-brand-copy, .side-label, .side-group-label, .side-top, .side-user-id');

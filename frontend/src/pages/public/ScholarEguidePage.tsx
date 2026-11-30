@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronDown,
-  Sun,
-  Moon,
   DollarSign,
   FileText,
   CheckCircle2,
@@ -12,20 +9,17 @@ import {
   Sparkles,
   ShieldCheck,
   GraduationCap,
-  ArrowLeft
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
-import { LanguageSwitcher } from '../../components/ui/LanguageSwitcher';
-import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 
+import { PublicHeader } from '../../components/public/PublicHeader';
+import { PublicPageHero } from '../../components/public/PublicPageHero';
+import { PublicFooter } from '../../components/layout/PublicFooter';
 export const ScholarEguidePage: React.FC = () => {
-  const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
-  const { t, isTagalog } = useLanguage();
+  const { t } = useLanguage();
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'matrix' | 'procedures' | 'governance' | 'policies'>('matrix');
@@ -45,198 +39,24 @@ export const ScholarEguidePage: React.FC = () => {
   }, [eservicesOpen, userDropdownOpen]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between">
-      <header className="w-full bg-white dark:bg-slate-900 shadow-md shadow-slate-200/80 dark:shadow-slate-950/50 border-b border-slate-200 dark:border-slate-800 relative z-30 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link to="/" className="flex items-center gap-3">
-              <img
-                src="/logo-system.webp"
-                alt="GovServe Logo"
-                className="h-9 w-9 object-contain bg-blue-50 dark:bg-slate-800 p-1 rounded-full border border-blue-200 dark:border-slate-700 shadow-xs"
-              />
-              <div>
-                <span className="font-heading font-extrabold text-lg text-slate-900 dark:text-white leading-none block">GovServe</span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Campus Aid Hub Portal</span>
-              </div>
-            </Link>
+    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between">
+      <PublicHeader />
 
-            <nav className="flex items-center gap-1 sm:gap-2">
-              <Link
-                to="/"
-                className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
-              >
-                <span>{t('nav.home')}</span>
-              </Link>
-
-              <div className="relative eguide-eservices-dropdown">
-                <button
-                  onClick={() => setEservicesOpen(!eservicesOpen)}
-                  className="flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-extrabold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer"
-                >
-                  <span>{t('nav.eservices')}</span>
-                  <ChevronDown className="h-3.5 w-3.5 text-blue-500" />
-                </button>
-
-                {eservicesOpen && (
-                  <div className="absolute left-0 top-11 w-72 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden z-50 p-2 animate-in fade-in duration-150">
-                    <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80 rounded-xl mb-1">
-                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">{t('nav.available')}</p>
-                    </div>
-
-                    <Link
-                      to="/education-scholarship"
-                      onClick={() => setEservicesOpen(false)}
-                      className="block p-2.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/80 hover:bg-blue-100/80 dark:hover:bg-blue-900/40 transition-all mb-1 group"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <p className="text-xs font-extrabold text-blue-900 dark:text-blue-200 group-hover:text-blue-700 dark:group-hover:text-blue-300">
-                          {t('nav.eduScholarTitle')}
-                        </p>
-                        <span className="bg-blue-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">{t('nav.primary')}</span>
-                      </div>
-                      <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium mt-0.5">
-                        E-SCHOLAR Hub, LGU QC Grants, Alumni Sheet
-                      </p>
-                    </Link>
-
-                    <a
-                      href="https://govservedrrm.up.railway.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setEservicesOpen(false)}
-                      className="block p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 hover:bg-amber-100/80 dark:hover:bg-amber-900/40 transition-all mb-1 group"
-                    >
-                      <p className="text-xs font-extrabold text-amber-900 dark:text-amber-300 group-hover:text-amber-700 dark:group-hover:text-amber-200">Disaster Risk Reduction (DRRM)</p>
-                      <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium mt-0.5">Emergency Response, Weather & Evacuation Center Monitoring</p>
-                    </a>
-                  </div>
-                )}
-              </div>
-
-              <a
-                href="/citizens_charter.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <span className="hidden md:inline">{t('nav.charter')}</span>
-                <span className="md:hidden">{isTagalog ? 'KARTA' : 'CHARTER'}</span>
-              </a>
-
-              <Link
-                to="/contact"
-                className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
-              >
-                <span className="hidden md:inline">{t('nav.contact')}</span>
-                <span className="md:hidden">{isTagalog ? 'KONTAK' : 'CONTACT'}</span>
-              </Link>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
-
-            <button
-              onClick={toggleTheme}
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer"
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
-            </button>
-
-            {user ? (
-              <div className="relative eguide-user-dropdown">
-                <button
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1.5 px-2.5 text-slate-800 dark:text-slate-200 shadow-xs hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer"
-                >
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold text-white shadow-xs">
-                    {user.name?.charAt(0).toUpperCase() ?? 'U'}
-                  </div>
-                  <span className="text-xs font-bold text-slate-900 dark:text-white hidden sm:inline">{user.name}</span>
-                </button>
-                {userDropdownOpen && (
-                  <div className="absolute right-0 top-11 w-48 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 shadow-xl z-50">
-                    <div className="px-3 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1">
-                      <p className="text-xs font-bold truncate">{user.name}</p>
-                      <p className="text-[10px] text-slate-400 capitalize font-mono">
-                        {user.role === 'student'
-                          ? `Application ID: ${user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001')}`
-                          : user.role?.replace('_', ' ')}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        logout();
-                      }}
-                      className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
-                    >
-                      {t('nav.signout')}
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/signup" className="hidden sm:inline-flex">
-                  <Button variant="outline" size="sm" className="font-bold border-slate-300 dark:border-slate-700 text-xs">
-                    {t('nav.signup')}
-                  </Button>
-                </Link>
-                <Link to="/login">
-                  <Button variant="primary" size="sm" className="font-extrabold shadow-md shadow-blue-600/30 text-xs">
-                    {t('nav.signin')}
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <div
-        className="w-full relative overflow-hidden bg-center bg-no-repeat shadow-lg border-b border-slate-700/40 text-white py-12 sm:py-16 lg:py-20 transition-all duration-300"
-        style={{
-          backgroundImage: theme === 'dark' ? "url('/Darkmode.webp')" : "url('/Lightmode.webp')",
-          backgroundSize: '100% 100%'
-        }}
-      >
-        <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'bg-slate-950/40' : 'bg-slate-950/20'}`} />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          <div className="flex items-center gap-2">
-            <Link
-              to="/education-scholarship"
-              className="text-xs font-extrabold text-blue-300 hover:text-white flex items-center gap-1 transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> {t('nav.eduScholarTitle')}
-            </Link>
-            <span className="text-slate-400 text-xs">/</span>
-            <span className="text-xs font-bold text-slate-200">
-              {t('eguide.breadcrumb')}
-            </span>
-          </div>
-
-          <h1 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-snug drop-shadow-md">
-            {t('eguide.heroTitle')}
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-semibold max-w-3xl drop-shadow-sm">
-            {t('eguide.heroSubtitle')}
-          </p>
-        </div>
-      </div>
+      <PublicPageHero
+        back={{ to: '/education-scholarship', label: t('nav.eduScholarTitle') }}
+        current={t('eguide.breadcrumb')}
+        title={t('eguide.heroTitle')}
+        description={t('eguide.heroSubtitle')}
+      />
 
       <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16 flex-1 w-full">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 border-b border-[var(--line)] pb-3.5">
           <button
             onClick={() => setActiveTab('matrix')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'matrix'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-sm'
+            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+ activeTab === 'matrix'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
+                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
             }`}
           >
             <DollarSign className="h-4 w-4 text-current shrink-0" />
@@ -245,10 +65,10 @@ export const ScholarEguidePage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('procedures')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'procedures'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-sm'
+            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+ activeTab === 'procedures'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
+                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
             }`}
           >
             <RefreshCw className="h-4 w-4 text-current shrink-0" />
@@ -257,10 +77,10 @@ export const ScholarEguidePage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('governance')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'governance'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-sm'
+            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+ activeTab === 'governance'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
+                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
             }`}
           >
             <Scale className="h-4 w-4 text-current shrink-0" />
@@ -269,10 +89,10 @@ export const ScholarEguidePage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('policies')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-              activeTab === 'policies'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-sm'
+            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
+ activeTab === 'policies'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
+                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
             }`}
           >
             <ShieldCheck className="h-4 w-4 text-current shrink-0" />
@@ -283,104 +103,104 @@ export const ScholarEguidePage: React.FC = () => {
         {activeTab === 'matrix' && (
           <section className="space-y-4 animate-in fade-in duration-200">
             <div>
-              <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 Official Benefits & Grant Matrix
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                 Complete schedule of maximum tuition fee grants and living stipends per school year authorized under QC Ordinance No. SP-3283, S-2024.
               </p>
             </div>
 
-            <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-soft overflow-hidden">
+            <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-extrabold border-b border-slate-200 dark:border-slate-700">
+                    <tr className="bg-[var(--surface-2)] text-[var(--ink)] font-bold border-b border-[var(--line)] ">
                       <th className="p-4 pl-6">Scholarship Category</th>
                       <th className="p-4">Sub-Category / Track</th>
                       <th className="p-4">Tuition Fee Grant / Year (Max)</th>
                       <th className="p-4 pr-6">Stipend Per School Year</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td rowSpan={4} className="p-4 pl-6 font-bold text-slate-900 dark:text-white align-top border-r border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900">
+                  <tbody className="divide-y divide-[var(--line-soft)] text-[var(--ink)] ">
+                    <tr className="hover:bg-[var(--surface-2)] ">
+                      <td rowSpan={4} className="p-4 pl-6 font-bold text-[var(--ink)] align-top border-r border-[var(--line-soft)] bg-[var(--surface-2)] ">
                         Scholarship for Senior High School Students
                       </td>
                       <td className="p-4 font-semibold">Academic Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Specialized Track Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Athletic and Arts Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Youth Leaders Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
                     </tr>
 
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 border-t-2 border-slate-200 dark:border-slate-700">
-                      <td rowSpan={5} className="p-4 pl-6 font-bold text-slate-900 dark:text-white align-top border-r border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900">
+                    <tr className="hover:bg-[var(--surface-2)] border-t-2 border-[var(--line)] ">
+                      <td rowSpan={5} className="p-4 pl-6 font-bold text-[var(--ink)] align-top border-r border-[var(--line-soft)] bg-[var(--surface-2)] ">
                         Scholarship for Tertiary (College) Students
                       </td>
                       <td className="p-4 font-semibold">QC Excel Scholarship*</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 110,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 50,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 110,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 50,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Academic Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 80,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 25,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 80,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Athletic and Arts Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 25,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Youth Leaders Scholarship</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 25,000</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
                     </tr>
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr className="hover:bg-[var(--surface-2)] ">
                       <td className="p-4 font-semibold">Economic Scholarship (Need-Based)</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 5,000 / sem <span className="text-[11px] font-normal block text-slate-500">(PHP 10,000 / yr)</span></td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 5,000 / sem <span className="text-[11px] font-normal block text-slate-500">(PHP 10,000 / yr)</span></td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 5,000 / sem <span className="text-[11px] font-normal block text-[var(--ink-soft)]">(PHP 10,000 / yr)</span></td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 5,000 / sem <span className="text-[11px] font-normal block text-[var(--ink-soft)]">(PHP 10,000 / yr)</span></td>
                     </tr>
 
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 border-t-2 border-slate-200 dark:border-slate-700">
-                      <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
+                    <tr className="hover:bg-[var(--surface-2)] border-t-2 border-[var(--line)] ">
+                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
                         Scholarship for Postgraduate Students**
                       </td>
                       <td className="p-4 font-semibold">Postgraduate / Thesis Grant</td>
-                      <td className="p-4 font-bold text-blue-600 dark:text-blue-400">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 50,000**</td>
+                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 50,000**</td>
                     </tr>
 
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
+                    <tr className="hover:bg-[var(--surface-2)] ">
+                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
                         Continuing Education / Vocational Courses
                       </td>
                       <td className="p-4 font-semibold">Short Courses & Board/Bar Review</td>
-                      <td className="p-4 text-slate-400 font-medium">—</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
+                      <td className="p-4 text-[var(--ink-soft)] font-medium">—</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
                     </tr>
 
-                    <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
+                    <tr className="hover:bg-[var(--surface-2)] ">
+                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
                         Filipino Language & Creative Writing
                       </td>
                       <td className="p-4 font-semibold">Creative Writing and Literary Grant</td>
-                      <td className="p-4 text-slate-400 font-medium">—</td>
-                      <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="p-4 text-[var(--ink-soft)] font-medium">—</td>
+                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">
                         ₱10,000 (Fixed) + ₱30,000 (Pub. Aid)
                       </td>
                     </tr>
@@ -388,7 +208,7 @@ export const ScholarEguidePage: React.FC = () => {
                 </table>
               </div>
 
-              <div className="p-5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 space-y-1.5 leading-relaxed">
+              <div className="p-5 bg-[var(--surface-2)] border-t border-[var(--line)] text-xs text-[var(--ink-soft)] space-y-1.5 leading-relaxed">
                 <p>
                   <strong>*QC Excel Scholarship:</strong> Requires Top 10 High School GWA or Top 5% in University, subject to enrollment in priority CHED/LGU identified programs.
                 </p>
@@ -406,29 +226,29 @@ export const ScholarEguidePage: React.FC = () => {
         {activeTab === 'procedures' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 Step-by-Step Application & Renewal Procedures
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                 Official guide for onboarding new QC scholars and renewing active scholarship accounts each term.
               </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-5">
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <div className="h-11 w-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-5">
+                <div className="flex items-center gap-3 pb-3 border-b border-[var(--line-soft)] ">
+                  <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
                     <FileText className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white">
+                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
                       Procedure for New Applicants
                     </h3>
-                    <span className="text-xs text-blue-600 dark:text-blue-400 font-bold">10-Step Digital Onboarding</span>
+                    <span className="text-xs text-[var(--brand)] font-bold">10-Step Digital Onboarding</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
+                <div className="space-y-3 text-xs text-[var(--ink)] ">
                   {[
                     { step: '01', title: 'QCitizen ID Registration', desc: 'Secure an active QCitizen ID through the QC eServices Portal.' },
                     { step: '02', title: 'Portal Sign-in', desc: 'Log in to QC eServices website using your verified QCitizen ID credentials.' },
@@ -441,33 +261,33 @@ export const ScholarEguidePage: React.FC = () => {
                     { step: '09', title: 'Statement of Account (SOA)', desc: 'Upload certified Statement of Account (SOA) issued by your educational institution.' },
                     { step: '10', title: 'Electronic Disbursement', desc: 'Receive stipend and tuition electronic release notice via registered GCash / QCitizen Cash Card.' }
                   ].map((item) => (
-                    <div key={item.step} className="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50/60 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="h-6 w-6 rounded-lg bg-blue-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
+                    <div key={item.step} className="flex items-start gap-3 p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
+                      <span className="h-6 w-6 rounded-lg bg-[var(--brand)] text-white font-bold text-[0.72rem] flex items-center justify-center shrink-0">
                         {item.step}
                       </span>
                       <div>
-                        <p className="font-extrabold text-slate-900 dark:text-white text-xs">{item.title}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{item.desc}</p>
+                        <p className="font-bold text-[var(--ink)] text-xs">{item.title}</p>
+                        <p className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-5">
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <div className="h-11 w-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-5">
+                <div className="flex items-center gap-3 pb-3 border-b border-[var(--line-soft)] ">
+                  <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center font-bold">
                     <RefreshCw className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white">
+                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
                       Scholarship Renewal (Existing Scholars)
                     </h3>
-                    <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">6-Step Term Validation</span>
+                    <span className="text-xs text-[var(--ok)] font-bold">6-Step Term Validation</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
+                <div className="space-y-3 text-xs text-[var(--ink)] ">
                   {[
                     { step: '01', title: 'Portal Login', desc: 'Log in to QC eServices using registered QCitizen email account during the announced renewal window.' },
                     { step: '02', title: 'Upload Academic Credentials', desc: 'Submit previous term Transcript of Records (TOR) or Form 137/138 and current semester Certificate of Registration (COR).' },
@@ -476,19 +296,19 @@ export const ScholarEguidePage: React.FC = () => {
                     { step: '05', title: 'Upload New Statement of Account (SOA)', desc: 'Submit updated school billing statement for the new academic semester.' },
                     { step: '06', title: 'Stipend Release & Confirmation', desc: 'Receive electronic stipend and tuition remittance confirmation via QCitizen Cash Card.' }
                   ].map((item) => (
-                    <div key={item.step} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50/60 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="h-6 w-6 rounded-lg bg-emerald-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
+                    <div key={item.step} className="flex items-start gap-3 p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
+                      <span className="h-6 w-6 rounded-lg bg-[var(--ok)] text-white font-bold text-[0.72rem] flex items-center justify-center shrink-0">
                         {item.step}
                       </span>
                       <div>
-                        <p className="font-extrabold text-slate-900 dark:text-white text-xs">{item.title}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{item.desc}</p>
+                        <p className="font-bold text-[var(--ink)] text-xs">{item.title}</p>
+                        <p className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 text-[11px] text-emerald-900 dark:text-emerald-200">
+                <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-[11px] text-[var(--ink)] ">
                   <strong>Important Renewal Schedule:</strong> Senior High School scholars renew annually at the end of each school year. Tertiary and Postgraduate scholars renew every semester.
                 </div>
               </Card>
@@ -499,79 +319,79 @@ export const ScholarEguidePage: React.FC = () => {
         {activeTab === 'governance' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 Scholarship Screening Committee (SSC) Governance
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                 Statutory functions, committee representation, and oversight mandates under Quezon City Ordinance No. SP-3283, S-2024.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-4">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                  <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
                     <Scale className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white">
+                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
                       Key SSC Mandates & Powers
                     </h3>
-                    <span className="text-xs text-slate-400 font-semibold">City-Wide Scholarship Oversight</span>
+                    <span className="text-xs text-[var(--ink-soft)] font-semibold">City-Wide Scholarship Oversight</span>
                   </div>
                 </div>
 
-                <ul className="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <ul className="space-y-2.5 text-xs text-[var(--ink)] leading-relaxed">
                   <li className="flex items-start gap-2.5">
-                    <span className="text-purple-600 font-extrabold">✓</span>
+                    <span className="text-[var(--brand)] font-bold">✓</span>
                     <span><strong>Policy & Ordinance Execution:</strong> Directs and supervises city-wide implementation of Ordinance SP-3283 across all 6 districts.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-purple-600 font-extrabold">✓</span>
+                    <span className="text-[var(--brand)] font-bold">✓</span>
                     <span><strong>Rules & Regulation Formulation:</strong> Standardizes application procedures, eligibility guidelines, and termination protocols.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-purple-600 font-extrabold">✓</span>
+                    <span className="text-[var(--brand)] font-bold">✓</span>
                     <span><strong>Roster of Scholars Approval:</strong> Reviews and formally adopts the certified Roster of Scholars formulated by QCYDO.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-purple-600 font-extrabold">✓</span>
+                    <span className="text-[var(--brand)] font-bold">✓</span>
                     <span><strong>Appeals & Special Cases:</strong> Adjudicates scholar appeal petitions regarding GWA exemptions, grade retention, and leave of absence requests.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-purple-600 font-extrabold">✓</span>
+                    <span className="text-[var(--brand)] font-bold">✓</span>
                     <span><strong>Fund Allocation Advisory:</strong> Recommends scholarship budget appropriations to the City Council and Local Finance Committee.</span>
                   </li>
                 </ul>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-4">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                  <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
                     <Layers className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white">
+                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
                       Committee Composition
                     </h3>
-                    <span className="text-xs text-slate-400 font-semibold">Representation & Voting Members</span>
+                    <span className="text-xs text-[var(--ink-soft)] font-semibold">Representation & Voting Members</span>
                   </div>
                 </div>
 
-                <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
-                    <strong className="text-slate-900 dark:text-white block">Head of Committee:</strong>
-                    <span className="text-slate-600 dark:text-slate-400">City Mayor of Quezon City</span>
+                <div className="space-y-2 text-xs text-[var(--ink)] ">
+                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
+                    <strong className="text-[var(--ink)] block">Head of Committee:</strong>
+                    <span className="text-[var(--ink-soft)] ">City Mayor of Quezon City</span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
-                    <strong className="text-slate-900 dark:text-white block">Chairperson:</strong>
-                    <span className="text-slate-600 dark:text-slate-400">City Administrator</span>
+                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
+                    <strong className="text-[var(--ink)] block">Chairperson:</strong>
+                    <span className="text-[var(--ink-soft)] ">City Administrator</span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
-                    <strong className="text-slate-900 dark:text-white block">Institutional Members:</strong>
-                    <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5 leading-relaxed">
+                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
+                    <strong className="text-[var(--ink)] block">Institutional Members:</strong>
+                    <p className="text-[var(--ink-soft)] text-[11px] mt-0.5 leading-relaxed">
                       Sangguniang Panlungsod Chairperson on Education • Head, Quezon City Youth Development Office (QCYDO) • Schools Division Superintendent, DepEd QC • President, Quezon City University (QCU) • SK Federation President • City Treasurer • City Budget Officer • Head, Social Services Development Department (SSDD).
                     </p>
                   </div>
@@ -584,47 +404,47 @@ export const ScholarEguidePage: React.FC = () => {
         {activeTab === 'policies' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
-              <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 General Eligibility & Retention Policies
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                 Core academic, residency, and civic participation guidelines for maintaining active scholarship status.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-3">
-                <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
+                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                   Residency & Identity
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   Applicants must be bona fide residents of Quezon City for at least 1 to 3 years (depending on category) with a registered, verified QCitizen ID card.
                 </p>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-3">
-                <div className="h-10 w-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
+                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center font-bold">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                   Grade Retention Threshold
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   Scholars must maintain the minimum General Weighted Average (GWA) required per track (85% to 90% for Academic/Excel; passing for Need-Based) with no unexcused failing grades.
                 </p>
               </Card>
 
-              <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-3">
-                <div className="h-10 w-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
+                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center font-bold">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                   Community & Civic Service
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   Scholars are encouraged to actively participate in QCYDO youth engagement programs, civic initiatives, and community service activities across Quezon City.
                 </p>
               </Card>
@@ -632,24 +452,24 @@ export const ScholarEguidePage: React.FC = () => {
           </section>
         )}
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-4 shadow-soft">
-          <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold mx-auto border border-blue-200 dark:border-blue-800">
+        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-8 text-center space-y-4 shadow-[var(--shadow-sm)]">
+          <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold mx-auto border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
             <GraduationCap className="h-6 w-6" />
           </div>
-          <h3 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+          <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
             Ready to View Tracks or Apply?
           </h3>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[var(--ink-soft)] max-w-md mx-auto">
             Explore the available scholarship tracks and documentary requirements, or sign in to submit your scholarship application.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link to="/scholar-prog-available">
-              <Button variant="primary" size="md" className="font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/30">
+              <Button variant="primary" size="md" className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/30">
                 Explore Available Programs →
               </Button>
             </Link>
             <Link to="/scholar-prog-available">
-              <Button variant="outline" size="md" className="font-bold border-slate-300 dark:border-slate-700">
+              <Button variant="outline" size="md" className="font-bold border-[var(--line)] ">
                 Start Scholarship Application
               </Button>
             </Link>
@@ -657,17 +477,7 @@ export const ScholarEguidePage: React.FC = () => {
         </div>
       </main>
 
-      <footer className="bg-slate-900 text-slate-300 py-10 px-4 sm:px-6 border-t border-slate-800 text-xs">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <img src="/logo-system.webp" alt="GovServe" className="h-7 w-7 object-contain" />
-            <span className="font-heading font-extrabold text-white text-sm">GovServe — Campus Aid Hub</span>
-          </div>
-          <p className="text-slate-400 text-center sm:text-right">
-            Quezon City Youth Development Office (QCYDO) • Ordinance No. SP-3283, S-2024
-          </p>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 };

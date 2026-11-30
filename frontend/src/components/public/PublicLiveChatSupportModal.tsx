@@ -173,14 +173,14 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
   if (!isOpen) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
-      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-4 text-white flex items-center justify-between shadow-md">
+    <div className="fixed bottom-5 right-5 z-50 w-full max-w-md bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
+      <div className="bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] p-4 text-white flex items-center justify-between shadow-[var(--shadow-sm)]">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+          <div className="h-9 w-9 rounded-[var(--gs-radius)] bg-white/20 flex items-center justify-center backdrop-blur-md">
             <MessageSquare className="h-5 w-5 text-white" />
           </div>
           <div>
-            <h3 className="font-heading font-extrabold text-sm flex items-center gap-2">
+            <h3 className="font-heading font-bold text-sm flex items-center gap-2">
               Quezon City Live Support
             </h3>
             <p className="text-[11px] text-blue-100 font-medium">Financial Aid & Scholarship Help Desk</p>
@@ -196,18 +196,18 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
       {!activeSession ? (
         <form onSubmit={handleStartChat} className="p-5 space-y-4 text-xs">
-          <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-2xl text-blue-900 dark:text-blue-200 space-y-1">
-            <p className="font-bold flex items-center gap-1.5 text-xs text-blue-900 dark:text-blue-200">
-              <Bot className="h-4 w-4 text-blue-600 dark:text-blue-400" /> Start Live Chat Inquiry
+          <div className="p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)] text-[var(--heading)] space-y-1">
+            <p className="font-bold flex items-center gap-1.5 text-xs text-[var(--heading)] ">
+              <Bot className="h-4 w-4 text-[var(--brand)] " /> Start Live Chat Inquiry
             </p>
-            <p className="text-[11px] leading-relaxed text-blue-800 dark:text-blue-300">
+            <p className="text-[11px] leading-relaxed text-[var(--brand-dark)] ">
               No account required. Fill in your name and concern below to connect with an officer.
             </p>
           </div>
 
           <div>
-            <label className="block font-extrabold text-slate-900 dark:text-white mb-1">
-              Complete Name <span className="text-rose-500">*</span>
+            <label className="block font-bold text-[var(--ink)] mb-1">
+              Complete Name <span className="text-[var(--danger)]">*</span>
             </label>
             <input
               type="text"
@@ -215,29 +215,29 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
               value={completeName}
               onChange={(e) => setCompleteName(e.target.value)}
               required
-              className="w-full h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium"
+              className="w-full h-10 px-3.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium"
             />
           </div>
 
           <div>
-            <label className="block font-extrabold text-slate-900 dark:text-white mb-1">Email Address (Optional)</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">Email Address (Optional)</label>
             <input
               type="email"
               placeholder="e.g. juandelacruz@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium"
+              className="w-full h-10 px-3.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium"
             />
           </div>
 
           <div>
-            <label className="block font-extrabold text-slate-900 dark:text-white mb-1">
-              Concern Category <span className="text-rose-500">*</span>
+            <label className="block font-bold text-[var(--ink)] mb-1">
+              Concern Category <span className="text-[var(--danger)]">*</span>
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium"
+              className="w-full h-10 px-3.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium"
             >
               {ALLOWED_CONCERN_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -248,8 +248,8 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
           </div>
 
           <div>
-            <label className="block font-extrabold text-slate-900 dark:text-white mb-1">
-              Message / Detail of Concern <span className="text-rose-500">*</span>
+            <label className="block font-bold text-[var(--ink)] mb-1">
+              Message / Detail of Concern <span className="text-[var(--danger)]">*</span>
             </label>
             <textarea
               rows={3}
@@ -257,7 +257,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
               value={initialConcern}
               onChange={(e) => setInitialConcern(e.target.value)}
               required
-              className="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 resize-none font-medium"
+              className="w-full p-3 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] resize-none font-medium"
             />
           </div>
 
@@ -266,24 +266,24 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             variant="primary"
             size="md"
             disabled={isSubmitting}
-            className="w-full font-bold shadow-md shadow-blue-600/20 py-2.5"
+            className="w-full font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 py-2.5"
           >
             {isSubmitting ? 'Connecting...' : 'Start Live Chat'}
           </Button>
         </form>
       ) : (
         <div className="flex flex-col h-[450px]">
-          <div className="p-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+          <div className="p-3 bg-[var(--surface-2)] border-b border-[var(--line)] flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <span
                 className={`px-2 py-0.5 rounded-full font-bold text-[11px] flex items-center gap-1 ${
-                  activeSession.status === 'Active'
-                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ activeSession.status === 'Active'
+                    ? 'bg-[var(--ok-soft)] text-[var(--ok)]  '
                     : activeSession.status === 'Waiting'
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                    ? 'bg-[var(--warn-soft)] text-[var(--warn)]  '
                     : activeSession.status === 'Resolved'
-                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
-                    : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-dark)]  '
+                    : 'bg-[var(--danger-soft)] text-rose-800  '
                 }`}
               >
                 {activeSession.status === 'Active' && '🟢 Active Chat'}
@@ -294,30 +294,30 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             </div>
 
             {(activeSession.status === 'Active' || activeSession.status === 'Waiting') && (
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                <Clock className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                Auto-close: <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{formatCountdown(secondsRemaining)}</span>
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-[var(--ink-soft)] ">
+                <Clock className="h-3.5 w-3.5 text-[var(--warn)] animate-pulse" />
+                Auto-close: <span className="font-mono font-bold text-[var(--ink)] ">{formatCountdown(secondsRemaining)}</span>
               </div>
             )}
           </div>
 
           {activeSession.status === 'Waiting' && (
-            <div className="p-3 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-b border-amber-200 dark:border-amber-800 text-[11px] font-medium flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
+            <div className="p-3 bg-[var(--warn-soft)] text-[var(--ink)] border-b border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[11px] font-medium flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 text-[var(--warn)] shrink-0" />
               <span>
                 You are <strong>#{activeSession.queue_position || 1} in line</strong>. An admin officer will accept your chat shortly.
               </span>
             </div>
           )}
 
-          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-xs">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[var(--surface-2)] text-xs">
             {messages.map((m) => {
               const isUser = m.sender_type === 'student' || m.sender_type === 'guest';
               const isSystem = m.sender_type === 'system';
 
               if (isSystem) {
                 return (
-                  <div key={m.id} className="p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] text-center font-medium border border-slate-300/50 dark:border-slate-700">
+                  <div key={m.id} className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] text-[var(--ink)] text-[11px] text-center font-medium border border-slate-300/50 ">
                     {m.message}
                   </div>
                 );
@@ -328,14 +328,14 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
                   key={m.id}
                   className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                 >
-                  <span className="text-[10px] font-bold text-slate-400 mb-0.5 px-1">
+                  <span className="text-[0.72rem] font-bold text-[var(--ink-soft)] mb-0.5 px-1">
                     {m.sender_name}
                   </span>
                   <div
-                    className={`p-3 rounded-2xl max-w-[85%] leading-relaxed ${
-                      isUser
-                        ? 'bg-blue-600 text-white rounded-br-xs font-medium shadow-xs'
-                        : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-xs shadow-xs'
+                    className={`p-3 rounded-[var(--gs-radius)] max-w-[85%] leading-relaxed ${
+ isUser
+ ? 'bg-[var(--brand)] text-white rounded-br-xs font-medium shadow-xs'
+                        : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  rounded-bl-xs shadow-xs'
                     }`}
                   >
                     {m.message}
@@ -346,7 +346,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <div className="p-3 bg-[var(--surface)] border-t border-[var(--line)] flex items-center gap-2">
             <input
               type="text"
               placeholder={
@@ -358,7 +358,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-              className="flex-1 h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium disabled:opacity-50"
+              className="flex-1 h-10 px-3.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium disabled:opacity-50"
             />
             <Button
               variant="primary"

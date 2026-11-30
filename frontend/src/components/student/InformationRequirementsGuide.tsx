@@ -120,23 +120,23 @@ export const InformationRequirementsGuide: React.FC = () => {
   const uploadedCount = documents.filter(d => d.status === 'verified' || d.status === 'uploaded').length;
 
   return (
-    <Card className="border border-slate-200 shadow-sm bg-white overflow-hidden">
-      <CardHeader className="border-b border-slate-100 p-5 sm:p-6 bg-white">
+    <Card className="border border-[var(--line)] shadow-sm bg-[var(--surface)] overflow-hidden">
+      <CardHeader className="border-b border-[var(--line-soft)] p-5 sm:p-6 bg-[var(--surface)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Badge variant="success" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-[11px] font-bold">
+              <Badge variant="success" className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-[11px] font-bold">
                 ✓ System Vault Linked
               </Badge>
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-[var(--ink-soft)] font-medium">
                 {uploadedCount} of {documents.length} Requirements Submitted
               </span>
             </div>
-            <CardTitle className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-              <FileCheck2 className="h-5 w-5 text-blue-600" />
+            <CardTitle className="text-lg sm:text-xl font-bold text-[var(--ink)] flex items-center gap-2">
+              <FileCheck2 className="h-5 w-5 text-[var(--brand)]" />
               Submitted Document Checklist & Vault Confirmation
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500 mt-0.5">
+            <CardDescription className="text-xs text-[var(--ink-soft)] mt-0.5">
               Live confirmation status of mandatory digital files uploaded into your E-Scholar Document Vault.
             </CardDescription>
           </div>
@@ -147,7 +147,7 @@ export const InformationRequirementsGuide: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+              <tr className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[11px] font-bold text-[var(--ink-soft)] uppercase tracking-wider">
                 <th className="py-3.5 px-5">Requirement Name</th>
                 <th className="py-3.5 px-4">Category</th>
                 <th className="py-3.5 px-4">File Attached</th>
@@ -156,42 +156,42 @@ export const InformationRequirementsGuide: React.FC = () => {
                 <th className="py-3.5 px-5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+            <tbody className="divide-y divide-[var(--line-soft)] text-xs font-medium text-[var(--ink)]">
               {documents.map(doc => (
-                <tr key={doc.id} className="hover:bg-slate-50/60 transition-colors">
+                <tr key={doc.id} className="hover:bg-[var(--surface-2)] transition-colors">
                   <td className="py-4 px-5">
                     <div className="flex items-center gap-2.5">
-                      <span className="h-7 w-7 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-[10px] flex items-center justify-center shrink-0 border border-blue-100">
+                      <span className="h-7 w-7 rounded-lg bg-[var(--brand-soft)] text-[var(--brand-dark)] font-bold text-[0.72rem] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
                         {doc.code}
                       </span>
-                      <span className="font-extrabold text-slate-900">{doc.name}</span>
+                      <span className="font-bold text-[var(--ink)]">{doc.name}</span>
                     </div>
                   </td>
 
-                  <td className="py-4 px-4 text-slate-600 font-semibold">
+                  <td className="py-4 px-4 text-[var(--ink-soft)] font-semibold">
                     {doc.category}
                   </td>
 
                   <td className="py-4 px-4">
-                    <div className="flex items-center gap-2 text-blue-700 font-bold">
-                      <FileText className="h-4 w-4 text-blue-600 shrink-0" />
+                    <div className="flex items-center gap-2 text-[var(--brand-dark)] font-bold">
+                      <FileText className="h-4 w-4 text-[var(--brand)] shrink-0" />
                       <span className="truncate max-w-[180px]">{doc.fileName}</span>
-                      <span className="text-[10px] font-mono text-slate-400 font-normal">({doc.fileSize})</span>
+                      <span className="text-[0.72rem] font-mono text-[var(--ink-soft)] font-normal">({doc.fileSize})</span>
                     </div>
                   </td>
 
-                  <td className="py-4 px-4 text-slate-500 font-medium">
+                  <td className="py-4 px-4 text-[var(--ink-soft)] font-medium">
                     {doc.uploadDate}
                   </td>
 
                   <td className="py-4 px-4 text-center">
                     {doc.status === 'verified' ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Confirmed
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--ok-soft)] text-[var(--ok)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)]" /> Confirmed
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
-                        <Clock className="h-3.5 w-3.5 text-blue-600" /> Uploaded
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[var(--brand-soft)] text-[var(--brand-dark)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
+                        <Clock className="h-3.5 w-3.5 text-[var(--brand)]" /> Uploaded
                       </span>
                     )}
                   </td>
@@ -203,7 +203,7 @@ export const InformationRequirementsGuide: React.FC = () => {
                         className="hidden"
                         onChange={e => handleFileUpload(doc.id, e)}
                       />
-                      <span className="text-xs font-extrabold text-blue-600 hover:text-blue-800 hover:underline">
+                      <span className="text-xs font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] hover:underline">
                         Replace
                       </span>
                     </label>

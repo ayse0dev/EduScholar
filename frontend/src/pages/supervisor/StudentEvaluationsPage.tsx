@@ -126,7 +126,7 @@ export const StudentEvaluationsPage: React.FC = () => {
           key={star}
           onClick={() => setRatingFunc(star)}
           className={`h-5 w-5 transition-transform hover:scale-110 ${
-            star <= rating ? 'text-amber-400 fill-amber-400' : 'text-slate-300'
+ star <= rating ? 'text-amber-400 fill-amber-400' : 'text-slate-300'
           }`}
         />
       ))}
@@ -135,10 +135,10 @@ export const StudentEvaluationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Scholar Academic & Service Evaluations</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Scholar Academic & Service Evaluations</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Evaluate assigned scholars on academic engagement, punctuality, community service quality, communication, and teamwork.
           </p>
         </div>
@@ -150,13 +150,13 @@ export const StudentEvaluationsPage: React.FC = () => {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex items-center gap-2">
-            <Search className="h-4 w-4 text-slate-400" />
+            <Search className="h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder="Search scholar or program..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 h-9 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+              className="w-full sm:w-64 h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
             />
           </div>
         </CardHeader>
@@ -164,7 +164,7 @@ export const StudentEvaluationsPage: React.FC = () => {
         <CardContent className="pt-4">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase group-label border-b border-border">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-border">
                 <tr>
                   <th className="p-3">Student Name & ID</th>
                   <th className="p-3">Scholarship / Program</th>
@@ -174,32 +174,32 @@ export const StudentEvaluationsPage: React.FC = () => {
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-sans">
+              <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                 {filteredStudents.map((s) => (
-                  <tr key={s.id} className="hover:bg-slate-50/70">
+                  <tr key={s.id} className="hover:bg-[var(--surface-2)]">
                     <td className="p-3">
                       <div>
-                        <span className="font-bold text-slate-900 block">{s.studentName}</span>
-                        <span className="font-mono text-[11px] text-slate-400">{s.studentId}</span>
+                        <span className="font-bold text-[var(--ink)] block">{s.studentName}</span>
+                        <span className="font-mono text-[11px] text-[var(--ink-soft)]">{s.studentId}</span>
                       </div>
                     </td>
-                    <td className="p-3 font-semibold text-slate-800">{s.jobTitle}</td>
-                    <td className="p-3 text-slate-600">{s.department}</td>
+                    <td className="p-3 font-semibold text-[var(--ink)]">{s.jobTitle}</td>
+                    <td className="p-3 text-[var(--ink-soft)]">{s.department}</td>
                     <td className="p-3">
                       <Badge variant={s.status === 'Completed' ? 'success' : 'warning'}>
                         {s.status}
                       </Badge>
                       {s.lastEvaluationDate && (
-                        <p className="text-[10px] text-slate-400 mt-1">Submitted: {s.lastEvaluationDate}</p>
+                        <p className="text-[0.72rem] text-[var(--ink-soft)] mt-1">Submitted: {s.lastEvaluationDate}</p>
                       )}
                     </td>
                     <td className="p-3">
                       {s.overallScore ? (
-                        <div className="flex items-center gap-1 font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 w-fit">
+                        <div className="flex items-center gap-1 font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] w-fit">
                           <Star className="h-3.5 w-3.5 fill-amber-400" /> {s.overallScore} / 5.0
                         </div>
                       ) : (
-                        <span className="text-[11px] text-slate-400 italic">Not Evaluated</span>
+                        <span className="text-[11px] text-[var(--ink-soft)] italic">Not Evaluated</span>
                       )}
                     </td>
                     <td className="p-3 text-right">
@@ -251,56 +251,56 @@ export const StudentEvaluationsPage: React.FC = () => {
           }
         >
           <form onSubmit={handleSubmitEvaluation} className="space-y-4 text-xs">
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-slate-800">1. Professionalism & Conduct</p>
-                  <p className="text-[11px] text-slate-500">Adheres to department workplace policies</p>
+                  <p className="font-bold text-[var(--ink)]">1. Professionalism & Conduct</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">Adheres to department workplace policies</p>
                 </div>
                 {renderStars(professionalism, setProfessionalism)}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+              <div className="flex items-center justify-between border-t border-[var(--line)] pt-2">
                 <div>
-                  <p className="font-bold text-slate-800">2. Punctuality & Time Management</p>
-                  <p className="text-[11px] text-slate-500">Arrives promptly for scheduled shifts</p>
+                  <p className="font-bold text-[var(--ink)]">2. Punctuality & Time Management</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">Arrives promptly for scheduled shifts</p>
                 </div>
                 {renderStars(punctuality, setPunctuality)}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+              <div className="flex items-center justify-between border-t border-[var(--line)] pt-2">
                 <div>
-                  <p className="font-bold text-slate-800">3. Quality of Work Output</p>
-                  <p className="text-[11px] text-slate-500">Completes assigned tasks thoroughly</p>
+                  <p className="font-bold text-[var(--ink)]">3. Quality of Work Output</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">Completes assigned tasks thoroughly</p>
                 </div>
                 {renderStars(qualityOfWork, setQualityOfWork)}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+              <div className="flex items-center justify-between border-t border-[var(--line)] pt-2">
                 <div>
-                  <p className="font-bold text-slate-800">4. Communication Skills</p>
-                  <p className="text-[11px] text-slate-500">Interacts effectively with staff & peers</p>
+                  <p className="font-bold text-[var(--ink)]">4. Communication Skills</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">Interacts effectively with staff & peers</p>
                 </div>
                 {renderStars(communication, setCommunication)}
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-200 pt-2">
+              <div className="flex items-center justify-between border-t border-[var(--line)] pt-2">
                 <div>
-                  <p className="font-bold text-slate-800">5. Teamwork & Initiative</p>
-                  <p className="text-[11px] text-slate-500">Demonstrates helpful initiative</p>
+                  <p className="font-bold text-[var(--ink)]">5. Teamwork & Initiative</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">Demonstrates helpful initiative</p>
                 </div>
                 {renderStars(teamwork, setTeamwork)}
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Supervisor Feedback & Comments</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Supervisor Feedback & Comments</label>
               <textarea
                 rows={3}
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
                 placeholder="Provide constructive feedback or highlight key accomplishments..."
-                className="w-full p-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
+                className="w-full p-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
               />
             </div>
           </form>

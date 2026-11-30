@@ -78,7 +78,7 @@ export const BasicFormPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-6 animate-in fade-in duration-300">
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
+      <div className="bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] p-8 rounded-[var(--gs-radius)] text-white shadow-[var(--shadow)] relative overflow-hidden">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
           <Sparkles className="w-64 h-64" />
         </div>
@@ -91,7 +91,7 @@ export const BasicFormPage: React.FC = () => {
               Fill Once Only
             </Badge>
           </div>
-          <h1 className="font-heading text-3xl font-extrabold text-white tracking-tight">
+          <h1 className="font-heading text-3xl font-bold text-white tracking-tight">
             Student Basic Profile Onboarding
           </h1>
           <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
@@ -101,12 +101,12 @@ export const BasicFormPage: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card className="bg-[var(--surface)] border-[var(--line)] ">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <User className="h-5 w-5 text-blue-600 dark:text-blue-400" /> Personal Details
+            <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+              <User className="h-5 w-5 text-[var(--brand)] " /> Personal Details
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">
+            <CardDescription className="text-[var(--ink-soft)] ">
               Your legal name and contact details as registered in the university system.
             </CardDescription>
           </CardHeader>
@@ -149,35 +149,35 @@ export const BasicFormPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card className="bg-[var(--surface)] border-[var(--line)] ">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <GraduationCap className="h-5 w-5 text-indigo-600 dark:text-indigo-400" /> Academic Details
+            <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+              <GraduationCap className="h-5 w-5 text-[var(--brand)] " /> Academic Details
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">
+            <CardDescription className="text-[var(--ink-soft)] ">
               Your current course, department, and academic standing.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Beneficiary College / Department *</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] ">Beneficiary College / Department *</label>
                 <select
                   value={form.department}
                   onChange={(e) => update('department', e.target.value)}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 cursor-pointer"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] cursor-pointer"
                   required
                 >
                   <option value="">-- Select Beneficiary Department / College --</option>
                   {INSTALLED_DEPARTMENTS.map((dept) => (
-                    <option key={dept} value={dept} className="dark:bg-slate-900 dark:text-white">
+                    <option key={dept} value={dept} className=" ">
                       {dept}
                     </option>
                   ))}
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Course / Academic Strand *</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] ">Course / Academic Strand *</label>
                 <select
                   id="major"
                   value={form.major}
@@ -191,14 +191,14 @@ export const BasicFormPage: React.FC = () => {
                       yearLevel: stillValid ? prev.yearLevel : '',
                     }));
                   }}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 cursor-pointer"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] cursor-pointer"
                   required
                 >
                   <option value="">-- Select Course / Academic Strand --</option>
                   {ACADEMIC_COURSES_BY_CATEGORY.map((group) => (
                     <optgroup key={group.category} label={group.category}>
                       {group.courses.map((c) => (
-                        <option key={c} value={c} className="dark:bg-slate-900 dark:text-white">
+                        <option key={c} value={c} className=" ">
                           {c}
                         </option>
                       ))}
@@ -208,9 +208,9 @@ export const BasicFormPage: React.FC = () => {
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Current Year / Grade Level *</label>
+                  <label className="block text-xs font-semibold text-[var(--ink)] ">Current Year / Grade Level *</label>
                   {form.major && availableYearLevels.length > 0 && (
-                    <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded-full">
+                    <span className="text-[0.72rem] font-medium text-[var(--brand)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-full">
                       {availableYearLevels.length} Level{availableYearLevels.length === 1 ? '' : 's'} Applicable
                     </span>
                   )}
@@ -219,14 +219,14 @@ export const BasicFormPage: React.FC = () => {
                   value={form.yearLevel}
                   onChange={(e) => update('yearLevel', e.target.value)}
                   disabled={!form.major}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   required
                 >
                   <option value="">
                     {!form.major ? '-- Please select Course / Track first --' : '-- Select Year / Grade Level --'}
                   </option>
                   {availableYearLevels.map((lvl) => (
-                    <option key={lvl.value} value={lvl.value} className="dark:bg-slate-900 dark:text-white">
+                    <option key={lvl.value} value={lvl.value} className=" ">
                       {lvl.label}
                     </option>
                   ))}
@@ -244,26 +244,26 @@ export const BasicFormPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card className="bg-[var(--surface)] border-[var(--line)] ">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <MapPin className="h-5 w-5 text-emerald-600 dark:text-emerald-400" /> Residency & Emergency Contact
+            <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+              <MapPin className="h-5 w-5 text-[var(--ok)] " /> Residency & Emergency Contact
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">
+            <CardDescription className="text-[var(--ink-soft)] ">
               Barangay residency details for Quezon City school aid distribution.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">City / Jurisdiction</label>
-                <div className="h-11 px-4 text-sm bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-700 dark:text-slate-200 flex items-center font-medium select-none">
+                <label className="block text-xs font-semibold text-[var(--ink)] ">City / Jurisdiction</label>
+                <div className="h-11 px-4 text-sm bg-[var(--surface-3)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] flex items-center font-medium select-none">
                   Quezon City
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Quezon City District *</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] ">Quezon City District *</label>
                 <select
                   value={form.district || ''}
                   onChange={(e) => {
@@ -275,12 +275,12 @@ export const BasicFormPage: React.FC = () => {
                       barangay: valid.includes(prev.barangay) ? prev.barangay : '',
                     }));
                   }}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] "
                   required
                 >
                   <option value="">-- Select QC District --</option>
                   {QC_DISTRICTS_DATA.map((d) => (
-                    <option key={d.district} value={d.district} className="dark:bg-slate-900 dark:text-white">
+                    <option key={d.district} value={d.district} className=" ">
                       {d.district} ({d.barangays.length} Barangays)
                     </option>
                   ))}
@@ -289,9 +289,9 @@ export const BasicFormPage: React.FC = () => {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Quezon City Barangay *</label>
+                  <label className="block text-xs font-semibold text-[var(--ink)] ">Quezon City Barangay *</label>
                   {form.district && (
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">
+                    <span className="text-[0.72rem] text-[var(--brand)] font-bold">
                       {getBarangaysByDistrict(form.district).length} in {form.district}
                     </span>
                   )}
@@ -300,14 +300,14 @@ export const BasicFormPage: React.FC = () => {
                   value={form.barangay}
                   disabled={!form.district}
                   onChange={(e) => update('barangay', e.target.value)}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] disabled:opacity-60 disabled:cursor-not-allowed"
                   required
                 >
                   <option value="">
                     {!form.district ? '-- Select District First --' : '-- Select QC Barangay --'}
                   </option>
                   {getBarangaysByDistrict(form.district).map((bg) => (
-                    <option key={bg} value={bg} className="dark:bg-slate-900 dark:text-white">
+                    <option key={bg} value={bg} className=" ">
                       {bg}
                     </option>
                   ))}
@@ -315,17 +315,17 @@ export const BasicFormPage: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Household Annual Income</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] ">Household Annual Income</label>
                 <select
                   value={form.householdIncome}
                   onChange={(e) => update('householdIncome', e.target.value)}
-                  className="w-full h-11 px-4 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900"
+                  className="w-full h-11 px-4 text-sm bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] focus:bg-[var(--surface)] "
                 >
                   <option value="">-- Select Household Income Bracket --</option>
-                  <option value="Under ₱150,000 / year" className="dark:bg-slate-900 dark:text-white">Under ₱150,000 / year (Priority Need)</option>
-                  <option value="₱150,000 - ₱300,000 / year" className="dark:bg-slate-900 dark:text-white">₱150,000 - ₱300,000 / year</option>
-                  <option value="₱300,000 - ₱500,000 / year" className="dark:bg-slate-900 dark:text-white">₱300,000 - ₱500,000 / year</option>
-                  <option value="Above ₱500,000 / year" className="dark:bg-slate-900 dark:text-white">Above ₱500,000 / year</option>
+                  <option value="Under ₱150,000 / year" className=" ">Under ₱150,000 / year (Priority Need)</option>
+                  <option value="₱150,000 - ₱300,000 / year" className=" ">₱150,000 - ₱300,000 / year</option>
+                  <option value="₱300,000 - ₱500,000 / year" className=" ">₱300,000 - ₱500,000 / year</option>
+                  <option value="Above ₱500,000 / year" className=" ">Above ₱500,000 / year</option>
                 </select>
               </div>
             </div>
@@ -346,7 +346,7 @@ export const BasicFormPage: React.FC = () => {
                 value={form.emergencyContactName}
                 onChange={(e) => update('emergencyContactName', e.target.value)}
                 placeholder="e.g. Elena Santos (Mother)"
-                leftIcon={<PhoneCall className="h-4 w-4 text-slate-400" />}
+                leftIcon={<PhoneCall className="h-4 w-4 text-[var(--ink-soft)]" />}
               />
               <PhoneInput
                 id="emergencyContactPhone"
@@ -357,11 +357,11 @@ export const BasicFormPage: React.FC = () => {
               />
             </div>
           </CardContent>
-          <CardFooter className="justify-between bg-slate-50/50 p-6 rounded-b-3xl">
-            <p className="text-xs text-slate-500 font-medium">
+          <CardFooter className="justify-between bg-[var(--surface-2)] p-6 rounded-b-3xl">
+            <p className="text-xs text-[var(--ink-soft)] font-medium">
               ✨ Linked automatically to all scholarship and educational grant application forms.
             </p>
-            <Button type="submit" size="lg" isLoading={isLoading} className="font-bold bg-blue-600 hover:bg-blue-700">
+            <Button type="submit" size="lg" isLoading={isLoading} className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)]">
               <CheckCircle2 className="h-4 w-4 mr-2" /> Save & Proceed to Dashboard
             </Button>
           </CardFooter>

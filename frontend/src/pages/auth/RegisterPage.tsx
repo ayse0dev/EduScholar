@@ -67,7 +67,7 @@ export function RegisterPage() {
             to="/"
             className="btn btn-ghost btn-sm group"
           >
-            <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+            <ArrowLeft className="h-4 w-4 text-[var(--ink-soft)] group-hover:text-[var(--brand)] transition-colors" />
             <span>Back to Home</span>
           </Link>
         </div>
@@ -75,31 +75,31 @@ export function RegisterPage() {
         <div className="auth-card w-full max-w-[400px] space-y-6">
           
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--brand-soft)] text-[var(--brand-dark)] text-[0.72rem] font-bold uppercase tracking-wider mb-1">
               <Sparkles className="h-3 w-3" />
               <span>Student Registration</span>
             </div>
-            <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Create Account</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Create Account</h2>
+            <p className="text-xs text-[var(--ink-soft)]">
               Register your student applicant portal account. A verification link will be sent to your email to activate your account.
             </p>
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 space-y-1.5 leading-relaxed">
+            <div className="p-3.5 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)] space-y-1.5 leading-relaxed">
               <p>{error}</p>
               {(error.includes('already') || error.includes('exists') || error.includes('sign in')) && (
                 <div className="pt-1 flex items-center gap-3">
                   <Link
                     to={`/login?email=${encodeURIComponent(form.email)}`}
-                    className="font-bold underline text-blue-700 hover:text-blue-900 cursor-pointer"
+                    className="font-bold underline text-[var(--brand-dark)] hover:text-[var(--heading)] cursor-pointer"
                   >
                     Go to Sign In →
                   </Link>
                   {(error.includes('awaiting') || error.includes('authorization') || error.includes('verification')) && (
                     <Link
                       to={`/verify-email?email=${encodeURIComponent(form.email)}`}
-                      className="font-bold underline text-indigo-700 hover:text-indigo-900 cursor-pointer"
+                      className="font-bold underline text-[var(--brand-dark)] hover:text-[var(--ink)] cursor-pointer"
                     >
                       Verify Email →
                     </Link>
@@ -120,7 +120,7 @@ export function RegisterPage() {
                 value={form.name}
                 onChange={(e) => update('name', e.target.value)}
                 placeholder="e.g. Juan Dela Cruz"
-                leftIcon={<UserRound className="h-4 w-4 text-slate-400" />}
+                leftIcon={<UserRound className="h-4 w-4 text-[var(--ink-soft)]" />}
                 className=""
                 required
               />
@@ -136,7 +136,7 @@ export function RegisterPage() {
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
                 placeholder="student@university.edu"
-                leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
+                leftIcon={<Mail className="h-4 w-4 text-[var(--ink-soft)]" />}
                 className=""
                 required
               />
@@ -153,14 +153,14 @@ export function RegisterPage() {
                   value={form.password}
                   onChange={(e) => update('password', e.target.value)}
                   placeholder="••••••••••••"
-                  leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                  leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                   className="pr-11"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShow(!show)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer"
                   title={show ? 'Hide Password' : 'Show Password'}
                 >
                   {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -187,19 +187,19 @@ export function RegisterPage() {
               />
             </div>
 
-            <label className="flex items-start gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none py-1">
+            <label className="flex items-start gap-2.5 text-xs font-semibold text-[var(--ink-soft)] cursor-pointer select-none py-1">
               <input
                 type="checkbox"
                 required
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500/20 shrink-0"
+                className="mt-0.5 h-4 w-4 rounded border-[var(--line)] text-[var(--brand)] focus:ring-blue-500/20 shrink-0"
               />
               <span>
                 I agree to the{' '}
-                <Link to="/terms" target="_blank" className="text-blue-600 dark:text-blue-400 hover:underline font-bold">
+                <Link to="/terms" target="_blank" className="text-[var(--brand)] hover:underline font-bold">
                   Terms of Service
                 </Link>{' '}
                 and consent to data processing under the{' '}
-                <Link to="/privacy" target="_blank" className="text-blue-600 dark:text-blue-400 hover:underline font-bold">
+                <Link to="/privacy" target="_blank" className="text-[var(--brand)] hover:underline font-bold">
                   Data Privacy Policy (RA 10173)
                 </Link>.
               </span>
@@ -217,11 +217,11 @@ export function RegisterPage() {
           </form>
         </div>
 
-        <div className="text-center text-xs text-slate-400 mt-5">
+        <div className="text-center text-xs text-[var(--ink-soft)] mt-5">
           Already have an account?{' '}
           <Link
             to={redirectParam ? `/login?redirect=${encodeURIComponent(redirectParam)}` : '/login'}
-            className="font-bold text-blue-600 hover:text-blue-750 hover:underline"
+            className="font-bold text-[var(--brand)] hover:text-blue-750 hover:underline"
           >
             Sign In
           </Link>

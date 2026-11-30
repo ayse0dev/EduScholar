@@ -43,7 +43,7 @@ export const ApplicationStatusSearch: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-white border border-slate-200 shadow-soft">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <CardHeader>
           <CardTitle className="text-lg flex items-center gap-2">
             <Search className="h-5 w-5 text-primary" />
@@ -55,13 +55,13 @@ export const ApplicationStatusSearch: React.FC = () => {
         <CardContent className="space-y-4">
           <form onSubmit={handleSearch} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-800 mb-1">Application Reference ID</label>
+              <label className="block text-xs font-bold text-[var(--ink)] mb-1">Application Reference ID</label>
               <input
                 type="text"
                 placeholder="e.g. APP-8821"
                 value={refIdInput}
                 onChange={(e) => setRefIdInput(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
             <div className="flex items-end">
@@ -72,19 +72,19 @@ export const ApplicationStatusSearch: React.FC = () => {
           </form>
 
           {errorMsg && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs text-rose-700">
+            <div className="p-3 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius-sm)] flex items-center gap-2 text-xs text-[var(--danger)]">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {result && (
-            <div className="mt-4 p-5 bg-slate-50 border border-slate-200 rounded-2xl space-y-4 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="mt-4 p-5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] space-y-4 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
                 <div>
                   <span className="font-mono text-xs font-bold text-primary">{result.refId}</span>
-                  <h4 className="font-extrabold text-base text-slate-900">{result.program}</h4>
-                  <p className="text-xs text-slate-500">Applicant Initials: {result.studentName}</p>
+                  <h4 className="font-bold text-base text-[var(--ink)]">{result.program}</h4>
+                  <p className="text-xs text-[var(--ink-soft)]">Applicant Initials: {result.studentName}</p>
                 </div>
                 <Badge variant={result.status === 'Paid' ? 'success' : result.status === 'Submitted' ? 'info' : 'warning'} size="md">
                   {result.status}
@@ -99,10 +99,10 @@ export const ApplicationStatusSearch: React.FC = () => {
                     <div key={idx} className="space-y-1">
                       <div
                         className={`h-2 rounded-full transition-all ${
-                          isDone ? 'bg-emerald-500' : 'bg-slate-200'
+ isDone ? 'bg-[var(--ok)]' : 'bg-slate-200'
                         }`}
                       />
-                      <span className={`font-semibold block ${isDone ? 'text-emerald-700' : 'text-slate-400'}`}>
+                      <span className={`font-semibold block ${isDone ? 'text-[var(--ok)]' : 'text-[var(--ink-soft)]'}`}>
                         {stepName}
                       </span>
                     </div>
@@ -111,9 +111,9 @@ export const ApplicationStatusSearch: React.FC = () => {
               </div>
 
               {result.amount && (
-                <div className="p-3 bg-white border border-slate-200 rounded-xl flex justify-between items-center text-xs">
-                  <span className="text-slate-600">Grant Award Value:</span>
-                  <span className="font-bold text-emerald-600 text-sm">{formatCurrency(result.amount)}</span>
+                <div className="p-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex justify-between items-center text-xs">
+                  <span className="text-[var(--ink-soft)]">Grant Award Value:</span>
+                  <span className="font-bold text-[var(--ok)] text-sm">{formatCurrency(result.amount)}</span>
                 </div>
               )}
             </div>

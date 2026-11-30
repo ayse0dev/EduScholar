@@ -29,13 +29,13 @@ export const CookieConsentBanner: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md transition-all duration-300 flex items-end sm:items-center justify-center p-4 sm:p-6 animate-in fade-in">
-      <div className="bg-slate-900 text-white p-5 sm:p-6 rounded-3xl shadow-2xl border border-slate-800 max-w-lg w-full space-y-4 font-sans text-xs animate-in zoom-in-95 duration-200">
+      <div className="bg-slate-900 text-white p-5 sm:p-6 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] border border-slate-800 max-w-lg w-full space-y-4 font-sans text-xs animate-in zoom-in-95 duration-200">
         <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-2xl bg-blue-600/20 text-blue-400 shrink-0">
+          <div className="p-2.5 rounded-[var(--gs-radius)] bg-blue-600/20 text-blue-400 shrink-0">
             <Cookie className="h-6 w-6" />
           </div>
           <div className="space-y-1.5 pr-2">
-            <h3 className="font-heading font-extrabold text-sm text-white flex items-center gap-1.5">
+            <h3 className="font-heading font-bold text-sm text-white flex items-center gap-1.5">
               Cookie & Data Privacy Notice
             </h3>
             <p className="text-slate-300 leading-relaxed text-xs">
@@ -44,7 +44,7 @@ export const CookieConsentBanner: React.FC = () => {
           </div>
           <button
             onClick={handleAcceptEssential}
-            className="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer shrink-0"
+            className="text-[var(--ink-soft)] hover:text-white p-1 rounded-lg transition-colors cursor-pointer shrink-0"
             title="Dismiss"
           >
             <X className="h-4 w-4" />
@@ -61,14 +61,14 @@ export const CookieConsentBanner: React.FC = () => {
             <button
               type="button"
               onClick={handleAcceptEssential}
-              className="h-9 px-3.5 text-xs font-bold rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition-all cursor-pointer shadow-sm"
+              className="h-9 px-3.5 text-xs font-bold rounded-[var(--gs-radius-sm)] border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 transition-all cursor-pointer shadow-sm"
             >
               Essential Only
             </button>
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="h-9 px-4 text-xs font-extrabold rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition-all cursor-pointer shadow-md"
+              className="h-9 px-4 text-xs font-bold rounded-[var(--gs-radius-sm)] bg-[var(--brand)] hover:bg-[var(--brand)] text-white transition-all cursor-pointer shadow-[var(--shadow-sm)]"
             >
               Accept All
             </button>

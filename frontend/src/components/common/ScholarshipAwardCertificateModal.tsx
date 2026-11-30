@@ -110,30 +110,30 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
         }
       `}</style>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--surface)] p-4 sm:p-6 rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)] border border-[var(--line)] ">
         <div className="flex items-center gap-3 min-w-0">
           <Button
             variant="outline"
             size="sm"
             onClick={onClose}
             leftIcon={<ArrowLeft className="h-4 w-4" />}
-            className="font-bold text-xs border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+            className="font-bold text-xs border-[var(--line)] hover:bg-[var(--surface-3)] shrink-0"
           >
             {backLabel}
           </Button>
 
-          <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
+          <div className="h-6 w-px bg-slate-200 hidden sm:block" />
 
           <div className="flex items-center gap-2 min-w-0">
-            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold border border-emerald-300/40 shrink-0">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
+            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--ok-soft)] text-[var(--ok)] text-xs font-bold border border-emerald-300/40 shrink-0">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--ok)]" />
               Conferred Scholar
             </span>
             <div className="min-w-0">
-              <h1 className="text-xs sm:text-sm font-bold text-foreground truncate">
+              <h1 className="text-xs sm:text-sm font-bold text-[var(--ink)] truncate">
                 Official Award Certificate
               </h1>
-              <p className="text-[10px] sm:text-[11px] font-mono text-muted-foreground truncate">
+              <p className="text-[0.72rem] sm:text-[11px] font-mono text-[var(--ink-soft)] truncate">
                 Control No: {certNo}
               </p>
             </div>
@@ -141,27 +141,27 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
         </div>
 
         <div className="flex items-center gap-2 flex-wrap shrink-0">
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+          <div className="flex items-center gap-1 bg-[var(--surface-3)] p-1 rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs">
             <button
               onClick={() => setZoomLevel((z) => Math.max(z - 10, 60))}
-              className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[var(--surface)] text-[var(--ink-soft)] cursor-pointer transition-colors"
               title="Zoom Out"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
-            <span className="font-mono font-bold px-1 text-slate-700 dark:text-slate-300 min-w-[3rem] text-center">
+            <span className="font-mono font-bold px-1 text-[var(--ink)] min-w-[3rem] text-center">
               {zoomLevel}%
             </span>
             <button
               onClick={() => setZoomLevel((z) => Math.min(z + 10, 150))}
-              className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[var(--surface)] text-[var(--ink-soft)] cursor-pointer transition-colors"
               title="Zoom In"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setRotation((r) => (r + 90) % 360)}
-              className="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              className="p-1.5 rounded-lg hover:bg-[var(--surface)] text-[var(--ink-soft)] cursor-pointer transition-colors"
               title="Rotate 90°"
             >
               <RotateCw className="h-3.5 w-3.5" />
@@ -170,7 +170,7 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-6 sm:p-12 lg:p-16 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <div className="bg-[var(--surface)] p-6 sm:p-12 lg:p-16 rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)] border border-[var(--line)] overflow-x-auto">
         <div
           id="official-scholar-certificate-canvas"
           style={{
@@ -178,125 +178,125 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             transformOrigin: 'top center',
             transition: 'transform 0.2s ease-out',
           }}
-          className="w-full max-w-4xl mx-auto space-y-8 font-serif relative text-slate-900 dark:text-slate-100"
+          className="w-full max-w-4xl mx-auto space-y-8 font-serif relative text-[var(--ink)] "
         >
-          <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] dark:opacity-[0.05] pointer-events-none text-7xl sm:text-9xl font-black rotate-[-25deg] uppercase select-none text-slate-900 dark:text-white">
+          <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] dark:opacity-[0.05] pointer-events-none text-7xl sm:text-9xl font-bold rotate-[-25deg] uppercase select-none text-[var(--ink)] ">
             QC SCHOLAR
           </div>
 
-          <div className="text-center space-y-2 border-b border-slate-200 dark:border-slate-800 pb-6">
+          <div className="text-center space-y-2 border-b border-[var(--line)] pb-6">
             <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2">
-              <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-blue-700 text-white flex items-center justify-center font-black text-sm sm:text-base shadow-sm font-sans">
+              <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[var(--brand-dark)] text-white flex items-center justify-center font-bold text-sm sm:text-base shadow-sm font-sans">
                 QC
               </div>
-              <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-amber-600 text-white flex items-center justify-center font-black text-sm sm:text-base shadow-sm font-sans">
+              <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[var(--warn)] text-white flex items-center justify-center font-bold text-sm sm:text-base shadow-sm font-sans">
                 <Award className="h-7 w-7 sm:h-8 sm:w-8" />
               </div>
             </div>
 
-            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 font-sans font-bold">
+            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-[var(--ink-soft)] font-sans font-bold">
               Republic of the Philippines • City Government of Quezon City
             </p>
-            <p className="text-sm sm:text-base uppercase tracking-wider text-slate-900 dark:text-slate-100 font-sans font-black">
+            <p className="text-sm sm:text-base uppercase tracking-wider text-[var(--ink)] font-sans font-bold">
               QUEZON CITY YOUTH DEVELOPMENT OFFICE (QCYDO)
             </p>
-            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-sans font-medium">
+            <p className="text-[11px] sm:text-xs text-[var(--ink-soft)] font-sans font-medium">
               Unified Scholarship and Financial Assistance Screening Board
             </p>
           </div>
 
           <div className="text-center space-y-1.5">
-            <h2 className="text-lg sm:text-2xl lg:text-3xl font-sans font-black uppercase tracking-widest text-amber-900 dark:text-amber-400">
+            <h2 className="text-lg sm:text-2xl lg:text-3xl font-sans font-bold uppercase tracking-widest text-[var(--ink)] ">
               CERTIFICATE OF SCHOLARSHIP AWARD & QUALIFICATION
             </h2>
-            <p className="text-xs sm:text-sm font-mono font-bold text-slate-500 dark:text-slate-400">
-              Official Award Control No: <span className="underline text-slate-800 dark:text-slate-200">{certNo}</span>
+            <p className="text-xs sm:text-sm font-mono font-bold text-[var(--ink-soft)] ">
+              Official Award Control No: <span className="underline text-[var(--ink)] ">{certNo}</span>
             </p>
           </div>
 
           <div className="text-center space-y-3 pt-2">
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-sans uppercase font-bold tracking-widest">
+            <p className="text-xs sm:text-sm text-[var(--ink-soft)] font-sans uppercase font-bold tracking-widest">
               THIS IS TO OFFICIALLY CERTIFY THAT
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-black text-blue-900 dark:text-blue-400 uppercase tracking-tight py-1">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[var(--heading)] uppercase tracking-tight py-1">
               {applicantName}
             </h1>
-            <p className="text-xs sm:text-sm font-mono font-bold text-slate-600 dark:text-slate-400">
-              Student ID Number: <span className="text-slate-900 dark:text-slate-100 font-black">{studentId}</span>
+            <p className="text-xs sm:text-sm font-mono font-bold text-[var(--ink-soft)] ">
+              Student ID Number: <span className="text-[var(--ink)] font-bold">{studentId}</span>
             </p>
           </div>
 
-          <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-800 dark:text-slate-200 text-justify font-serif max-w-3xl mx-auto px-2">
-            having satisfactorily fulfilled all documentary prerequisites, biometric verification, academic evaluation, and background clearance pursuant to the Quezon City Scholarship Code, is hereby officially conferred the title of <strong className="font-sans font-black text-slate-900 dark:text-white">OFFICIAL GOVERNMENT SCHOLAR</strong> of the City Government of Quezon City for the <strong>Academic Year 2026–2027</strong> in Active Good Standing.
+          <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[var(--ink)] text-justify font-serif max-w-3xl mx-auto px-2">
+            having satisfactorily fulfilled all documentary prerequisites, biometric verification, academic evaluation, and background clearance pursuant to the Quezon City Scholarship Code, is hereby officially conferred the title of <strong className="font-sans font-bold text-[var(--ink)] ">OFFICIAL GOVERNMENT SCHOLAR</strong> of the City Government of Quezon City for the <strong>Academic Year 2026–2027</strong> in Active Good Standing.
           </p>
 
-          <div className="py-6 border-y border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs sm:text-sm font-sans">
+          <div className="py-6 border-y border-[var(--line)] grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs sm:text-sm font-sans">
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Scholarship Track</span>
-              <span className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm block leading-snug">{programTitle}</span>
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">Scholarship Track</span>
+              <span className="font-bold text-[var(--ink)] text-xs sm:text-sm block leading-snug">{programTitle}</span>
             </div>
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Educational Grant & Aid</span>
-              <span className="font-mono font-black text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm block leading-snug">
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">Educational Grant & Aid</span>
+              <span className="font-mono font-bold text-[var(--ok)] text-xs sm:text-sm block leading-snug">
                 {getGrantBreakdown(programTitle, awardAmount)}
               </span>
             </div>
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">School Institution</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-sm block leading-snug">{school}</span>
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">School Institution</span>
+              <span className="font-semibold text-[var(--ink)] text-xs sm:text-sm block leading-snug">{school}</span>
             </div>
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Degree / Course</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-sm block leading-snug">{course}</span>
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">Degree / Course</span>
+              <span className="font-semibold text-[var(--ink)] text-xs sm:text-sm block leading-snug">{course}</span>
             </div>
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Academic Standing</span>
-              <span className="font-bold text-blue-700 dark:text-blue-400 text-xs sm:text-sm block leading-snug">
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">Academic Standing</span>
+              <span className="font-bold text-[var(--brand-dark)] text-xs sm:text-sm block leading-snug">
                 {Number(gpa).toFixed(2)} GWA (Honors Tier)
               </span>
             </div>
             <div>
-              <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Date Conferred</span>
-              <span className="font-medium text-slate-700 dark:text-slate-300 text-xs sm:text-sm block leading-snug">{dateStr}</span>
+              <span className="text-[0.72rem] sm:text-xs uppercase font-bold text-[var(--ink-soft)] block mb-1">Date Conferred</span>
+              <span className="font-medium text-[var(--ink)] text-xs sm:text-sm block leading-snug">{dateStr}</span>
             </div>
           </div>
 
           <div className="pt-8 sm:pt-12 grid grid-cols-2 gap-8 items-end text-center font-sans text-xs sm:text-sm">
             <div className="space-y-2">
-              <div className="h-12 border-b border-slate-400 dark:border-slate-600 w-4/5 mx-auto flex items-end justify-center pb-1">
-                <span className="text-sm sm:text-base font-cursive italic text-slate-800 dark:text-slate-200 font-bold">
+              <div className="h-12 border-b border-slate-400 w-4/5 mx-auto flex items-end justify-center pb-1">
+                <span className="text-sm sm:text-base font-cursive italic text-[var(--ink)] font-bold">
                   Hon. Roberto V. Cruz
                 </span>
               </div>
-              <p className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm uppercase tracking-wide">
+              <p className="font-bold text-[var(--ink)] text-xs sm:text-sm uppercase tracking-wide">
                 HON. ROBERTO V. CRUZ
               </p>
-              <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold">
+              <p className="text-[0.72rem] sm:text-xs text-[var(--ink-soft)] font-bold">
                 Executive Director, QCYDO
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="h-12 border-b border-slate-400 dark:border-slate-600 w-4/5 mx-auto flex items-end justify-center pb-1">
-                <span className="text-sm sm:text-base font-cursive italic text-blue-900 dark:text-blue-300 font-black">
+              <div className="h-12 border-b border-slate-400 w-4/5 mx-auto flex items-end justify-center pb-1">
+                <span className="text-sm sm:text-base font-cursive italic text-[var(--heading)] font-bold">
                   Hon. Ma. Josefina "Joy" Belmonte
                 </span>
               </div>
-              <p className="font-black text-slate-900 dark:text-slate-100 text-xs sm:text-sm uppercase tracking-wide">
+              <p className="font-bold text-[var(--ink)] text-xs sm:text-sm uppercase tracking-wide">
                 HON. MA. JOSEFINA "JOY" BELMONTE
               </p>
-              <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-bold">
+              <p className="text-[0.72rem] sm:text-xs text-[var(--ink-soft)] font-bold">
                 City Mayor, Quezon City
               </p>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs font-sans text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
-            <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.72rem] sm:text-xs font-sans text-[var(--ink-soft)] border-t border-[var(--line)] ">
+            <span className="flex items-center gap-1.5 text-[var(--ok)] font-bold">
               <BadgeCheck className="h-4 w-4" />
               Mayor's Office Dry Seal Affixed & Cryptographically Verified
             </span>
-            <span className="font-mono text-slate-600 dark:text-slate-400 font-bold">
+            <span className="font-mono text-[var(--ink-soft)] font-bold">
               SHA256:QCSP-AWARD-{studentId} • {certNo}
             </span>
           </div>

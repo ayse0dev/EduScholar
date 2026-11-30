@@ -15,7 +15,7 @@ export const PublicFooter: React.FC = () => {
   ];
 
   return (
-    <footer className="site-footer" aria-label={L('Site footer', 'Footer ng site')}>
+    <footer className="gs site-footer" aria-label={L('Site footer', 'Footer ng site')}>
       <div className="footer-container">
         <div className="footer-top">
           <div className="footer-brand-wrap">

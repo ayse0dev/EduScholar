@@ -196,7 +196,7 @@ export const WorkStudyPage: React.FC = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-semibold mb-2">
               <Briefcase className="w-3.5 h-3.5" /> QC Campus Aid Work-Study Program
             </div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Work-Study Opportunities & Time Logs</h1>
+            <h1 className="m-0 text-2xl md:text-3xl font-bold tracking-tight text-white">Work-Study Opportunities & Time Logs</h1>
             <p className="text-blue-100/80 text-sm mt-1 max-w-2xl">
               Earn competitive hourly stipends while building hands-on professional experience on campus. Log your daily work hours for supervisor verification.
             </p>

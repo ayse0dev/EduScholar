@@ -23,11 +23,11 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
       case 'Weak':
         return 'bg-rose-500';
       case 'Fair':
-        return 'bg-amber-500';
+        return 'bg-[var(--warn)]';
       case 'Strong':
-        return 'bg-blue-600';
+        return 'bg-[var(--brand)]';
       case 'Very Strong':
-        return 'bg-emerald-600';
+        return 'bg-[var(--ok)]';
       default:
         return 'bg-slate-300';
     }
@@ -78,33 +78,33 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
   ];
 
   return (
-    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs animate-in fade-in">
+    <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2.5 text-xs animate-in fade-in">
       <div className="space-y-1">
         <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
+          <span className="flex items-center gap-1 text-[var(--ink)] ">
             {result.isValid ? (
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--ok)] " />
             ) : (
-              <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
+              <ShieldAlert className="h-3.5 w-3.5 text-[var(--warn)]" />
             )}
             Standard Password Strength:
           </span>
           <span
-            className={`font-extrabold ${
-              result.strengthLabel === 'Very Strong'
-                ? 'text-emerald-600 dark:text-emerald-400'
+            className={`font-bold ${
+ result.strengthLabel === 'Very Strong'
+                ? 'text-[var(--ok)] '
                 : result.strengthLabel === 'Strong'
-                ? 'text-blue-600 dark:text-blue-400'
+                ? 'text-[var(--brand)] '
                 : result.strengthLabel === 'Fair'
-                ? 'text-amber-600 dark:text-amber-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-[var(--warn)] '
+                : 'text-[var(--danger)] '
             }`}
           >
             {result.strengthLabel}
           </span>
         </div>
 
-        <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+        <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
           <div
             className={`h-full ${getMeterColor()} ${getMeterWidth()} transition-all duration-300 rounded-full`}
           />
@@ -117,17 +117,17 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
             <div
               key={idx}
               className={`flex items-center gap-1.5 font-medium transition-colors ${
-                item.satisfied
-                  ? 'text-emerald-700 dark:text-emerald-400'
-                  : 'text-slate-500 dark:text-slate-400'
+ item.satisfied
+ ? 'text-[var(--ok)] '
+                  : 'text-[var(--ink-soft)] '
               }`}
             >
               {item.satisfied ? (
-                <div className="h-3.5 w-3.5 rounded-full bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400">
+                <div className="h-3.5 w-3.5 rounded-full bg-[var(--ok-soft)] flex items-center justify-center shrink-0 text-[var(--ok)] ">
                   <Check className="h-2.5 w-2.5 stroke-[3]" />
                 </div>
               ) : (
-                <div className="h-3.5 w-3.5 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center shrink-0 text-slate-400">
+                <div className="h-3.5 w-3.5 rounded-full bg-slate-200 flex items-center justify-center shrink-0 text-[var(--ink-soft)]">
                   <span className="h-1 w-1 rounded-full bg-slate-400" />
                 </div>
               )}

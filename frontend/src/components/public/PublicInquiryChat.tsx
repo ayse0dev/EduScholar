@@ -56,7 +56,7 @@ export const PublicInquiryChat: React.FC = () => {
   };
 
   return (
-    <Card className="bg-white border border-slate-200 shadow-soft">
+    <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle className="text-lg flex items-center gap-2">
@@ -71,14 +71,14 @@ export const PublicInquiryChat: React.FC = () => {
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="h-[280px] p-4 bg-slate-50 border border-slate-200 rounded-2xl overflow-y-auto space-y-3 text-xs">
+        <div className="h-[280px] p-4 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] overflow-y-auto space-y-3 text-xs">
           {messages.map((m, idx) => (
             <div
               key={idx}
-              className={`p-3 rounded-2xl max-w-sm ${
-                m.sender === 'user'
+              className={`p-3 rounded-[var(--gs-radius)] max-w-sm ${
+ m.sender === 'user'
                   ? 'bg-primary text-white ml-auto font-medium shadow-xs'
-                  : 'bg-white text-slate-800 border border-slate-200 shadow-xs'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-xs'
               }`}
             >
               {m.text}
@@ -91,7 +91,7 @@ export const PublicInquiryChat: React.FC = () => {
             <button
               key={idx}
               onClick={() => handleSend(q)}
-              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold hover:bg-slate-50 shadow-xs transition-all"
+              className="px-3 py-1.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[11px] font-semibold hover:bg-[var(--surface-2)] shadow-xs transition-all"
             >
               {q}
             </button>
@@ -105,7 +105,7 @@ export const PublicInquiryChat: React.FC = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            className="flex-1 h-10 px-4 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+            className="flex-1 h-10 px-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
           />
           <Button variant="primary" size="md" onClick={() => handleSend()} leftIcon={<Send className="h-4 w-4" />} className="font-bold">
             Send

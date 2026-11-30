@@ -255,14 +255,14 @@ export const ApiIntegrationsPage: React.FC = () => {
 
       {activeTab === 'qc-mesh' && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="relative overflow-hidden rounded-[var(--gs-radius)] bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 p-6 text-white border border-purple-800/40 shadow-[var(--shadow)]">
+          <div className="relative overflow-hidden rounded-[var(--gs-radius)] bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] p-6 text-white border border-transparent shadow-[var(--shadow)]">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-bold">
                   <Network className="w-3.5 h-3.5" />
                   Quezon City LGU Enterprise Interoperability System (EIS)
                 </div>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight font-heading">
+                <h2 className="m-0 text-xl md:text-2xl font-bold tracking-tight font-heading text-white">
                   Subsystem 5: Education & Scholarship Management Mesh
                 </h2>
                 <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">

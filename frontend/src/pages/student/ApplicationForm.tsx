@@ -25,17 +25,13 @@ import {
   RefreshCw,
   Lock,
   Clock,
-  Sun,
-  Moon,
   Info,
   WifiOff,
 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
-import { LanguageSwitcher } from '../../components/ui/LanguageSwitcher';
 import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
 import { INSTALLED_DEPARTMENTS } from '../../utils/departments';
 import { ACADEMIC_COURSES_BY_CATEGORY, getYearLevelsForCourse } from '../../utils/courses';
 import {
@@ -54,6 +50,9 @@ import {
   getDistrictByBarangay,
 } from '../../utils/qcDistricts';
 
+import { PublicHeader } from '../../components/public/PublicHeader';
+import { PublicPageHero } from '../../components/public/PublicPageHero';
+import { PublicFooter } from '../../components/layout/PublicFooter';
 export const QC_SCHOOLS = [
   'Bestlink College of the Philippines (BCP)',
   'Quezon City University (QCU)',
@@ -176,16 +175,13 @@ interface UploadedDocMeta {
 export const ApplicationForm: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { user } = useAuth();
 
-  const isDark = theme === 'dark';
 
   const selectedProgramId = searchParams.get('program') || searchParams.get('programId') || 'shs-academic';
   const selectedProgram: ScholarshipProgramSpec = getProgramById(selectedProgramId);
 
   const [activeApp, setActiveApp] = useState<any | null>(null);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [portalSettings, setPortalSettings] = useState<PortalSettingsData | null>(null);
   const [isCheckingPortal, setIsCheckingPortal] = useState(true);
 
@@ -806,67 +802,51 @@ export const ApplicationForm: React.FC = () => {
 
   if (activeApp && !showSuccessModal) {
     return (
-      <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-        <header className={`w-full shadow-md border-b relative z-30 transition-colors ${isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3">
-              <img src="/logo-system.webp" alt="GovServe Logo" className="h-9 w-9 object-contain bg-blue-50 dark:bg-slate-800 p-1 rounded-full border border-blue-200 dark:border-blue-900" />
-              <div>
-                <span className="font-heading font-extrabold text-lg leading-none block">GovServe</span>
-                <span className="text-[10px] text-slate-500 font-semibold">Campus Aid Hub Portal</span>
-              </div>
-            </Link>
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <Button variant="ghost" size="sm" onClick={toggleTheme} className="p-2">
-                {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
-              </Button>
-            </div>
-          </div>
-        </header>
+      <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 bg-[var(--surface-2)] text-[var(--ink)]`}>
+        <PublicHeader />
 
         <main className="max-w-3xl mx-auto w-full px-4 py-12 space-y-6 animate-in fade-in duration-300">
-          <Card className={`p-8 rounded-3xl border shadow-xl space-y-6 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+          <Card className={`p-8 rounded-[var(--gs-radius)] border shadow-[var(--shadow)] space-y-6 bg-[var(--surface)] border-[var(--line)]`}>
             <div className="flex items-center gap-4">
-              <div className="h-14 w-14 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold shrink-0 border border-amber-200 dark:border-amber-800 shadow-md">
+              <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center font-bold shrink-0 border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] shadow-[var(--shadow-sm)]">
                 <Lock className="h-7 w-7" />
               </div>
               <div className="space-y-1">
-                <Badge variant="primary" className="bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border-amber-300 font-extrabold text-xs">
+                <Badge variant="primary" className="bg-[var(--warn-soft)] text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] font-bold text-xs">
                   Active Application on File
                 </Badge>
-                <h1 className="font-heading font-black text-2xl text-slate-900 dark:text-white">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   Existing Scholarship Application Active
                 </h1>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
               In accordance with the <strong>Quezon City Scholarship Program (QCSP) Committee Governance & Ordinances</strong>, an applicant may only apply to and hold <strong>one (1) active scholarship program</strong> at a time.
             </p>
 
-            <div className={`p-5 rounded-2xl border space-y-3 ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-500 font-semibold">Active Program</span>
-                <span className="text-xs font-black text-slate-900 dark:text-white text-right">
+            <div className={`p-5 rounded-[var(--gs-radius)] border space-y-3 bg-[var(--surface-2)] border-[var(--line)]`}>
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-xs text-[var(--ink-soft)] font-semibold">Active Program</span>
+                <span className="text-xs font-bold text-[var(--ink)] text-right">
                   {activeApp.program_name || activeApp.scholarshipTitle || 'Quezon City Scholarship Program (QCSP)'}
                 </span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-500 font-semibold">Reference ID</span>
-                <span className="font-mono font-bold text-xs text-blue-600 dark:text-blue-400">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-xs text-[var(--ink-soft)] font-semibold">Reference ID</span>
+                <span className="font-mono font-bold text-xs text-[var(--brand)] ">
                   {activeApp.id || 'QCSP-2026-ACTIVE'}
                 </span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-xs text-slate-500 font-semibold">Application Status</span>
-                <Badge variant="primary" className="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 capitalize font-extrabold text-xs">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-xs text-[var(--ink-soft)] font-semibold">Application Status</span>
+                <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] capitalize font-bold text-xs">
                   {activeApp.status || 'Under Review'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-semibold">Submission Date</span>
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                <span className="text-xs text-[var(--ink-soft)] font-semibold">Submission Date</span>
+                <span className="text-xs font-bold text-[var(--ink)] ">
                   {activeApp.submissionDate || activeApp.submitted_at?.split('T')[0] || new Date().toISOString().split('T')[0]}
                 </span>
               </div>
@@ -878,7 +858,7 @@ export const ApplicationForm: React.FC = () => {
                 size="lg"
                 onClick={() => navigate('/dashboard')}
                 rightIcon={<ArrowRight className="h-4 w-4" />}
-                className="w-full sm:w-auto font-black bg-blue-600 hover:bg-blue-700 text-white shadow-md text-sm px-6 cursor-pointer"
+                className="w-full sm:w-auto font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] text-sm px-6 cursor-pointer"
               >
                 Track My Application →
               </Button>
@@ -894,37 +874,19 @@ export const ApplicationForm: React.FC = () => {
           </Card>
         </main>
 
-        <footer className={`py-6 px-4 text-center text-xs border-t ${isDark ? 'bg-slate-900 border-slate-800 text-slate-500' : 'bg-white border-slate-200 text-slate-400'}`}>
-          © 2026 Local Government Unit of Quezon City • Youth Development Office
-        </footer>
+        <PublicFooter />
       </div>
     );
   }
 
   if (!isCheckingPortal && portalSettings?.isOpen === false && user?.role === 'student') {
     return (
-      <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-        <header className={`w-full shadow-md border-b relative z-30 transition-colors ${isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3">
-              <img src="/logo-system.webp" alt="GovServe Logo" className="h-9 w-9 object-contain bg-blue-50 dark:bg-slate-800 p-1 rounded-full border border-blue-200 dark:border-blue-900" />
-              <div>
-                <span className="font-heading font-extrabold text-lg leading-none block">GovServe</span>
-                <span className="text-[10px] text-slate-500 font-semibold">Scholarship Portal</span>
-              </div>
-            </Link>
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <Button variant="ghost" size="sm" onClick={toggleTheme} className="p-2">
-                {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
-              </Button>
-            </div>
-          </div>
-        </header>
+      <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 bg-[var(--surface-2)] text-[var(--ink)]`}>
+        <PublicHeader />
 
         <main className="max-w-3xl mx-auto w-full px-4 py-12 space-y-6 animate-in fade-in duration-300">
-          <Card className={`p-8 rounded-3xl border shadow-xl space-y-6 text-center ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-            <div className="h-16 w-16 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto shadow-sm">
+          <Card className={`p-8 rounded-[var(--gs-radius)] border shadow-[var(--shadow)] space-y-6 text-center bg-[var(--surface)] border-[var(--line)]`}>
+            <div className="h-16 w-16 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center mx-auto shadow-sm">
               <AlertCircle className="h-8 w-8" />
             </div>
 
@@ -932,22 +894,22 @@ export const ApplicationForm: React.FC = () => {
               <Badge variant="warning" size="md">
                 Application Intake Closed
               </Badge>
-              <h1 className="font-heading font-black text-2xl text-slate-900 dark:text-white">
+              <h1 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 Application Intake Is Currently Closed
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto">
+              <p className="text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed max-w-lg mx-auto">
                 {portalSettings.closedMessage ||
                   'The Quezon City Scholarship Application Portal is currently closed for new candidate submissions.'}
               </p>
             </div>
 
             {portalSettings.nextCycleOpening && (
-              <div className={`p-4 rounded-2xl border text-xs inline-block text-left w-full max-w-md ${isDark ? 'bg-slate-950 border-slate-800 text-amber-200' : 'bg-amber-50 border-amber-200 text-amber-900'}`}>
+              <div className={`p-4 rounded-[var(--gs-radius)] border text-xs inline-block text-left w-full max-w-md bg-[var(--warn-soft)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[var(--ink)]`}>
                 <div className="flex items-center gap-2 font-bold mb-1">
-                  <Clock className="h-4 w-4 text-amber-600" />
+                  <Clock className="h-4 w-4 text-[var(--warn)]" />
                   <span>Upcoming Application Cycle</span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300">
+                <p className="text-[var(--ink-soft)] ">
                   Target Opening: <strong>{portalSettings.nextCycleOpening}</strong> ({portalSettings.academicYear} • {portalSettings.term})
                 </p>
               </div>
@@ -958,7 +920,7 @@ export const ApplicationForm: React.FC = () => {
                 variant="primary"
                 size="lg"
                 onClick={() => navigate('/scholarships')}
-                className="w-full sm:w-auto font-bold bg-blue-600 text-white"
+                className="w-full sm:w-auto font-bold bg-[var(--brand)] text-white"
               >
                 Browse Scholarships Catalog
               </Button>
@@ -974,163 +936,51 @@ export const ApplicationForm: React.FC = () => {
           </Card>
         </main>
 
-        <footer className={`py-6 px-4 text-center text-xs border-t ${isDark ? 'bg-slate-900 border-slate-800 text-slate-500' : 'bg-white border-slate-200 text-slate-400'}`}>
-          © 2026 Local Government Unit of Quezon City • Youth Development Office
-        </footer>
+        <PublicFooter />
       </div>
     );
   }
 
   return (
-    <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-      <header className={`w-full shadow-md border-b relative z-30 transition-colors ${isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link to="/" className="flex items-center gap-3">
-              <img
-                src="/logo-system.webp"
-                alt="GovServe Logo"
-                className="h-9 w-9 object-contain bg-blue-50 dark:bg-slate-800 p-1 rounded-xl border border-blue-200 dark:border-blue-900 shadow-xs"
-              />
-              <div>
-                <span className="font-heading font-extrabold text-lg leading-none block">GovServe</span>
-                <span className="text-[10px] text-slate-500 font-semibold">Campus Aid Hub Portal</span>
-              </div>
-            </Link>
+    <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 bg-[var(--surface-2)] text-[var(--ink)]`}>
+      <PublicHeader />
 
-            <nav className="flex items-center gap-1 sm:gap-2">
-              <Link
-                to="/"
-                className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
-              >
-                <span>HOME</span>
-              </Link>
-              <Link
-                to="/scholar-prog-available"
-                className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
-              >
-                <span>AVAILABLE PROGRAMS</span>
-              </Link>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageSwitcher />
-            <Button variant="ghost" size="sm" onClick={toggleTheme} className="p-2">
-              {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
-            </Button>
-
-            {user ? (
-              <div className="relative app-form-user-dropdown">
-                <button
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className={`flex items-center gap-2 rounded-xl border p-1.5 px-2.5 shadow-xs transition-all cursor-pointer ${
-                    isDark ? 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700' : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'
-                  }`}
-                >
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-extrabold text-white shadow-xs">
-                    {user.name?.charAt(0).toUpperCase() ?? 'U'}
-                  </div>
-                  <span className="text-xs font-bold hidden sm:inline">{user.name}</span>
-                </button>
-                {userDropdownOpen && (
-                  <div className={`absolute right-0 top-11 w-48 rounded-xl border shadow-xl z-50 p-2 ${
-                    isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
-                  }`}>
-                    <div className="px-3 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1">
-                      <p className="text-xs font-bold truncate">{user.name}</p>
-                      <p className="text-[10px] text-slate-400 capitalize font-mono">
-                        {user.role === 'student'
-                          ? `Application ID: ${user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001')}`
-                          : user.role?.replace('_', ' ')}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        logout();
-                      }}
-                      className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
-                    >
-                      Sign Out
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/signup" className="hidden sm:inline-flex">
-                  <Button variant="outline" size="sm" className="font-bold border-slate-300 dark:border-slate-700 text-xs">
-                    Sign Up
-                  </Button>
-                </Link>
-                <Link to="/login">
-                  <Button variant="primary" size="sm" className="font-extrabold shadow-md shadow-blue-600/30 text-xs">
-                    Sign In
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white py-8 px-4 sm:px-6 lg:px-8 shadow-md">
-        <div className="max-w-7xl mx-auto space-y-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Link
-              to="/education-scholarship"
-              className="text-xs font-extrabold text-blue-300 hover:text-white flex items-center gap-1 transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Education & Scholarship
-            </Link>
-            <span className="text-slate-500 text-xs">/</span>
-            <Link
-              to="/scholar-prog-available"
-              className="text-xs font-bold text-blue-200 hover:text-white transition-colors"
-            >
-              Scholarship Programs
-            </Link>
-            <span className="text-slate-500 text-xs">/</span>
-            <span className="text-xs font-extrabold text-amber-300">{selectedProgram.title}</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Application Form: {selectedProgram.title}
-          </h1>
-          <p className="text-xs text-blue-200">
-            Tailored requirements application wizard for <strong>{selectedProgram.categoryTitle}</strong>.
-          </p>
-        </div>
-      </div>
+      <PublicPageHero
+        back={{ to: '/scholar-prog-available', label: 'Scholarship Programs' }}
+        current={selectedProgram.title}
+        eyebrow="Scholarship application"
+        title={<>Application Form: {selectedProgram.title}</>}
+        description={<>Tailored requirements application wizard for <strong>{selectedProgram.categoryTitle}</strong>.</>}
+      />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {!isOnline && (
-          <div className="p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500 text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md animate-pulse">
+          <div className="p-4 rounded-[var(--gs-radius)] bg-amber-500/15 border-2 border-amber-500 text-[var(--ink)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[var(--shadow-sm)] animate-pulse">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-amber-500 text-white rounded-xl shadow-xs">
+              <div className="p-2 bg-[var(--warn)] text-white rounded-[var(--gs-radius-sm)] shadow-xs">
                 <WifiOff className="h-5 w-5 animate-bounce" />
               </div>
               <div>
-                <div className="font-extrabold text-sm flex items-center gap-2">
+                <div className="font-bold text-sm flex items-center gap-2">
                   <span>OFFLINE MODE ACTIVE</span>
-                  <span className="text-[10px] uppercase bg-amber-200 dark:bg-amber-900/80 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded-full font-black">
+                  <span className="text-[0.72rem] uppercase bg-amber-200 text-[var(--ink)] px-2 py-0.5 rounded-full font-bold">
                     Zero Data Loss Protection
                   </span>
                 </div>
-                <div className="text-xs text-amber-800 dark:text-amber-300 mt-0.5">
+                <div className="text-xs text-[var(--warn)] mt-0.5">
                   You have temporarily lost your internet connection. All filled information and attachments are safely held in local storage. You can continue filling out your form — all your data will stay intact when your internet comes back.
                 </div>
               </div>
             </div>
             {draftSavedAt && (
               <div className="flex items-center gap-2 self-start sm:self-auto">
-                <span className="text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 whitespace-nowrap text-amber-900 dark:text-amber-200">
+                <span className="text-[11px] font-bold bg-[var(--warn-soft)] px-3 py-1.5 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] whitespace-nowrap text-[var(--ink)] ">
                   Held safely on device ({draftSavedAt})
                 </span>
                 <button
                   type="button"
                   onClick={handleClearDraft}
-                  className="text-[11px] text-rose-700 dark:text-rose-400 hover:underline cursor-pointer font-bold px-2 py-1"
+                  className="text-[11px] text-[var(--danger)] hover:underline cursor-pointer font-bold px-2 py-1"
                 >
                   Clear
                 </button>
@@ -1139,12 +989,12 @@ export const ApplicationForm: React.FC = () => {
           </div>
         )}
 
-        <div className={`p-4 sm:p-6 rounded-2xl border shadow-sm space-y-4 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
-          <div className="flex items-center justify-between text-xs font-bold pb-2 border-b border-slate-100 dark:border-slate-800">
-            <span className="text-blue-600 dark:text-blue-400 font-extrabold uppercase tracking-wider text-[11px]">
+        <div className={`p-4 sm:p-6 rounded-[var(--gs-radius)] border shadow-sm space-y-4 bg-[var(--surface)] border-[var(--line)]`}>
+          <div className="flex items-center justify-between text-xs font-bold pb-2 border-b border-[var(--line-soft)] ">
+            <span className="text-[var(--brand)] font-bold uppercase tracking-wider text-[11px]">
               Step {currentStep} of 4: {steps[currentStep - 1].title}
             </span>
-            <span className="bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-blue-800 font-extrabold">
+            <span className="bg-[var(--brand-soft)] text-[var(--brand-dark)] px-2.5 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] font-bold">
               {Math.round((currentStep / 4) * 100)}% Completed
             </span>
           </div>
@@ -1162,33 +1012,33 @@ export const ApplicationForm: React.FC = () => {
                     if (step.id < currentStep) setCurrentStep(step.id);
                   }}
                   className={`flex flex-col items-center text-center space-y-2 transition-all ${
-                    isActive
-                      ? 'opacity-100'
+ isActive
+ ? 'opacity-100'
                       : isCompleted
                       ? 'opacity-90 hover:opacity-100 cursor-pointer'
                       : 'opacity-40 cursor-not-allowed'
                   }`}
                 >
                   <div
-                    className={`h-10 w-10 sm:h-12 sm:w-12 rounded-2xl flex items-center justify-center font-bold text-sm transition-all shadow-sm ${
-                      isCompleted
-                        ? 'bg-emerald-600 text-white shadow-emerald-600/20'
+                    className={`h-10 w-10 sm:h-12 sm:w-12 rounded-[var(--gs-radius)] flex items-center justify-center font-bold text-sm transition-all shadow-sm ${
+ isCompleted
+ ? 'bg-[var(--ok)] text-white shadow-emerald-600/20'
                         : isActive
-                        ? 'bg-blue-600 text-white ring-4 ring-blue-100 dark:ring-blue-950 shadow-blue-600/30 scale-105'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700'
+                        ? 'bg-[var(--brand)] text-white ring-4 ring-blue-100  shadow-blue-600/30 scale-105'
+                        : 'bg-[var(--surface-3)]  text-[var(--ink-soft)] border border-[var(--line)] '
                     }`}
                   >
                     {isCompleted ? <Check className="h-5 w-5 stroke-[3]" /> : <StepIcon className="h-5 w-5" />}
                   </div>
                   <div>
                     <p
-                      className={`text-[11px] sm:text-xs font-extrabold leading-snug ${
-                        isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-700 dark:text-slate-300'
+                      className={`text-[11px] sm:text-xs font-bold leading-snug ${
+ isActive ? 'text-[var(--brand)] ' : 'text-[var(--ink)] '
                       }`}
                     >
                       {step.title}
                     </p>
-                    <p className="text-[10px] text-slate-400 hidden sm:block font-medium mt-0.5">{step.description}</p>
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] hidden sm:block font-medium mt-0.5">{step.description}</p>
                   </div>
                 </div>
               );
@@ -1198,12 +1048,12 @@ export const ApplicationForm: React.FC = () => {
 
 
         {pendingDraft && (
-          <div className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in ${isDark ? 'bg-blue-950/40 border-blue-800 text-blue-200' : 'bg-blue-50/90 border-blue-200 text-blue-900'}`}>
+          <div className={`p-4 sm:p-5 rounded-[var(--gs-radius)] border flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--heading)]`}>
             <div className="flex items-start gap-3">
-              <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+              <Info className="h-5 w-5 text-[var(--brand)] shrink-0 mt-0.5" />
               <div>
-                <p className="font-extrabold text-xs">Unfinished Application Draft Found</p>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                <p className="font-bold text-xs">Unfinished Application Draft Found</p>
+                <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">
                   You have an unsaved draft saved on this device from {pendingDraft.savedAt || 'a previous session'}. Would you like to resume your saved progress or start fresh?
                 </p>
               </div>
@@ -1223,7 +1073,7 @@ export const ApplicationForm: React.FC = () => {
                 variant="primary"
                 size="sm"
                 onClick={handleApplyDraft}
-                className="bg-blue-600 hover:bg-blue-700 font-bold text-[11px] h-8 text-white"
+                className="bg-[var(--brand)] hover:bg-[var(--brand-dark)] font-bold text-[11px] h-8 text-white"
               >
                 Resume Draft
               </Button>
@@ -1233,38 +1083,38 @@ export const ApplicationForm: React.FC = () => {
 
         <form onSubmit={handleSubmit(onSubmit as any)} className="space-y-6">
           {currentStep === 1 && (
-            <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
-              <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div className={`p-6 sm:p-8 rounded-[var(--gs-radius)] border shadow-sm space-y-6 animate-in fade-in duration-300 bg-[var(--surface)] border-[var(--line)]`}>
+              <div className="border-b border-[var(--line-soft)] pb-4">
                 <div className="flex items-center gap-2">
-                  <Badge variant="primary" className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                  <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[0.72rem] font-bold">
                     Step 1
                   </Badge>
-                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Basic Information</h2>
+                  <h2 className="text-xl font-bold text-[var(--ink)] ">Basic Information</h2>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-[var(--ink-soft)] mt-1">
                   Please provide your personal, contact, and Quezon City residency details.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">1. Personal Details</h3>
+                <h3 className="text-xs font-bold text-[var(--brand)] uppercase tracking-wider">1. Personal Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <label className="block text-xs font-bold mb-1">First Name *</label>
                     <input
                       {...register('firstName')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Maria"
                     />
                     {errors.firstName && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.firstName.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.firstName.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Middle Name</label>
                     <input
                       {...register('middleName')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Santos"
                     />
                   </div>
@@ -1272,18 +1122,18 @@ export const ApplicationForm: React.FC = () => {
                     <label className="block text-xs font-bold mb-1">Last Name *</label>
                     <input
                       {...register('lastName')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Dela Cruz"
                     />
                     {errors.lastName && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.lastName.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.lastName.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Suffix</label>
                     <input
                       {...register('suffix')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Jr., III"
                     />
                   </div>
@@ -1292,31 +1142,31 @@ export const ApplicationForm: React.FC = () => {
                     <input
                       type="date"
                       {...register('dateOfBirth')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     />
                     {errors.dateOfBirth && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.dateOfBirth.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.dateOfBirth.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Gender *</label>
                     <select
                       {...register('gender')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Gender --</option>
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
                     </select>
                     {errors.gender && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.gender.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.gender.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Civil Status *</label>
                     <select
                       {...register('civilStatus')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Civil Status --</option>
                       <option value="Single">Single</option>
@@ -1325,22 +1175,22 @@ export const ApplicationForm: React.FC = () => {
                       <option value="Separated">Separated</option>
                     </select>
                     {errors.civilStatus && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.civilStatus.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.civilStatus.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Nationality *</label>
                     <input
                       {...register('nationality')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="Filipino"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+              <div className="space-y-4 pt-4 border-t border-[var(--line-soft)] ">
+                <h3 className="text-xs font-bold text-[var(--brand)] uppercase tracking-wider">
                   2. Contact & QC Residency Address
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1349,11 +1199,11 @@ export const ApplicationForm: React.FC = () => {
                     <input
                       type="email"
                       {...register('email')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="applicant@email.com"
                     />
                     {errors.email && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.email.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.email.message}</p>
                     )}
                   </div>
                   <div>
@@ -1375,7 +1225,7 @@ export const ApplicationForm: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">City / LGU Jurisdiction</label>
-                    <div className={`w-full p-2.5 border rounded-xl text-xs font-medium select-none ${isDark ? 'bg-slate-800/80 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
+                    <div className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs font-medium select-none bg-[var(--surface-3)] border-[var(--line)] text-[var(--ink)]`}>
                       Quezon City
                     </div>
                     <input type="hidden" {...register('city')} value="Quezon City" />
@@ -1396,7 +1246,7 @@ export const ApplicationForm: React.FC = () => {
                           setValue('barangay', '', { shouldValidate: true });
                         }
                       }}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select QC District --</option>
                       {QC_DISTRICTS_DATA.map((dist) => (
@@ -1406,7 +1256,7 @@ export const ApplicationForm: React.FC = () => {
                       ))}
                     </select>
                     {errors.district && !watch('district') && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.district.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.district.message}</p>
                     )}
                   </div>
 
@@ -1414,7 +1264,7 @@ export const ApplicationForm: React.FC = () => {
                     <div className="flex items-center justify-between mb-1">
                       <label className="block text-xs font-bold">Quezon City Barangay *</label>
                       {selectedDistrict && (
-                        <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">
+                        <span className="text-[0.72rem] text-[var(--brand)] font-bold">
                           {availableBarangays.length} in {selectedDistrict}
                         </span>
                       )}
@@ -1429,7 +1279,7 @@ export const ApplicationForm: React.FC = () => {
                           clearErrors('barangay');
                         }
                       }}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">
                         {!selectedDistrict
@@ -1443,7 +1293,7 @@ export const ApplicationForm: React.FC = () => {
                       ))}
                     </select>
                     {errors.barangay && !watch('barangay') && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.barangay.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.barangay.message}</p>
                     )}
                   </div>
 
@@ -1451,15 +1301,15 @@ export const ApplicationForm: React.FC = () => {
                     <label className="block text-xs font-bold mb-1">House / Unit No., Street Address *</label>
                     <input
                       {...register('address')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Unit 4B, 123 Kalayaan Avenue / Street name"
                     />
                     {errors.address && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.address.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.address.message}</p>
                     )}
                   </div>
-                  <div className="md:col-span-3 p-3 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 rounded-xl flex items-center gap-2 text-[11px] text-blue-900 dark:text-blue-300">
-                    <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
+                  <div className="md:col-span-3 p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] flex items-center gap-2 text-[11px] text-[var(--heading)] ">
+                    <ShieldCheck className="h-4 w-4 text-[var(--brand)] shrink-0" />
                     <span>
                       <strong>QCSP Residency Policy:</strong> Applications are strictly reserved for bona fide Quezon City residents. Proof of residency (QCitizen ID or QC Barangay Certificate) must be uploaded in Step 4.
                     </span>
@@ -1470,21 +1320,21 @@ export const ApplicationForm: React.FC = () => {
           )}
 
           {currentStep === 2 && (
-            <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
-              <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div className={`p-6 sm:p-8 rounded-[var(--gs-radius)] border shadow-sm space-y-6 animate-in fade-in duration-300 bg-[var(--surface)] border-[var(--line)]`}>
+              <div className="border-b border-[var(--line-soft)] pb-4">
                 <div className="flex items-center gap-2">
-                  <Badge variant="primary" className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                  <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[0.72rem] font-bold">
                     Step 2
                   </Badge>
-                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Academic Information</h2>
+                  <h2 className="text-xl font-bold text-[var(--ink)] ">Academic Information</h2>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-[var(--ink-soft)] mt-1">
                   Provide your current school enrollment, course/strand, year level, and Cumulative GWA.
                 </p>
               </div>
 
-              <div className="p-3.5 bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-2xl flex items-center gap-3 text-xs text-blue-900 dark:text-blue-300">
-                <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <div className="p-3.5 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)] flex items-center gap-3 text-xs text-[var(--heading)] ">
+                <Info className="h-5 w-5 text-[var(--brand)] shrink-0" />
                 <span>
                   Academic threshold for <strong>{selectedProgram.title}</strong>: <strong>{selectedProgram.minGwaText}</strong>.
                 </span>
@@ -1495,11 +1345,11 @@ export const ApplicationForm: React.FC = () => {
                   <label className="block text-xs font-bold mb-1">Student ID Number / LRN *</label>
                   <input
                     {...register('studentId')}
-                    className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                    className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     placeholder="e.g. 2023-10492 / LRN"
                   />
                   {errors.studentId && (
-                    <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.studentId.message}</p>
+                    <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.studentId.message}</p>
                   )}
                 </div>
                 <div className="md:col-span-2">
@@ -1522,7 +1372,7 @@ export const ApplicationForm: React.FC = () => {
                         setValue('schoolType', '' as any, { shouldValidate: true });
                       }
                     }}
-                    className={`w-full p-2.5 border rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                    className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs font-semibold outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                   >
                     <option value="">-- Select School / University --</option>
                     {QC_SCHOOLS.map((sch) => (
@@ -1532,17 +1382,17 @@ export const ApplicationForm: React.FC = () => {
                     ))}
                   </select>
                   {errors.school && !watch('school') && (
-                    <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.school.message}</p>
+                    <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.school.message}</p>
                   )}
                 </div>
 
                 {watch('school')?.includes('Other') && (
-                  <div className="md:col-span-3 p-4 bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 rounded-2xl space-y-3 animate-in fade-in">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-amber-900 dark:text-amber-200">
-                      <AlertTriangle className="h-4 w-4 text-amber-600" />
+                  <div className="md:col-span-3 p-4 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius)] space-y-3 animate-in fade-in">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink)] ">
+                      <AlertTriangle className="h-4 w-4 text-[var(--warn)]" />
                       <span>🏫 School Validation Exception Flow Triggered</span>
                     </div>
-                    <p className="text-[11px] text-amber-800 dark:text-amber-300">
+                    <p className="text-[11px] text-[var(--warn)] ">
                       Your institution is not currently listed in the pre-accredited DepEd/CHED database. Please input your school's exact details below and attach a <strong>Certificate of Enrollment / Transcript</strong> in Step 4. Your application will be routed to the <strong>Special Eligibility Review Queue</strong>.
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1550,7 +1400,7 @@ export const ApplicationForm: React.FC = () => {
                         <label className="block text-xs font-bold mb-1">Official School / Institution Name *</label>
                         <input
                           {...register('unlistedSchoolName')}
-                          className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-amber-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                          className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-amber-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                           placeholder="e.g. Quezon City Polytechnic Institute"
                         />
                       </div>
@@ -1558,7 +1408,7 @@ export const ApplicationForm: React.FC = () => {
                         <label className="block text-xs font-bold mb-1">Campus / Institution Address *</label>
                         <input
                           {...register('unlistedSchoolAddress')}
-                          className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-amber-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                          className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-amber-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                           placeholder="e.g. Commonwealth Avenue, Quezon City"
                         />
                       </div>
@@ -1569,7 +1419,7 @@ export const ApplicationForm: React.FC = () => {
                   <label className="block text-xs font-bold mb-1">School Institution Type *</label>
                   {!isUnlistedSchool && selectedSchool ? (
                     <div>
-                      <div className={`w-full p-2.5 border rounded-xl text-xs font-medium select-none ${isDark ? 'bg-slate-800/80 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}>
+                      <div className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs font-medium select-none bg-[var(--surface-3)] border-[var(--line)] text-[var(--ink)]`}>
                         {watch('schoolType') === 'Public' && 'Public Institution'}
                         {watch('schoolType') === 'SUC' && 'State University / College (SUC)'}
                         {watch('schoolType') === 'LUC' && 'Local University / College (LUC)'}
@@ -1587,7 +1437,7 @@ export const ApplicationForm: React.FC = () => {
                         setValue('schoolType', val, { shouldValidate: true });
                         if (val) clearErrors('schoolType');
                       }}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">
                         {!selectedSchool ? '-- Select School First --' : '-- Select Institution Type --'}
@@ -1599,7 +1449,7 @@ export const ApplicationForm: React.FC = () => {
                     </select>
                   )}
                   {errors.schoolType && !watch('schoolType') && (
-                    <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.schoolType.message}</p>
+                    <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.schoolType.message}</p>
                   )}
                 </div>
                 <div className="md:col-span-2">
@@ -1608,7 +1458,7 @@ export const ApplicationForm: React.FC = () => {
                   </label>
                   <select
                     {...register('department')}
-                    className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                    className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                   >
                     <option value="">-- Select College / Department --</option>
                     {INSTALLED_DEPARTMENTS.map((dept) => (
@@ -1618,7 +1468,7 @@ export const ApplicationForm: React.FC = () => {
                     ))}
                   </select>
                   {errors.department && (
-                    <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.department.message}</p>
+                    <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.department.message}</p>
                   )}
                 </div>
                 <div className={watch('course')?.includes('Other') ? 'md:col-span-3 space-y-3' : ''}>
@@ -1637,7 +1487,7 @@ export const ApplicationForm: React.FC = () => {
                           setValue('yearLevel', '' as any, { shouldValidate: true });
                         }
                       }}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Course / Academic Strand --</option>
                       {ACADEMIC_COURSES_BY_CATEGORY.map((group) => (
@@ -1651,21 +1501,21 @@ export const ApplicationForm: React.FC = () => {
                       ))}
                     </select>
                     {errors.course && !watch('course') && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.course.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.course.message}</p>
                     )}
                   </div>
 
                   {watch('course')?.includes('Other') && (
-                    <div className="p-3.5 bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 rounded-2xl space-y-1.5 animate-in fade-in">
-                      <label className="block text-xs font-bold text-amber-900 dark:text-amber-200">
+                    <div className="p-3.5 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius)] space-y-1.5 animate-in fade-in">
+                      <label className="block text-xs font-bold text-[var(--ink)] ">
                         Specify Complete Course / Academic Strand Title *
                       </label>
                       <input
                         {...register('unlistedCourseName')}
-                        className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-amber-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                        className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-amber-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                         placeholder="e.g. B.S. Artificial Intelligence, B.S. Marine Biology, etc."
                       />
-                      <p className="text-[10px] text-amber-700 dark:text-amber-300">
+                      <p className="text-[0.72rem] text-[var(--warn)] ">
                         *Your custom course title will be saved directly and displayed on administrative review and monitoring reports.
                       </p>
                     </div>
@@ -1675,7 +1525,7 @@ export const ApplicationForm: React.FC = () => {
                   <div className="flex items-center justify-between mb-1">
                     <label className="block text-xs font-bold">Current Year / Grade Level *</label>
                     {selectedCourse && (
-                      <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold">
+                      <span className="text-[0.72rem] text-[var(--brand)] font-bold">
                         {availableYearLevels.length} Level{availableYearLevels.length === 1 ? '' : 's'} Applicable
                       </span>
                     )}
@@ -1688,7 +1538,7 @@ export const ApplicationForm: React.FC = () => {
                       setValue('yearLevel', val, { shouldValidate: true });
                       if (val) clearErrors('yearLevel');
                     }}
-                    className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                    className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                   >
                     <option value="">
                       {!selectedCourse ? '-- Select Course First --' : '-- Select Year / Grade Level --'}
@@ -1700,7 +1550,7 @@ export const ApplicationForm: React.FC = () => {
                     ))}
                   </select>
                   {errors.yearLevel && !watch('yearLevel') && (
-                    <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.yearLevel.message}</p>
+                    <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.yearLevel.message}</p>
                   )}
                 </div>
                 <div>
@@ -1711,31 +1561,31 @@ export const ApplicationForm: React.FC = () => {
                     type="number"
                     step="0.01"
                     {...register('gwa', { valueAsNumber: true })}
-                    className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                    className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     placeholder={selectedProgram.categoryId === 'shs' ? 'e.g. 91.5' : 'e.g. 1.50'}
                   />
-                  {errors.gwa && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.gwa.message}</p>}
+                  {errors.gwa && <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.gwa.message}</p>}
                 </div>
               </div>
             </div>
           )}
 
           {currentStep === 3 && (
-            <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
-              <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div className={`p-6 sm:p-8 rounded-[var(--gs-radius)] border shadow-sm space-y-6 animate-in fade-in duration-300 bg-[var(--surface)] border-[var(--line)]`}>
+              <div className="border-b border-[var(--line-soft)] pb-4">
                 <div className="flex items-center gap-2">
-                  <Badge variant="primary" className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                  <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[0.72rem] font-bold">
                     Step 3
                   </Badge>
-                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Financial Information & Payout Channel</h2>
+                  <h2 className="text-xl font-bold text-[var(--ink)] ">Financial Information & Payout Channel</h2>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-[var(--ink-soft)] mt-1">
                   Specify household financial status, vulnerable sector verification, and preferred stipend disbursal account.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-[var(--brand)] uppercase tracking-wider">
                   1. Household Financial Profile
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1746,18 +1596,18 @@ export const ApplicationForm: React.FC = () => {
                     <input
                       type="number"
                       {...register('annualIncome', { valueAsNumber: true })}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. 120000"
                     />
                     {errors.annualIncome && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.annualIncome.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.annualIncome.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Income Bracket *</label>
                     <select
                       {...register('incomeBracket')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Income Bracket --</option>
                       <option value="Low">Low Income (Below ₱250,000/yr)</option>
@@ -1765,14 +1615,14 @@ export const ApplicationForm: React.FC = () => {
                       <option value="High">Above ₱500,000/yr</option>
                     </select>
                     {errors.incomeBracket && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.incomeBracket.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.incomeBracket.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Primary Financial Support Source *</label>
                     <select
                       {...register('financialSupport')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Support Source --</option>
                       <option value="Parents">Parents / Legal Guardian</option>
@@ -1780,7 +1630,7 @@ export const ApplicationForm: React.FC = () => {
                       <option value="Other">Other Relatives / Sponsor</option>
                     </select>
                     {errors.financialSupport && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.financialSupport.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.financialSupport.message}</p>
                     )}
                   </div>
                   <div>
@@ -1788,43 +1638,43 @@ export const ApplicationForm: React.FC = () => {
                     <input
                       type="number"
                       {...register('numberOfSiblings', { valueAsNumber: true })}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="0"
                     />
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl border space-y-2 text-xs bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700">
-                  <span className="font-extrabold text-slate-700 dark:text-slate-300 block mb-1">
+                <div className="p-4 rounded-[var(--gs-radius)] border space-y-2 text-xs bg-[var(--surface-2)] border-[var(--line)] ">
+                  <span className="font-bold text-[var(--ink)] block mb-1">
                     Special Sector Inclusions (Check if applicable):
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" {...register('is4Ps')} className="rounded text-blue-600" />
+                      <input type="checkbox" {...register('is4Ps')} className="rounded text-[var(--brand)]" />
                       <span>4Ps Beneficiary Household</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" {...register('isSoloParent')} className="rounded text-blue-600" />
+                      <input type="checkbox" {...register('isSoloParent')} className="rounded text-[var(--brand)]" />
                       <span>Solo Parent / Dependent</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" {...register('isPWD')} className="rounded text-blue-600" />
+                      <input type="checkbox" {...register('isPWD')} className="rounded text-[var(--brand)]" />
                       <span>Person with Disability (PWD)</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" {...register('isKasambahayOrToda')} className="rounded text-blue-600" />
+                      <input type="checkbox" {...register('isKasambahayOrToda')} className="rounded text-[var(--brand)]" />
                       <span>Kasambahay / TODA Dependent</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
-                      <input type="checkbox" {...register('isIndigenous')} className="rounded text-blue-600" />
+                      <input type="checkbox" {...register('isIndigenous')} className="rounded text-[var(--brand)]" />
                       <span>Indigenous Peoples (IP) / ALS Grad</span>
                     </label>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+              <div className="space-y-4 pt-4 border-t border-[var(--line-soft)] ">
+                <h3 className="text-xs font-bold text-[var(--brand)] uppercase tracking-wider">
                   2. Stipend Disbursal Account
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1832,7 +1682,7 @@ export const ApplicationForm: React.FC = () => {
                     <label className="block text-xs font-bold mb-1">Disbursement Channel *</label>
                     <select
                       {...register('disbursementChannel')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                     >
                       <option value="">-- Select Disbursement Channel --</option>
                       <option value="Landbank ATM / Cash Card">Landbank ATM / Cash Card</option>
@@ -1841,18 +1691,18 @@ export const ApplicationForm: React.FC = () => {
                       <option value="City Hall Cashier Pickup">City Hall Cashier Pickup</option>
                     </select>
                     {errors.disbursementChannel && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.disbursementChannel.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.disbursementChannel.message}</p>
                     )}
                   </div>
                   <div>
                     <label className="block text-xs font-bold mb-1">Account Holder Full Name *</label>
                     <input
                       {...register('accountName')}
-                      className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                      className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                       placeholder="e.g. Maria S. Dela Cruz"
                     />
                     {errors.accountName && (
-                      <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.accountName.message}</p>
+                      <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.accountName.message}</p>
                     )}
                   </div>
                   <div>
@@ -1883,7 +1733,7 @@ export const ApplicationForm: React.FC = () => {
                         </label>
                         <input
                           {...register('accountNumber')}
-                          className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'}`}
+                          className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]`}
                           placeholder={
                             watch('disbursementChannel') === 'Landbank ATM / Cash Card'
                               ? 'e.g. 10 to 12-digit Account No.'
@@ -1893,7 +1743,7 @@ export const ApplicationForm: React.FC = () => {
                           }
                         />
                         {errors.accountNumber && (
-                          <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.accountNumber.message}</p>
+                          <p className="text-[var(--danger)] text-[11px] mt-1 font-semibold">{errors.accountNumber.message}</p>
                         )}
                       </div>
                     )}
@@ -1904,22 +1754,22 @@ export const ApplicationForm: React.FC = () => {
           )}
 
           {currentStep === 4 && (
-            <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
-              <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div className={`p-6 sm:p-8 rounded-[var(--gs-radius)] border shadow-sm space-y-6 animate-in fade-in duration-300 bg-[var(--surface)] border-[var(--line)]`}>
+              <div className="border-b border-[var(--line-soft)] pb-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <Badge variant="primary" className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-[10px] font-bold">
+                    <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[0.72rem] font-bold">
                       Step 4
                     </Badge>
-                    <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                    <h2 className="text-xl font-bold text-[var(--ink)] ">
                       Documentary Requirements ({selectedProgram.shortTitle})
                     </h2>
                   </div>
-                  <Badge variant="primary" className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 font-extrabold text-xs">
+                  <Badge variant="primary" className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] font-bold text-xs">
                     {activeRequiredDocs.filter((d) => Boolean(uploadedDocs[d.id])).length} of {activeRequiredDocs.length} Attached
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs text-[var(--ink-soft)] mt-1">
                   Upload the required documentary attachments specifically mandatory for <strong>{selectedProgram.title}</strong>.
                 </p>
               </div>
@@ -1935,24 +1785,24 @@ export const ApplicationForm: React.FC = () => {
                     return (
                       <div
                         key={docSpec.id}
-                        className={`md:col-span-2 p-5 rounded-2xl border transition-all space-y-3 ${
-                          hasError
-                            ? 'border-red-400 bg-red-50/40 dark:bg-red-950/30'
+                        className={`md:col-span-2 p-5 rounded-[var(--gs-radius)] border transition-all space-y-3 ${
+ hasError
+ ? 'border-red-400 bg-[var(--danger-soft)] '
                             : isVideoAttached
-                            ? 'border-emerald-300 bg-emerald-50/30 dark:bg-emerald-950/20'
-                            : isDark ? 'border-slate-700 bg-slate-850' : 'border-blue-200 bg-blue-50/40'
+                            ? 'border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--ok-soft)] '
+                            : 'border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--brand-soft)]'
                         }`}
                       >
                         <div className="flex items-center justify-between flex-wrap gap-2">
-                          <span className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                            <Video className="h-4 w-4 text-blue-600" /> {docSpec.label}
+                          <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                            <Video className="h-4 w-4 text-[var(--brand)]" /> {docSpec.label}
                           </span>
-                          <div className="flex items-center gap-1 bg-white dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs shadow-2xs">
+                          <div className="flex items-center gap-1 bg-[var(--surface)] p-1 rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs shadow-2xs">
                             <button
                               type="button"
                               onClick={() => setVideoMode('link')}
-                              className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
-                                videoMode === 'link' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300'
+                              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+ videoMode === 'link' ? 'bg-[var(--brand)] text-white shadow-xs' : 'text-[var(--ink-soft)] '
                               }`}
                             >
                               Option A: Video Link URL
@@ -1960,15 +1810,15 @@ export const ApplicationForm: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setVideoMode('file')}
-                              className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer ${
-                                videoMode === 'file' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300'
+                              className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+ videoMode === 'file' ? 'bg-[var(--brand)] text-white shadow-xs' : 'text-[var(--ink-soft)] '
                               }`}
                             >
                               Option B: Upload File
                             </button>
                           </div>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">{docSpec.description}</p>
+                        <p className="text-[11px] text-[var(--ink-soft)] ">{docSpec.description}</p>
 
                         {videoMode === 'link' ? (
                           <div className="space-y-1.5 pt-1">
@@ -1984,13 +1834,13 @@ export const ApplicationForm: React.FC = () => {
                                     return copy;
                                   });
                                 }}
-                                className={`w-full p-2.5 border rounded-xl text-xs outline-none focus:ring-2 focus:ring-blue-500 ${
-                                  isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                                className={`w-full p-2.5 border rounded-[var(--gs-radius-sm)] text-xs outline-none focus:ring-2 focus:ring-blue-500 ${
+ 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]'
                                 }`}
                                 placeholder="https://drive.google.com/file/d/... or https://youtube.com/watch?v=..."
                               />
                               {videoUrl.trim() && (
-                                <Badge variant="success" className="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold shrink-0 border-emerald-300">
+                                <Badge variant="success" className="bg-[var(--ok-soft)] text-[var(--ok)] text-[0.72rem] font-bold shrink-0 border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
                                   ✓ Link Set
                                 </Badge>
                               )}
@@ -2006,12 +1856,12 @@ export const ApplicationForm: React.FC = () => {
                               onChange={(e) => handleFileUpload(docSpec.id, e.target.files?.[0], docSpec.label)}
                             />
                             {uploadedMeta ? (
-                              <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2 shadow-2xs">
+                              <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex items-center justify-between gap-2 shadow-2xs">
                                 <div className="flex items-center gap-2 truncate">
-                                  <Video className="h-5 w-5 text-blue-600 shrink-0" />
+                                  <Video className="h-5 w-5 text-[var(--brand)] shrink-0" />
                                   <div className="truncate">
-                                    <p className="text-xs font-extrabold truncate">{uploadedMeta.name}</p>
-                                    <p className="text-[10px] text-slate-400">{uploadedMeta.size} • {uploadedMeta.uploadedAt}</p>
+                                    <p className="text-xs font-bold truncate">{uploadedMeta.name}</p>
+                                    <p className="text-[0.72rem] text-[var(--ink-soft)]">{uploadedMeta.size} • {uploadedMeta.uploadedAt}</p>
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-1 shrink-0">
@@ -2020,14 +1870,14 @@ export const ApplicationForm: React.FC = () => {
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => fileInputRefs.current[docSpec.id]?.click()}
-                                    className="text-[11px] font-bold text-blue-600 p-1.5 h-auto"
+                                    className="text-[11px] font-bold text-[var(--brand)] p-1.5 h-auto"
                                   >
                                     Replace
                                   </Button>
                                   <button
                                     type="button"
                                     onClick={() => handleRemoveDoc(docSpec.id)}
-                                    className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"
+                                    className="p-1.5 text-[var(--ink-soft)] hover:text-[var(--danger)] rounded-lg"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </button>
@@ -2036,18 +1886,18 @@ export const ApplicationForm: React.FC = () => {
                             ) : (
                               <div
                                 onClick={() => fileInputRefs.current[docSpec.id]?.click()}
-                                className="p-5 border-2 border-dashed border-blue-300 dark:border-blue-700 rounded-xl text-center cursor-pointer hover:bg-blue-50/30 dark:hover:bg-blue-950/20"
+                                className="p-5 border-2 border-dashed border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] text-center cursor-pointer hover:bg-[var(--brand-soft)] "
                               >
-                                <Video className="h-6 w-6 text-blue-500 mx-auto mb-1" />
-                                <p className="text-xs font-bold text-blue-900 dark:text-blue-300">Click to upload video presentation</p>
-                                <p className="text-[10px] text-slate-400">MP4, MOV, WEBM up to 50MB</p>
+                                <Video className="h-6 w-6 text-[var(--brand)] mx-auto mb-1" />
+                                <p className="text-xs font-bold text-[var(--heading)] ">Click to upload video presentation</p>
+                                <p className="text-[0.72rem] text-[var(--ink-soft)]">MP4, MOV, WEBM up to 50MB</p>
                               </div>
                             )}
                           </div>
                         )}
 
                         {hasError && (
-                          <p className="text-red-500 text-[11px] font-bold flex items-center gap-1">
+                          <p className="text-[var(--danger)] text-[11px] font-bold flex items-center gap-1">
                             <AlertCircle className="h-3.5 w-3.5" /> {uploadErrors[docSpec.id]}
                           </p>
                         )}
@@ -2058,34 +1908,34 @@ export const ApplicationForm: React.FC = () => {
                   return (
                     <div
                       key={docSpec.id}
-                      className={`p-4 rounded-2xl border transition-all space-y-3 ${
-                        hasError
-                          ? 'border-red-400 bg-red-50/40 dark:bg-red-950/30'
+                      className={`p-4 rounded-[var(--gs-radius)] border transition-all space-y-3 ${
+ hasError
+ ? 'border-red-400 bg-[var(--danger-soft)] '
                           : isUploaded
-                          ? 'border-emerald-300 bg-emerald-50/30 dark:bg-emerald-950/20'
-                          : isDark ? 'border-slate-800 bg-slate-850 hover:border-slate-700' : 'border-slate-200 bg-slate-50/60 hover:border-blue-400'
+                          ? 'border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--ok-soft)] '
+                          : 'border-[var(--line)] bg-[var(--surface-2)] hover:border-blue-400'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                          <FileText className="h-4 w-4 text-blue-600" /> {docSpec.label}
+                        <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                          <FileText className="h-4 w-4 text-[var(--brand)]" /> {docSpec.label}
                         </span>
                         {isUploaded ? (
-                          <Badge variant="success" className="text-[9px] bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 font-extrabold">
+                          <Badge variant="success" className="text-[0.7rem] bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] font-bold">
                             ✓ Attached
                           </Badge>
                         ) : docSpec.isRequired ? (
-                          <Badge variant="primary" className="text-[9px] bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border-none font-bold">
+                          <Badge variant="primary" className="text-[0.7rem] bg-[var(--brand-soft)] text-[var(--brand-dark)] border-none font-bold">
                             Required
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="text-[9px] font-bold">
+                          <Badge variant="outline" className="text-[0.7rem] font-bold">
                             Optional
                           </Badge>
                         )}
                       </div>
 
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">
                         {docSpec.description}
                       </p>
 
@@ -2098,12 +1948,12 @@ export const ApplicationForm: React.FC = () => {
                       />
 
                       {isUploaded && uploadedMeta ? (
-                        <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center justify-between gap-2 shadow-2xs">
+                        <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex items-center justify-between gap-2 shadow-2xs">
                           <div className="flex items-center gap-2 truncate">
-                            <FileText className="h-5 w-5 text-emerald-600 shrink-0" />
+                            <FileText className="h-5 w-5 text-[var(--ok)] shrink-0" />
                             <div className="truncate">
-                              <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">{uploadedMeta.name}</p>
-                              <p className="text-[10px] text-slate-400 font-semibold">{uploadedMeta.size} • {uploadedMeta.uploadedAt}</p>
+                              <p className="text-xs font-bold text-[var(--ink)] truncate">{uploadedMeta.name}</p>
+                              <p className="text-[0.72rem] text-[var(--ink-soft)] font-semibold">{uploadedMeta.size} • {uploadedMeta.uploadedAt}</p>
                             </div>
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
@@ -2112,14 +1962,14 @@ export const ApplicationForm: React.FC = () => {
                               variant="ghost"
                               size="sm"
                               onClick={() => fileInputRefs.current[docSpec.id]?.click()}
-                              className="text-[11px] font-bold text-blue-600 hover:text-blue-800 p-1.5 h-auto"
+                              className="text-[11px] font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] p-1.5 h-auto"
                             >
                               Replace
                             </Button>
                             <button
                               type="button"
                               onClick={() => handleRemoveDoc(docSpec.id)}
-                              className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950 transition-colors cursor-pointer"
+                              className="p-1.5 text-[var(--ink-soft)] hover:text-[var(--danger)] rounded-lg hover:bg-[var(--danger-soft)] transition-colors cursor-pointer"
                               title="Remove file"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -2134,18 +1984,18 @@ export const ApplicationForm: React.FC = () => {
                             e.preventDefault();
                             handleFileUpload(docSpec.id, e.dataTransfer.files?.[0], docSpec.label);
                           }}
-                          className="p-4 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl text-center cursor-pointer transition-all hover:bg-blue-50/20 dark:hover:bg-blue-950/20 group"
+                          className="p-4 border-2 border-dashed border-[var(--line)] hover:border-[var(--brand)] rounded-[var(--gs-radius-sm)] text-center cursor-pointer transition-all hover:bg-[var(--brand-soft)] group"
                         >
-                          <UploadCloud className="h-6 w-6 text-slate-400 group-hover:text-blue-600 mx-auto mb-1 transition-colors" />
-                          <p className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-blue-600">
+                          <UploadCloud className="h-6 w-6 text-[var(--ink-soft)] group-hover:text-[var(--brand)] mx-auto mb-1 transition-colors" />
+                          <p className="text-xs font-bold text-[var(--ink)] group-hover:text-[var(--brand)]">
                             Click to upload or drag file here
                           </p>
-                          <p className="text-[10px] text-slate-400 mt-0.5">PDF, PNG, JPG up to 10MB</p>
+                          <p className="text-[0.72rem] text-[var(--ink-soft)] mt-0.5">PDF, PNG, JPG up to 10MB</p>
                         </div>
                       )}
 
                       {hasError && (
-                        <p className="text-red-500 text-[11px] font-bold flex items-center gap-1">
+                        <p className="text-[var(--danger)] text-[11px] font-bold flex items-center gap-1">
                           <AlertCircle className="h-3.5 w-3.5" /> {uploadErrors[docSpec.id]}
                         </p>
                       )}
@@ -2154,25 +2004,25 @@ export const ApplicationForm: React.FC = () => {
                 })}
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 ${isDark ? 'bg-slate-850 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className={`p-4 rounded-[var(--gs-radius)] border space-y-2 bg-[var(--surface-2)] border-[var(--line)]`}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     {...register('termsAccepted')}
-                    className="mt-0.5 rounded text-blue-600 focus:ring-blue-500 h-4 w-4 cursor-pointer"
+                    className="mt-0.5 rounded text-[var(--brand)] focus:ring-blue-500 h-4 w-4 cursor-pointer"
                   />
-                  <span className="text-xs text-slate-800 dark:text-slate-300 font-medium leading-relaxed">
+                  <span className="text-xs text-[var(--ink)] font-medium leading-relaxed">
                     I hereby certify that all information and attached documents submitted for <strong>{selectedProgram.title}</strong> are authentic, complete, and true. I understand that submitting false credentials will lead to immediate disqualification and that only <strong>one active scholarship application</strong> is permitted per applicant under QCSP rules. *
                   </span>
                 </label>
                 {errors.termsAccepted && (
-                  <p className="text-red-500 text-[11px] font-semibold">{errors.termsAccepted.message}</p>
+                  <p className="text-[var(--danger)] text-[11px] font-semibold">{errors.termsAccepted.message}</p>
                 )}
               </div>
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between pt-4 border-t border-[var(--line)] ">
             {currentStep > 1 ? (
               <Button
                 type="button"
@@ -2180,13 +2030,13 @@ export const ApplicationForm: React.FC = () => {
                 size="md"
                 onClick={handlePrevStep}
                 leftIcon={<ArrowLeft className="h-4 w-4" />}
-                className="font-extrabold text-xs cursor-pointer"
+                className="font-bold text-xs cursor-pointer"
               >
                 Previous Step
               </Button>
             ) : (
               <Link to="/scholar-prog-available">
-                <Button type="button" variant="outline" size="md" className="font-extrabold text-xs cursor-pointer">
+                <Button type="button" variant="outline" size="md" className="font-bold text-xs cursor-pointer">
                   Cancel & Return
                 </Button>
               </Link>
@@ -2199,7 +2049,7 @@ export const ApplicationForm: React.FC = () => {
                 size="md"
                 onClick={handleNextStep}
                 rightIcon={<ArrowRight className="h-4 w-4" />}
-                className="font-extrabold text-xs bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/30 px-6 cursor-pointer"
+                className="font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/30 px-6 cursor-pointer"
               >
                 Next Step: {steps[currentStep].title} →
               </Button>
@@ -2209,7 +2059,7 @@ export const ApplicationForm: React.FC = () => {
                 disabled={isSubmitting}
                 variant="primary"
                 size="md"
-                className="font-extrabold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/30 px-8 cursor-pointer"
+                className="font-bold text-xs bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white shadow-[var(--shadow)] shadow-emerald-600/30 px-8 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -2226,63 +2076,63 @@ export const ApplicationForm: React.FC = () => {
 
       {showSuccessModal && submittedApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className={`rounded-3xl border max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+          <div className={`rounded-[var(--gs-radius)] border max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-[var(--shadow-lg)] animate-in zoom-in-95 duration-200 bg-[var(--surface)] border-[var(--line)]`}>
             <div className="text-center space-y-2">
-              <div className="h-16 w-16 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-3xl flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20 ring-8 ring-emerald-50 dark:ring-emerald-900/40">
+              <div className="h-16 w-16 bg-[var(--ok-soft)] text-[var(--ok)] rounded-[var(--gs-radius)] flex items-center justify-center mx-auto shadow-[var(--shadow-sm)] shadow-emerald-500/20 ring-8 ring-emerald-50 ">
                 <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
               </div>
-              <Badge variant="success" className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 font-extrabold text-xs px-3 py-1">
+              <Badge variant="success" className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] font-bold text-xs px-3 py-1">
                 Application Successfully Filed
               </Badge>
-              <h2 className="font-heading font-black text-2xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 Application Submitted!
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--ink-soft)] ">
                 Your application and all {selectedProgram.requiredDocuments.length} mandatory requirements for <strong>{submittedApp.scholarshipTitle}</strong> have been registered into the GovServe QCYDO Portal.
               </p>
             </div>
 
-            <div className={`p-4 rounded-2xl border space-y-3 text-xs ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200/80'}`}>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-                <span className="text-slate-500 font-semibold">Reference ID</span>
-                <span className="font-mono font-black text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">
+            <div className={`p-4 rounded-[var(--gs-radius)] border space-y-3 text-xs bg-[var(--surface-2)] border-[var(--line)]`}>
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-[var(--ink-soft)] font-semibold">Reference ID</span>
+                <span className="font-mono font-bold text-[var(--brand-dark)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                   {submittedApp.id}
                 </span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-                <span className="text-slate-500 font-semibold">Scholarship Program</span>
-                <span className="font-bold text-slate-900 dark:text-white text-right">{submittedApp.scholarshipTitle}</span>
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-[var(--ink-soft)] font-semibold">Scholarship Program</span>
+                <span className="font-bold text-[var(--ink)] text-right">{submittedApp.scholarshipTitle}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-                <span className="text-slate-500 font-semibold">Grant Package</span>
-                <span className="font-black text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm">{selectedProgram.totalMax}</span>
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-[var(--ink-soft)] font-semibold">Grant Package</span>
+                <span className="font-bold text-[var(--ok)] text-xs sm:text-sm">{selectedProgram.totalMax}</span>
               </div>
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-                <span className="text-slate-500 font-semibold">Requirements Attached</span>
-                <span className="font-extrabold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--line)] ">
+                <span className="text-[var(--ink-soft)] font-semibold">Requirements Attached</span>
+                <span className="font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
                   {selectedProgram.requiredDocuments.length} of {selectedProgram.requiredDocuments.length} Attached & Verified
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-semibold">Live Evaluation Stage</span>
-                <span className="font-bold text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950 px-2 py-0.5 rounded-md border border-amber-200 dark:border-amber-800">
+                <span className="text-[var(--ink-soft)] font-semibold">Live Evaluation Stage</span>
+                <span className="font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
                   Under Screening Committee Review
                 </span>
               </div>
             </div>
 
-            <div className={`p-4 rounded-2xl border space-y-2 text-xs ${isDark ? 'bg-blue-950/40 border-blue-900' : 'bg-blue-50/80 border-blue-200'}`}>
-              <div className="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-extrabold">
-                <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <div className={`p-4 rounded-[var(--gs-radius)] border space-y-2 text-xs bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]`}>
+              <div className="flex items-center gap-2 text-[var(--heading)] font-bold">
+                <Clock className="h-4 w-4 text-[var(--brand)] " />
                 <span>Expected Verification Timeline:</span>
               </div>
-              <div className={`flex items-center justify-between font-mono font-bold text-xs p-2.5 rounded-xl border ${isDark ? 'bg-slate-900 border-slate-700 text-blue-300' : 'bg-white border-blue-100 text-blue-900'}`}>
+              <div className={`flex items-center justify-between font-mono font-bold text-xs p-2.5 rounded-[var(--gs-radius-sm)] border bg-[var(--surface)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--heading)]`}>
                 <span>7–10 Business Days</span>
-                <Badge variant="primary" size="sm" className="text-[10px]">
+                <Badge variant="primary" size="sm" className="text-[0.72rem]">
                   Estimated: {new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – {new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </Badge>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">
                 The QCYDO Screening Committee will verify your credentials and documentary attachments within 7 to 10 working days.
               </p>
             </div>
@@ -2294,7 +2144,7 @@ export const ApplicationForm: React.FC = () => {
                 size="lg"
                 onClick={() => navigate('/applications')}
                 rightIcon={<ArrowRight className="h-4 w-4" />}
-                className="w-full font-black text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/30 py-3.5 cursor-pointer"
+                className="w-full font-bold text-sm bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow)] shadow-blue-600/30 py-3.5 cursor-pointer"
               >
                 View Application Progress Tracker →
               </Button>
@@ -2315,7 +2165,7 @@ export const ApplicationForm: React.FC = () => {
                   variant="ghost"
                   size="md"
                   onClick={() => navigate('/dashboard')}
-                  className="font-bold text-xs text-slate-600 dark:text-slate-300 cursor-pointer"
+                  className="font-bold text-xs text-[var(--ink-soft)] cursor-pointer"
                 >
                   Scholar Dashboard
                 </Button>
@@ -2325,15 +2175,7 @@ export const ApplicationForm: React.FC = () => {
         </div>
       )}
 
-      <footer className={`w-full text-xs py-8 border-t mt-auto ${isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-slate-900 text-slate-400 border-slate-800'}`}>
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src="/logo-system.webp" alt="GovServe Logo" className="h-7 w-7 object-contain bg-blue-600/20 p-1 rounded-full border border-blue-500/30" />
-            <span className="font-extrabold text-white">GovServe • Quezon City Youth Development Office</span>
-          </div>
-          <p>© 2026 Local Government Unit of Quezon City. All Rights Reserved.</p>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 };

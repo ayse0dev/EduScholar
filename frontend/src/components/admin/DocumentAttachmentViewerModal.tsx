@@ -983,7 +983,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-3xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-950 text-white rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-7 sm:p-8 space-y-5 border border-blue-700 font-sans relative overflow-hidden my-2 sm:my-3"
+                className="w-full max-w-3xl bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] text-white rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-7 sm:p-8 space-y-5 border border-blue-700 font-sans relative overflow-hidden my-2 sm:my-3"
               >
                 <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
 

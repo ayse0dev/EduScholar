@@ -501,7 +501,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             to="/"
             className="btn btn-ghost btn-sm group"
           >
-            <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
+            <ArrowLeft className="h-4 w-4 text-[var(--ink-soft)] group-hover:text-[var(--brand)] transition-colors" />
             <span>Back to Home</span>
           </Link>
         </div>
@@ -509,11 +509,11 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
         <div className="auth-card w-full max-w-[400px] space-y-6">
           
           {registeredParam && stage === 'credentials' && (
-            <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs flex items-start gap-2.5 shadow-xs">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--ok-soft)] text-[var(--ok)] text-xs flex items-start gap-2.5 shadow-xs">
+              <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Account created successfully!</p>
-                <p className="text-emerald-700 text-[11px] mt-0.5">
+                <p className="text-[var(--ok)] text-[11px] mt-0.5">
                   Please enter your password to receive and verify your one-time email code.
                 </p>
               </div>
@@ -523,21 +523,21 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           {stage === 'credentials' && (
             <>
               <div className="space-y-1">
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Welcome Back</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Welcome Back</h2>
+                <p className="text-xs text-[var(--ink-soft)]">
                   Sign in to access your student portal or coordinator workspace
                 </p>
               </div>
 
               {lockoutRemaining > 0 && (
-                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
-                  <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
+                  <ShieldAlert className="h-5 w-5 text-[var(--danger)] shrink-0 mt-0.5" />
                   <div className="space-y-1 text-left">
                     <p className="font-bold text-xs">Account Temporarily Locked</p>
-                    <p className="text-[11px] text-rose-700 leading-relaxed">
+                    <p className="text-[11px] text-[var(--danger)] leading-relaxed">
                       3 consecutive failed login attempts detected. For security, account login is locked. Please wait:
                     </p>
-                    <p className="font-mono font-extrabold text-sm text-rose-700">
+                    <p className="font-mono font-bold text-sm text-[var(--danger)]">
                       {Math.floor(lockoutRemaining / 60)}:{String(lockoutRemaining % 60).padStart(2, '0')}
                     </p>
                   </div>
@@ -545,13 +545,13 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
               )}
 
               {error && !lockoutRemaining && (
-                <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 space-y-1.5">
+                <div className="p-3 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)] space-y-1.5">
                   <p>{error}</p>
                   {(error.includes('verified') || error.includes('authorized') || error.includes('verification')) && (
                     <button
                       type="button"
                       onClick={() => navigate(`/verify-email?email=${encodeURIComponent(email)}`)}
-                      className="text-xs font-bold underline text-rose-800 hover:text-rose-950 cursor-pointer block pt-1"
+                      className="text-xs font-bold underline text-rose-800 hover:text-[var(--ink)] cursor-pointer block pt-1"
                     >
                       Click here to Verify Email / Resend Link →
                     </button>
@@ -575,7 +575,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     placeholder="Enter your email address"
                     autoComplete="off"
                     data-lpignore="true"
-                    leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
+                    leftIcon={<Mail className="h-4 w-4 text-[var(--ink-soft)]" />}
                     className="disabled:opacity-60 disabled:cursor-not-allowed"
                     required
                   />
@@ -593,7 +593,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                         setStage('forgot-password');
                         setError('');
                       }}
-                      className="text-[11px] font-bold text-blue-600 hover:text-blue-750 hover:underline cursor-pointer disabled:opacity-50"
+                      className="text-[11px] font-bold text-[var(--brand)] hover:text-blue-750 hover:underline cursor-pointer disabled:opacity-50"
                     >
                       Forgot password?
                     </button>
@@ -610,7 +610,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       autoComplete="new-password"
                       data-lpignore="true"
                       data-form-type="other"
-                      leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                      leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                       className="pr-11 disabled:opacity-60 disabled:cursor-not-allowed"
                       required
                     />
@@ -618,7 +618,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       type="button"
                       disabled={lockoutRemaining > 0}
                       onClick={() => setShow(!show)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer disabled:opacity-50"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer disabled:opacity-50"
                       title={show ? 'Hide Password' : 'Show Password'}
                     >
                       {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -627,8 +627,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
 
                 {selectedRole !== 'student' && (
-                  <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 flex items-start gap-2.5 text-[11px] text-amber-900 dark:text-amber-200 font-semibold leading-relaxed">
-                    <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+                  <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] flex items-start gap-2.5 text-[11px] text-[var(--ink)] font-semibold leading-relaxed">
+                    <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warn)] mt-0.5" />
                     <span>
                       Administrative Security Policy: Password auto-saving, browser credential storage, and "Remember Me" are strictly disabled for <strong>{selectedRole.toUpperCase().replace('_', ' ')}</strong> accounts.
                     </span>
@@ -653,17 +653,17 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           {stage === 'forgot-password' && (
             <>
               <div className="space-y-1">
-                <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60 shadow-xs mb-2">
+                <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] shadow-xs mb-2">
                   <KeyRound className="h-5 w-5" />
                 </div>
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Reset Password</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Reset Password</h2>
+                <p className="text-xs text-[var(--ink-soft)]">
                   Enter your account email and we will send a password reset link to your inbox.
                 </p>
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700">
+                <div className="p-3 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)]">
                   {error}
                 </div>
               )}
@@ -679,7 +679,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     value={email}
                     onChange={(e) => handleEmailChange(e.target.value)}
                     placeholder="e.g. yourname@example.com"
-                    leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
+                    leftIcon={<Mail className="h-4 w-4 text-[var(--ink-soft)]" />}
                     className=""
                     required
                     autoFocus
@@ -702,7 +702,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       setStage('credentials');
                       setError('');
                     }}
-                    className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-700 hover:underline cursor-pointer py-1 block"
+                    className="w-full text-center text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] hover:underline cursor-pointer py-1 block"
                   >
                     ← Return to Sign In
                   </button>
@@ -713,13 +713,13 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
 
           {stage === 'forgot-success' && (
             <div className="space-y-5 text-center py-2">
-              <div className="h-14 w-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200/60 shadow-xs">
+              <div className="h-14 w-14 rounded-full bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center mx-auto border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] shadow-xs">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
               <div className="space-y-1.5">
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Check Your Email</h2>
-                <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
-                  We've dispatched a password reset link to <strong className="text-slate-900">{email}</strong>. Please check your inbox (and spam folder) to set your new password.
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Check Your Email</h2>
+                <p className="text-xs text-[var(--ink-soft)] max-w-xs mx-auto leading-relaxed">
+                  We've dispatched a password reset link to <strong className="text-[var(--ink)]">{email}</strong>. Please check your inbox (and spam folder) to set your new password.
                 </p>
               </div>
 
@@ -741,24 +741,24 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           {stage === 'otp' && (
             <>
               <div className="space-y-2 text-center">
-                <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-200/60 shadow-xs">
+                <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center mx-auto border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] shadow-xs">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Enter Verification Code</h2>
-                <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                  We sent a 6-digit OTP code to <strong className="text-slate-700">{maskEmail(email)}</strong>
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Enter Verification Code</h2>
+                <p className="text-xs text-[var(--ink-soft)] max-w-xs mx-auto">
+                  We sent a 6-digit OTP code to <strong className="text-[var(--ink)]">{maskEmail(email)}</strong>
                 </p>
               </div>
 
               {lockoutRemaining > 0 && (
-                <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
-                  <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
+                  <ShieldAlert className="h-5 w-5 text-[var(--danger)] shrink-0 mt-0.5" />
                   <div className="space-y-1 text-left">
                     <p className="font-bold text-xs">Account Temporarily Locked</p>
-                    <p className="text-[11px] text-rose-700 leading-relaxed">
+                    <p className="text-[11px] text-[var(--danger)] leading-relaxed">
                       3 consecutive failed attempts detected. Verification is temporarily suspended. Please wait:
                     </p>
-                    <p className="font-mono font-extrabold text-sm text-rose-700">
+                    <p className="font-mono font-bold text-sm text-[var(--danger)]">
                       {Math.floor(lockoutRemaining / 60)}:{String(lockoutRemaining % 60).padStart(2, '0')}
                     </p>
                   </div>
@@ -766,7 +766,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
               )}
 
               {error && !lockoutRemaining && (
-                <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 text-center">
+                <div className="p-3 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)] text-center">
                   {error}
                 </div>
               )}
@@ -789,7 +789,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                       onPaste={idx === 0 ? handleOtpPaste : undefined}
-                      className="h-12 w-11 sm:w-12 text-center text-xl font-bold rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="h-12 w-11 sm:w-12 text-center text-xl font-bold rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)] focus:bg-[var(--surface)] focus:border-[var(--brand)] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       autoComplete="one-time-code"
                       autoFocus={idx === 0}
                     />
@@ -797,15 +797,15 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
 
                 <div className="flex flex-col items-center gap-2 text-xs">
-                  <div className="text-slate-400">
+                  <div className="text-[var(--ink-soft)]">
                     {countdown > 0 ? (
-                      <span>Resend code in <strong className="text-slate-600">{countdown}s</strong></span>
+                      <span>Resend code in <strong className="text-[var(--ink-soft)]">{countdown}s</strong></span>
                     ) : (
                       <button
                         type="button"
                         onClick={handleResendCode}
                         disabled={isResending || lockoutRemaining > 0}
-                        className="inline-flex items-center gap-1.5 font-bold text-blue-600 hover:text-blue-750 hover:underline cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 font-bold text-[var(--brand)] hover:text-blue-750 hover:underline cursor-pointer disabled:opacity-50"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`} />
                         <span>Resend verification code</span>
@@ -819,7 +819,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       setStage('forgot-password');
                       setError('');
                     }}
-                    className="text-blue-600 hover:text-blue-750 text-xs font-bold hover:underline cursor-pointer"
+                    className="text-[var(--brand)] hover:text-blue-750 text-xs font-bold hover:underline cursor-pointer"
                   >
                     Forgot password?
                   </button>
@@ -830,7 +830,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       setStage('credentials');
                       setError('');
                     }}
-                    className="text-slate-400 hover:text-slate-600 text-[11px] hover:underline cursor-pointer"
+                    className="text-[var(--ink-soft)] hover:text-[var(--ink-soft)] text-[11px] hover:underline cursor-pointer"
                   >
                     ← Use a different email address
                   </button>
@@ -852,27 +852,27 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           {stage === 'must-reset-password' && (
             <>
               <div className="space-y-1.5">
-                <div className="h-11 w-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/60 shadow-xs mb-1">
+                <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] shadow-xs mb-1">
                   <ShieldAlert className="h-5 w-5" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--warn-soft)] text-[var(--warn)] text-[0.72rem] font-bold uppercase tracking-wider">
                   <Sparkles className="h-3 w-3" />
                   <span>Security Standard Update</span>
                 </div>
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Create New Password</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Create New Password</h2>
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   Your account was created before our enhanced password security policy was enforced. Please create a new password meeting the updated standard to secure your profile and proceed.
                 </p>
                 {policyReason && (
-                  <div className="mt-1 p-2.5 rounded-xl bg-amber-100/70 border border-amber-200 text-[11px] font-medium text-amber-900 flex items-start gap-2">
-                    <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="mt-1 p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[11px] font-medium text-[var(--ink)] flex items-start gap-2">
+                    <AlertCircle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
                     <span>{policyReason}</span>
                   </div>
                 )}
               </div>
 
               {resetError && (
-                <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 space-y-1">
+                <div className="p-3.5 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)] space-y-1">
                   <p>{resetError}</p>
                 </div>
               )}
@@ -890,7 +890,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new strong password"
-                      leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                      leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                       className="pr-11"
                       required
                       autoFocus
@@ -898,7 +898,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer"
                     >
                       {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -922,14 +922,14 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
-                      leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                      leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                       className="pr-11"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer"
                     >
                       {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -953,7 +953,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       setResetError('');
                       setPassword('');
                     }}
-                    className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-700 hover:underline cursor-pointer py-1 block"
+                    className="w-full text-center text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] hover:underline cursor-pointer py-1 block"
                   >
                     ← Cancel & Return to Sign In
                   </button>
@@ -965,17 +965,17 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           {stage === 'set-new-password' && (
             <>
               <div className="space-y-1.5">
-                <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60 shadow-xs mb-1">
+                <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] shadow-xs mb-1">
                   <KeyRound className="h-5 w-5" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--ok-soft)] text-[var(--ok)] text-[0.72rem] font-bold uppercase tracking-wider">
                   <CheckCircle2 className="h-3 w-3" />
                   <span>Identity Verified</span>
                 </div>
-                <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Set New Password</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-[1.6rem] leading-tight font-bold tracking-[-0.02em] text-[var(--heading)]">Set New Password</h2>
+                <p className="text-xs text-[var(--ink-soft)]">
                   {email || searchParams.get('email') ? (
-                    <>Creating new password for <strong className="text-slate-800">{email || searchParams.get('email')}</strong>.</>
+                    <>Creating new password for <strong className="text-[var(--ink)]">{email || searchParams.get('email')}</strong>.</>
                   ) : (
                     'Enter your new password below to update your account credentials.'
                   )}
@@ -983,7 +983,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
               </div>
 
               {resetError && (
-                <div className="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 space-y-1.5">
+                <div className="p-3.5 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--danger-soft)] text-xs font-semibold text-[var(--danger)] space-y-1.5">
                   <div className="flex items-start gap-2">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                     <div>
@@ -1016,7 +1016,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new strong password"
-                      leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                      leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                       className="pr-11"
                       required
                       autoFocus
@@ -1024,7 +1024,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer"
                     >
                       {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -1048,14 +1048,14 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
-                      leftIcon={<Lock className="h-4 w-4 text-slate-400" />}
+                      leftIcon={<Lock className="h-4 w-4 text-[var(--ink-soft)]" />}
                       className="pr-11"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 transition-all cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink-soft)] transition-all cursor-pointer"
                     >
                       {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -1078,7 +1078,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                       setStage('credentials');
                       setResetError('');
                     }}
-                    className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-700 hover:underline cursor-pointer py-1 block"
+                    className="w-full text-center text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--ink)] hover:underline cursor-pointer py-1 block"
                   >
                     ← Return to Sign In
                   </button>
@@ -1089,14 +1089,14 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
 
           {stage === 'reset-success' && (
             <div className="text-center space-y-5 py-3 animate-in fade-in">
-              <div className="h-16 w-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200 shadow-md">
+              <div className="h-16 w-16 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center mx-auto border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] shadow-[var(--shadow-sm)]">
                 <CheckCircle2 className="h-9 w-9" />
               </div>
               <div className="space-y-2">
-                <h2 className="font-heading text-2xl font-extrabold text-slate-900">
+                <h2 className="font-heading text-2xl font-bold text-[var(--ink)]">
                   Password Reset Complete!
                 </h2>
-                <p className="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed max-w-sm mx-auto">
                   Your account password has been successfully updated in our system to the new standard security format.
                 </p>
               </div>
@@ -1123,11 +1123,11 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
         </div>
 
         {stage === 'credentials' && (
-          <div className="text-center text-xs text-slate-500 mt-4">
+          <div className="text-center text-xs text-[var(--ink-soft)] mt-4">
             Don't have an account yet?{' '}
             <Link
               to={redirectParam ? `/signup?redirect=${encodeURIComponent(redirectParam)}` : '/signup'}
-              className="font-bold text-blue-600 hover:text-blue-700 hover:underline"
+              className="font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] hover:underline"
             >
               Create Account
             </Link>

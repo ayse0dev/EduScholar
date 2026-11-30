@@ -242,9 +242,9 @@ export const ApplicationProgressTracker: React.FC = () => {
 
   if (isLoading) {
     return (
-      <Card className="border border-slate-200 dark:border-slate-800 p-8 text-center bg-white dark:bg-slate-900 shadow-sm rounded-3xl">
-        <div className="flex items-center justify-center gap-2 text-slate-500 text-xs font-semibold">
-          <Clock className="h-4 w-4 animate-spin text-blue-600" />
+      <Card className="border border-[var(--line)] p-8 text-center bg-[var(--surface)] shadow-sm rounded-[var(--gs-radius)]">
+        <div className="flex items-center justify-center gap-2 text-[var(--ink-soft)] text-xs font-semibold">
+          <Clock className="h-4 w-4 animate-spin text-[var(--brand)]" />
           <span>Synchronizing application records in real time...</span>
         </div>
       </Card>
@@ -253,22 +253,22 @@ export const ApplicationProgressTracker: React.FC = () => {
 
   if (!appData) {
     return (
-      <Card className="border border-dashed border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs rounded-3xl">
+      <Card className="border border-dashed border-[var(--line)] bg-[var(--surface)] overflow-hidden shadow-xs rounded-[var(--gs-radius)]">
         <div className="p-8 text-center max-w-xl mx-auto space-y-4">
-          <div className="h-14 w-14 rounded-3xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto shadow-xs">
+          <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center mx-auto shadow-xs">
             <FileText className="h-7 w-7" />
           </div>
           <div>
-            <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+            <h3 className="font-heading font-bold text-xl text-[var(--ink)] ">
               No Active Scholarship Application Found
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+            <p className="text-xs text-[var(--ink-soft)] mt-1.5 leading-relaxed">
               You do not have an active scholarship or educational grant application filed under this account. Choose an accredited program track to apply.
             </p>
           </div>
           <div className="pt-2">
             <Link to="/scholar-prog-available">
-              <Button variant="primary" size="md" className="font-extrabold shadow-md shadow-blue-600/30 gap-2 cursor-pointer">
+              <Button variant="primary" size="md" className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/30 gap-2 cursor-pointer">
                 <span>Select Scholarship Program & Apply</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>
@@ -284,19 +284,19 @@ export const ApplicationProgressTracker: React.FC = () => {
 
   return (
     <div id="application-milestones" className="space-y-6 scroll-mt-6">
-      <Card className="border border-slate-200 dark:border-slate-800 shadow-md bg-white dark:bg-slate-900 overflow-hidden rounded-3xl">
+      <Card className="border border-[var(--line)] shadow-[var(--shadow-sm)] bg-[var(--surface)] overflow-hidden rounded-[var(--gs-radius)]">
         <CardHeader className="bg-slate-900 text-white p-5 sm:p-6 border-b border-slate-800">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <Badge variant="primary" className="bg-blue-500/20 text-blue-300 border-blue-400/30 text-[10px] font-bold">
+                <Badge variant="primary" className="bg-blue-500/20 text-blue-300 border-blue-400/30 text-[0.72rem] font-bold">
                   QC LGU Scholarship Pipeline
                 </Badge>
-                <Badge variant="success" className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30 text-[10px] font-bold">
+                <Badge variant="success" className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30 text-[0.72rem] font-bold">
                   Ref: {appData.refNumber}
                 </Badge>
               </div>
-              <CardTitle className="text-xl font-extrabold text-white flex items-center gap-2">
+              <CardTitle className="text-xl font-bold text-white flex items-center gap-2">
                 <span>Application Progress Milestones</span>
               </CardTitle>
               <CardDescription className="text-xs text-slate-300 mt-0.5">
@@ -305,20 +305,20 @@ export const ApplicationProgressTracker: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex items-center gap-2 bg-slate-800/90 px-3.5 py-2 rounded-2xl border border-slate-700/80 shadow-xs">
+              <div className="flex items-center gap-2 bg-slate-800/90 px-3.5 py-2 rounded-[var(--gs-radius)] border border-slate-700/80 shadow-xs">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                    appData.statusType === 'rejected' ? 'bg-rose-400' : 'bg-emerald-400'
+ appData.statusType === 'rejected' ? 'bg-rose-400' : 'bg-emerald-400'
                   }`} />
                   <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                    appData.statusType === 'rejected' ? 'bg-rose-500' : 'bg-emerald-500'
+ appData.statusType === 'rejected' ? 'bg-rose-500' : 'bg-[var(--ok)]'
                   }`} />
                 </span>
                 <div className="flex flex-col">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider leading-none">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] tracking-wider leading-none">
                     Live Status
                   </span>
-                  <span className="text-xs font-extrabold text-white mt-0.5">
+                  <span className="text-xs font-bold text-white mt-0.5">
                     {appData.statusLabel}
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export const ApplicationProgressTracker: React.FC = () => {
                 type="button"
                 onClick={handleManualRefresh}
                 title={`Last synced: ${lastSyncTime}. Click to re-sync with database.`}
-                className="h-9 w-9 flex items-center justify-center rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer shadow-xs"
+                className="h-9 w-9 flex items-center justify-center rounded-[var(--gs-radius)] bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer shadow-xs"
               >
                 <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} />
               </button>
@@ -339,23 +339,23 @@ export const ApplicationProgressTracker: React.FC = () => {
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-slate-300 flex items-center gap-2">
                 <span>Stage {currentStage} of 6:</span>
-                <strong className="text-blue-300 font-extrabold">
+                <strong className="text-blue-300 font-bold">
                   {progressPercent === 100 ? 'Confirmation & Disbursed' : MILESTONES[currentStage - 1]?.name}
                 </strong>
               </span>
-              <span className="text-emerald-400 font-extrabold">{progressPercent}% Completed</span>
+              <span className="text-emerald-400 font-bold">{progressPercent}% Completed</span>
             </div>
 
             <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-700">
               <div
-                className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-500 ease-out shadow-sm"
+                className="h-full bg-[linear-gradient(120deg,var(--brand),var(--brand-dark))] rounded-full transition-all duration-500 ease-out shadow-sm"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
         </CardHeader>
 
-        <CardContent className="p-5 sm:p-6 bg-slate-50/50 dark:bg-slate-900/50">
+        <CardContent className="p-5 sm:p-6 bg-[var(--surface-2)] ">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {MILESTONES.map(m => {
               const isDisbursed = progressPercent === 100 || appData.statusLabel === 'Confirmed & Disbursed';
@@ -366,35 +366,35 @@ export const ApplicationProgressTracker: React.FC = () => {
               return (
                 <div
                   key={m.step}
-                  className={`p-3.5 rounded-2xl border transition-all duration-300 hover-lift space-y-1.5 ${
-                    isRejected
-                      ? 'border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/40 shadow-sm ring-2 ring-rose-500/20'
+                  className={`p-3.5 rounded-[var(--gs-radius)] border transition-all duration-300 hover-lift space-y-1.5 ${
+ isRejected
+ ? 'border-rose-300  bg-[var(--danger-soft)]  shadow-sm ring-2 ring-rose-500/20'
                       : isCurrent
-                      ? 'border-blue-400 dark:border-blue-700 bg-blue-50/90 dark:bg-blue-950/40 shadow-md ring-2 ring-blue-500/20 animate-pulse-glow'
+                      ? 'border-blue-400  bg-[var(--brand-soft)]  shadow-[var(--shadow-sm)] ring-2 ring-blue-500/20 animate-pulse-glow'
                       : isPassed
-                      ? 'border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/60 dark:bg-emerald-950/30'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/60 opacity-70'
+                      ? 'border-[color-mix(in_srgb,var(--ok)_30%,transparent)]  bg-[var(--ok-soft)] '
+                      : 'border-[var(--line)]  bg-[var(--surface)]  opacity-70'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-extrabold uppercase text-slate-400 dark:text-slate-500 font-mono">
+                    <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] font-mono">
                       0{m.step}
                     </span>
                     {isRejected ? (
-                      <XCircle className="h-4 w-4 text-rose-600 dark:text-rose-400" />
+                      <XCircle className="h-4 w-4 text-[var(--danger)] " />
                     ) : isPassed ? (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="h-4 w-4 text-[var(--ok)] " />
                     ) : isCurrent ? (
-                      <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400 animate-pulse" />
+                      <Clock className="h-4 w-4 text-[var(--brand)] animate-pulse" />
                     ) : (
-                      <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                      <span className="h-2 w-2 rounded-full bg-slate-300 " />
                     )}
                   </div>
                   <div>
-                    <h5 className="font-heading font-extrabold text-xs text-slate-900 dark:text-white">
+                    <h5 className="font-heading font-bold text-xs text-[var(--ink)] ">
                       {m.name}
                     </h5>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] leading-tight mt-0.5">
                       {m.desc}
                     </p>
                   </div>
@@ -403,52 +403,52 @@ export const ApplicationProgressTracker: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 flex items-start gap-3 shadow-xs">
-            <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="mt-4 p-4 rounded-[var(--gs-radius)] bg-[var(--surface)] border border-[var(--line)] flex items-start gap-3 shadow-xs">
+            <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div className="space-y-1.5 flex-1">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] tracking-wider">
                   Current Validation State & Secretariat Review Notes:
                 </span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] font-medium">
                   Synced: {lastSyncTime}
                 </span>
               </div>
-              <p className="text-xs text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
+              <p className="text-xs text-[var(--ink)] font-medium leading-relaxed">
                 {appData.validationRemark}
               </p>
 
               {currentStage >= 6 ? (
-                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-slate-100 dark:border-slate-700">
-                  <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--ok)] font-bold">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)] " />
                     <span>Official Approval & Remittance Status:</span>
                   </div>
-                  <Badge variant="success" size="sm" className="bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[10px]">
+                  <Badge variant="success" size="sm" className="bg-[var(--ok-soft)] text-[var(--ok)] font-mono font-bold text-[0.72rem]">
                     {progressPercent === 100
                       ? 'Grant Disbursed & Released by City Treasury'
                       : 'Officially Approved — Queued for Treasury Remittance'}
                   </Badge>
                 </div>
               ) : appData.statusType === 'rejected' ? (
-                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-slate-100 dark:border-slate-700">
-                  <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-bold">
-                    <XCircle className="h-3.5 w-3.5 text-rose-600" />
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--danger)] font-bold">
+                    <XCircle className="h-3.5 w-3.5 text-[var(--danger)]" />
                     <span>Evaluation Decision:</span>
                   </div>
-                  <Badge variant="destructive" size="sm" className="bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-mono font-bold text-[10px]">
+                  <Badge variant="destructive" size="sm" className="bg-[var(--danger-soft)] text-[var(--danger)] font-mono font-bold text-[0.72rem]">
                     Application Disapproved
                   </Badge>
                 </div>
               ) : (
-                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-slate-100 dark:border-slate-700">
-                  <div className="flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-bold">
-                    <Clock className="h-3.5 w-3.5 text-blue-600" />
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--brand-dark)] font-bold">
+                    <Clock className="h-3.5 w-3.5 text-[var(--brand)]" />
                     <span>Expected Verification Status:</span>
                   </div>
-                  <Badge variant="primary" size="sm" className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold text-[10px]">
+                  <Badge variant="primary" size="sm" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] font-mono font-bold text-[0.72rem]">
                     7–10 Business Days (Within {new Date(new Date(appData.dateFiled).getTime() + 10 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})
                   </Badge>
                 </div>

@@ -87,40 +87,40 @@ export const SmartRecommendationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">AI Smart Recommendations</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">AI Smart Recommendations</h1>
             <Badge variant="primary" size="md">
               Automated Engine
             </Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Personalized grant recommendations computed dynamically against your verified profile ({studentCourse}, GWA {studentGpa.toFixed(2)}).
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link to="/quiz">
-            <Button variant="outline" size="sm" className="font-bold" leftIcon={<Sparkles className="h-4 w-4 text-amber-500" />}>
+            <Button variant="outline" size="sm" className="font-bold" leftIcon={<Sparkles className="h-4 w-4 text-[var(--warn)]" />}>
               Retake Match Quiz
             </Button>
           </Link>
         </div>
       </div>
 
-      <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
-        <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-          <Filter className="h-4 w-4 text-slate-400" /> Filter Engine Results:
+      <div className="flex items-center justify-between bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+        <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+          <Filter className="h-4 w-4 text-[var(--ink-soft)]" /> Filter Engine Results:
         </span>
         <div className="flex gap-1.5 overflow-x-auto">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilter(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
-                filter === cat
-                  ? 'bg-primary border-transparent text-white shadow-xs'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all border cursor-pointer ${
+ filter === cat
+ ? 'bg-primary border-transparent text-white shadow-xs'
+                  : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)]'
               }`}
             >
               {cat}
@@ -131,28 +131,28 @@ export const SmartRecommendationsPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredItems.map((item) => (
-          <Card key={item.id} hoverEffect className="flex flex-col justify-between border-slate-200">
+          <Card key={item.id} hoverEffect className="flex flex-col justify-between border-[var(--line)]">
             <CardHeader className="space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <Badge variant="info">{item.category}</Badge>
-                <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
+                <span className="text-xs font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-3 py-1 rounded-full border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex items-center gap-1">
                   <Sparkles className="h-3.5 w-3.5" /> {item.matchScore}% Match
                 </span>
               </div>
-              <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">{item.provider}</p>
-              <CardTitle className="text-base font-bold text-slate-900">{item.title}</CardTitle>
+              <p className="text-[11px] font-bold text-[var(--ink-soft)] uppercase tracking-wider">{item.provider}</p>
+              <CardTitle className="text-base font-bold text-[var(--ink)]">{item.title}</CardTitle>
               <CardDescription className="line-clamp-2">{item.description}</CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-3">
-              <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-2">
-                <span className="text-[10px] font-extrabold uppercase text-slate-500 tracking-wider">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line-soft)] space-y-2">
+                <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] tracking-wider">
                   AI Match Criteria Met:
                 </span>
                 <div className="space-y-1.5">
                   {item.reasons.map((r, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-2 text-xs text-[var(--ink)]">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)] shrink-0 mt-0.5" />
                       <span>{r}</span>
                     </div>
                   ))}
@@ -160,17 +160,17 @@ export const SmartRecommendationsPage: React.FC = () => {
               </div>
 
               <div className="flex justify-between items-center text-xs pt-1">
-                <span className="text-slate-500 font-medium">Estimated Grant Aid:</span>
-                <span className="font-heading font-black text-emerald-600 text-base">{formatCurrency(item.awardValue)}</span>
+                <span className="text-[var(--ink-soft)] font-medium">Estimated Grant Aid:</span>
+                <span className="font-heading font-bold text-[var(--ok)] text-base">{formatCurrency(item.awardValue)}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-500 font-medium">Application Deadline:</span>
-                <span className="font-bold text-slate-800">{formatDate(item.deadline)}</span>
+                <span className="text-[var(--ink-soft)] font-medium">Application Deadline:</span>
+                <span className="font-bold text-[var(--ink)]">{formatDate(item.deadline)}</span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-slate-500 font-medium">Live Available Slots:</span>
-                <span className="font-bold text-emerald-600 flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="text-[var(--ink-soft)] font-medium">Live Available Slots:</span>
+                <span className="font-bold text-[var(--ok)] flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-[var(--ok)] animate-pulse shrink-0" />
                   {((item as any).availableSlots || 350).toLocaleString()} / {((item as any).totalSlots || 500).toLocaleString()} slots
                 </span>
               </div>
@@ -178,7 +178,7 @@ export const SmartRecommendationsPage: React.FC = () => {
 
             <CardFooter className="pt-2">
               <Link to="/scholar-prog-available" className="w-full">
-                <Button variant="primary" className="w-full font-bold shadow-soft" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <Button variant="primary" className="w-full font-bold shadow-[var(--shadow-sm)]" rightIcon={<ArrowRight className="h-4 w-4" />}>
                   Apply for Recommendation
                 </Button>
               </Link>

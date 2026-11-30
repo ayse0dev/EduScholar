@@ -114,7 +114,7 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
       description={`Phase 5 Qualification Gating • Track: ${programTitle}`}
       footer={
         <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-2">
-          <div className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-bold">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ok)] font-bold">
             <ShieldCheck className="h-4 w-4" />
             <span>Cryptographically Verified Testing Slot</span>
           </div>
@@ -122,7 +122,7 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
             <Button variant="outline" size="sm" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
               Print Permit
             </Button>
-            <Button variant="primary" size="sm" onClick={handleDownload} leftIcon={<Download className="h-4 w-4" />} className="bg-blue-600 hover:bg-blue-700 text-white font-bold">
+            <Button variant="primary" size="sm" onClick={handleDownload} leftIcon={<Download className="h-4 w-4" />} className="bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white font-bold">
               Download PDF Package
             </Button>
           </div>
@@ -130,49 +130,49 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
       }
     >
       <div className="space-y-4 text-xs">
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-md relative overflow-hidden">
+        <div className="p-4 rounded-[var(--gs-radius)] bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] text-white shadow-[var(--shadow-sm)] relative overflow-hidden">
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-extrabold tracking-wider uppercase text-blue-300">
+              <span className="text-[0.72rem] font-bold tracking-wider uppercase text-blue-300">
                 Official Examination Testing Permit
               </span>
-              <h3 className="text-base font-extrabold mt-0.5">{applicantName}</h3>
+              <h3 className="text-base font-bold mt-0.5">{applicantName}</h3>
               <p className="text-xs text-blue-200 mt-0.5">
                 ID: <strong>{studentId}</strong> • Application Ref: <strong>{applicationCode}</strong>
               </p>
             </div>
-            <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-xl border border-white/20 text-right">
-              <span className="text-[9px] uppercase tracking-wider text-blue-200 font-bold block">Assigned Slot</span>
-              <span className="font-extrabold text-white text-sm">{seatNumber}</span>
+            <div className="bg-white/10 backdrop-blur-md px-3 py-2 rounded-[var(--gs-radius-sm)] border border-white/20 text-right">
+              <span className="text-[0.7rem] uppercase tracking-wider text-blue-200 font-bold block">Assigned Slot</span>
+              <span className="font-bold text-white text-sm">{seatNumber}</span>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 dark:text-slate-400 block">
+          <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2">
+            <span className="text-[0.72rem] uppercase font-bold tracking-wider text-[var(--ink-soft)] block">
               Exam Date & Time
             </span>
-            <div className="flex items-start gap-2 text-slate-800 dark:text-slate-200 font-bold text-xs">
-              <Calendar className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-[var(--ink)] font-bold text-xs">
+              <Calendar className="h-4 w-4 text-[var(--brand)] shrink-0 mt-0.5" />
               <div>
                 <p>{examDate}</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal flex items-center gap-1 mt-0.5">
+                <p className="text-[11px] text-[var(--ink-soft)] font-normal flex items-center gap-1 mt-0.5">
                   <Clock className="h-3 w-3" /> {examTime}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 dark:text-slate-400 block">
+          <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2">
+            <span className="text-[0.72rem] uppercase font-bold tracking-wider text-[var(--ink-soft)] block">
               Testing Venue & Room
             </span>
-            <div className="flex items-start gap-2 text-slate-800 dark:text-slate-200 font-bold text-xs">
-              <MapPin className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2 text-[var(--ink)] font-bold text-xs">
+              <MapPin className="h-4 w-4 text-[var(--ok)] shrink-0 mt-0.5" />
               <div>
                 <p className="line-clamp-1">{testingCenter}</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5">
+                <p className="text-[11px] text-[var(--ink-soft)] font-normal mt-0.5">
                   {roomNumber}
                 </p>
               </div>
@@ -180,12 +180,12 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
           </div>
         </div>
 
-        <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800/80 space-y-2 text-blue-950 dark:text-blue-200">
-          <span className="font-extrabold text-xs flex items-center gap-1.5">
-            <FileCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+        <div className="p-3.5 bg-[var(--brand-soft)] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] space-y-2 text-[var(--heading)] ">
+          <span className="font-bold text-xs flex items-center gap-1.5">
+            <FileCheck className="h-4 w-4 text-[var(--brand)] " />
             Mandatory Examination Day Checklist:
           </span>
-          <ul className="space-y-1 text-[11px] text-blue-900 dark:text-blue-300 pl-4 list-disc">
+          <ul className="space-y-1 text-[11px] text-[var(--heading)] pl-4 list-disc">
             <li>Bring this printed <strong>Testing Permit</strong> and a valid photo ID (School ID or QC Resident ID).</li>
             <li>Arrive at least <strong>30 minutes</strong> prior to 8:00 AM call time.</li>
             <li>Bring two (2) Mongol No. 2 pencils, sharpener, and eraser.</li>

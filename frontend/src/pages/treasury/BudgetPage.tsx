@@ -131,22 +131,22 @@ export const BudgetPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="pb-5 mb-1 border-b border-[var(--line)]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200 dark:border-blue-800 shrink-0 shadow-xs">
+            <div className="hidden">
               <WalletCards className="h-6 w-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   Treasury & Budget Management
                 </h1>
                 <Badge variant="primary" size="sm">
                   FY 2026-2027
                 </Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Review and approve Admin Grant Funding requests, authorize disbursement tranches, and track fund allocations.
               </p>
             </div>
@@ -157,7 +157,7 @@ export const BudgetPage: React.FC = () => {
               size="sm"
               onClick={() => setShowModal(true)}
               leftIcon={<Plus className="h-4 w-4" />}
-              className="font-bold shrink-0 text-xs bg-blue-600 hover:bg-blue-700 text-white"
+              className="font-bold shrink-0 text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
             >
               Create Allocation Pool
             </Button>
@@ -166,82 +166,82 @@ export const BudgetPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Budget Allocated</p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Total Budget Allocated</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">
                 {formatCurrency(totalAllocated)}
               </p>
-              <p className="text-[11px] text-slate-500 mt-1 font-medium">Across {funds.length} Active Fund Pools</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1 font-medium">Across {funds.length} Active Fund Pools</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <Landmark className="h-6 w-6" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Disbursed</p>
-              <p className="font-heading font-extrabold text-2xl text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Total Disbursed</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ok)] mt-0.5">
                 {formatCurrency(totalDisbursed)}
               </p>
-              <p className="text-[11px] text-slate-500 mt-1 font-medium">Paid to Scholars & Partner Schools</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1 font-medium">Paid to Scholars & Partner Schools</p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
               <DollarSign className="h-6 w-6" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Committed & In-Review</p>
-              <p className="font-heading font-extrabold text-2xl text-amber-600 dark:text-amber-400 mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Committed & In-Review</p>
+              <p className="font-heading font-bold text-2xl text-[var(--warn)] mt-0.5">
                 {formatCurrency(totalCommitted)}
               </p>
-              <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1 font-medium">
+              <p className="text-[11px] text-[var(--warn)] mt-1 font-medium">
                 {pendingRequests.length} Pending Grant Pull Requests
               </p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-200 dark:border-amber-800">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
               <Clock className="h-6 w-6" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Remaining Capital</p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Remaining Capital</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">
                 {formatCurrency(totalRemaining)}
               </p>
-              <p className="text-[11px] text-blue-600 dark:text-blue-400 mt-1 font-medium">
+              <p className="text-[11px] text-[var(--brand)] mt-1 font-medium">
                 {utilizationRate.toFixed(1)}% Utilization Pace
               </p>
             </div>
-            <div className="h-11 w-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <Percent className="h-6 w-6" />
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
-        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-blue-50/50 via-white to-transparent dark:from-blue-950/20 dark:via-slate-900">
+      <div className="bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden">
+        <div className="p-5 border-b border-[var(--line-soft)] flex items-center justify-between bg-gradient-to-r from-blue-50/50 via-white to-transparent ">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <div className="h-8 w-8 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               <Send className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="font-heading font-extrabold text-slate-900 dark:text-white text-sm">
+              <h2 className="font-heading font-bold text-[var(--ink)] text-sm">
                 Incoming Admin Grant & Funding Drawdown Requests
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[var(--ink-soft)] ">
                 Grant funding requests submitted by Scholarship Board Administrators for Treasury release authorization
               </p>
             </div>
@@ -254,7 +254,7 @@ export const BudgetPage: React.FC = () => {
         <div className="overflow-x-auto text-xs">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[10px] uppercase tracking-wider font-semibold">
+              <tr className="bg-[var(--surface-2)] border-b border-[var(--line-soft)] text-[var(--ink-soft)] text-[0.72rem] uppercase tracking-wider font-semibold">
                 <th className="p-4 text-left">Request ID / Voucher</th>
                 <th className="p-4 text-left">Fund Source & Tranche</th>
                 <th className="p-4 text-right">Requested Amount</th>
@@ -264,37 +264,37 @@ export const BudgetPage: React.FC = () => {
                 <th className="p-4 text-right">Treasury Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[var(--line-soft)] ">
               {drawdowns.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-400 dark:text-slate-500">
+                  <td colSpan={7} className="p-8 text-center text-[var(--ink-soft)] ">
                     No active grant or drawdown requests found.
                   </td>
                 </tr>
               ) : (
                 drawdowns.map((d) => (
-                  <tr key={d.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <tr key={d.id} className="hover:bg-[var(--surface-2)] transition-colors">
                     <td className="p-4">
                       <div>
-                        <span className="font-mono font-bold text-slate-900 dark:text-white block">{d.id}</span>
-                        <span className="font-mono text-[10px] text-slate-400">{d.voucher_number}</span>
+                        <span className="font-mono font-bold text-[var(--ink)] block">{d.id}</span>
+                        <span className="font-mono text-[0.72rem] text-[var(--ink-soft)]">{d.voucher_number}</span>
                       </div>
                     </td>
                     <td className="p-4">
                       <div>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200 block">{d.fund_name}</span>
-                        <span className="text-[10px] text-slate-500">{d.tranche_name}</span>
+                        <span className="font-semibold text-[var(--ink)] block">{d.fund_name}</span>
+                        <span className="text-[0.72rem] text-[var(--ink-soft)]">{d.tranche_name}</span>
                       </div>
                     </td>
-                    <td className="p-4 text-right font-black text-slate-950 dark:text-emerald-400">
+                    <td className="p-4 text-right font-bold text-[var(--ink)] ">
                       {formatCurrency(d.requested_amount)}
                     </td>
                     <td className="p-4">
-                      <span className="text-[11px] text-slate-600 dark:text-slate-300 max-w-[200px] truncate block">
+                      <span className="text-[11px] text-[var(--ink-soft)] max-w-[200px] truncate block">
                         {Array.isArray(d.target_programs) ? d.target_programs.join(', ') : 'All Programs'}
                       </span>
                     </td>
-                    <td className="p-4 text-slate-500 font-medium">
+                    <td className="p-4 text-[var(--ink-soft)] font-medium">
                       {d.requested_date ? String(d.requested_date).split('T')[0] : 'N/A'}
                     </td>
                     <td className="p-4 text-center">
@@ -318,7 +318,7 @@ export const BudgetPage: React.FC = () => {
                           size="sm"
                           onClick={() => handlePreAudit(d.id)}
                           disabled={isProcessing}
-                          className="font-bold text-[10px] bg-amber-600 hover:bg-amber-700 text-white"
+                          className="font-bold text-[0.72rem] bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white"
                         >
                           Accountant Pre-Audit
                         </Button>
@@ -330,7 +330,7 @@ export const BudgetPage: React.FC = () => {
                           size="sm"
                           onClick={() => handleIssueWarrant(d.id)}
                           disabled={isProcessing}
-                          className="font-bold text-[10px] bg-blue-600 hover:bg-blue-700 text-white"
+                          className="font-bold text-[0.72rem] bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
                         >
                           Issue Warrant
                         </Button>
@@ -343,7 +343,7 @@ export const BudgetPage: React.FC = () => {
                           onClick={() => handleAuthorizeDrawdown(d.id)}
                           disabled={isProcessing}
                           leftIcon={<CheckCircle2 className="h-3 w-3" />}
-                          className="font-bold text-[10px] bg-emerald-600 hover:bg-emerald-700 text-white"
+                          className="font-bold text-[0.72rem] bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white"
                         >
                           Authorize & Credit
                         </Button>
@@ -354,14 +354,14 @@ export const BudgetPage: React.FC = () => {
                          variant="outline"
                          size="sm"
                          onClick={() => setSelectedDrawdown(d)}
-                         className="font-bold text-[10px]"
+                         className="font-bold text-[0.72rem]"
                        >
                          View Voucher
                        </Button>
                       )}
 
                       {d.status === 'Transferred & Credited' && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 ml-2">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ok)] ml-2">
                           <CheckCircle2 className="h-3.5 w-3.5" /> Credited
                         </span>
                       )}
@@ -374,13 +374,13 @@ export const BudgetPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
-        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div className="bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden">
+        <div className="p-5 border-b border-[var(--line-soft)] flex items-center justify-between">
           <div>
-            <h2 className="font-heading font-bold text-slate-900 dark:text-white text-sm">
+            <h2 className="font-heading font-bold text-[var(--ink)] text-sm">
               Approved Capital Allocation Pools & Tranches
             </h2>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">
               Breakdown of city, national, and donor scholarship funds currently under Treasury custody
             </p>
           </div>
@@ -390,7 +390,7 @@ export const BudgetPage: React.FC = () => {
         <div className="overflow-x-auto text-xs">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-[10px] uppercase tracking-wider font-semibold">
+              <tr className="bg-[var(--surface-2)] border-b border-[var(--line-soft)] text-[var(--ink-soft)] text-[0.72rem] uppercase tracking-wider font-semibold">
                 <th className="p-4 text-left">Fund ID</th>
                 <th className="p-4 text-left">Program / Allocation Pool</th>
                 <th className="p-4 text-left">Funder Agency</th>
@@ -400,10 +400,10 @@ export const BudgetPage: React.FC = () => {
                 <th className="p-4 text-center">Utilization</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-[var(--line-soft)] ">
               {funds.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-400 dark:text-slate-500">
+                  <td colSpan={7} className="p-8 text-center text-[var(--ink-soft)] ">
                     No fund allocation pools created yet. Click "+ Create Allocation Pool" above to allocate funds.
                   </td>
                 </tr>
@@ -411,30 +411,30 @@ export const BudgetPage: React.FC = () => {
                 funds.map((b) => {
                   const util = b.total_budget > 0 ? (b.disbursed_amount / b.total_budget) * 100 : 0;
                   return (
-                    <tr key={b.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-                      <td className="p-4 font-mono font-bold text-slate-500 dark:text-slate-400">{b.id}</td>
-                      <td className="p-4 font-semibold text-slate-800 dark:text-white">
+                    <tr key={b.id} className="hover:bg-[var(--surface-2)] transition-colors">
+                      <td className="p-4 font-mono font-bold text-[var(--ink-soft)] ">{b.id}</td>
+                      <td className="p-4 font-semibold text-[var(--ink)] ">
                         <div>
                           <span>{b.name}</span>
-                          <span className="text-[10px] text-slate-400 block font-normal">{b.revenue_source}</span>
+                          <span className="text-[0.72rem] text-[var(--ink-soft)] block font-normal">{b.revenue_source}</span>
                         </div>
                       </td>
-                      <td className="p-4 text-slate-600 dark:text-slate-300 font-medium">{b.funder_agency}</td>
-                      <td className="p-4 text-right font-bold text-slate-900 dark:text-white">
+                      <td className="p-4 text-[var(--ink-soft)] font-medium">{b.funder_agency}</td>
+                      <td className="p-4 text-right font-bold text-[var(--ink)] ">
                         {formatCurrency(b.total_budget)}
                       </td>
-                      <td className="p-4 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="p-4 text-right font-bold text-[var(--ok)] ">
                         {formatCurrency(b.disbursed_amount)}
                       </td>
-                      <td className="p-4 text-right font-bold text-slate-700 dark:text-slate-300">
+                      <td className="p-4 text-right font-bold text-[var(--ink)] ">
                         {formatCurrency(b.remaining_balance)}
                       </td>
                       <td className="p-4">
                         <div className="flex items-center justify-center gap-2">
-                          <div className="w-20 bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700">
-                            <div className="bg-blue-600 h-full rounded-full" style={{ width: `${Math.min(100, util)}%` }} />
+                          <div className="w-20 bg-[var(--surface-3)] h-2 rounded-full overflow-hidden border border-[var(--line)] ">
+                            <div className="bg-[var(--brand)] h-full rounded-full" style={{ width: `${Math.min(100, util)}%` }} />
                           </div>
-                          <span className="font-bold text-slate-700 dark:text-slate-200">{util.toFixed(0)}%</span>
+                          <span className="font-bold text-[var(--ink)] ">{util.toFixed(0)}%</span>
                         </div>
                       </td>
                     </tr>
@@ -457,7 +457,7 @@ export const BudgetPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setShowModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleCreatePool} className="font-bold bg-blue-600 text-white">
+              <Button variant="primary" size="sm" onClick={handleCreatePool} className="font-bold bg-[var(--brand)] text-white">
                 Allocate Funds
               </Button>
             </div>
@@ -509,15 +509,15 @@ export const BudgetPage: React.FC = () => {
           maxWidth="2xl"
         >
           <div className="space-y-6 text-xs">
-            <div id="printable-voucher" className="bg-white p-8 border border-slate-300 rounded-xl shadow-sm space-y-6 print:shadow-none print:border-none print:p-0">
+            <div id="printable-voucher" className="bg-[var(--surface)] p-8 border border-[var(--line)] rounded-[var(--gs-radius-sm)] shadow-sm space-y-6 print:shadow-none print:border-none print:p-0">
               
               <div className="text-center border-b-2 border-slate-900 pb-4">
-                <h1 className="font-serif font-bold text-xl text-slate-900 uppercase tracking-widest">Republic of the Philippines</h1>
-                <h2 className="font-serif font-bold text-lg text-slate-900">Quezon City Local Government</h2>
-                <h3 className="font-sans font-bold text-base text-slate-600 mt-2 uppercase">Official Treasury Warrant / Disbursement Voucher</h3>
+                <h1 className="font-serif font-bold text-xl text-[var(--ink)] uppercase tracking-widest">Republic of the Philippines</h1>
+                <h2 className="font-serif font-bold text-lg text-[var(--ink)]">Quezon City Local Government</h2>
+                <h3 className="font-sans font-bold text-base text-[var(--ink-soft)] mt-2 uppercase">Official Treasury Warrant / Disbursement Voucher</h3>
               </div>
 
-              <div className="flex justify-between items-start font-mono text-sm text-slate-800">
+              <div className="flex justify-between items-start font-mono text-sm text-[var(--ink)]">
                 <div>
                   <p><strong>VOUCHER NO:</strong> {selectedDrawdown.voucher_number}</p>
                   <p><strong>DATE:</strong> {new Date().toLocaleDateString()}</p>
@@ -531,27 +531,27 @@ export const BudgetPage: React.FC = () => {
               <table className="w-full border-collapse border border-slate-400 text-sm">
                 <tbody>
                   <tr>
-                    <td className="border border-slate-400 p-2 bg-slate-100 font-bold w-1/3">Payee / Requesting Office</td>
+                    <td className="border border-slate-400 p-2 bg-[var(--surface-3)] font-bold w-1/3">Payee / Requesting Office</td>
                     <td className="border border-slate-400 p-2 font-semibold">Scholarship Board Executive Secretariat</td>
                   </tr>
                   <tr>
-                    <td className="border border-slate-400 p-2 bg-slate-100 font-bold">Funding Source / Agency</td>
+                    <td className="border border-slate-400 p-2 bg-[var(--surface-3)] font-bold">Funding Source / Agency</td>
                     <td className="border border-slate-400 p-2">{selectedDrawdown.fund_name} - {selectedDrawdown.funder_agency}</td>
                   </tr>
                   <tr>
-                    <td className="border border-slate-400 p-2 bg-slate-100 font-bold">Purpose / Justification</td>
+                    <td className="border border-slate-400 p-2 bg-[var(--surface-3)] font-bold">Purpose / Justification</td>
                     <td className="border border-slate-400 p-2 whitespace-pre-wrap">{selectedDrawdown.justification}</td>
                   </tr>
                   <tr>
-                    <td className="border border-slate-400 p-2 bg-slate-100 font-bold">Tranche details</td>
+                    <td className="border border-slate-400 p-2 bg-[var(--surface-3)] font-bold">Tranche details</td>
                     <td className="border border-slate-400 p-2">{selectedDrawdown.tranche_name}</td>
                   </tr>
                 </tbody>
               </table>
 
-              <div className="border border-slate-400 p-4 flex justify-between items-center bg-slate-50">
-                <span className="font-bold text-lg text-slate-900 uppercase">Total Amount Approved</span>
-                <span className="font-bold text-2xl text-slate-900 border-b-2 border-slate-900">
+              <div className="border border-slate-400 p-4 flex justify-between items-center bg-[var(--surface-2)]">
+                <span className="font-bold text-lg text-[var(--ink)] uppercase">Total Amount Approved</span>
+                <span className="font-bold text-2xl text-[var(--ink)] border-b-2 border-slate-900">
                   ₱{selectedDrawdown.requested_amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                 </span>
               </div>
@@ -559,16 +559,16 @@ export const BudgetPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-8 pt-12">
                 <div className="text-center">
                   <div className="border-b border-slate-400 mb-2 h-8"></div>
-                  <span className="font-bold text-slate-800 uppercase text-[10px]">Pre-Audited By (City Accountant)</span>
+                  <span className="font-bold text-[var(--ink)] uppercase text-[0.72rem]">Pre-Audited By (City Accountant)</span>
                 </div>
                 <div className="text-center">
                   <div className="border-b border-slate-400 mb-2 h-8"></div>
-                  <span className="font-bold text-slate-800 uppercase text-[10px]">Approved for Payment (City Treasurer)</span>
+                  <span className="font-bold text-[var(--ink)] uppercase text-[0.72rem]">Approved for Payment (City Treasurer)</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800 print:hidden">
+            <div className="flex justify-end gap-2 pt-4 border-t border-[var(--line)] print:hidden">
               <Button
                 variant="outline"
                 size="sm"
@@ -576,7 +576,7 @@ export const BudgetPage: React.FC = () => {
                   toast.success('Document sent to printer spooler');
                   window.print();
                 }}
-                className="font-bold bg-slate-100 dark:bg-slate-800"
+                className="font-bold bg-[var(--surface-3)] "
               >
                 Print Document
               </Button>

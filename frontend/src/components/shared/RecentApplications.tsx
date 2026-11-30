@@ -53,18 +53,18 @@ export function RecentApplications() {
       </CardHeader>
       <div className="divide-y divide-border">
         {applications.length === 0 ? (
-          <div className="p-8 text-center text-slate-500 text-xs font-medium">
+          <div className="p-8 text-center text-[var(--ink-soft)] text-xs font-medium">
             No recent applications found.
           </div>
         ) : (
           applications.map((app) => (
             <div key={app.id} className="flex items-center gap-4 p-4 md:p-5">
-              <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-xs font-bold text-muted-foreground sm:flex">
+              <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-[var(--gs-radius-sm)] bg-secondary text-xs font-bold text-[var(--ink-soft)] sm:flex">
                 {app.program.slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{app.program}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-xs text-[var(--ink-soft)]">
                   {app.id} • Updated {app.updatedAt}
                 </p>
               </div>
@@ -72,7 +72,7 @@ export function RecentApplications() {
                 <Badge variant={statusVariant[app.status] || 'info'}>
                   {statusLabel[app.status] || app.status}
                 </Badge>
-                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                <ChevronRight className="h-4 w-4 text-[var(--ink-soft)]" />
               </div>
             </div>
           ))

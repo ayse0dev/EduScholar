@@ -61,24 +61,24 @@ export const SessionLockModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-300 select-none">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-6 animate-in zoom-in-95 duration-300">
-        <div className="mx-auto h-16 w-16 rounded-3xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center shadow-inner">
+      <div className="w-full max-w-md bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-6 sm:p-8 text-center space-y-6 animate-in zoom-in-95 duration-300">
+        <div className="mx-auto h-16 w-16 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex items-center justify-center shadow-inner">
           <Lock className="h-8 w-8 animate-pulse" />
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-2xl font-extrabold text-foreground font-heading tracking-tight">
+          <h2 className="text-2xl font-bold text-[var(--ink)] font-heading tracking-tight">
             Session Inactivity Lock
           </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Hi <span className="font-bold text-foreground">{displayName}</span>, your session was locked after 5 minutes of inactivity for security.
+          <p className="text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed">
+            Hi <span className="font-bold text-[var(--ink)]">{displayName}</span>, your session was locked after 5 minutes of inactivity for security.
           </p>
         </div>
 
         <form onSubmit={handleUnlock} className="space-y-4 text-left">
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <KeyRound className="h-3.5 w-3.5 text-blue-600" />
+            <label className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider flex items-center gap-1.5">
+              <KeyRound className="h-3.5 w-3.5 text-[var(--brand)]" />
               Enter Account Password
             </label>
             <input
@@ -87,12 +87,12 @@ export const SessionLockModal: React.FC = () => {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
               autoFocus
-              className="w-full px-4 py-3 text-sm rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-foreground focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-4 py-3 text-sm rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>
 
           {error && (
-            <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+            <p className="text-xs font-semibold text-[var(--danger)] flex items-center gap-1.5">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               {error}
             </p>
@@ -103,18 +103,18 @@ export const SessionLockModal: React.FC = () => {
             variant="primary"
             size="lg"
             isLoading={isSubmitting}
-            className="w-full font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 py-3 rounded-2xl text-sm"
+            className="w-full font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/20 py-3 rounded-[var(--gs-radius)] text-sm"
           >
             Unlock Session
           </Button>
         </form>
 
-        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <span className="text-xs text-muted-foreground font-medium">Not {displayName}?</span>
+        <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between">
+          <span className="text-xs text-[var(--ink-soft)] font-medium">Not {displayName}?</span>
           <button
             type="button"
             onClick={logout}
-            className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline inline-flex items-center gap-1"
+            className="text-xs font-bold text-[var(--danger)] hover:underline inline-flex items-center gap-1"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out

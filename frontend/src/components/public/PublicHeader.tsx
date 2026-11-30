@@ -21,7 +21,7 @@ export function PublicHeader() {
   ];
 
   return (
-    <header className="site-header">
+    <header className="gs site-header">
       <div className="gs-container header-bar">
         <Link to="/" className="brand" aria-label="GOVSERVE Quezon City home">
           <span className="system-brand">

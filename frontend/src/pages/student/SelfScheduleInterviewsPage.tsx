@@ -44,47 +44,47 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">Self-Schedule Program Interview</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Self-Schedule Program Interview</h1>
             <Badge variant="success">Shortlisted Applicant</Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Choose your preferred interview session for the QC Excel Academic Scholarship.
           </p>
         </div>
       </div>
 
       {bookedSlot && (
-        <Card className="bg-emerald-50/60 border border-emerald-200 shadow-soft">
+        <Card className="bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] shadow-[var(--shadow-sm)]">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <Badge variant="success">Interview Scheduled</Badge>
-              <span className="text-xs font-bold text-emerald-800">Confirmed Booking</span>
+              <span className="text-xs font-bold text-[var(--ok)]">Confirmed Booking</span>
             </div>
-            <CardTitle className="text-base font-bold text-emerald-950 flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+            <CardTitle className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 text-[var(--ok)]" />
               QC Excel Academic Scholarship Panel Interview
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-white/80 rounded-xl border border-emerald-100 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 bg-white/80 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-xs">
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold block">Date</span>
-                <span className="font-bold text-slate-900 flex items-center gap-1.5 mt-0.5">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider font-bold block">Date</span>
+                <span className="font-bold text-[var(--ink)] flex items-center gap-1.5 mt-0.5">
                   <CalendarIcon className="h-3.5 w-3.5 text-primary" /> {bookedSlot.date}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold block">Time Slot</span>
-                <span className="font-bold text-slate-900 flex items-center gap-1.5 mt-0.5">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider font-bold block">Time Slot</span>
+                <span className="font-bold text-[var(--ink)] flex items-center gap-1.5 mt-0.5">
                   <Clock className="h-3.5 w-3.5 text-primary" /> {bookedSlot.time}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold block">Panel Lead</span>
-                <span className="font-bold text-slate-900 flex items-center gap-1.5 mt-0.5">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider font-bold block">Panel Lead</span>
+                <span className="font-bold text-[var(--ink)] flex items-center gap-1.5 mt-0.5">
                   <User className="h-3.5 w-3.5 text-primary" /> {bookedSlot.interviewer}
                 </span>
               </div>
@@ -93,9 +93,9 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
         </Card>
       )}
 
-      <Card className="bg-white border border-slate-200 shadow-soft">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <CardHeader>
-          <CardTitle className="text-base font-bold text-slate-900">Available Interview Time Slots</CardTitle>
+          <CardTitle className="text-base font-bold text-[var(--ink)]">Available Interview Time Slots</CardTitle>
           <CardDescription>Select an open slot to schedule or reschedule your evaluation session</CardDescription>
         </CardHeader>
 
@@ -105,16 +105,16 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
               <div
                 key={slot.id}
                 onClick={() => slot.available && setSelectedSlot(slot)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
-                  selectedSlot?.id === slot.id
-                    ? 'bg-blue-50/70 border-primary shadow-md'
+                className={`p-4 rounded-[var(--gs-radius)] border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${
+ selectedSlot?.id === slot.id
+ ? 'bg-[var(--brand-soft)] border-primary shadow-[var(--shadow-sm)]'
                     : slot.available
-                    ? 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/60'
-                    : 'bg-slate-100 border-slate-200 opacity-60 cursor-not-allowed'
+                    ? 'bg-[var(--surface)] border-[var(--line)] hover:border-[var(--line)] hover:bg-[var(--surface-2)]'
+                    : 'bg-[var(--surface-3)] border-[var(--line)] opacity-60 cursor-not-allowed'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                     <CalendarIcon className="h-4 w-4 text-primary" /> {slot.date}
                   </span>
                   <Badge variant={slot.available ? 'info' : 'warning'}>
@@ -123,10 +123,10 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <span className="text-xs font-extrabold text-primary flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-primary flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5" /> {slot.time}
                   </span>
-                  <p className="text-[11px] text-slate-600 font-medium mt-1">Interviewer: {slot.interviewer}</p>
+                  <p className="text-[11px] text-[var(--ink-soft)] font-medium mt-1">Interviewer: {slot.interviewer}</p>
                 </div>
 
                 <Button
@@ -161,20 +161,20 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setShowConfirmModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleBook} className="font-bold bg-emerald-600 hover:bg-emerald-700">
+              <Button variant="primary" size="sm" onClick={handleBook} className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)]">
                 Confirm & Book Slot
               </Button>
             </>
           }
         >
           <div className="space-y-3 text-xs">
-            <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl space-y-1">
-              <p className="font-bold text-blue-900">Session Details:</p>
-              <p className="text-blue-800">Date: {selectedSlot.date}</p>
-              <p className="text-blue-800">Time: {selectedSlot.time}</p>
-              <p className="text-blue-800">Panel Lead: {selectedSlot.interviewer}</p>
+            <div className="p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] space-y-1">
+              <p className="font-bold text-[var(--heading)]">Session Details:</p>
+              <p className="text-[var(--brand-dark)]">Date: {selectedSlot.date}</p>
+              <p className="text-[var(--brand-dark)]">Time: {selectedSlot.time}</p>
+              <p className="text-[var(--brand-dark)]">Panel Lead: {selectedSlot.interviewer}</p>
             </div>
-            <p className="text-slate-600">
+            <p className="text-[var(--ink-soft)]">
               An automated notification calendar invite will be sent to your registered email upon confirmation.
             </p>
           </div>

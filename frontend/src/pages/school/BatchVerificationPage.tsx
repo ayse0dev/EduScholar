@@ -356,30 +356,30 @@ export const BatchVerificationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
+        <div className="min-w-0 max-w-[72ch]">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-200 dark:border-blue-800 shrink-0 shadow-xs">
-              <School className="h-7 w-7" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <p className="m-0 mb-1.5 inline-flex items-center gap-1.5 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--brand)]">
+                <School className="h-3.5 w-3.5" /> School portal
+              </p>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   Institutional Identity & Endorsement Desk
                 </h1>
-                <Badge variant="primary" className="bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold">
+                <Badge variant="primary" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] font-bold">
                   Coordinator: John Steaven Balansag
                 </Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Direct School Database Verification & Pre-Award Endorsement. Confirm applicant existence in institutional registrar records (SIS), route official Brevo verification notices, and endorse bona fide scholars to QCYDO.
               </p>
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl cursor-pointer shadow-xs transition-colors">
-            <UploadCloud className="h-4 w-4 text-blue-600" />
+          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] border border-[var(--line)] hover:bg-[var(--surface-2)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] cursor-pointer shadow-xs transition-colors">
+            <UploadCloud className="h-4 w-4 text-[var(--brand)]" />
             <span>Upload Registrar Master (.xlsx)</span>
             <input type="file" accept=".csv,.xlsx,.xls" onChange={handleFileUpload} className="hidden" />
           </label>
@@ -398,7 +398,7 @@ export const BatchVerificationPage: React.FC = () => {
             onClick={handleRunBatchVerification}
             isLoading={isVerifying}
             leftIcon={<RefreshCw className={`h-4 w-4 ${isVerifying ? 'animate-spin' : ''}`} />}
-            className="font-bold text-xs text-blue-600 border-blue-200 hover:bg-blue-50"
+            className="font-bold text-xs text-[var(--brand)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] hover:bg-[var(--brand-soft)]"
           >
             Sync Registrar Records
           </Button>
@@ -406,56 +406,56 @@ export const BatchVerificationPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Applicants in Queue</span>
-            <Users className="h-4 w-4 text-blue-600" />
+            <Users className="h-4 w-4 text-[var(--brand)]" />
           </div>
-          <div className="text-2xl font-extrabold text-slate-900 dark:text-white">{totalLoaded} Candidates</div>
-          <p className="text-[11px] text-slate-500 font-medium truncate">Master: {fileName || 'Registrar Database'}</p>
+          <div className="text-2xl font-bold text-[var(--ink)] ">{totalLoaded} Candidates</div>
+          <p className="text-[11px] text-[var(--ink-soft)] font-medium truncate">Master: {fileName || 'Registrar Database'}</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>School SIS Match</span>
-            <Database className="h-4 w-4 text-emerald-600" />
+            <Database className="h-4 w-4 text-[var(--ok)]" />
           </div>
-          <div className="text-2xl font-extrabold text-emerald-600">
+          <div className="text-2xl font-bold text-[var(--ok)]">
             {rows.filter(r => r.isMatchedInSchoolDatabase !== false).length} of {rows.length} Matched
           </div>
-          <p className="text-[11px] text-emerald-700 font-semibold">Confirmed in Registrar Student Database</p>
+          <p className="text-[11px] text-[var(--ok)] font-semibold">Confirmed in Registrar Student Database</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>School Notices Dispatched</span>
-            <Inbox className="h-4 w-4 text-blue-600" />
+            <Inbox className="h-4 w-4 text-[var(--brand)]" />
           </div>
-          <div className="text-2xl font-extrabold text-blue-600">
+          <div className="text-2xl font-bold text-[var(--brand)]">
             {rows.filter(r => r.verificationNoticeSent).length} Dispatched
           </div>
-          <p className="text-[11px] text-blue-700 font-semibold">Brevo 72-hr Encrypted Token Routing</p>
+          <p className="text-[11px] text-[var(--brand-dark)] font-semibold">Brevo 72-hr Encrypted Token Routing</p>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+        <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--ink-soft)] text-xs font-bold">
             <span>Endorsed to QCYDO Admin</span>
-            <ShieldCheck className="h-4 w-4 text-purple-600" />
+            <ShieldCheck className="h-4 w-4 text-[var(--brand)]" />
           </div>
-          <div className="text-2xl font-extrabold text-purple-600">{endorsedCount} of {totalLoaded} Endorsed</div>
-          <p className="text-[11px] text-purple-700 font-semibold">Ready for Final Board Verdict</p>
+          <div className="text-2xl font-bold text-[var(--brand)]">{endorsedCount} of {totalLoaded} Endorsed</div>
+          <p className="text-[11px] text-[var(--brand-dark)] font-semibold">Ready for Final Board Verdict</p>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-soft)]" />
           <input
             type="text"
             placeholder="Search by student name, ID number, course, or partner university..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+            className="w-full pl-10 pr-4 py-2 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
           />
         </div>
 
@@ -463,7 +463,7 @@ export const BatchVerificationPage: React.FC = () => {
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
-            className="h-9 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 rounded-xl focus:outline-none"
+            className="h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] font-semibold text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none"
           >
             <option value="all">All Applications ({rows.length})</option>
             <option value="pending">Awaiting Review ({pendingCount})</option>
@@ -473,13 +473,13 @@ export const BatchVerificationPage: React.FC = () => {
         </div>
       </div>
 
-      <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden rounded-2xl">
-        <CardHeader className="flex flex-row items-center justify-between py-4 border-b border-slate-100 dark:border-slate-800">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden rounded-[var(--gs-radius)]">
+        <CardHeader className="flex flex-row items-center justify-between py-4 border-b border-[var(--line-soft)] ">
           <div>
-            <CardTitle className="text-sm font-bold text-slate-900 dark:text-white">
+            <CardTitle className="text-sm font-bold text-[var(--ink)] ">
               Student Credential Review & Endorsement Roster
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-[var(--ink-soft)]">
               Click <strong>"Review Credentials & Endorse"</strong> to evaluate official COR/TOR attachments before submitting endorsement.
             </CardDescription>
           </div>
@@ -490,7 +490,7 @@ export const BatchVerificationPage: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-700 text-slate-500 font-extrabold uppercase text-[10px] tracking-wider">
+            <thead className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider">
               <tr>
                 <th className="p-3.5 pl-6">Student ID</th>
                 <th className="p-3.5">Full Name & School</th>
@@ -503,29 +503,29 @@ export const BatchVerificationPage: React.FC = () => {
                 <th className="p-3.5 pr-6 text-right">Coordinator Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-700 dark:text-slate-200">
+            <tbody className="divide-y divide-[var(--line-soft)] font-medium text-[var(--ink)] ">
               {filteredRows.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                  <td className="p-3.5 pl-6 font-mono font-bold text-slate-900 dark:text-white truncate max-w-[120px]" title={row.studentId}>{row.studentId}</td>
+                <tr key={row.id} className="hover:bg-[var(--surface-2)] transition-colors">
+                  <td className="p-3.5 pl-6 font-mono font-bold text-[var(--ink)] truncate max-w-[120px]" title={row.studentId}>{row.studentId}</td>
                   <td className="p-3.5">
-                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <div className="font-bold text-[var(--ink)] flex items-center gap-1.5">
                       {row.name}
                     </div>
-                    <span className="text-[11px] text-slate-400 font-medium truncate block max-w-[200px]">{row.schoolName}</span>
+                    <span className="text-[11px] text-[var(--ink-soft)] font-medium truncate block max-w-[200px]">{row.schoolName}</span>
                   </td>
                   <td className="p-3.5">
-                    <span className="text-slate-900 dark:text-white font-semibold">{row.course}</span>
-                    <span className="text-slate-400 block text-[11px]">{row.yearLevel}</span>
+                    <span className="text-[var(--ink)] font-semibold">{row.course}</span>
+                    <span className="text-[var(--ink-soft)] block text-[11px]">{row.yearLevel}</span>
                   </td>
                   <td className="p-3.5 text-center">
                     {row.isMatchedInSchoolDatabase !== false ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800" title="Student ID confirmed present in official school registrar catalog">
-                        <Database className="h-3 w-3 text-emerald-600 shrink-0" />
+                      <span className="inline-flex items-center gap-1 text-[0.72rem] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] " title="Student ID confirmed present in official school registrar catalog">
+                        <Database className="h-3 w-3 text-[var(--ok)] shrink-0" />
                         <span>SIS Matched</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800">
-                        <AlertTriangle className="h-3 w-3 text-amber-600 shrink-0" />
+                      <span className="inline-flex items-center gap-1 text-[0.72rem] font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
+                        <AlertTriangle className="h-3 w-3 text-[var(--warn)] shrink-0" />
                         <span>Unverified</span>
                       </span>
                     )}
@@ -533,11 +533,11 @@ export const BatchVerificationPage: React.FC = () => {
                   <td className="p-3.5 text-center">
                     {row.verificationNoticeSent ? (
                       <div className="flex flex-col items-center">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
-                          <CheckCircle2 className="h-3 w-3 text-blue-600 shrink-0" />
+                        <span className="inline-flex items-center gap-1 text-[0.72rem] font-bold text-[var(--brand-dark)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-full border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+                          <CheckCircle2 className="h-3 w-3 text-[var(--brand)] shrink-0" />
                           <span>Dispatched</span>
                         </span>
-                        <span className="text-[9px] text-slate-400 mt-0.5 font-mono truncate max-w-[120px]" title={row.verificationNoticeEmail || row.schoolEmail}>
+                        <span className="text-[0.7rem] text-[var(--ink-soft)] mt-0.5 font-mono truncate max-w-[120px]" title={row.verificationNoticeEmail || row.schoolEmail}>
                           {row.verificationNoticeEmail || row.schoolEmail || 'bcp.edu67@gmail.com'}
                         </span>
                       </div>
@@ -547,47 +547,47 @@ export const BatchVerificationPage: React.FC = () => {
                         size="sm"
                         onClick={() => handleSendVerificationNotice(row)}
                         isLoading={sendingNoticeId === row.id}
-                        leftIcon={<Send className="h-3 w-3 text-blue-600" />}
-                        className="text-[10px] h-6 px-2 font-bold text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-50"
+                        leftIcon={<Send className="h-3 w-3 text-[var(--brand)]" />}
+                        className="text-[0.72rem] h-6 px-2 font-bold text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] hover:bg-[var(--brand-soft)]"
                       >
                         Send Notice
                       </Button>
                     )}
                   </td>
                   <td className="p-3.5 text-center">
-                    <span className={`font-black text-xs px-2 py-0.5 rounded-md ${
-                      row.gwa <= 1.50
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300'
+                    <span className={`font-bold text-xs px-2 py-0.5 rounded-md ${
+ row.gwa <= 1.50
+ ? 'bg-[var(--ok-soft)] text-[var(--ok)]  '
                         : row.gwa <= 2.50
-                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300'
-                        : 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300'
+                        ? 'bg-[var(--brand-soft)] text-[var(--brand-dark)]  '
+                        : 'bg-[var(--danger-soft)] text-rose-800  '
                     }`}>
                       GWA {row.gwa.toFixed(2)}
                     </span>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">{row.unitsEnrolled} Units</span>
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">{row.unitsEnrolled} Units</span>
                   </td>
                   <td className="p-3.5">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => handleOpenReviewModal(row)}
-                      leftIcon={<Eye className="h-3.5 w-3.5 text-blue-600" />}
-                      className="text-[11px] font-bold h-7 px-2.5 bg-blue-50/60 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300 hover:bg-blue-100 transition-colors"
+                      leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--brand)]" />}
+                      className="text-[11px] font-bold h-7 px-2.5 bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] transition-colors"
                     >
                       Inspect COR/TOR
                     </Button>
                   </td>
                   <td className="p-3.5">
                     {row.endorsedToAdmin ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.72rem] font-bold bg-[var(--ok-soft)] text-[var(--ok)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
                         <Check className="h-3 w-3" /> Endorsed to Admin
                       </span>
                     ) : (row.status === 'GWA Deficient' || (row.remarks && row.remarks.toLowerCase().includes('hold'))) ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.72rem] font-bold bg-[var(--warn-soft)] text-[var(--warn)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
                         <AlertTriangle className="h-3 w-3" /> On Academic Hold
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.72rem] font-bold bg-[var(--brand-soft)] text-[var(--brand-dark)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                         Pending Review
                       </span>
                     )}
@@ -598,8 +598,8 @@ export const BatchVerificationPage: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => handleOpenReviewModal(row)}
-                        leftIcon={<CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
-                        className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 hover:bg-emerald-100/60"
+                        leftIcon={<CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)]" />}
+                        className="text-xs font-bold text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--ok-soft)] hover:bg-[var(--ok-soft)]"
                       >
                         ✓ Endorsed (View)
                       </Button>
@@ -609,7 +609,7 @@ export const BatchVerificationPage: React.FC = () => {
                         size="sm"
                         onClick={() => handleOpenReviewModal(row)}
                         leftIcon={<Send className="h-3.5 w-3.5" />}
-                        className="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                        className="text-xs font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-xs"
                       >
                         Review & Endorse
                       </Button>
@@ -631,8 +631,8 @@ export const BatchVerificationPage: React.FC = () => {
           description={`Student ID: ${inspectRow.studentId} • ${inspectRow.course} (${inspectRow.schoolName})`}
           footer={
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 w-full">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-soft)]">
+                <ShieldCheck className="h-4 w-4 text-[var(--ok)]" />
                 <span>Coordinator Endorsement Desk • John Steaven Balansag</span>
               </div>
               <div className="flex items-center gap-2">
@@ -648,7 +648,7 @@ export const BatchVerificationPage: React.FC = () => {
                   Download Document
                 </Button>
                 {inspectRow.endorsedToAdmin ? (
-                  <Badge variant="success" className="font-extrabold text-xs py-2 px-3 flex items-center gap-1.5">
+                  <Badge variant="success" className="font-bold text-xs py-2 px-3 flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4" /> Endorsed by John Steaven Balansag
                   </Badge>
                 ) : decisionType === 'endorse' ? (
@@ -658,7 +658,7 @@ export const BatchVerificationPage: React.FC = () => {
                     onClick={handleSaveDecision}
                     isLoading={isUpdatingStatus}
                     leftIcon={<Send className="h-4 w-4" />}
-                    className="font-extrabold text-xs bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
+                    className="font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/20"
                   >
                     Confirm & Endorse to QCYDO Admin
                   </Button>
@@ -669,7 +669,7 @@ export const BatchVerificationPage: React.FC = () => {
                     onClick={handleSaveDecision}
                     isLoading={isUpdatingStatus}
                     leftIcon={<AlertTriangle className="h-4 w-4" />}
-                    className="font-extrabold text-xs bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-600/20"
+                    className="font-bold text-xs bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white shadow-[var(--shadow-sm)] shadow-amber-600/20"
                   >
                     Confirm & Keep on Academic Hold
                   </Button>
@@ -679,58 +679,58 @@ export const BatchVerificationPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] ">
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1">
-                  <UserCheck className="h-3 w-3 text-blue-600" /> Applicant
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)] flex items-center gap-1">
+                  <UserCheck className="h-3 w-3 text-[var(--brand)]" /> Applicant
                 </span>
-                <p className="font-extrabold text-xs text-slate-900 dark:text-white truncate">{inspectRow.name}</p>
-                <p className="text-[10px] text-slate-500">{inspectRow.studentId}</p>
+                <p className="font-bold text-xs text-[var(--ink)] truncate">{inspectRow.name}</p>
+                <p className="text-[0.72rem] text-[var(--ink-soft)]">{inspectRow.studentId}</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-blue-600" /> Residency
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)] flex items-center gap-1">
+                  <MapPin className="h-3 w-3 text-[var(--brand)]" /> Residency
                 </span>
-                <p className="font-bold text-xs text-slate-800 dark:text-slate-200">{inspectRow.barangay}</p>
-                <p className="text-[10px] text-slate-500">{inspectRow.district}, Quezon City</p>
+                <p className="font-bold text-xs text-[var(--ink)] ">{inspectRow.barangay}</p>
+                <p className="text-[0.72rem] text-[var(--ink-soft)]">{inspectRow.district}, Quezon City</p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1">
-                  <Phone className="h-3 w-3 text-blue-600" /> Contact
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)] flex items-center gap-1">
+                  <Phone className="h-3 w-3 text-[var(--brand)]" /> Contact
                 </span>
-                <p className="font-bold text-xs text-slate-800 dark:text-slate-200">{inspectRow.phone}</p>
-                <p className="text-[10px] text-slate-500 truncate flex items-center gap-1">
-                  <Mail className="h-3 w-3 text-slate-400 shrink-0" />
+                <p className="font-bold text-xs text-[var(--ink)] ">{inspectRow.phone}</p>
+                <p className="text-[0.72rem] text-[var(--ink-soft)] truncate flex items-center gap-1">
+                  <Mail className="h-3 w-3 text-[var(--ink-soft)] shrink-0" />
                   <span className="truncate">{inspectRow.email}</span>
                 </p>
               </div>
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1">
-                  <Award className="h-3 w-3 text-blue-600" /> Track & Income
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)] flex items-center gap-1">
+                  <Award className="h-3 w-3 text-[var(--brand)]" /> Track & Income
                 </span>
-                <p className="font-bold text-xs text-emerald-600">{inspectRow.householdIncome}</p>
-                <p className="text-[10px] text-slate-500">{inspectRow.is4Ps ? '4Ps Beneficiary' : 'Non-4Ps'}</p>
+                <p className="font-bold text-xs text-[var(--ok)]">{inspectRow.householdIncome}</p>
+                <p className="text-[0.72rem] text-[var(--ink-soft)]">{inspectRow.is4Ps ? '4Ps Beneficiary' : 'Non-4Ps'}</p>
               </div>
             </div>
 
-            <div className="p-3.5 bg-gradient-to-r from-blue-50 via-slate-50 to-indigo-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-indigo-950/30 border border-blue-200 dark:border-blue-800/80 rounded-2xl space-y-2.5">
+            <div className="p-3.5 bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)] space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
+                  <div className="h-8 w-8 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
                     <School className="h-4 w-4" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-xs text-slate-900 dark:text-white">
+                      <span className="font-bold text-xs text-[var(--ink)] ">
                         {inspectRow.schoolName}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md">
-                        <Database className="h-3 w-3 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1 text-[0.72rem] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2 py-0.5 rounded-md">
+                        <Database className="h-3 w-3 text-[var(--ok)]" />
                         SIS Matched
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      Registrar Whitelist: <strong className="text-blue-600 font-mono">{inspectRow.verificationNoticeEmail || inspectRow.schoolEmail || 'bcp.edu67@gmail.com'}</strong>
+                    <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">
+                      Registrar Whitelist: <strong className="text-[var(--brand)] font-mono">{inspectRow.verificationNoticeEmail || inspectRow.schoolEmail || 'bcp.edu67@gmail.com'}</strong>
                     </p>
                   </div>
                 </div>
@@ -741,8 +741,8 @@ export const BatchVerificationPage: React.FC = () => {
                     size="sm"
                     onClick={() => handleSendVerificationNotice(inspectRow)}
                     isLoading={sendingNoticeId === inspectRow.id}
-                    leftIcon={<Send className="h-3.5 w-3.5 text-blue-600" />}
-                    className="text-[11px] h-7 font-bold bg-white dark:bg-slate-900 border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300 hover:bg-blue-50"
+                    leftIcon={<Send className="h-3.5 w-3.5 text-[var(--brand)]" />}
+                    className="text-[11px] h-7 font-bold bg-[var(--surface)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
                   >
                     {inspectRow.verificationNoticeSent ? 'Re-Dispatch Notice & Token' : 'Dispatch Notice (Brevo)'}
                   </Button>
@@ -750,7 +750,7 @@ export const BatchVerificationPage: React.FC = () => {
                     href={`/verify-school/${inspectRow.verificationToken || 'bcp-token-23010366'}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white rounded-lg shadow-xs transition-colors"
                   >
                     <ExternalLink className="h-3 w-3" />
                     <span>Open Verification Portal</span>
@@ -758,27 +758,27 @@ export const BatchVerificationPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-blue-100 dark:border-slate-800 text-[11px]">
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[11px]">
+                <div className="flex items-center gap-2 text-[var(--ink-soft)] font-medium">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)] shrink-0" />
                   <span>Student ID <strong>{inspectRow.studentId}</strong> verified in Registrar Catalog</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
-                  <ShieldCheck className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                <div className="flex items-center gap-2 text-[var(--ink-soft)] font-medium">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand)] shrink-0" />
                   <span>Official Attestation: Active regular enrollment certified for AY 2026-2027</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveDocTab('cor')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                    activeDocTab === 'cor'
-                      ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--gs-radius-sm)] font-bold text-xs transition-all cursor-pointer ${
+ activeDocTab === 'cor'
+                      ? 'bg-[var(--brand)] text-white shadow-sm shadow-blue-600/30'
+                      : 'bg-[var(--surface-3)]  text-[var(--ink)]  hover:bg-slate-200'
                   }`}
                 >
                   <FileText className="h-4 w-4" />
@@ -787,10 +787,10 @@ export const BatchVerificationPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveDocTab('tor')}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                    activeDocTab === 'tor'
-                      ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-[var(--gs-radius-sm)] font-bold text-xs transition-all cursor-pointer ${
+ activeDocTab === 'tor'
+                      ? 'bg-[var(--brand)] text-white shadow-sm shadow-blue-600/30'
+                      : 'bg-[var(--surface-3)]  text-[var(--ink)]  hover:bg-slate-200'
                   }`}
                 >
                   <FileCheck2 className="h-4 w-4" />
@@ -798,18 +798,18 @@ export const BatchVerificationPage: React.FC = () => {
                 </button>
               </div>
 
-              <span className="text-[11px] font-mono text-slate-400 truncate max-w-[220px]">
+              <span className="text-[11px] font-mono text-[var(--ink-soft)] truncate max-w-[220px]">
                 {activeDocTab === 'cor' ? inspectRow.corFileName : inspectRow.torFileName}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)]">
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">GWA Retention Compliance</span>
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">GWA Retention Compliance</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm text-slate-900 dark:text-white">{inspectRow.gwa.toFixed(2)} (Official)</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    inspectRow.gwa <= 2.50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                  <span className="font-bold text-sm text-[var(--ink)] ">{inspectRow.gwa.toFixed(2)} (Official)</span>
+                  <span className={`text-[0.72rem] font-bold px-1.5 py-0.5 rounded ${
+ inspectRow.gwa <= 2.50 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--danger-soft)] text-rose-800'
                   }`}>
                     {inspectRow.gwa <= 2.50 ? 'Passed GWA &lt;= 2.50' : 'GWA Deficient'}
                   </span>
@@ -817,11 +817,11 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Total Enrolled Units</span>
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">Total Enrolled Units</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm text-slate-900 dark:text-white">{inspectRow.unitsEnrolled} Units</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                    inspectRow.unitsEnrolled >= 15 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  <span className="font-bold text-sm text-[var(--ink)] ">{inspectRow.unitsEnrolled} Units</span>
+                  <span className={`text-[0.72rem] font-bold px-1.5 py-0.5 rounded ${
+ inspectRow.unitsEnrolled >= 15 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--warn-soft)] text-[var(--warn)]'
                   }`}>
                     {inspectRow.unitsEnrolled >= 15 ? 'Full Load Regular' : 'Underload Warning'}
                   </span>
@@ -829,25 +829,25 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Institutional Standing</span>
-                <div className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-bold text-xs mt-0.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span className="text-[0.72rem] uppercase tracking-wider font-bold text-[var(--ink-soft)]">Institutional Standing</span>
+                <div className="flex items-center gap-1 text-[var(--ok)] font-bold text-xs mt-0.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--ok)]" />
                   <span>Officially Enrolled (Verified)</span>
                 </div>
               </div>
             </div>
 
-            <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-inner">
+            <div className="border border-[var(--line)] rounded-[var(--gs-radius)] overflow-hidden bg-[var(--surface)] shadow-inner">
               <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <Building2 className="h-6 w-6 text-blue-400" />
                   <div>
-                    <h4 className="font-extrabold text-xs tracking-wide uppercase">{inspectRow.schoolName}</h4>
-                    <p className="text-[10px] text-slate-300">Office of the University Registrar • Academic Year 2026-2027</p>
+                    <h4 className="font-bold text-xs tracking-wide uppercase">{inspectRow.schoolName}</h4>
+                    <p className="text-[0.72rem] text-slate-300">Office of the University Registrar • Academic Year 2026-2027</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="inline-block px-2.5 py-0.5 bg-blue-500/30 text-blue-300 border border-blue-400/30 rounded font-mono text-[10px] font-bold uppercase">
+                  <span className="inline-block px-2.5 py-0.5 bg-blue-500/30 text-blue-300 border border-blue-400/30 rounded font-mono text-[0.72rem] font-bold uppercase">
                     {activeDocTab === 'cor' ? 'Official Registration Form' : 'Official Certificate of Grades'}
                   </span>
                 </div>
@@ -855,14 +855,14 @@ export const BatchVerificationPage: React.FC = () => {
 
               <div className="p-4 space-y-4">
                 <div className="space-y-1.5">
-                  <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                  <h5 className="font-bold text-xs text-[var(--ink)] flex items-center justify-between">
                     <span>{activeDocTab === 'cor' ? 'Officially Enrolled Subject Matrix' : 'Official Semestral Grade Breakdown'}</span>
-                    <span className="text-[11px] text-slate-500 font-semibold">{inspectRow.enrolledSubjects.length} Subject Courses</span>
+                    <span className="text-[11px] text-[var(--ink-soft)] font-semibold">{inspectRow.enrolledSubjects.length} Subject Courses</span>
                   </h5>
 
-                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                  <div className="border border-[var(--line)] rounded-[var(--gs-radius-sm)] overflow-hidden">
                     <table className="w-full text-left text-[11px]">
-                      <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-[10px] uppercase">
+                      <thead className="bg-[var(--surface-3)] text-[var(--ink)] font-bold text-[0.72rem] uppercase">
                         <tr>
                           <th className="p-2 pl-3">Course Code</th>
                           <th className="p-2">Subject Course Title</th>
@@ -871,16 +871,16 @@ export const BatchVerificationPage: React.FC = () => {
                           {activeDocTab === 'tor' && <th className="p-2 text-center">Status</th>}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-200">
+                      <tbody className="divide-y divide-[var(--line-soft)] text-[var(--ink)] ">
                         {inspectRow.enrolledSubjects.map((sub, idx) => (
-                          <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                            <td className="p-2 pl-3 font-mono font-bold text-slate-900 dark:text-white">{sub.code}</td>
-                            <td className="p-2 font-medium text-slate-800 dark:text-slate-200">{sub.title}</td>
-                            <td className="p-2 text-center font-bold text-slate-900 dark:text-white">{sub.units}</td>
+                          <tr key={idx} className="hover:bg-[var(--surface-2)] ">
+                            <td className="p-2 pl-3 font-mono font-bold text-[var(--ink)] ">{sub.code}</td>
+                            <td className="p-2 font-medium text-[var(--ink)] ">{sub.title}</td>
+                            <td className="p-2 text-center font-bold text-[var(--ink)] ">{sub.units}</td>
                             {activeDocTab === 'tor' && (
                               <td className="p-2 text-center">
-                                <span className={`font-bold px-1.5 py-0.5 rounded text-[10px] ${
-                                  Number(sub.grade) <= 2.50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                                <span className={`font-bold px-1.5 py-0.5 rounded text-[0.72rem] ${
+ Number(sub.grade) <= 2.50 ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--danger-soft)] text-rose-800'
                                 }`}>
                                   {sub.grade || '1.75'}
                                 </span>
@@ -888,47 +888,47 @@ export const BatchVerificationPage: React.FC = () => {
                             )}
                             {activeDocTab === 'tor' && (
                               <td className="p-2 text-center">
-                                <span className="text-emerald-700 dark:text-emerald-400 font-bold text-[10px]">PASSED</span>
+                                <span className="text-[var(--ok)] font-bold text-[0.72rem]">PASSED</span>
                               </td>
                             )}
                           </tr>
                         ))}
                       </tbody>
-                      <tfoot className="bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 font-bold text-slate-900 dark:text-white">
+                      <tfoot className="bg-[var(--surface-2)] border-t border-[var(--line)] font-bold text-[var(--ink)] ">
                         <tr>
                           <td colSpan={2} className="p-2 pl-3 text-right">Total Units & Semestral GWA:</td>
-                          <td className="p-2 text-center text-blue-700 dark:text-blue-400">{inspectRow.unitsEnrolled} Units</td>
+                          <td className="p-2 text-center text-[var(--brand-dark)] ">{inspectRow.unitsEnrolled} Units</td>
                           {activeDocTab === 'tor' && (
-                            <td className="p-2 text-center font-black text-emerald-700 dark:text-emerald-400">
+                            <td className="p-2 text-center font-bold text-[var(--ok)] ">
                               {inspectRow.gwa.toFixed(2)}
                             </td>
                           )}
-                          {activeDocTab === 'tor' && <td className="p-2 text-center text-slate-500">Official</td>}
+                          {activeDocTab === 'tor' && <td className="p-2 text-center text-[var(--ink-soft)]">Official</td>}
                         </tr>
                       </tfoot>
                     </table>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between p-3 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/80 rounded-xl gap-2">
+                <div className="flex flex-col sm:flex-row items-center justify-between p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-lg bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="h-8 w-8 rounded-lg bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center font-bold text-xs shrink-0">
                       ★
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold text-amber-900 dark:text-amber-200">Official Registrar Electronic Security Watermark</p>
-                      <p className="text-[10px] text-amber-700 dark:text-amber-400">Validated against institutional student records and signed electronically.</p>
+                      <p className="text-[11px] font-bold text-[var(--ink)] ">Official Registrar Electronic Security Watermark</p>
+                      <p className="text-[0.72rem] text-[var(--warn)] ">Validated against institutional student records and signed electronically.</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className="font-mono text-[10px] border-amber-300 text-amber-800 dark:text-amber-300 shrink-0">
+                  <Badge variant="outline" className="font-mono text-[0.72rem] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[var(--warn)] shrink-0">
                     SEAL-VERIFIED-2026
                   </Badge>
                 </div>
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl space-y-2">
-              <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 block">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] space-y-2">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink)] block">
                 Coordinator Evaluation Decision
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -940,18 +940,18 @@ export const BatchVerificationPage: React.FC = () => {
                       setCoordinatorRemarks(`Officially verified and endorsed by School Coordinator John Steaven Balansag. Enrolled in ${inspectRow.unitsEnrolled} units with official GWA of ${inspectRow.gwa.toFixed(2)} (${inspectRow.schoolName}). Certified compliant for QCYDO Scholarship payout.`);
                     }
                   }}
-                  className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${
-                    decisionType === 'endorse'
-                      ? 'bg-blue-50/80 dark:bg-blue-950/60 border-blue-500 text-blue-900 dark:text-blue-200 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                  className={`flex items-center gap-2.5 p-2.5 rounded-[var(--gs-radius-sm)] border text-left text-xs font-bold transition-all cursor-pointer ${
+ decisionType === 'endorse'
+                      ? 'bg-[var(--brand-soft)]  border-[var(--brand)] text-[var(--heading)]  shadow-xs'
+                      : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink-soft)]  hover:border-[var(--line)]'
                   }`}
                 >
-                  <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${decisionType === 'endorse' ? 'border-blue-600 bg-blue-600' : 'border-slate-400'}`}>
-                    {decisionType === 'endorse' && <div className="h-1.5 w-1.5 rounded-full bg-white" />}
+                  <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${decisionType === 'endorse' ? 'border-[var(--brand)] bg-[var(--brand)]' : 'border-slate-400'}`}>
+                    {decisionType === 'endorse' && <div className="h-1.5 w-1.5 rounded-full bg-[var(--surface)]" />}
                   </div>
                   <div>
-                    <p className="font-extrabold text-xs">Endorse to QCYDO Admin</p>
-                    <p className="text-[10px] text-slate-500 font-normal">Candidate meets criteria & is certified for scholarship award.</p>
+                    <p className="font-bold text-xs">Endorse to QCYDO Admin</p>
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] font-normal">Candidate meets criteria & is certified for scholarship award.</p>
                   </div>
                 </button>
 
@@ -963,36 +963,36 @@ export const BatchVerificationPage: React.FC = () => {
                       setCoordinatorRemarks(`Placed on Institutional Academic Hold by Coordinator John Steaven Balansag. Official GWA ${inspectRow.gwa.toFixed(2)} requires academic grade re-evaluation before endorsement can proceed.`);
                     }
                   }}
-                  className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${
-                    decisionType === 'hold'
-                      ? 'bg-amber-50/80 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-200 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                  className={`flex items-center gap-2.5 p-2.5 rounded-[var(--gs-radius-sm)] border text-left text-xs font-bold transition-all cursor-pointer ${
+ decisionType === 'hold'
+                      ? 'bg-[var(--warn-soft)]  border-amber-500 text-[var(--ink)]  shadow-xs'
+                      : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink-soft)]  hover:border-[var(--line)]'
                   }`}
                 >
-                  <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${decisionType === 'hold' ? 'border-amber-600 bg-amber-600' : 'border-slate-400'}`}>
-                    {decisionType === 'hold' && <div className="h-1.5 w-1.5 rounded-full bg-white" />}
+                  <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${decisionType === 'hold' ? 'border-amber-600 bg-[var(--warn)]' : 'border-slate-400'}`}>
+                    {decisionType === 'hold' && <div className="h-1.5 w-1.5 rounded-full bg-[var(--surface)]" />}
                   </div>
                   <div>
-                    <p className="font-extrabold text-xs">Keep on Academic Hold / Flag</p>
-                    <p className="text-[10px] text-slate-500 font-normal">Candidate remains on hold in roster until grades are updated.</p>
+                    <p className="font-bold text-xs">Keep on Academic Hold / Flag</p>
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] font-normal">Candidate remains on hold in roster until grades are updated.</p>
                   </div>
                 </button>
               </div>
             </div>
 
-            <div className={`p-3.5 rounded-2xl border space-y-2 transition-colors ${
-              decisionType === 'endorse'
-                ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800'
-                : 'bg-amber-50/70 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800'
+            <div className={`p-3.5 rounded-[var(--gs-radius)] border space-y-2 transition-colors ${
+ decisionType === 'endorse'
+                ? 'bg-[var(--brand-soft)]  border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] '
+                : 'bg-[var(--warn-soft)]  border-[color-mix(in_srgb,var(--warn)_30%,transparent)] '
             }`}>
               <div className="flex items-center justify-between">
-                <span className={`font-extrabold text-[11px] uppercase tracking-wider flex items-center gap-1.5 ${
-                  decisionType === 'endorse' ? 'text-blue-900 dark:text-blue-300' : 'text-amber-900 dark:text-amber-300'
+                <span className={`font-bold text-[11px] uppercase tracking-wider flex items-center gap-1.5 ${
+ decisionType === 'endorse' ? 'text-[var(--heading)] ' : 'text-[var(--ink)] '
                 }`}>
-                  {decisionType === 'endorse' ? <ShieldCheck className="h-4 w-4 text-blue-600" /> : <AlertTriangle className="h-4 w-4 text-amber-600" />}
+                  {decisionType === 'endorse' ? <ShieldCheck className="h-4 w-4 text-[var(--brand)]" /> : <AlertTriangle className="h-4 w-4 text-[var(--warn)]" />}
                   {decisionType === 'endorse' ? 'School Coordinator Official Endorsement Statement' : 'Coordinator Academic Hold Directives & Remarks'}
                 </span>
-                <span className={`text-[10px] font-bold ${decisionType === 'endorse' ? 'text-blue-700 dark:text-blue-400' : 'text-amber-700 dark:text-amber-400'}`}>
+                <span className={`text-[0.72rem] font-bold ${decisionType === 'endorse' ? 'text-[var(--brand-dark)] ' : 'text-[var(--warn)] '}`}>
                   Officer: John Steaven Balansag
                 </span>
               </div>
@@ -1001,8 +1001,8 @@ export const BatchVerificationPage: React.FC = () => {
                 value={coordinatorRemarks}
                 onChange={(e) => setCoordinatorRemarks(e.target.value)}
                 placeholder={decisionType === 'endorse' ? "Enter official coordinator verification notes..." : "Enter reason for academic hold / grade re-evaluation required..."}
-                className={`w-full p-2.5 text-xs bg-white dark:bg-slate-900 border rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none resize-none font-medium ${
-                  decisionType === 'endorse' ? 'border-blue-200 dark:border-blue-800 focus:border-blue-600' : 'border-amber-200 dark:border-amber-800 focus:border-amber-600'
+                className={`w-full p-2.5 text-xs bg-[var(--surface)] border rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none resize-none font-medium ${
+ decisionType === 'endorse' ? 'border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]  focus:border-[var(--brand)]' : 'border-[color-mix(in_srgb,var(--warn)_30%,transparent)]  focus:border-amber-600'
                 }`}
               />
             </div>

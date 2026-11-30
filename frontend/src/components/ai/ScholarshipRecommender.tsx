@@ -62,10 +62,10 @@ export const ScholarshipRecommender: React.FC = () => {
   };
 
   return (
-    <Card className="bg-white shadow-soft">
+    <Card className="bg-[var(--surface)] shadow-[var(--shadow-sm)]">
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-amber-500" />
+          <Sparkles className="h-5 w-5 text-[var(--warn)]" />
           AI Smart Scholarship Match Recommender
         </CardTitle>
         <CardDescription>Simulated AI engine calculating eligibility match scores</CardDescription>
@@ -74,38 +74,38 @@ export const ScholarshipRecommender: React.FC = () => {
       <CardContent className="space-y-4 text-xs">
         <form onSubmit={handleCalculateMatch} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div>
-            <label className="block font-bold text-slate-800 mb-1">Student GPA</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">Student GPA</label>
             <input
               type="number"
               step="0.01"
               value={gpa}
               onChange={(e) => setGpa(e.target.value)}
-              className="w-full h-10 px-3 bg-slate-50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
+              className="w-full h-10 px-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
             />
           </div>
 
           <div>
-            <label className="block font-bold text-slate-800 mb-1">Academic Major</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">Academic Major</label>
             <input
               type="text"
               value={course}
               onChange={(e) => setCourse(e.target.value)}
-              className="w-full h-10 px-3 bg-slate-50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
+              className="w-full h-10 px-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
             />
           </div>
 
           <div>
-            <label className="block font-bold text-slate-800 mb-1">Annual Household Income (₱)</label>
+            <label className="block font-bold text-[var(--ink)] mb-1">Annual Household Income (₱)</label>
             <input
               type="number"
               value={income}
               onChange={(e) => setIncome(e.target.value)}
-              className="w-full h-10 px-3 bg-slate-50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
+              className="w-full h-10 px-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs"
             />
           </div>
 
           <div className="flex items-end">
-            <Button type="submit" variant="primary" size="md" leftIcon={<Sparkles className="h-4 w-4" />} className="w-full font-bold shadow-md shadow-blue-600/20">
+            <Button type="submit" variant="primary" size="md" leftIcon={<Sparkles className="h-4 w-4" />} className="w-full font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20">
               Calculate AI Matches
             </Button>
           </div>
@@ -113,20 +113,20 @@ export const ScholarshipRecommender: React.FC = () => {
 
         {recommendations && (
           <div className="mt-4 space-y-2 animate-in fade-in duration-200">
-            <p className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
+            <p className="font-bold text-[var(--ink)] text-xs flex items-center gap-1.5">
               <Award className="h-4 w-4 text-primary" /> Top AI Scholarship Match Recommendations:
             </p>
             <div className="space-y-2">
               {recommendations.map((rec) => (
-                <div key={rec.id} className="p-3.5 bg-slate-50 rounded-2xl flex items-center justify-between gap-3 shadow-xs hover:shadow-soft transition-all">
+                <div key={rec.id} className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] flex items-center justify-between gap-3 shadow-xs hover:shadow-[var(--shadow-sm)] transition-all">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900">{rec.title}</span>
+                      <span className="font-bold text-[var(--ink)]">{rec.title}</span>
                       <Badge variant="success" size="sm">{rec.matchScore}% Match</Badge>
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{rec.reason}</p>
+                    <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">{rec.reason}</p>
                   </div>
-                  <span className="font-extrabold text-emerald-600 text-sm whitespace-nowrap">{formatCurrency(rec.awardValue)}</span>
+                  <span className="font-bold text-[var(--ok)] text-sm whitespace-nowrap">{formatCurrency(rec.awardValue)}</span>
                 </div>
               ))}
             </div>

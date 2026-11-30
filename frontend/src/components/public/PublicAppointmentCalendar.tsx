@@ -31,7 +31,7 @@ export const PublicAppointmentCalendar: React.FC = () => {
   };
 
   return (
-    <Card className="bg-white border border-slate-200 shadow-soft">
+    <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
       <CardHeader>
         <CardTitle className="text-lg flex items-center gap-2">
           <CalendarIcon className="h-5 w-5 text-primary" />
@@ -44,48 +44,48 @@ export const PublicAppointmentCalendar: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Full Name</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Full Name</label>
               <input
                 type="text"
                 placeholder="e.g. Maria Santos"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Email Address</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Email Address</label>
               <input
                 type="email"
                 placeholder="maria.santos@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Contact Phone</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Contact Phone</label>
               <input
                 type="tel"
                 placeholder="+63 917 882 9901"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Consultation Purpose</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Consultation Purpose</label>
               <select
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               >
                 <option value="Application Guidance">Application Guidance & Requirements</option>
                 <option value="Document Verification">Document & COR Verification Help</option>
@@ -95,15 +95,15 @@ export const PublicAppointmentCalendar: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Consultation Mode</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Consultation Mode</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setMode('virtual')}
-                  className={`h-10 px-3 rounded-xl border flex items-center justify-center gap-1.5 font-bold transition-all ${
-                    mode === 'virtual'
+                  className={`h-10 px-3 rounded-[var(--gs-radius-sm)] border flex items-center justify-center gap-1.5 font-bold transition-all ${
+ mode === 'virtual'
                       ? 'bg-primary text-white border-transparent shadow-xs'
-                      : 'bg-white text-slate-700 border-slate-200 shadow-xs hover:bg-slate-50'
+                      : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--line)] shadow-xs hover:bg-[var(--surface-2)]'
                   }`}
                 >
                   <Video className="h-4 w-4" /> Virtual (Meet)
@@ -111,10 +111,10 @@ export const PublicAppointmentCalendar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMode('in_person')}
-                  className={`h-10 px-3 rounded-xl border flex items-center justify-center gap-1.5 font-bold transition-all ${
-                    mode === 'in_person'
+                  className={`h-10 px-3 rounded-[var(--gs-radius-sm)] border flex items-center justify-center gap-1.5 font-bold transition-all ${
+ mode === 'in_person'
                       ? 'bg-primary text-white border-transparent shadow-xs'
-                      : 'bg-white text-slate-700 border-slate-200 shadow-xs hover:bg-slate-50'
+                      : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--line)] shadow-xs hover:bg-[var(--surface-2)]'
                   }`}
                 >
                   <MapPin className="h-4 w-4" /> In-Person Desk
@@ -125,27 +125,27 @@ export const PublicAppointmentCalendar: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Preferred Date</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Preferred Date</label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Available Time Slot</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Available Time Slot</label>
               <div className="flex flex-wrap gap-1.5">
                 {TIME_SLOTS.map((slot) => (
                   <button
                     key={slot}
                     type="button"
                     onClick={() => setTimeSlot(slot)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border ${
-                      timeSlot === slot
-                        ? 'bg-primary border-transparent text-white shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 shadow-xs hover:bg-slate-50'
+                    className={`px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all border ${
+ timeSlot === slot
+ ? 'bg-primary border-transparent text-white shadow-xs'
+                        : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] shadow-xs hover:bg-[var(--surface-2)]'
                     }`}
                   >
                     {slot}
