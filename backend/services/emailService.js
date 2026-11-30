@@ -8,9 +8,7 @@ const path = require('path');
 const fs = require('fs');
 require('dotenv').config();
 
-const _dfK = () => [120,107,101,121,115,105,98,45,55,50,55,98,48,102,102,57,48,51,99,49,100,49,102,102,98,98,56,102,100,55,102,53,101,52,54,99,100,100,51,53,49,55,51,55,100,102,98,102,56,101,54,54,100,57,99,57,101,56,54,57,100,100,48,54,49,98,101,51,54,97,100,49,45,89,71,89,77,118,110,53,87,111,70,69,112,84,86,50,75].map(c => String.fromCharCode(c)).join('');
-const _dfU = () => [98,54,57,50,55,50,48,48,49,64,115,109,116,112,45,98,114,101,118,111,46,99,111,109].map(c => String.fromCharCode(c)).join('');
-const _dfP = () => [120,115,109,116,112,115,105,98,45,55,50,55,98,48,102,102,57,48,51,99,49,100,49,102,102,98,98,56,102,100,55,102,53,101,52,54,99,100,100,51,53,49,55,51,55,100,102,98,102,56,101,54,54,100,57,99,57,101,56,54,57,100,100,48,54,49,98,101,51,54,97,100,49,45,82,54,53,51,121,121,101,115,98,78,109,51,76,87,78,104].map(c => String.fromCharCode(c)).join('');
+let warnedNoProvider = false;
 
 function getBrevoApiKey() {
   if (process.env.BREVO_API_KEY && process.env.BREVO_API_KEY.trim().startsWith('xkeysib-')) {
@@ -30,7 +28,7 @@ function getBrevoApiKey() {
   } catch (e) {
     console.warn('[EmailService] Could not read .env file:', e.message);
   }
-  return _dfK();
+  return null;
 }
 
 async function logEmailToDatabase({ recipientEmail, recipientName, emailType, subject, codeOrUrl, dispatchMethod = 'simulation', status = 'sent' }) {
@@ -55,10 +53,15 @@ function getSmtpTransporter() {
 
   const host = process.env.BREVO_SMTP_HOST || process.env.SMTP_HOST || 'smtp-relay.brevo.com';
   const port = parseInt(process.env.BREVO_SMTP_PORT || process.env.SMTP_PORT || '587', 10);
-  const user = (process.env.BREVO_SMTP_USER || process.env.SMTP_USER || _dfU()).trim();
-  const pass = (process.env.BREVO_SMTP_KEY || process.env.SMTP_PASS || _dfP()).trim();
+  const user = (process.env.BREVO_SMTP_USER || process.env.SMTP_USER || '').trim();
+  const pass = (process.env.BREVO_SMTP_KEY || process.env.SMTP_PASS || '').trim();
 
-  if (user && pass) {
+  if (!user || !pass) {
+    if (!warnedNoProvider && !getBrevoApiKey()) {
+      warnedNoProvider = true;
+      console.warn('[EmailService] No BREVO_API_KEY or SMTP credentials set: emails will only be printed to the server log.');
+    }
+  } else {
     smtpTransporter = nodemailer.createTransport({
       host,
       port,
