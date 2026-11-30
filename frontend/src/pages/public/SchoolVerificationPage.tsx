@@ -5,6 +5,7 @@ import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { toast } from 'sonner';
+import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 
 export const SchoolVerificationPage: React.FC = () => {
   const { token } = useParams<{ token: string }>();
@@ -57,7 +58,8 @@ export const SchoolVerificationPage: React.FC = () => {
   };
 
   const shell = (children: React.ReactNode) => (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)] gs-particle-page">
+      <InteractiveBackground />
       <header className="gs site-header">
         <div className="gs-container header-bar">
           <Link to="/" className="brand" aria-label="EduScholar home">

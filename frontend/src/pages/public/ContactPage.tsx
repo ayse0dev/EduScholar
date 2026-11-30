@@ -21,6 +21,7 @@ import api from '../../api/axios';
 
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicFooter } from '../../components/layout/PublicFooter';
+import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 export const ContactPage: React.FC = () => {
   const { user } = useAuth();
   const [eservicesOpen, setEservicesOpen] = useState(false);
@@ -212,7 +213,8 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 gs-particle-page">
+      <InteractiveBackground />
       <PublicHeader />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">

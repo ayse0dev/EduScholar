@@ -18,7 +18,7 @@ export function PublicPageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[linear-gradient(135deg,rgba(15,44,89,0.05)_0%,rgba(24,112,213,0.09)_100%),var(--surface)]">
+    <section className="relative overflow-hidden border-b border-[var(--line)] bg-[linear-gradient(135deg,rgba(15,44,89,0.05)_0%,rgba(24,112,213,0.09)_100%),color-mix(in_srgb,var(--surface)_60%,transparent)] backdrop-blur-[10px] backdrop-saturate-[1.15]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_16%,transparent)_0%,transparent_70%)]"

@@ -248,3 +248,12 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 .site-header a.btn-primary:hover { color: #fff; }
 .site-header a.btn-outline,
 .site-header a.btn-ghost { color: var(--brand-dark); }
+
+/* Interactive particle background on public pages (see components/public/InteractiveBackground.tsx).
+   The canvas is fixed at z-index 0 inside the page root; page sections are raised above it.
+   Fixed-position children (dialogs, toasts) are not matched, so they keep their own stacking. */
+.gs-particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.gs-particle-page { position: relative; isolation: isolate; }
+.gs-particle-page > :is(main, section, footer, nav, article, .gs-particle-content) { position: relative; z-index: 1; }
+.gs-particle-page > header:not(.site-header) { position: relative; z-index: 30; }
+.gs-particle-page > .site-header { z-index: 30; }

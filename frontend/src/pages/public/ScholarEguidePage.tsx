@@ -18,6 +18,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
+import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 export const ScholarEguidePage: React.FC = () => {
   const { t } = useLanguage();
   const [eservicesOpen, setEservicesOpen] = useState(false);
@@ -39,7 +40,8 @@ export const ScholarEguidePage: React.FC = () => {
   }, [eservicesOpen, userDropdownOpen]);
 
   return (
-    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between">
+    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between gs-particle-page">
+      <InteractiveBackground />
       <PublicHeader />
 
       <PublicPageHero

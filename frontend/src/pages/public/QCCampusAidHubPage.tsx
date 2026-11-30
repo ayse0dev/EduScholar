@@ -7,10 +7,12 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../..
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
+import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 export const QCCampusAidHubPage: React.FC = () => {
 
   return (
-    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] flex flex-col font-sans transition-colors duration-200 gs-particle-page">
+      <InteractiveBackground />
       <PublicHeader />
 
       <main className="flex-1 pb-16">

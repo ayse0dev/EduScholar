@@ -22,6 +22,7 @@ import { useAuth } from '../../context/AuthContext';
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
+import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import api from '../../services/api';
 
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
@@ -164,10 +165,11 @@ export const LandingPage: React.FC = () => {
   const startHref = user ? '/dashboard' : '/signup';
 
   return (
-    <div ref={rootRef} className="gs landing-root">
+    <div ref={rootRef} className="gs landing-root gs-particle-page">
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
+      <InteractiveBackground />
       <PublicHeader />
 
       <main id="main">
