@@ -45,7 +45,7 @@ export const TermsConditionsPage: React.FC = () => {
               1. Acceptance & Authorization
             </h2>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              By registering an account, submitting documents, or accessing services on EduScholar (`eduscholar.up.railway.app`), you explicitly agree to comply with and be bound by these Terms and Conditions. This portal is maintained by the Local Government Unit of Quezon City for qualified resident applicants.
+              By registering an account, submitting documents, or accessing services on EduScholar (`eduscholar-app.vercel.app`), you explicitly agree to comply with and be bound by these Terms and Conditions. This portal is maintained by the Local Government Unit of Quezon City for qualified resident applicants.
             </p>
           </section>
 

@@ -1,4 +1,4 @@
-import { LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-react';
+import { Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import NotificationBell from './NotificationBell';
@@ -9,13 +9,11 @@ export default function TopBar({
   collapsed,
   drawerOpen,
   onToggle,
-  onSignOut,
 }: {
   title: string;
   collapsed: boolean;
   drawerOpen: boolean;
   onToggle: () => void;
-  onSignOut: () => void;
 }) {
   const { theme, toggleTheme } = useTheme();
   return (
@@ -48,10 +46,6 @@ export default function TopBar({
         <NotificationBell />
         <UserMenu />
       </div>
-      <button type="button" className="topbar-signout" aria-label="Sign out" title="Sign out of your account" onClick={onSignOut}>
-        <LogOut size={16} />
-        <span className="signout-text">Sign out</span>
-      </button>
     </header>
   );
 }

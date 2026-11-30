@@ -32,7 +32,7 @@ export default function PortalShell({ title, items }: { title: string; items: Na
         )}
         <Sidebar ref={asideRef} title={title} items={items} />
         <div className="portal-body">
-          <TopBar title={pageTitle} collapsed={collapsed} drawerOpen={drawerOpen} onToggle={toggleSidebar} onSignOut={logout} />
+          <TopBar title={pageTitle} collapsed={collapsed} drawerOpen={drawerOpen} onToggle={toggleSidebar} />
           <main id="main">
             <div className="fade-in" key={pathname}>
               <Outlet />

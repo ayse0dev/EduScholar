@@ -63,29 +63,16 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     );
   }
 
+  const label = isTagalog ? 'Wika: Tagalog. Switch to English' : 'Language: English. Palitan sa Tagalog';
   return (
     <button
+      type="button"
       onClick={toggleLanguage}
-      title={t('lang.switchPrompt')}
-      aria-label={t('lang.switchPrompt')}
-      className={cn(
-        'relative inline-flex items-center gap-1.5 rounded-xl p-2 px-2.5 shadow-xs border transition-all cursor-pointer text-xs font-extrabold select-none',
-        isDark
-          ? 'bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700 hover:border-slate-600'
-          : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-slate-300',
-        className
-      )}
+      title={label}
+      aria-label={label}
+      className={cn('theme-toggle', isTagalog && 'is-tagalog', className)}
     >
-      <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
-      <div className="flex items-center gap-1">
-        <span className={cn('text-[11px] font-black', !isTagalog ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500')}>
-          EN
-        </span>
-        <span className="text-slate-300 dark:text-slate-600 text-[10px]">/</span>
-        <span className={cn('text-[11px] font-black', isTagalog ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500')}>
-          TL
-        </span>
-      </div>
+      <Globe size={16} aria-hidden="true" />
     </button>
   );
 };

@@ -234,6 +234,19 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     localStorage.setItem('edu_scholar_lang', language);
     document.documentElement.lang = language === 'tl' ? 'tl-PH' : 'en';
+    let cancelled = false;
+    if (language === 'tl') {
+      Promise.all([import('../i18n/domTranslator'), import('../i18n/tl')])
+        .then(([translator, dict]) => {
+          if (!cancelled) translator.startTranslating(dict.default);
+        })
+        .catch((err) => console.warn('[i18n] Tagalog dictionary failed to load:', err));
+    } else {
+      import('../i18n/domTranslator').then((translator) => translator.stopTranslating());
+    }
+    return () => {
+      cancelled = true;
+    };
   }, [language]);
 
   const setLanguage = (lang: Language) => {
