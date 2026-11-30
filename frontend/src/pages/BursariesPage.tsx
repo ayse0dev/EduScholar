@@ -192,10 +192,10 @@ export const BursariesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white">Bursaries & Emergency Aid</h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Bursaries & Emergency Aid</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Need-based financial assistance designed to reduce barriers and support students facing financial hardship.
           </p>
         </div>
@@ -204,7 +204,7 @@ export const BursariesPage: React.FC = () => {
         </Badge>
       </div>
 
-      <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div className="flex gap-2 border-b border-[var(--line)] pb-3">
         {[
           { id: 'federal', label: 'Federal Bursaries' },
           { id: 'hardship', label: 'Institutional Hardship Funds' },
@@ -213,10 +213,10 @@ export const BursariesPage: React.FC = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
-              activeTab === tab.id
-                ? 'bg-blue-600 border-blue-600 text-white shadow-md'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-800'
+            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all border cursor-pointer ${
+ activeTab === tab.id
+ ? 'bg-[var(--brand)] border-[var(--brand)] text-white shadow-[var(--shadow-sm)]'
+                : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink)]  shadow-xs hover:bg-[var(--surface-2)] '
             }`}
           >
             {tab.label}
@@ -224,15 +224,15 @@ export const BursariesPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col sm:flex-row items-center gap-3 bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
           <input
             type="text"
             placeholder="Search bursaries..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 transition-all placeholder:text-slate-400 font-medium"
+            className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] transition-all placeholder:text-[var(--ink-soft)] font-medium"
           />
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
@@ -240,10 +240,10 @@ export const BursariesPage: React.FC = () => {
             <button
               key={t}
               onClick={() => setSelectedType(t)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
-                selectedType === t
-                  ? 'bg-blue-600 border-transparent text-white shadow-md font-bold'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold'
+              className={`px-3.5 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold whitespace-nowrap transition-all border cursor-pointer ${
+ selectedType === t
+ ? 'bg-[var(--brand)] border-transparent text-white shadow-[var(--shadow-sm)] font-bold'
+                  : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink)]  shadow-xs hover:bg-[var(--surface-2)]  font-semibold'
               }`}
             >
               {t}
@@ -256,34 +256,34 @@ export const BursariesPage: React.FC = () => {
         {filtered.map((b) => {
           const isApplied = appliedIds.includes(b.id);
           return (
-            <Card key={b.id} hoverEffect className="flex flex-col justify-between bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card key={b.id} hoverEffect className="flex flex-col justify-between bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Badge variant={b.status === 'Closing Soon' ? 'warning' : 'info'} size="sm">
                     {b.status}
                   </Badge>
-                  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300">{b.type}</span>
+                  <span className="text-xs font-bold text-[var(--ink)] ">{b.type}</span>
                 </div>
-                <CardTitle className="text-base text-slate-900 dark:text-white">{b.title}</CardTitle>
-                <CardDescription className="line-clamp-2 text-slate-500 dark:text-slate-400">{b.description}</CardDescription>
+                <CardTitle className="text-base text-[var(--ink)] ">{b.title}</CardTitle>
+                <CardDescription className="line-clamp-2 text-[var(--ink-soft)] ">{b.description}</CardDescription>
               </CardHeader>
 
               <CardContent className="space-y-3">
-                <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-800 rounded-xl p-3">
-                  <Coins className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <div className="flex items-center gap-2 bg-[var(--ok-soft)] text-[var(--ok)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] rounded-[var(--gs-radius-sm)] p-3">
+                  <Coins className="h-4 w-4 shrink-0 text-[var(--ok)] " />
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider block text-emerald-600/80 dark:text-emerald-400/80">Award Value</span>
-                    <span className="font-heading font-extrabold text-lg text-emerald-700 dark:text-emerald-300">{formatCurrency(b.amount)}</span>
+                    <span className="text-[0.72rem] uppercase tracking-wider block text-emerald-600/80 ">Award Value</span>
+                    <span className="font-heading font-bold text-lg text-[var(--ok)] ">{formatCurrency(b.amount)}</span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <div className="flex items-center justify-between text-xs text-[var(--ink-soft)] font-medium">
                   <span>Deadline: {b.deadline ? formatDate(b.deadline) : 'Rolling'}</span>
                   {typeof b.funds_available === 'number' && (
-                    <span className="text-blue-600 dark:text-blue-400 font-semibold">{b.funds_available} slots</span>
+                    <span className="text-[var(--brand)] font-semibold">{b.funds_available} slots</span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2">
-                  <span className="font-bold text-slate-800 dark:text-slate-200">Eligibility:</span> {b.eligibility}
+                <p className="text-[11px] text-[var(--ink-soft)] bg-[var(--surface-2)] border border-[var(--line)] rounded-lg px-3 py-2">
+                  <span className="font-bold text-[var(--ink)] ">Eligibility:</span> {b.eligibility}
                 </p>
               </CardContent>
 
@@ -331,41 +331,41 @@ export const BursariesPage: React.FC = () => {
         >
           <div className="space-y-4 text-xs">
             <div>
-              <h4 className="font-bold text-slate-900 dark:text-white mb-1">Bursary Overview</h4>
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{selected.description}</p>
+              <h4 className="font-bold text-[var(--ink)] mb-1">Bursary Overview</h4>
+              <p className="text-[var(--ink-soft)] leading-relaxed">{selected.description}</p>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-3">
+            <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] grid grid-cols-2 gap-3">
               <div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block font-semibold">Type</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{selected.type}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block font-semibold">Type</span>
+                <span className="font-semibold text-[var(--ink)] ">{selected.type}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block font-semibold">Award Amount</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{formatCurrency(selected.amount)}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block font-semibold">Award Amount</span>
+                <span className="font-semibold text-[var(--ink)] ">{formatCurrency(selected.amount)}</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block font-semibold">Deadline</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block font-semibold">Deadline</span>
+                <span className="font-semibold text-[var(--ink)] ">
                   {selected.deadline ? formatDate(selected.deadline) : 'Rolling'}
                 </span>
               </div>
               {typeof selected.funds_available === 'number' && (
                 <div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block font-semibold">Available Slots</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">{selected.funds_available}</span>
+                  <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block font-semibold">Available Slots</span>
+                  <span className="font-semibold text-[var(--ink)] ">{selected.funds_available}</span>
                 </div>
               )}
             </div>
-            <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-800">
-              <h4 className="font-bold text-blue-900 dark:text-blue-200 mb-1">Eligibility</h4>
-              <p className="text-blue-800 dark:text-blue-300 font-medium">{selected.eligibility}</p>
+            <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+              <h4 className="font-bold text-[var(--heading)] mb-1">Eligibility</h4>
+              <p className="text-[var(--brand-dark)] font-medium">{selected.eligibility}</p>
               {selected.requirement_notes && (
-                <p className="text-blue-800/80 dark:text-blue-300/80 mt-2"><span className="font-bold">Requirements:</span> {selected.requirement_notes}</p>
+                <p className="text-blue-800/80 mt-2"><span className="font-bold">Requirements:</span> {selected.requirement_notes}</p>
               )}
             </div>
 
             {selected.source !== 'catalog' && (
-              <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 font-medium">
+              <div className="p-3 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] text-[var(--warn)] font-medium">
                 {selected.source === 'provider'
                   ? 'This is a listing from an outside provider. Please apply through the provider directly.'
                   : 'This is a sample listing shown because the live bursary catalog could not be loaded. Please try again later.'}
@@ -375,26 +375,26 @@ export const BursariesPage: React.FC = () => {
             {selected.source === 'catalog' && !appliedIds.includes(selected.id) && (
               <div className="space-y-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Statement of financial need</label>
+                  <label className="block text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider mb-1">Statement of financial need</label>
                   <textarea
                     rows={3}
                     value={needStatement}
                     onChange={(e) => setNeedStatement(e.target.value)}
                     placeholder="Briefly describe your situation and why you need this assistance..."
-                    className="w-full p-2.5 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="w-full p-2.5 text-xs bg-[var(--surface)] border border-[var(--line)] rounded-lg focus:outline-none focus:border-[var(--brand)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">Household monthly income (PHP)</label>
+                  <label className="block text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider mb-1">Household monthly income (PHP)</label>
                   <input
                     type="number"
                     min={0}
                     value={householdIncome}
                     onChange={(e) => setHouseholdIncome(e.target.value)}
-                    className="w-full h-10 px-3 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="w-full h-10 px-3 text-xs bg-[var(--surface)] border border-[var(--line)] rounded-lg focus:outline-none focus:border-[var(--brand)]"
                   />
                 </div>
-                <label className="flex items-start gap-2 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer">
+                <label className="flex items-start gap-2 text-[11px] text-[var(--ink-soft)] cursor-pointer">
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                   <span>I consent to the processing of my data under RA 10173 (Data Privacy Act) and certify that the information above is true. Supporting documents (e.g. Barangay Indigency Certificate) will be requested during review.</span>
                 </label>
@@ -404,9 +404,9 @@ export const BursariesPage: React.FC = () => {
         </Modal>
       )}
 
-      <div className="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <WalletCards className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+      <div className="flex items-center justify-between bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+        <div className="flex items-center gap-2 text-xs text-[var(--ink-soft)] ">
+          <WalletCards className="h-4 w-4 text-[var(--brand)] " />
           <span>Need guidance on which bursary fits your situation?</span>
         </div>
         <Button variant="outline" size="sm" onClick={() => navigate('/scholar-prog-available')}>

@@ -225,22 +225,22 @@ export const SupportPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <Link
               to={backNav.path}
-              className="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1 transition-colors"
+              className="text-xs font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] flex items-center gap-1 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {backNav.label}
             </Link>
-            <span className="text-slate-400 text-xs">/</span>
-            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+            <span className="text-[var(--ink-soft)] text-xs">/</span>
+            <span className="text-xs font-bold text-[var(--ink-soft)] ">
               Help Desk & System Support
             </span>
           </div>
-          <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white">Help Desk & System Support</h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Help Desk & System Support</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Manage live chat queues, resolve student inquiry tickets, and access system administrative support.
           </p>
         </div>
@@ -252,7 +252,7 @@ export const SupportPage: React.FC = () => {
               size="md"
               onClick={() => setShowTicketModal(true)}
               leftIcon={<Plus className="h-4 w-4" />}
-              className="font-bold shadow-md shadow-blue-600/20"
+              className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20"
             >
               Raise Support Ticket
             </Button>
@@ -261,23 +261,23 @@ export const SupportPage: React.FC = () => {
       </div>
 
       {isOfficer && (
-        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/60 dark:bg-slate-800/80 rounded-2xl w-fit text-xs font-bold">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] w-fit text-xs font-bold">
           <button
             onClick={() => setActiveSupportTab('live_chat_queue')}
-            className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
-              activeSupportTab === 'live_chat_queue'
-                ? 'bg-blue-600 text-white shadow-md font-extrabold'
-                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            className={`px-4 py-2 rounded-[var(--gs-radius-sm)] transition-all cursor-pointer ${
+ activeSupportTab === 'live_chat_queue'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] font-bold'
+                : 'text-[var(--ink)]  hover:text-[var(--ink)] '
             }`}
           >
             🟢 Live Chat Support Queue
           </button>
           <button
             onClick={() => setActiveSupportTab('tickets_faq')}
-            className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
-              activeSupportTab === 'tickets_faq'
-                ? 'bg-blue-600 text-white shadow-md font-extrabold'
-                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+            className={`px-4 py-2 rounded-[var(--gs-radius-sm)] transition-all cursor-pointer ${
+ activeSupportTab === 'tickets_faq'
+                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] font-bold'
+                : 'text-[var(--ink)]  hover:text-[var(--ink)] '
             }`}
           >
             🎫 Ticket Inbox & Knowledge Base
@@ -291,64 +291,64 @@ export const SupportPage: React.FC = () => {
         <>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div className="space-y-1">
-              <p className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">AI Assistant Chat</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Instant automated help 24/7</p>
-              <span className="inline-block mt-2 text-[11px] font-bold text-blue-600 dark:text-blue-400 underline cursor-pointer">
+              <p className="font-heading font-bold text-lg text-[var(--ink)] ">AI Assistant Chat</p>
+              <p className="text-xs text-[var(--ink-soft)] font-medium">Instant automated help 24/7</p>
+              <span className="inline-block mt-2 text-[11px] font-bold text-[var(--brand)] underline cursor-pointer">
                 Click widget at bottom-right →
               </span>
             </div>
-            <Bot className="h-10 w-10 text-blue-600 dark:text-blue-400 shrink-0" />
+            <Bot className="h-10 w-10 text-[var(--brand)] shrink-0" />
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Financial Aid Office</p>
-              <p className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">Live Desk Support</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Mon–Fri 8:00 AM – 5:00 PM</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Financial Aid Office</p>
+              <p className="font-heading font-bold text-lg text-[var(--ink)] mt-0.5">Live Desk Support</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Mon–Fri 8:00 AM – 5:00 PM</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
               <PhoneCall className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft">
+        <Card hoverEffect className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Active Tickets</p>
-              <p className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Active Tickets</p>
+              <p className="font-heading font-bold text-lg text-[var(--ink)] mt-0.5">
                 {tickets.filter((t) => t.status !== 'Resolved' && t.status !== 'Closed').length} Pending
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{tickets.length} total tickets submitted</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">{tickets.length} total tickets submitted</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-200 dark:border-indigo-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <Ticket className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line-soft)] pb-4">
           <div>
-            <CardTitle className="text-slate-900 dark:text-white">Knowledge Base & FAQ Search</CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">Browse verified guides for scholarships, bursaries, grants, and disbursement.</CardDescription>
+            <CardTitle className="text-[var(--ink)] ">Knowledge Base & FAQ Search</CardTitle>
+            <CardDescription className="text-[var(--ink-soft)] ">Browse verified guides for scholarships, bursaries, grants, and disbursement.</CardDescription>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--ink-soft)]" />
               <input
                 type="text"
                 placeholder="Search FAQs..."
                 value={faqSearch}
                 onChange={(e) => setFaqSearch(e.target.value)}
-                className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 shadow-xs placeholder:text-slate-400 font-medium"
+                className="w-full h-9 pl-9 pr-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] shadow-xs placeholder:text-[var(--ink-soft)] font-medium"
               />
             </div>
 
@@ -377,10 +377,10 @@ export const SupportPage: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setFaqCategory(tab.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    faqCategory === tab.id
-                      ? 'bg-blue-600 text-white shadow-md border border-transparent font-bold'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700'
+                  className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all cursor-pointer ${
+ faqCategory === tab.id
+ ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] border border-transparent font-bold'
+                      : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  shadow-xs hover:bg-[var(--surface-2)] '
                   }`}
                 >
                   {tab.label}
@@ -392,7 +392,7 @@ export const SupportPage: React.FC = () => {
 
         <CardContent className="pt-4 space-y-3">
           {filteredFaqs.length === 0 ? (
-            <div className="p-8 text-center text-slate-400 text-xs">
+            <div className="p-8 text-center text-[var(--ink-soft)] text-xs">
               No matching FAQ articles found. Try raising a support ticket below.
             </div>
           ) : (
@@ -401,21 +401,21 @@ export const SupportPage: React.FC = () => {
               return (
                 <div
                   key={faq.id}
-                  className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden transition-all bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
+                  className="border border-[var(--line)] rounded-[var(--gs-radius)] overflow-hidden transition-all bg-[var(--surface)] hover:border-[var(--line)] "
                 >
                   <button
                     onClick={() => setExpandedFaqId(isExpanded ? null : faq.id)}
-                    className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/60 hover:bg-slate-100/50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs text-[var(--ink)] bg-[var(--surface-2)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
-                      <HelpCircle className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <HelpCircle className="h-4 w-4 text-[var(--brand)] shrink-0" />
                       {faq.question}
                     </span>
-                    {isExpanded ? <ChevronUp className="h-4 w-4 text-slate-400 shrink-0" /> : <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />}
+                    {isExpanded ? <ChevronUp className="h-4 w-4 text-[var(--ink-soft)] shrink-0" /> : <ChevronDown className="h-4 w-4 text-[var(--ink-soft)] shrink-0" />}
                   </button>
 
                   {isExpanded && (
-                    <div className="p-4 pt-3 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 leading-relaxed bg-white dark:bg-slate-900/90 font-medium">
+                    <div className="p-4 pt-3 text-xs text-[var(--ink-soft)] border-t border-[var(--line-soft)] leading-relaxed bg-[var(--surface)] font-medium">
                       {faq.answer}
                     </div>
                   )}
@@ -426,15 +426,15 @@ export const SupportPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
-          <CardTitle className="text-slate-900 dark:text-white">{isOfficer ? 'Support Tickets Inbox & Oversight' : 'My Support Tickets'}</CardTitle>
-          <CardDescription className="text-slate-500 dark:text-slate-400">{isOfficer ? 'Oversee and review incoming student inquiry tickets' : 'Track status and officer responses for submitted inquiries'}</CardDescription>
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="border-b border-[var(--line-soft)] pb-4">
+          <CardTitle className="text-[var(--ink)] ">{isOfficer ? 'Support Tickets Inbox & Oversight' : 'My Support Tickets'}</CardTitle>
+          <CardDescription className="text-[var(--ink-soft)] ">{isOfficer ? 'Oversee and review incoming student inquiry tickets' : 'Track status and officer responses for submitted inquiries'}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase group-label border-b border-slate-200 dark:border-slate-700 font-bold text-[10px] tracking-wider">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-[var(--line)] font-bold text-[0.72rem] tracking-wider">
                 <tr>
                   <th className="p-3.5">Ticket ID</th>
                   <th className="p-3.5">Subject Title</th>
@@ -444,10 +444,10 @@ export const SupportPage: React.FC = () => {
                   <th className="p-3.5 text-right">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+              <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                 {tickets.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="p-8 text-center text-slate-400 dark:text-slate-500">
+                    <td colSpan={6} className="p-8 text-center text-[var(--ink-soft)] ">
                       <Ticket className="h-8 w-8 mx-auto mb-2 opacity-40" />
                       <p className="font-semibold text-sm">{isOfficer ? 'No tickets in queue yet' : 'No support tickets submitted yet'}</p>
                       <p className="text-xs mt-1">{isOfficer ? 'Student inquiry tickets will appear here once submitted.' : 'Submit a ticket using the button above to get help from our support team.'}</p>
@@ -455,24 +455,24 @@ export const SupportPage: React.FC = () => {
                   </tr>
                 ) : (
                   tickets.map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
-                    <td className="p-3.5 font-mono font-bold text-slate-900 dark:text-white">{t.id}</td>
-                    <td className="p-3.5 font-semibold text-slate-900 dark:text-white">{t.title}</td>
-                    <td className="p-3.5 text-slate-600 dark:text-slate-400">{t.category}</td>
+                  <tr key={t.id} className="hover:bg-[var(--surface-2)] transition-colors">
+                    <td className="p-3.5 font-mono font-bold text-[var(--ink)] ">{t.id}</td>
+                    <td className="p-3.5 font-semibold text-[var(--ink)] ">{t.title}</td>
+                    <td className="p-3.5 text-[var(--ink-soft)] ">{t.category}</td>
                     <td className="p-3.5">
                       <span
-                        className={`px-2 py-0.5 rounded-md font-bold text-[10px] ${
-                          t.priority === 'High'
-                            ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+                        className={`px-2 py-0.5 rounded-md font-bold text-[0.72rem] ${
+ t.priority === 'High'
+                            ? 'bg-[var(--danger-soft)]  text-[var(--danger)]  border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] '
                             : t.priority === 'Medium'
-                            ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-[var(--warn-soft)]  text-[var(--warn)]  border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] '
+                            : 'bg-[var(--surface-3)]  text-[var(--ink)]  border border-[var(--line)] '
                         }`}
                       >
                         {t.priority}
                       </span>
                     </td>
-                    <td className="p-3.5 text-slate-500 dark:text-slate-400">{formatDate(t.date)}</td>
+                    <td className="p-3.5 text-[var(--ink-soft)] ">{formatDate(t.date)}</td>
                     <td className="p-3.5 text-right">
                       <Badge
                         variant={t.status === 'Resolved' ? 'success' : t.status === 'In Progress' ? 'warning' : 'info'}
@@ -516,34 +516,34 @@ export const SupportPage: React.FC = () => {
         >
           <form onSubmit={handleCreateTicket} className="space-y-4 text-xs">
             {user?.role === 'student' && tickets.length >= 3 && (
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 rounded-xl text-amber-900 dark:text-amber-200 text-xs font-semibold space-y-1">
-                <p className="font-bold flex items-center gap-1 text-amber-900 dark:text-amber-200">
+              <div className="p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] text-xs font-semibold space-y-1">
+                <p className="font-bold flex items-center gap-1 text-[var(--ink)] ">
                   ⚠️ Ticket Limit Reached (3 / 3 max)
                 </p>
-                <p className="text-[11px] leading-relaxed text-amber-800 dark:text-amber-300">
+                <p className="text-[11px] leading-relaxed text-[var(--warn)] ">
                   Students are limited to a maximum of 3 support tickets in the queue. You currently have 3 tickets registered in your profile. Please resolve your existing tickets before submitting a new one.
                 </p>
               </div>
             )}
             <div>
-              <label className="block font-bold text-slate-900 dark:text-white mb-1">Inquiry Title / Subject</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Inquiry Title / Subject</label>
               <input
                 type="text"
                 placeholder="Brief summary of issue..."
                 value={ticketTitle}
                 onChange={(e) => setTicketTitle(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 placeholder:text-slate-400 font-medium"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] placeholder:text-[var(--ink-soft)] font-medium"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-900 dark:text-white mb-1">Category & Office Concern</label>
+                <label className="block font-bold text-[var(--ink)] mb-1">Category & Office Concern</label>
                 <select
                   value={ticketCategory}
                   onChange={(e) => setTicketCategory(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium"
                 >
                   <optgroup label="🏛️ QCYDO Admin">
                     <option value="Scholarship Application Status">Application Status & Guidelines</option>
@@ -570,28 +570,28 @@ export const SupportPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-900 dark:text-white mb-1">Priority Level</label>
+                <label className="block font-bold text-[var(--ink)] mb-1">Priority Level</label>
                 <select
                   value={ticketPriority}
                   onChange={(e) => setTicketPriority(e.target.value as any)}
-                  className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl text-xs focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] font-medium"
                 >
-                  <option value="Low" className="dark:bg-slate-900 dark:text-white">Low Priority</option>
-                  <option value="Medium" className="dark:bg-slate-900 dark:text-white">Medium Priority</option>
-                  <option value="High" className="dark:bg-slate-900 dark:text-white">High Priority</option>
+                  <option value="Low" className=" ">Low Priority</option>
+                  <option value="Medium" className=" ">Medium Priority</option>
+                  <option value="High" className=" ">High Priority</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-900 dark:text-white mb-1">Detailed Description</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Detailed Description</label>
               <textarea
                 rows={4}
                 value={ticketDesc}
                 onChange={(e) => setTicketDesc(e.target.value)}
                 placeholder="Describe your inquiry or technical issue..."
                 required
-                className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 resize-none placeholder:text-slate-400 font-medium"
+                className="w-full p-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] resize-none placeholder:text-[var(--ink-soft)] font-medium"
               />
             </div>
           </form>

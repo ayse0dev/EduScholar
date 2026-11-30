@@ -294,47 +294,47 @@ export const CalendarPage: React.FC = () => {
   const getCategoryIcon = (cat: CalendarNotice['category']) => {
     switch (cat) {
       case 'Disbursement':
-        return <DollarSign className="h-3.5 w-3.5 text-emerald-600" />;
+        return <DollarSign className="h-3.5 w-3.5 text-[var(--ok)]" />;
       case 'Deadline':
-        return <Clock className="h-3.5 w-3.5 text-rose-600" />;
+        return <Clock className="h-3.5 w-3.5 text-[var(--danger)]" />;
       case 'Announcement':
-        return <Megaphone className="h-3.5 w-3.5 text-blue-600" />;
+        return <Megaphone className="h-3.5 w-3.5 text-[var(--brand)]" />;
       case 'Academic':
-        return <GraduationCap className="h-3.5 w-3.5 text-indigo-600" />;
+        return <GraduationCap className="h-3.5 w-3.5 text-[var(--brand)]" />;
       case 'Interview':
-        return <Users className="h-3.5 w-3.5 text-amber-600" />;
+        return <Users className="h-3.5 w-3.5 text-[var(--warn)]" />;
       default:
-        return <Info className="h-3.5 w-3.5 text-slate-600" />;
+        return <Info className="h-3.5 w-3.5 text-[var(--ink-soft)]" />;
     }
   };
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center font-bold text-lg shrink-0">
+          <div className="h-11 w-11 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex items-center justify-center font-bold text-lg shrink-0">
             <Clock className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+              <span className="font-bold text-sm text-[var(--ink)] ">
                 Real-Time Academic & Deadline Calendar
               </span>
-              <Badge variant="primary" size="sm" className="font-mono text-[10px]">
+              <Badge variant="primary" size="sm" className="font-mono text-[0.72rem]">
                 🕒 {phtClock} (PHT)
               </Badge>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">
               Synchronized with Quezon City Scholarship Board milestone schedules, application cutoffs, and Landbank distribution dates in real time.
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-soft)] bg-[var(--surface-2)] px-2.5 py-1 rounded-lg border border-[var(--line)] ">
             <span
               className={`h-2 w-2 rounded-full ${
-                isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+ isConnected ? 'bg-[var(--ok)] animate-pulse' : 'bg-[var(--warn)]'
               }`}
             />
             {isConnected ? 'Real-Time Sync Online' : 'Connecting...'}
@@ -342,10 +342,10 @@ export const CalendarPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               {user?.role === 'school_coordinator'
                 ? 'Academic & Evaluation Calendar'
                 : user?.role === 'treasury'
@@ -363,7 +363,7 @@ export const CalendarPage: React.FC = () => {
               </Badge>
             )}
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             {user?.role === 'school_coordinator'
               ? 'Institutional milestones for grade submissions, underload evaluations, and coordinator verification cutoffs.'
               : user?.role === 'treasury'
@@ -382,7 +382,7 @@ export const CalendarPage: React.FC = () => {
                 setShowAddModal(true);
               }}
               leftIcon={<Plus className="h-4 w-4" />}
-              className="font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
+              className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/20"
             >
               Set Date Notification
             </Button>
@@ -392,7 +392,7 @@ export const CalendarPage: React.FC = () => {
             size="sm"
             onClick={loadCalendarData}
             disabled={isLoading}
-            leftIcon={<RefreshCw className={`h-4 w-4 text-blue-600 ${isLoading ? 'animate-spin' : ''}`} />}
+            leftIcon={<RefreshCw className={`h-4 w-4 text-[var(--brand)] ${isLoading ? 'animate-spin' : ''}`} />}
             className="font-bold"
           >
             {isLoading ? 'Syncing...' : 'Sync Events'}
@@ -401,7 +401,7 @@ export const CalendarPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={handleToday}
-            leftIcon={<CalendarCheck className="h-4 w-4 text-blue-600" />}
+            leftIcon={<CalendarCheck className="h-4 w-4 text-[var(--brand)]" />}
             className="font-bold"
           >
             Today ({monthNames[initialPht.month].slice(0, 3)} {initialPht.day})
@@ -411,16 +411,16 @@ export const CalendarPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-8 p-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+              <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand)] flex items-center justify-center font-bold">
                 <CalendarIcon className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+                <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                   {monthNames[currentMonth]} {currentYear}
                 </h2>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
+                <span className="text-[11px] text-[var(--ink-soft)] font-semibold">
                   AY 2026-2027 1st Semester Academic Term
                 </span>
               </div>
@@ -430,7 +430,7 @@ export const CalendarPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handlePrevMonth}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                className="p-2 rounded-[var(--gs-radius-sm)] bg-[var(--surface-3)] hover:bg-slate-200 text-[var(--ink)] transition-colors cursor-pointer"
                 title="Previous Month"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -438,7 +438,7 @@ export const CalendarPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNextMonth}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                className="p-2 rounded-[var(--gs-radius-sm)] bg-[var(--surface-3)] hover:bg-slate-200 text-[var(--ink)] transition-colors cursor-pointer"
                 title="Next Month"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -446,7 +446,7 @@ export const CalendarPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider py-1">
+          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-[var(--ink-soft)] uppercase tracking-wider py-1">
             <span>Sun</span>
             <span>Mon</span>
             <span>Tue</span>
@@ -462,7 +462,7 @@ export const CalendarPage: React.FC = () => {
               return (
                 <div
                   key={`prev-${idx}`}
-                  className="min-h-[92px] p-2 rounded-2xl border border-slate-100 dark:border-slate-800/40 bg-slate-50/50 dark:bg-slate-900/30 text-slate-300 dark:text-slate-700 text-xs font-medium select-none"
+                  className="min-h-[92px] p-2 rounded-[var(--gs-radius)] border border-[var(--line-soft)] bg-[var(--surface-2)] text-slate-300 text-xs font-medium select-none"
                 >
                   <span className="block text-[11px]">{prevDayNum}</span>
                 </div>
@@ -487,29 +487,29 @@ export const CalendarPage: React.FC = () => {
                 <div
                   key={`day-${dayNum}`}
                   onClick={() => setSelectedDate(dateStr)}
-                  className={`min-h-[92px] p-2 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between relative group ${
-                    isSelected
-                      ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/40 ring-2 ring-blue-500/20 shadow-md font-semibold'
+                  className={`min-h-[92px] p-2 rounded-[var(--gs-radius)] border transition-all cursor-pointer flex flex-col justify-between relative group ${
+ isSelected
+ ? 'border-[var(--brand)] bg-[var(--brand-soft)]  ring-2 ring-blue-500/20 shadow-[var(--shadow-sm)] font-semibold'
                       : isToday
-                      ? 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/30 dark:bg-emerald-950/20'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 hover:bg-slate-50/60 dark:hover:bg-slate-800/40'
+                      ? 'border-emerald-400  bg-[var(--ok-soft)] '
+                      : 'border-[var(--line)]  bg-[var(--surface)]  hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]  hover:bg-[var(--surface-2)] '
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span
                       className={`text-xs font-bold ${
-                        isSelected
-                          ? 'text-blue-700 dark:text-blue-300'
+ isSelected
+ ? 'text-[var(--brand-dark)] '
                           : isToday
-                          ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
-                          : 'text-slate-800 dark:text-slate-200'
+                          ? 'text-[var(--ok)]  font-bold'
+                          : 'text-[var(--ink)] '
                       }`}
                     >
                       {dayNum}
                     </span>
 
                     {isToday && (
-                      <span className="text-[8px] bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider">
+                      <span className="text-[8px] bg-[var(--ok)] text-white font-bold px-1.5 py-0.5 rounded-md uppercase tracking-wider">
                         Today
                       </span>
                     )}
@@ -524,14 +524,14 @@ export const CalendarPage: React.FC = () => {
                           setSelectedDate(dateStr);
                           setViewingNotice(notice);
                         }}
-                        className={`px-1.5 py-0.5 rounded-md text-[9px] font-bold truncate flex items-center gap-1 shadow-xs transition-transform hover:scale-102 ${
-                          notice.category === 'Disbursement'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800'
+                        className={`px-1.5 py-0.5 rounded-md text-[0.7rem] font-bold truncate flex items-center gap-1 shadow-xs transition-transform hover:scale-102 ${
+ notice.category === 'Disbursement'
+                            ? 'bg-[var(--ok-soft)] text-[var(--ok)]   border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] '
                             : notice.category === 'Deadline'
-                            ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-200 border border-rose-300 dark:border-rose-800'
+                            ? 'bg-[var(--danger-soft)] text-rose-800   border border-rose-300 '
                             : notice.category === 'Announcement'
-                            ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-200 border border-blue-300 dark:border-blue-800'
-                            : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/80 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-800'
+                            ? 'bg-[var(--brand-soft)] text-[var(--brand-dark)]   border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] '
+                            : 'bg-[var(--brand-soft)] text-[var(--brand-dark)]   border border-indigo-300 '
                         }`}
                         title={notice.title}
                       >
@@ -540,16 +540,16 @@ export const CalendarPage: React.FC = () => {
                     ))}
 
                     {dayNotices.length > 2 && (
-                      <span className="text-[9px] text-slate-400 font-semibold block text-center">
+                      <span className="text-[0.7rem] text-[var(--ink-soft)] font-semibold block text-center">
                         +{dayNotices.length - 2} more notices
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-1 mt-auto pt-1">
-                    {hasDisbursement && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />}
+                    {hasDisbursement && <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok)] shrink-0" />}
                     {hasDeadline && <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />}
-                    {hasAnnouncement && <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shrink-0" />}
+                    {hasAnnouncement && <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand)] shrink-0" />}
                   </div>
                 </div>
               );
@@ -558,13 +558,13 @@ export const CalendarPage: React.FC = () => {
         </Card>
 
         <div className="lg:col-span-4 space-y-5">
-          <Card className="border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50/60 via-white to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900">
-            <CardHeader className="p-4 border-b border-blue-100 dark:border-blue-900/50 flex flex-row items-center justify-between">
+          <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
+            <CardHeader className="p-4 border-b border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex flex-row items-center justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 tracking-wider block">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--brand-dark)] tracking-wider block">
                   Date Schedule & Notices
                 </span>
-                <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white">
+                <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
                   {new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {
                     month: 'long',
                     day: 'numeric',
@@ -583,7 +583,7 @@ export const CalendarPage: React.FC = () => {
                     setShowAddModal(true);
                   }}
                   leftIcon={<Plus className="h-3.5 w-3.5" />}
-                  className="font-bold text-xs bg-white dark:bg-slate-800 shadow-xs"
+                  className="font-bold text-xs bg-[var(--surface)] shadow-xs"
                 >
                   Add Notice
                 </Button>
@@ -592,13 +592,13 @@ export const CalendarPage: React.FC = () => {
 
             <CardContent className="p-4 space-y-3">
               {selectedDateNotices.length === 0 ? (
-                <div className="p-6 text-center text-slate-400">
-                  <Clock className="h-8 w-8 mx-auto text-slate-300 dark:text-slate-700 mb-1" />
-                  <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <div className="p-6 text-center text-[var(--ink-soft)]">
+                  <Clock className="h-8 w-8 mx-auto text-slate-300 mb-1" />
+                  <p className="text-xs font-semibold text-[var(--ink-soft)] ">
                     No notices scheduled on this date.
                   </p>
                   {isAdmin && (
-                    <p className="text-[11px] text-blue-600 dark:text-blue-400 cursor-pointer font-medium mt-1 hover:underline" onClick={() => {
+                    <p className="text-[11px] text-[var(--brand)] cursor-pointer font-medium mt-1 hover:underline" onClick={() => {
                       setFormDate(selectedDate);
                       setShowAddModal(true);
                     }}>
@@ -610,12 +610,12 @@ export const CalendarPage: React.FC = () => {
                 selectedDateNotices.map((n) => (
                   <div
                     key={n.id}
-                    className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 shadow-xs space-y-2 hover:border-blue-400 transition-colors"
+                    className="p-3.5 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-xs space-y-2 hover:border-blue-400 transition-colors"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         {getCategoryIcon(n.category)}
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)] ">
                           {n.category} • {n.time || 'All Day'}
                         </span>
                       </div>
@@ -624,23 +624,23 @@ export const CalendarPage: React.FC = () => {
                       </Badge>
                     </div>
 
-                    <h4 className="font-bold text-xs text-slate-900 dark:text-white leading-tight">
+                    <h4 className="font-bold text-xs text-[var(--ink)] leading-tight">
                       {n.title}
                     </h4>
 
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-2">
+                    <p className="text-[11px] text-[var(--ink-soft)] line-clamp-2">
                       {n.description}
                     </p>
 
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px]">
-                      <span className="text-slate-400 font-medium truncate max-w-[170px]">
+                    <div className="pt-2 border-t border-[var(--line-soft)] flex items-center justify-between text-[0.72rem]">
+                      <span className="text-[var(--ink-soft)] font-medium truncate max-w-[170px]">
                         Target: {n.targetAudience}
                       </span>
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => setViewingNotice(n)}
-                          className="font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                          className="font-bold text-[var(--brand)] hover:underline cursor-pointer"
                         >
                           View Details
                         </button>
@@ -648,7 +648,7 @@ export const CalendarPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleDeleteNotice(n.id, n.title)}
-                            className="p-1 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer ml-1"
+                            className="p-1 text-[var(--ink-soft)] hover:text-[var(--danger)] transition-colors cursor-pointer ml-1"
                             title="Delete Notice"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -663,26 +663,26 @@ export const CalendarPage: React.FC = () => {
           </Card>
 
           <Card>
-            <CardHeader className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+            <CardHeader className="p-4 border-b border-[var(--line)] space-y-3">
               <CardTitle className="text-sm font-bold flex items-center gap-1.5">
-                <Bell className="h-4 w-4 text-blue-600" /> Active System Notices & Milestones
+                <Bell className="h-4 w-4 text-[var(--brand)]" /> Active System Notices & Milestones
               </CardTitle>
 
               <div className="flex flex-col sm:flex-row items-center gap-2">
                 <div className="relative w-full">
-                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--ink-soft)]" />
                   <input
                     type="text"
                     placeholder="Search notices..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full h-8 pl-8 pr-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                    className="w-full h-8 pl-8 pr-2 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-lg focus:outline-none focus:border-[var(--brand)]"
                   />
                 </div>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full sm:w-auto h-8 px-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600 cursor-pointer shrink-0"
+                  className="w-full sm:w-auto h-8 px-2 text-xs font-semibold bg-[var(--surface-2)] border border-[var(--line)] rounded-lg focus:outline-none focus:border-[var(--brand)] cursor-pointer shrink-0"
                 >
                   {availableCategories.map((cat) => (
                     <option key={cat} value={cat}>
@@ -701,20 +701,20 @@ export const CalendarPage: React.FC = () => {
                     setSelectedDate(n.date);
                     setViewingNotice(n);
                   }}
-                  className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer shadow-2xs space-y-1"
+                  className="p-3 rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] bg-[var(--surface-2)] hover:bg-[var(--surface)] transition-all cursor-pointer shadow-2xs space-y-1"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold text-blue-600 dark:text-blue-400">
+                    <span className="font-mono text-[0.72rem] font-bold text-[var(--brand)] ">
                       {n.date}
                     </span>
-                    <Badge variant={getCategoryBadgeVariant(n.category)} size="sm" className="text-[9px]">
+                    <Badge variant={getCategoryBadgeVariant(n.category)} size="sm" className="text-[0.7rem]">
                       {n.category}
                     </Badge>
                   </div>
-                  <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block truncate">
+                  <span className="font-bold text-xs text-[var(--ink)] block truncate">
                     {n.title}
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate">
+                  <span className="text-[0.72rem] text-[var(--ink-soft)] block truncate">
                     {n.targetAudience}
                   </span>
                 </div>
@@ -741,7 +741,7 @@ export const CalendarPage: React.FC = () => {
                 size="sm"
                 onClick={handleCreateNotice}
                 leftIcon={<CalendarCheck className="h-4 w-4" />}
-                className="font-bold bg-blue-600 hover:bg-blue-700 text-white"
+                className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
               >
                 Schedule & Post Notice
               </Button>
@@ -750,8 +750,8 @@ export const CalendarPage: React.FC = () => {
         >
           <form onSubmit={handleCreateNotice} className="space-y-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                Notice Title / Event Headline <span className="text-rose-500">*</span>
+              <label className="block font-bold text-[var(--ink)] mb-1">
+                Notice Title / Event Headline <span className="text-[var(--danger)]">*</span>
               </label>
               <input
                 type="text"
@@ -759,26 +759,26 @@ export const CalendarPage: React.FC = () => {
                 placeholder="e.g. 1st Tranche GCash Disbursement Release AY 2026-2027"
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  Target Scheduled Date <span className="text-rose-500">*</span>
+                <label className="block font-bold text-[var(--ink)] mb-1">
+                  Target Scheduled Date <span className="text-[var(--danger)]">*</span>
                 </label>
                 <input
                   type="date"
                   required
                   value={formDate}
                   onChange={(e) => setFormDate(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-[var(--ink)] mb-1">
                   Time / Cut-off Hour
                 </label>
                 <input
@@ -786,20 +786,20 @@ export const CalendarPage: React.FC = () => {
                   placeholder="e.g. 08:00 AM or 05:00 PM"
                   value={formTime}
                   onChange={(e) => setFormTime(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-[var(--ink)] mb-1">
                   Notice Category
                 </label>
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value as CalendarNotice['category'])}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-semibold cursor-pointer"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold cursor-pointer"
                 >
                   <option value="Disbursement">💰 Disbursement & Aid Payout Date</option>
                   <option value="Deadline">⏰ Application & Document Deadline</option>
@@ -811,13 +811,13 @@ export const CalendarPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block font-bold text-[var(--ink)] mb-1">
                   Priority Level
                 </label>
                 <select
                   value={formPriority}
                   onChange={(e) => setFormPriority(e.target.value as CalendarNotice['priority'])}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-semibold cursor-pointer"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold cursor-pointer"
                 >
                   <option value="Normal">Normal (Standard Schedule)</option>
                   <option value="High">High (Key Financial / Academic Milestone)</option>
@@ -827,7 +827,7 @@ export const CalendarPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block font-bold text-[var(--ink)] mb-1">
                 Target Recipients & Audience
               </label>
               <input
@@ -835,12 +835,12 @@ export const CalendarPage: React.FC = () => {
                 placeholder="e.g. All Quezon City Scholars, QCU Enrollees, or BS Nursing Grantees"
                 value={formTargetAudience}
                 onChange={(e) => setFormTargetAudience(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block font-bold text-[var(--ink)] mb-1">
                 Detailed Information & Guidelines
               </label>
               <textarea
@@ -848,23 +848,23 @@ export const CalendarPage: React.FC = () => {
                 placeholder="Provide detailed instructions, required attachments, or payout instructions for scholars..."
                 value={formDescription}
                 onChange={(e) => setFormDescription(e.target.value)}
-                className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium resize-none"
+                className="w-full p-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium resize-none"
               />
             </div>
 
-            <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 flex items-start gap-3">
+            <div className="p-3.5 bg-[var(--brand-soft)] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex items-start gap-3">
               <input
                 type="checkbox"
                 id="sendNotifCheck"
                 checked={formSendNotification}
                 onChange={(e) => setFormSendNotification(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500 cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded text-[var(--brand)] border-[var(--line)] focus:ring-blue-500 cursor-pointer"
               />
               <label htmlFor="sendNotifCheck" className="text-xs cursor-pointer">
-                <span className="font-bold text-slate-900 dark:text-white block">
+                <span className="font-bold text-[var(--ink)] block">
                   Broadcast Automated System Notification
                 </span>
-                <span className="text-[11px] text-slate-600 dark:text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-[var(--ink-soft)] block mt-0.5">
                   Sends this notice automatically to student notification center inboxes as an official notification from <strong>GovServe Education Automated System</strong>.
                 </span>
               </label>
@@ -887,8 +887,8 @@ export const CalendarPage: React.FC = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => handleDeleteNotice(viewingNotice.id, viewingNotice.title)}
-                  leftIcon={<Trash2 className="h-3.5 w-3.5 text-rose-600" />}
-                  className="font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                  leftIcon={<Trash2 className="h-3.5 w-3.5 text-[var(--danger)]" />}
+                  className="font-bold text-[var(--danger)] hover:bg-[var(--danger-soft)] "
                 >
                   Delete Notice
                 </Button>
@@ -912,14 +912,14 @@ export const CalendarPage: React.FC = () => {
               </Badge>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Target Recipients</span>
-              <span className="font-bold text-slate-900 dark:text-white block mt-0.5">{viewingNotice.targetAudience}</span>
+            <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+              <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Target Recipients</span>
+              <span className="font-bold text-[var(--ink)] block mt-0.5">{viewingNotice.targetAudience}</span>
             </div>
 
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Notice Details</span>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-xs p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
+              <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block mb-1">Notice Details</span>
+              <p className="text-[var(--ink)] leading-relaxed text-xs p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
                 {viewingNotice.description}
               </p>
             </div>

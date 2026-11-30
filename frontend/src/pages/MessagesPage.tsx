@@ -353,10 +353,10 @@ export const MessagesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs text-[var(--ink-soft)] ">
         <div className="flex items-center gap-2">
-          <span className={`h-2 w-2 rounded-full ${phtInfo.isOpen ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-          <span className="font-semibold text-slate-700 dark:text-slate-200">
+          <span className={`h-2 w-2 rounded-full ${phtInfo.isOpen ? 'bg-[var(--ok)]' : 'bg-rose-500'}`} />
+          <span className="font-semibold text-[var(--ink)] ">
             {phtInfo.isOpen ? 'Live chat is open' : 'Live chat is closed'}
           </span>
           <span>
@@ -364,7 +364,7 @@ export const MessagesPage: React.FC = () => {
           </span>
         </div>
         <span className="flex items-center gap-1.5">
-          <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-[var(--ok)]' : 'bg-[var(--warn)]'}`} />
           {isConnected ? 'Connected' : 'Connecting…'}
         </span>
       </div>
@@ -373,11 +373,11 @@ export const MessagesPage: React.FC = () => {
         <div className="min-w-0">
           <Link
             to={backNav.path}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--ink-soft)] hover:text-[var(--brand)] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> {backNav.label}
           </Link>
-          <h1 className="font-heading font-bold text-xl text-slate-900 dark:text-white mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
             {isTreasury
               ? 'Treasury communications'
               : isSupervisor
@@ -388,7 +388,7 @@ export const MessagesPage: React.FC = () => {
               ? 'Live support'
               : 'Help desk'}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             {isTreasury
               ? 'Coordinate with scholarship administration and school bursars on drawdowns and reconciliations.'
               : isSupervisor
@@ -407,7 +407,7 @@ export const MessagesPage: React.FC = () => {
               variant="primary"
               size="sm"
               onClick={() => setShowBulkModal(true)}
-              className="bg-blue-600 hover:bg-blue-700 text-xs"
+              className="bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-xs"
               leftIcon={<Megaphone className="h-4 w-4" />}
             >
               Post announcement
@@ -421,7 +421,7 @@ export const MessagesPage: React.FC = () => {
               loadAnnouncements();
               loadConversations();
             }}
-            leftIcon={<RefreshCw className="h-3.5 w-3.5 text-slate-500" />}
+            leftIcon={<RefreshCw className="h-3.5 w-3.5 text-[var(--ink-soft)]" />}
             className="text-xs cursor-pointer"
           >
             Refresh
@@ -430,13 +430,13 @@ export const MessagesPage: React.FC = () => {
       </div>
 
       {isAdminOrStaff && (
-        <div className="flex gap-6 border-b border-slate-200 dark:border-slate-800 text-sm">
+        <div className="flex gap-6 border-b border-[var(--line)] text-sm">
           <button
             onClick={() => setMainTab('live_dashboard')}
             className={`pb-2.5 -mb-px border-b-2 font-medium transition-colors cursor-pointer ${
-              mainTab === 'live_dashboard'
-                ? 'border-blue-600 text-slate-900 dark:text-white'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+ mainTab === 'live_dashboard'
+                ? 'border-[var(--brand)] text-[var(--ink)] '
+                : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]  '
             }`}
           >
             Live chats
@@ -444,9 +444,9 @@ export const MessagesPage: React.FC = () => {
           <button
             onClick={() => setMainTab('direct_chat')}
             className={`pb-2.5 -mb-px border-b-2 font-medium transition-colors cursor-pointer ${
-              mainTab === 'direct_chat'
-                ? 'border-blue-600 text-slate-900 dark:text-white'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+ mainTab === 'direct_chat'
+                ? 'border-[var(--brand)] text-[var(--ink)] '
+                : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]  '
             }`}
           >
             Channels &amp; announcements
@@ -458,46 +458,46 @@ export const MessagesPage: React.FC = () => {
         <AdminLiveChatDashboard />
       ) : (
         <>
-      <Card className="border border-blue-200 dark:border-blue-900/50 bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/30 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/20">
+      <Card className="border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
         <CardHeader className="flex flex-row items-center justify-between pb-3 cursor-pointer" onClick={() => setShowAnnouncements(!showAnnouncements)}>
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <div className="h-8 w-8 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white flex items-center justify-center font-bold text-xs shadow-xs">
               <Megaphone className="h-4 w-4" />
             </div>
             <div>
-              <CardTitle className="text-sm font-extrabold text-blue-950 dark:text-blue-200 flex items-center gap-2">
+              <CardTitle className="text-sm font-bold text-[var(--heading)] flex items-center gap-2">
                 Citywide Scholarship Announcements & Advisories
-                <Badge variant="primary" size="sm" className="text-[10px]">
+                <Badge variant="primary" size="sm" className="text-[0.72rem]">
                   {announcements.length} Active
                 </Badge>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500 dark:text-slate-400">
+              <CardDescription className="text-xs text-[var(--ink-soft)] ">
                 Official notices regarding payouts, evaluation updates, and renewal cycles
               </CardDescription>
             </div>
           </div>
-          <button className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+          <button className="text-[var(--ink-soft)] hover:text-[var(--ink-soft)] p-1">
             {showAnnouncements ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
         </CardHeader>
 
         {showAnnouncements && (
-          <CardContent className="pt-0 border-t border-blue-100 dark:border-blue-900/30">
+          <CardContent className="pt-0 border-t border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
             {announcements.length === 0 ? (
-              <p className="text-xs text-slate-400 py-3 text-center">No active announcements currently posted.</p>
+              <p className="text-xs text-[var(--ink-soft)] py-3 text-center">No active announcements currently posted.</p>
             ) : (
               <div className="space-y-3 pt-3">
                 {announcements.map((anc) => (
                   <div
                     key={anc.id}
-                    className="p-3 rounded-2xl bg-white dark:bg-slate-800/80 border border-blue-100 dark:border-blue-900/40 space-y-1.5 shadow-xs"
+                    className="p-3 rounded-[var(--gs-radius)] bg-[var(--surface)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] space-y-1.5 shadow-xs"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400">
+                        <span className="font-mono text-xs font-bold text-[var(--brand-dark)] ">
                           {anc.announcement_code}
                         </span>
-                        <h4 className="font-bold text-sm text-slate-900 dark:text-white">{anc.title}</h4>
+                        <h4 className="font-bold text-sm text-[var(--ink)] ">{anc.title}</h4>
                         {anc.priority === 'urgent' && (
                           <Badge variant="destructive" size="sm">
                             Urgent
@@ -509,12 +509,12 @@ export const MessagesPage: React.FC = () => {
                           </Badge>
                         )}
                       </div>
-                      <span className="text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800">
+                      <span className="text-[11px] font-bold text-[var(--brand-dark)] bg-[var(--brand-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                         To: {anc.target_group}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">{anc.message}</p>
-                    <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400 font-medium">
+                    <p className="text-xs text-[var(--ink-soft)] leading-relaxed font-medium">{anc.message}</p>
+                    <div className="flex items-center justify-between pt-1 text-[11px] text-[var(--ink-soft)] font-medium">
                       <span>Sent by: {anc.sent_by}</span>
                       <span>{formatDate(anc.created_at)}</span>
                     </div>
@@ -527,9 +527,9 @@ export const MessagesPage: React.FC = () => {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[580px]">
-        <Card className="p-3.5 space-y-3 flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <Card className="p-3.5 space-y-3 flex flex-col border border-[var(--line)] bg-[var(--surface)] ">
           <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink-soft)]">
               {isTreasury
                 ? 'Treasury Hotlines'
                 : isSupervisor
@@ -545,14 +545,14 @@ export const MessagesPage: React.FC = () => {
             </Badge>
           </div>
 
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
+          <div className="flex items-center gap-1 bg-[var(--surface-3)] p-1 rounded-[var(--gs-radius-sm)] text-[11px] font-bold">
             <button
               type="button"
               onClick={() => setActiveTabFilter('all')}
               className={`flex-1 py-1 rounded-lg transition-all ${
-                activeTabFilter === 'all'
-                  ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+ activeTabFilter === 'all'
+                  ? 'bg-[var(--surface)]  text-[var(--brand)]  shadow-xs'
+                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)] '
               }`}
             >
               All Channels
@@ -561,9 +561,9 @@ export const MessagesPage: React.FC = () => {
               type="button"
               onClick={() => setActiveTabFilter('active')}
               className={`flex-1 py-1 rounded-lg transition-all ${
-                activeTabFilter === 'active'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+ activeTabFilter === 'active'
+                  ? 'bg-[var(--surface)]  text-[var(--ok)]  shadow-xs'
+                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)] '
               }`}
             >
               Active
@@ -571,7 +571,7 @@ export const MessagesPage: React.FC = () => {
           </div>
 
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--ink-soft)]" />
             <input
               id="messages-search-query"
               name="searchQuery"
@@ -579,13 +579,13 @@ export const MessagesPage: React.FC = () => {
               placeholder={isScholarshipAdmin ? 'Search student name or ID...' : 'Search channels & messages...'}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-8 pl-8 pr-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 font-medium placeholder:text-slate-400"
+              className="w-full h-8 pl-8 pr-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium placeholder:text-[var(--ink-soft)]"
             />
           </div>
 
           <div className="space-y-1.5 flex-1 overflow-y-auto pr-1">
             {filteredConversations.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-400 space-y-2">
+              <div className="p-6 text-center text-xs text-[var(--ink-soft)] space-y-2">
                 <MessageSquare className="h-6 w-6 mx-auto text-slate-300 opacity-60" />
                 <p>No communication channels match your search.</p>
               </div>
@@ -600,17 +600,17 @@ export const MessagesPage: React.FC = () => {
                       setSelectedConv(c);
                       loadMessagesForSelected(c.conversation_id);
                     }}
-                    className={`p-3 rounded-2xl flex items-center gap-3 cursor-pointer transition-all border ${
-                      isSelected
-                        ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 shadow-xs'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 border-transparent text-slate-600 dark:text-slate-400'
+                    className={`p-3 rounded-[var(--gs-radius)] flex items-center gap-3 cursor-pointer transition-all border ${
+ isSelected
+ ? 'bg-[var(--brand-soft)]  border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]  shadow-xs'
+                        : 'hover:bg-[var(--surface-2)]  border-transparent text-[var(--ink-soft)] '
                     }`}
                   >
                     <div
                       className={`h-9 w-9 rounded-full font-bold flex items-center justify-center text-xs shrink-0 ${
-                        isSelected
-                          ? 'bg-blue-600 text-white shadow-xs'
-                          : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+ isSelected
+ ? 'bg-[var(--brand)] text-white shadow-xs'
+                          : 'bg-slate-200  text-[var(--ink)] '
                       }`}
                     >
                       {c.avatar}
@@ -620,13 +620,13 @@ export const MessagesPage: React.FC = () => {
                       <div className="flex justify-between items-center mb-0.5">
                         <p
                           className={`text-xs font-bold truncate ${
-                            isSelected ? 'text-blue-950 dark:text-blue-200' : 'text-slate-900 dark:text-white'
+ isSelected ? 'text-[var(--heading)] ' : 'text-[var(--ink)] '
                           }`}
                         >
                           {c.participant_name}
                         </p>
                         {c.unread_count > 0 && (
-                          <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                          <span className="bg-rose-500 text-white text-[0.72rem] font-bold px-1.5 py-0.2 rounded-full">
                             {c.unread_count}
                           </span>
                         )}
@@ -637,22 +637,22 @@ export const MessagesPage: React.FC = () => {
                           <Badge
                             variant={c.status_badge_variant === 'danger' ? 'destructive' : (c.status_badge_variant as any) || 'outline'}
                             size="sm"
-                            className="text-[9px] py-0 px-1.5"
+                            className="text-[0.7rem] py-0 px-1.5"
                           >
                             {c.academic_status}
                           </Badge>
                         )}
                         {c.student_id && (
-                          <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">
+                          <span className="text-[0.72rem] font-mono font-bold text-[var(--brand)] ">
                             Ref: {c.student_id}
                           </span>
                         )}
-                        <span className="text-[10px] text-slate-400 font-medium truncate">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] font-medium truncate">
                           {c.participant_role}
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate font-medium">
+                      <p className="text-[11px] text-[var(--ink-soft)] truncate font-medium">
                         {c.last_message}
                       </p>
                     </div>
@@ -663,35 +663,35 @@ export const MessagesPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className="md:col-span-2 p-4 flex flex-col justify-between border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3">
+        <Card className="md:col-span-2 p-4 flex flex-col justify-between border border-[var(--line)] bg-[var(--surface)] ">
+          <div className="border-b border-[var(--line-soft)] pb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="h-10 w-10 rounded-full font-bold flex items-center justify-center text-sm shadow-xs shrink-0 bg-blue-600 text-white">
+              <div className="h-10 w-10 rounded-full font-bold flex items-center justify-center text-sm shadow-xs shrink-0 bg-[var(--brand)] text-white">
                 {selectedConv?.avatar || 'FA'}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                  <h3 className="font-bold text-sm text-[var(--ink)] truncate">
                     {selectedConv?.participant_name || 'Financial Aid Desk'}
                   </h3>
                   {selectedConv?.academic_status && (
-                    <Badge variant="primary" size="sm" className="text-[10px]">
+                    <Badge variant="primary" size="sm" className="text-[0.72rem]">
                       {selectedConv.academic_status}
                     </Badge>
                   )}
                 </div>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5 mt-0.5 truncate">
+                <p className="text-[0.72rem] text-[var(--ink-soft)] font-medium flex items-center gap-1.5 mt-0.5 truncate">
                   {phtInfo.isOpen ? (
                     <>
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="h-2 w-2 rounded-full bg-[var(--ok)] inline-block animate-pulse" />
+                      <span className="font-semibold text-[var(--ok)] ">
                         Live Desk Online (8:00 AM – 5:00 PM PHT)
                       </span>
                     </>
                   ) : (
                     <>
                       <span className="h-2 w-2 rounded-full bg-rose-500 inline-block" />
-                      <span className="font-semibold text-rose-600 dark:text-rose-400">
+                      <span className="font-semibold text-[var(--danger)] ">
                         Desk Closed (Reopens 8:00 AM PHT)
                       </span>
                     </>
@@ -707,7 +707,7 @@ export const MessagesPage: React.FC = () => {
                 <Badge
                   variant="outline"
                   size="sm"
-                  className="font-mono font-bold text-[10px] hidden sm:inline-flex bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300"
+                  className="font-mono font-bold text-[0.72rem] hidden sm:inline-flex bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] "
                 >
                   Ref ID: {selectedConv.student_id}
                 </Badge>
@@ -716,18 +716,18 @@ export const MessagesPage: React.FC = () => {
           </div>
 
           {!phtInfo.isOpen && !isAdminOrStaff && (
-            <div className="p-3 my-2 rounded-xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-2.5 text-rose-900 dark:text-rose-200 text-xs shadow-xs">
-              <div className="p-1 rounded-md bg-rose-200/70 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold shrink-0 mt-0.5">
+            <div className="p-3 my-2 rounded-[var(--gs-radius-sm)] bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] flex items-start gap-2.5 text-[var(--ink)] text-xs shadow-xs">
+              <div className="p-1 rounded-md bg-[var(--danger-soft)] text-[var(--danger)] font-bold shrink-0 mt-0.5">
                 <Clock className="h-3.5 w-3.5" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 flex-wrap font-bold">
                   <span>🛑 Live Support Desk is currently CLOSED</span>
-                  <span className="font-mono text-[10px] bg-white/80 dark:bg-black/50 px-2 py-0.5 rounded border border-rose-300 dark:border-rose-700">
+                  <span className="font-mono text-[0.72rem] bg-white/80 px-2 py-0.5 rounded border border-rose-300 ">
                     Current Time: {phtInfo.formattedTime} PHT
                   </span>
                 </div>
-                <p className="text-[11px] mt-0.5 text-rose-800/90 dark:text-rose-300/90 leading-relaxed font-medium">
+                <p className="text-[11px] mt-0.5 text-rose-800/90 leading-relaxed font-medium">
                   Live support counselors are available from <strong>8:00 AM to 5:00 PM (Philippine Standard Time, UTC+8)</strong>. Chat channels will automatically reopen at <strong>8:00 AM PHT</strong>.
                 </p>
               </div>
@@ -736,13 +736,13 @@ export const MessagesPage: React.FC = () => {
 
           <div className="flex-1 p-3 space-y-3 overflow-y-auto text-xs my-2">
             {isLoadingMessages ? (
-              <div className="flex items-center justify-center h-full text-slate-400 font-medium text-xs">
+              <div className="flex items-center justify-center h-full text-[var(--ink-soft)] font-medium text-xs">
                 Loading messages...
               </div>
             ) : messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-full text-slate-400 text-xs text-center space-y-1">
+              <div className="flex flex-col items-center justify-center h-full text-[var(--ink-soft)] text-xs text-center space-y-1">
                 <ShieldCheck className="h-8 w-8 text-slate-300 opacity-60" />
-                <p className="font-semibold text-slate-600 dark:text-slate-300">
+                <p className="font-semibold text-[var(--ink-soft)] ">
                   Official Quezon City Scholarship Live Desk
                 </p>
                 <p className="text-[11px]">Send a message to inquire about grant applications, disbursements, or program policies.</p>
@@ -754,7 +754,7 @@ export const MessagesPage: React.FC = () => {
 
                 if (isSystem) {
                   return (
-                    <div key={c.id} className="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-[11px] font-medium text-amber-900 dark:text-amber-200 text-center my-1">
+                    <div key={c.id} className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[11px] font-medium text-[var(--ink)] text-center my-1">
                       <p className="whitespace-pre-line">{c.message}</p>
                     </div>
                   );
@@ -769,14 +769,14 @@ export const MessagesPage: React.FC = () => {
                     key={c.id}
                     className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} space-y-0.5`}
                   >
-                    <span className="text-[9px] text-slate-400 px-1 font-medium">
+                    <span className="text-[0.7rem] text-[var(--ink-soft)] px-1 font-medium">
                       {displayName} • {new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                     <div
-                      className={`p-3 rounded-2xl max-w-sm font-medium leading-relaxed shadow-xs whitespace-pre-line ${
-                        isMe
-                          ? 'bg-blue-600 text-white rounded-tr-none'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-tl-none'
+                      className={`p-3 rounded-[var(--gs-radius)] max-w-sm font-medium leading-relaxed shadow-xs whitespace-pre-line ${
+ isMe
+ ? 'bg-[var(--brand)] text-white rounded-tr-none'
+                          : 'bg-[var(--surface-3)]  text-[var(--ink)]  border border-[var(--line)]  rounded-tl-none'
                       }`}
                     >
                       {c.message}
@@ -788,7 +788,7 @@ export const MessagesPage: React.FC = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
+          <div className="pt-2 border-t border-[var(--line-soft)] flex gap-2">
             <input
               id="messages-live-chat-input"
               name="messageInput"
@@ -808,7 +808,7 @@ export const MessagesPage: React.FC = () => {
                 (phtInfo.isOpen || isAdminOrStaff) &&
                 handleSendDirectMessage()
               }
-              className="flex-1 h-10 px-3.5 text-xs rounded-xl border font-medium placeholder:text-slate-400 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex-1 h-10 px-3.5 text-xs rounded-[var(--gs-radius-sm)] border font-medium placeholder:text-[var(--ink-soft)] bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] disabled:opacity-60 disabled:cursor-not-allowed"
             />
             <Button
               variant="primary"
@@ -816,7 +816,7 @@ export const MessagesPage: React.FC = () => {
               onClick={handleSendDirectMessage}
               disabled={isSending || !messageInput.trim() || (!phtInfo.isOpen && !isAdminOrStaff)}
               leftIcon={<Send className="h-3.5 w-3.5" />}
-              className="font-bold bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="font-bold bg-[var(--brand)] text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               Send
             </Button>
@@ -832,7 +832,7 @@ export const MessagesPage: React.FC = () => {
           maxWidth="lg"
         >
           <form onSubmit={handleCreateAnnouncement} className="space-y-3.5 text-xs">
-            <div className="p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-xl text-blue-950 dark:text-blue-200">
+            <div className="p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] text-[var(--heading)] ">
               <span className="font-bold block mb-0.5">Campus-Wide Financial Aid Dispatch</span>
               <p className="text-[11px] leading-relaxed">
                 Broadcasting this announcement will post it to the live System Announcements board and immediately dispatch
@@ -841,7 +841,7 @@ export const MessagesPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="announcement-title-input" className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Announcement Title:</label>
+              <label htmlFor="announcement-title-input" className="font-bold text-[var(--ink)] block mb-1">Announcement Title:</label>
               <input
                 id="announcement-title-input"
                 name="annTitle"
@@ -849,46 +849,46 @@ export const MessagesPage: React.FC = () => {
                 placeholder="e.g. Schedule of 1st Semester Allowance Disbursement..."
                 value={annTitle}
                 onChange={(e) => setAnnTitle(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 font-semibold placeholder:text-slate-400"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold placeholder:text-[var(--ink-soft)]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor="announcement-target-group-select" className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Target Audience:</label>
+                <label htmlFor="announcement-target-group-select" className="font-bold text-[var(--ink)] block mb-1">Target Audience:</label>
                 <select
                   id="announcement-target-group-select"
                   name="targetGroup"
                   value={targetGroup}
                   onChange={(e) => setTargetGroup(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-blue-600 font-semibold"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold"
                 >
-                  <option value="All Students" className="dark:bg-slate-900 dark:text-white">All Students & Applicants</option>
-                  <option value="All Qualified Scholars" className="dark:bg-slate-900 dark:text-white">All Qualified Active Scholars</option>
-                  <option value="Senior High School" className="dark:bg-slate-900 dark:text-white">Senior High School Level (SHS)</option>
-                  <option value="Tertiary College" className="dark:bg-slate-900 dark:text-white">Tertiary College Undergraduates</option>
-                  <option value="Pending Applicants" className="dark:bg-slate-900 dark:text-white">Pending Review Applicants</option>
+                  <option value="All Students" className=" ">All Students & Applicants</option>
+                  <option value="All Qualified Scholars" className=" ">All Qualified Active Scholars</option>
+                  <option value="Senior High School" className=" ">Senior High School Level (SHS)</option>
+                  <option value="Tertiary College" className=" ">Tertiary College Undergraduates</option>
+                  <option value="Pending Applicants" className=" ">Pending Review Applicants</option>
                 </select>
               </div>
 
               <div>
-                <label htmlFor="announcement-priority-select" className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Broadcast Priority:</label>
+                <label htmlFor="announcement-priority-select" className="font-bold text-[var(--ink)] block mb-1">Broadcast Priority:</label>
                 <select
                   id="announcement-priority-select"
                   name="priority"
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as any)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-blue-600 font-semibold"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold"
                 >
-                  <option value="normal" className="dark:bg-slate-900 dark:text-white">Normal Announcement</option>
-                  <option value="high" className="dark:bg-slate-900 dark:text-white">High Priority</option>
-                  <option value="urgent" className="dark:bg-slate-900 dark:text-white">Urgent Notice (Red Alert)</option>
+                  <option value="normal" className=" ">Normal Announcement</option>
+                  <option value="high" className=" ">High Priority</option>
+                  <option value="urgent" className=" ">Urgent Notice (Red Alert)</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label htmlFor="announcement-body-textarea" className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Announcement Body:</label>
+              <label htmlFor="announcement-body-textarea" className="font-bold text-[var(--ink)] block mb-1">Announcement Body:</label>
               <textarea
                 id="announcement-body-textarea"
                 name="annMessage"
@@ -896,11 +896,11 @@ export const MessagesPage: React.FC = () => {
                 placeholder="Write the official notification message for scholars..."
                 value={annMessage}
                 onChange={(e) => setAnnMessage(e.target.value)}
-                className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 font-medium placeholder:text-slate-400"
+                className="w-full p-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium placeholder:text-[var(--ink-soft)]"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--line-soft)] ">
               <Button variant="outline" size="sm" type="button" onClick={() => setShowBulkModal(false)}>
                 Cancel
               </Button>
@@ -910,7 +910,7 @@ export const MessagesPage: React.FC = () => {
                 type="submit"
                 disabled={isBroadcasting}
                 leftIcon={<Megaphone className="h-4 w-4" />}
-                className="font-bold bg-blue-600 text-white"
+                className="font-bold bg-[var(--brand)] text-white"
               >
                 {isBroadcasting ? 'Broadcasting...' : 'Broadcast to Scholars'}
               </Button>

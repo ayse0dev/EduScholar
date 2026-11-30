@@ -111,10 +111,10 @@ export const OpportunitiesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-border shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Discover Opportunities</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Discover Opportunities</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Explore external and internal scholarships, bursaries, and grants from trusted providers.
           </p>
         </div>
@@ -123,15 +123,15 @@ export const OpportunitiesPage: React.FC = () => {
         </Badge>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-white p-4 rounded-2xl border border-border shadow-soft">
+      <div className="flex flex-col sm:flex-row items-center gap-3 bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-border shadow-[var(--shadow-sm)]">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
           <input
             type="text"
             placeholder="Search by provider, title, or keyword..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary transition-all"
+            className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary transition-all"
           />
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
@@ -139,10 +139,10 @@ export const OpportunitiesPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
-                selectedCategory === cat
-                  ? 'bg-primary border-transparent text-white shadow-md font-bold'
-                  : 'bg-white border-slate-200 text-slate-700 shadow-xs hover:bg-slate-50 font-semibold'
+              className={`px-3.5 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold whitespace-nowrap transition-all border ${
+ selectedCategory === cat
+ ? 'bg-primary border-transparent text-white shadow-[var(--shadow-sm)] font-bold'
+                  : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] shadow-xs hover:bg-[var(--surface-2)] font-semibold'
               }`}
             >
               {cat}
@@ -158,7 +158,7 @@ export const OpportunitiesPage: React.FC = () => {
       )}
 
       {!loading && filtered.length === 0 && (
-        <div className="text-center py-16 text-muted-foreground text-sm">
+        <div className="text-center py-16 text-[var(--ink-soft)] text-sm">
           No opportunities found. Try adjusting your search or filters.
         </div>
       )}
@@ -173,13 +173,13 @@ export const OpportunitiesPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-2">
                   <Badge variant={cat.variant}>{cat.label}</Badge>
                   {o.status === 'closing_soon' && (
-                    <span className="text-[11px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                    <span className="text-[11px] font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--warn)_30%,transparent)]">
                       Closing Soon
                     </span>
                   )}
                 </div>
                 <CardTitle className="text-base">{o.title}</CardTitle>
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--ink-soft)]">
                   <ProviderIcon className="h-3.5 w-3.5" />
                   <span className="font-medium">{o.provider_name}</span>
                 </div>
@@ -187,23 +187,23 @@ export const OpportunitiesPage: React.FC = () => {
               </CardHeader>
 
               <CardContent className="space-y-3">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] grid grid-cols-2 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Funding</span>
-                    <span className="font-heading font-extrabold text-lg text-primary">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Funding</span>
+                    <span className="font-heading font-bold text-lg text-primary">
                       {o.amount ? formatCurrency(o.amount) : 'Varies'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Deadline</span>
-                    <span className="font-semibold text-slate-800">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Deadline</span>
+                    <span className="font-semibold text-[var(--ink)]">
                       {o.deadline ? formatDate(o.deadline) : 'Rolling'}
                     </span>
                   </div>
                 </div>
                 {o.eligibility_badge && (
-                  <div className="text-[11px] text-slate-600 bg-blue-50/60 border border-blue-100 rounded-lg px-3 py-2">
-                    <span className="font-bold text-blue-800">Eligibility:</span> {o.eligibility_badge}
+                  <div className="text-[11px] text-[var(--ink-soft)] bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-lg px-3 py-2">
+                    <span className="font-bold text-[var(--brand-dark)]">Eligibility:</span> {o.eligibility_badge}
                   </div>
                 )}
               </CardContent>
@@ -252,35 +252,35 @@ export const OpportunitiesPage: React.FC = () => {
         >
           <div className="space-y-4 text-xs">
             <div>
-              <h4 className="font-bold text-foreground mb-1">Overview</h4>
-              <p className="text-muted-foreground leading-relaxed">{selected.description}</p>
+              <h4 className="font-bold text-[var(--ink)] mb-1">Overview</h4>
+              <p className="text-[var(--ink-soft)] leading-relaxed">{selected.description}</p>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 gap-3">
+            <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] grid grid-cols-2 gap-3">
               <div>
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Provider Type</span>
-                <span className="font-semibold text-slate-800 capitalize">{selected.provider_type}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Provider Type</span>
+                <span className="font-semibold text-[var(--ink)] capitalize">{selected.provider_type}</span>
               </div>
               <div>
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Funding</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Funding</span>
+                <span className="font-semibold text-[var(--ink)]">
                   {selected.amount ? formatCurrency(selected.amount) : 'Varies'}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Deadline</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Deadline</span>
+                <span className="font-semibold text-[var(--ink)]">
                   {selected.deadline ? formatDate(selected.deadline) : 'Rolling'}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Location</span>
-                <span className="font-semibold text-slate-800">{selected.location ?? 'Remote / On Campus'}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Location</span>
+                <span className="font-semibold text-[var(--ink)]">{selected.location ?? 'Remote / On Campus'}</span>
               </div>
             </div>
             {selected.eligibility_badge && (
-              <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200">
-                <h4 className="font-bold text-blue-900 mb-1">Eligibility</h4>
-                <p className="text-blue-800 font-medium">{selected.eligibility_badge}</p>
+              <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
+                <h4 className="font-bold text-[var(--heading)] mb-1">Eligibility</h4>
+                <p className="text-[var(--brand-dark)] font-medium">{selected.eligibility_badge}</p>
               </div>
             )}
             {selected.external_url && (
@@ -315,18 +315,18 @@ export const OpportunitiesPage: React.FC = () => {
                 rel="noreferrer"
                 onClick={() => setRedirectUrl(null)}
               >
-                <Button variant="primary" size="sm" className="font-bold bg-amber-600 hover:bg-amber-700 text-white">
+                <Button variant="primary" size="sm" className="font-bold bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white">
                   Proceed to Site
                 </Button>
               </a>
             </>
           }
         >
-          <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
+          <div className="space-y-3 text-xs text-[var(--ink-soft)] leading-relaxed">
             <p>
               This link will redirect you to the official external portal of the scholarship provider:
             </p>
-            <p className="font-mono p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 truncate font-semibold">
+            <p className="font-mono p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] truncate font-semibold">
               {redirectUrl}
             </p>
             <p>

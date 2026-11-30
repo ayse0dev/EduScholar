@@ -134,7 +134,7 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0d1f3f] via-[#152e5a] to-[#1c3b73] p-6 sm:p-8 md:p-10 text-white shadow-2xl border border-white/10 transition-all duration-300">
+    <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0d1f3f] via-[#152e5a] to-[#1c3b73] p-6 sm:p-8 md:p-10 text-white shadow-[var(--shadow-lg)] border border-white/10 transition-all duration-300">
       <div className="pointer-events-none absolute right-[-40px] top-1/2 -translate-y-1/2 h-[150%] w-auto opacity-15 mix-blend-screen select-none hidden md:block">
         <img
           src="/lgu_qc_seal.webp"
@@ -150,10 +150,10 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />
 
       <div className="relative z-10 flex items-center justify-end">
-        <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-md shadow-sm w-fit">
+        <div className="inline-flex items-center gap-3 rounded-[var(--gs-radius)] border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-md shadow-sm w-fit">
           <CloudSun className="h-5 w-5 text-amber-300 shrink-0 animate-pulse" />
           <div className="text-left">
-            <div className="text-[10px] font-extrabold tracking-widest text-blue-200 uppercase">
+            <div className="text-[0.72rem] font-bold tracking-widest text-blue-200 uppercase">
               QUEZON CITY
             </div>
             <div className="text-xs font-semibold text-white">
@@ -164,7 +164,7 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
       </div>
 
       <div className="relative z-10 mt-6 sm:mt-8">
-        <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
+        <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight drop-shadow-sm">
           {config.welcome}
         </h1>
         <p className="mt-2.5 max-w-3xl text-sm sm:text-base font-normal leading-relaxed text-blue-100/90">
@@ -180,8 +180,8 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
               key={tab.id}
               onClick={() => handleTabClick(tab)}
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all duration-200 cursor-pointer ${
-                isSelected
-                  ? 'bg-[#09152b] text-white border border-white/30 shadow-lg scale-105 ring-2 ring-white/10'
+ isSelected
+ ? 'bg-[#09152b] text-white border border-white/30 shadow-[var(--shadow)] scale-105 ring-2 ring-white/10'
                   : 'bg-white/10 hover:bg-white/20 text-blue-100 hover:text-white border border-white/15 backdrop-blur-md'
               }`}
             >

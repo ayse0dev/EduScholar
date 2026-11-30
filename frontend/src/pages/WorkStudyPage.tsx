@@ -190,7 +190,7 @@ export const WorkStudyPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-2xl p-6 text-white shadow-xl">
+      <div className="bg-[linear-gradient(120deg,var(--navy),var(--brand-dark))] rounded-[var(--gs-radius)] p-6 text-white shadow-[var(--shadow)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 text-xs font-semibold mb-2">
@@ -204,7 +204,7 @@ export const WorkStudyPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <Button
               onClick={() => setIsLogModalOpen(true)}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium shadow-lg hover:shadow-emerald-900/40"
+              className="bg-[var(--ok)] hover:bg-[var(--ok)] text-white font-medium shadow-[var(--shadow)] hover:shadow-emerald-900/40"
             >
               <Plus className="w-4 h-4 mr-2" /> Log Work Hours
             </Button>
@@ -212,19 +212,19 @@ export const WorkStudyPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/10">
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+          <div className="bg-white/5 backdrop-blur-sm rounded-[var(--gs-radius-sm)] p-3.5 border border-white/10">
             <div className="text-xs text-blue-200 font-medium">Available Positions</div>
             <div className="text-2xl font-bold text-white mt-1">{jobs.length} Positions</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+          <div className="bg-white/5 backdrop-blur-sm rounded-[var(--gs-radius-sm)] p-3.5 border border-white/10">
             <div className="text-xs text-blue-200 font-medium">Avg Hourly Rate</div>
             <div className="text-2xl font-bold text-amber-300 mt-1">₱120.00 / hr</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+          <div className="bg-white/5 backdrop-blur-sm rounded-[var(--gs-radius-sm)] p-3.5 border border-white/10">
             <div className="text-xs text-blue-200 font-medium">Approved Student Hours</div>
             <div className="text-2xl font-bold text-emerald-300 mt-1">{totalApprovedHours.toFixed(1)} hrs</div>
           </div>
-          <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
+          <div className="bg-white/5 backdrop-blur-sm rounded-[var(--gs-radius-sm)] p-3.5 border border-white/10">
             <div className="text-xs text-blue-200 font-medium">Total Earned Payroll</div>
             <div className="text-2xl font-bold text-cyan-300 mt-1">{formatCurrency(totalApprovedPayroll)}</div>
           </div>
@@ -232,19 +232,19 @@ export const WorkStudyPage: React.FC = () => {
       </div>
 
       {logSuccessMessage && (
-        <div className="p-4 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+        <div className="p-4 rounded-[var(--gs-radius-sm)] bg-[var(--ok-soft)] text-[var(--ok)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex items-center gap-3">
+          <CheckCircle2 className="w-5 h-5 text-[var(--ok)] shrink-0" />
           <span className="text-sm font-medium">{logSuccessMessage}</span>
         </div>
       )}
 
-      <div className="flex border-b border-gray-200 bg-white rounded-xl p-1 shadow-sm">
+      <div className="flex border-b border-[var(--line)] bg-[var(--surface)] rounded-[var(--gs-radius-sm)] p-1 shadow-sm">
         <button
           onClick={() => setActiveTab('jobs')}
           className={`flex-1 py-3 px-4 text-sm font-medium rounded-lg transition-all flex items-center justify-center gap-2 ${
-            activeTab === 'jobs'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+ activeTab === 'jobs'
+              ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)]'
+              : 'text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-3)]'
           }`}
         >
           <Briefcase className="w-4 h-4" /> Available Campus Jobs ({jobs.length})
@@ -252,9 +252,9 @@ export const WorkStudyPage: React.FC = () => {
         <button
           onClick={() => setActiveTab('logs')}
           className={`flex-1 py-3 px-4 text-sm font-medium rounded-lg transition-all flex items-center justify-center gap-2 ${
-            activeTab === 'logs'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+ activeTab === 'logs'
+              ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)]'
+              : 'text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-3)]'
           }`}
         >
           <Clock className="w-4 h-4" /> Time Logs & Payroll Verification ({logs.length})
@@ -263,23 +263,23 @@ export const WorkStudyPage: React.FC = () => {
 
       {activeTab === 'jobs' && (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+          <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-[var(--surface)] p-4 rounded-[var(--gs-radius-sm)] shadow-sm border border-[var(--line-soft)]">
             <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+              <Search className="w-4 h-4 absolute left-3 top-3 text-[var(--ink-soft)]" />
               <input
                 type="text"
                 placeholder="Search job title, department..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-9 pr-4 py-2 border border-[var(--line)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <span className="text-xs font-semibold text-gray-500 uppercase">Department:</span>
+              <span className="text-xs font-semibold text-[var(--ink-soft)] uppercase">Department:</span>
               <select
                 value={selectedDept}
                 onChange={(e) => setSelectedDept(e.target.value)}
-                className="py-2 px-3 border border-gray-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="py-2 px-3 border border-[var(--line)] rounded-lg text-sm bg-[var(--surface)] focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 {departments.map((dept) => (
                   <option key={dept} value={dept}>
@@ -291,50 +291,50 @@ export const WorkStudyPage: React.FC = () => {
           </div>
 
           {loading ? (
-            <div className="p-12 text-center text-gray-500">Loading available positions...</div>
+            <div className="p-12 text-center text-[var(--ink-soft)]">Loading available positions...</div>
           ) : filteredJobs.length === 0 ? (
-            <div className="p-12 text-center bg-white rounded-xl border border-gray-100">
+            <div className="p-12 text-center bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)]">
               <Briefcase className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-              <p className="text-gray-500 text-sm font-medium">No work-study positions found matching your filter.</p>
+              <p className="text-[var(--ink-soft)] text-sm font-medium">No work-study positions found matching your filter.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredJobs.map((job) => (
-                <Card key={job.id} className="hover:shadow-lg transition-shadow border-gray-200 flex flex-col justify-between">
+                <Card key={job.id} className="hover:shadow-[var(--shadow)] transition-shadow border-[var(--line)] flex flex-col justify-between">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <Badge variant="outline" className="mb-2 bg-blue-50 text-blue-700 border-blue-200">
+                        <Badge variant="outline" className="mb-2 bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]">
                           {job.department}
                         </Badge>
-                        <CardTitle className="text-lg font-bold text-gray-900">{job.title}</CardTitle>
+                        <CardTitle className="text-lg font-bold text-[var(--ink)]">{job.title}</CardTitle>
                       </div>
-                      <span className="text-lg font-extrabold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                      <span className="text-lg font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-3 py-1 rounded-lg border border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
                         ₱{Number(job.hourly_rate).toFixed(2)}/hr
                       </span>
                     </div>
-                    <CardDescription className="text-xs text-gray-500 flex items-center gap-4 mt-2">
+                    <CardDescription className="text-xs text-[var(--ink-soft)] flex items-center gap-4 mt-2">
                       <span className="flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-gray-400" /> {job.location}
+                        <MapPin className="w-3.5 h-3.5 text-[var(--ink-soft)]" /> {job.location}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-gray-400" /> Max {job.max_hours_per_week} hrs/wk
+                        <Clock className="w-3.5 h-3.5 text-[var(--ink-soft)]" /> Max {job.max_hours_per_week} hrs/wk
                       </span>
                     </CardDescription>
                   </CardHeader>
 
                   <CardContent className="space-y-3">
-                    <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed">{job.description}</p>
+                    <p className="text-xs text-[var(--ink-soft)] line-clamp-3 leading-relaxed">{job.description}</p>
                     
-                    <div className="pt-2 border-t border-gray-100 text-xs flex items-center justify-between text-gray-500">
-                      <span>Supervisor: <strong className="text-gray-700">{job.supervisor_name}</strong></span>
-                      <span className="font-semibold text-blue-600">
+                    <div className="pt-2 border-t border-[var(--line-soft)] text-xs flex items-center justify-between text-[var(--ink-soft)]">
+                      <span>Supervisor: <strong className="text-[var(--ink)]">{job.supervisor_name}</strong></span>
+                      <span className="font-semibold text-[var(--brand)]">
                         {job.slots_filled} / {job.slots_available} Slots Filled
                       </span>
                     </div>
                   </CardContent>
 
-                  <div className="p-4 bg-gray-50 border-t border-gray-100 rounded-b-xl flex items-center justify-between">
+                  <div className="p-4 bg-[var(--surface-2)] border-t border-[var(--line-soft)] rounded-b-xl flex items-center justify-between">
                     <Button
                       variant="outline"
                       size="sm"
@@ -344,13 +344,13 @@ export const WorkStudyPage: React.FC = () => {
                     </Button>
                     {isStudent && (
                       myJobApps[String(job.id)] ? (
-                        <Badge className="bg-amber-100 text-amber-800 border-amber-300">
+                        <Badge className="bg-[var(--warn-soft)] text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)]">
                           Applied — {myJobApps[String(job.id)]}
                         </Badge>
                       ) : (
                         <Button
                           size="sm"
-                          className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                          className="bg-[var(--ok)] hover:bg-[var(--ok)] text-white"
                           disabled={job.status !== 'Open' || Number(job.slots_filled) >= Number(job.slots_available)}
                           onClick={() => setSelectedJob(job)}
                         >
@@ -360,7 +360,7 @@ export const WorkStudyPage: React.FC = () => {
                     )}
                     <Button
                       size="sm"
-                      className="bg-blue-600 hover:bg-blue-500 text-white"
+                      className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white"
                       onClick={() => {
                         setLogForm({ ...logForm, job_id: String(job.id) });
                         setIsLogModalOpen(true);
@@ -377,18 +377,18 @@ export const WorkStudyPage: React.FC = () => {
       )}
 
       {activeTab === 'logs' && (
-        <Card className="shadow-sm border-gray-200">
+        <Card className="shadow-sm border-[var(--line)]">
           <CardHeader>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <CardTitle className="text-lg font-bold text-gray-900">Student Work Hours Audit Trail</CardTitle>
-                <CardDescription className="text-xs text-gray-500 mt-0.5">
+                <CardTitle className="text-lg font-bold text-[var(--ink)]">Student Work Hours Audit Trail</CardTitle>
+                <CardDescription className="text-xs text-[var(--ink-soft)] mt-0.5">
                   Real-time clock-in records verified by department supervisors for bi-weekly stipend payout.
                 </CardDescription>
               </div>
               <Button
                 onClick={() => setIsLogModalOpen(true)}
-                className="bg-blue-600 hover:bg-blue-500 text-white text-xs"
+                className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white text-xs"
               >
                 <Plus className="w-3.5 h-3.5 mr-1.5" /> Submit New Time Log
               </Button>
@@ -397,15 +397,15 @@ export const WorkStudyPage: React.FC = () => {
 
           <CardContent className="p-0">
             {loading ? (
-              <div className="p-12 text-center text-gray-500 text-sm">Loading work logs...</div>
+              <div className="p-12 text-center text-[var(--ink-soft)] text-sm">Loading work logs...</div>
             ) : logs.length === 0 ? (
-              <div className="p-12 text-center text-gray-500 text-sm">
+              <div className="p-12 text-center text-[var(--ink-soft)] text-sm">
                 No time logs recorded yet. Click "Submit New Time Log" above to record your work hours.
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs text-gray-600 border-collapse">
-                  <thead className="bg-gray-50 text-gray-700 font-semibold border-b border-gray-200 uppercase text-[10px] tracking-wider">
+                <table className="w-full text-left text-xs text-[var(--ink-soft)] border-collapse">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink)] font-semibold border-b border-[var(--line)] uppercase text-[0.72rem] tracking-wider">
                     <tr>
                       <th className="py-3 px-4">Log Ref</th>
                       <th className="py-3 px-4">Student</th>
@@ -422,32 +422,32 @@ export const WorkStudyPage: React.FC = () => {
                       const pay = Number(log.hours_logged || 0) * Number(log.hourly_rate || 120);
                       return (
                         <tr key={log.id} className="hover:bg-gray-50/80 transition-colors">
-                          <td className="py-3 px-4 font-mono font-bold text-blue-700">{log.log_code || `#${log.id}`}</td>
+                          <td className="py-3 px-4 font-mono font-bold text-[var(--brand-dark)]">{log.log_code || `#${log.id}`}</td>
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-gray-900">{log.student_name || user?.name}</div>
-                            <div className="text-[10px] text-gray-400">{log.student_email || user?.email}</div>
+                            <div className="font-semibold text-[var(--ink)]">{log.student_name || user?.name}</div>
+                            <div className="text-[0.72rem] text-[var(--ink-soft)]">{log.student_email || user?.email}</div>
                           </td>
                           <td className="py-3 px-4">
-                            <div className="font-medium text-gray-800">{log.job_title || 'Campus Technical Assistant'}</div>
-                            <div className="text-[10px] text-gray-400">{log.job_department || 'University Library'}</div>
+                            <div className="font-medium text-[var(--ink)]">{log.job_title || 'Campus Technical Assistant'}</div>
+                            <div className="text-[0.72rem] text-[var(--ink-soft)]">{log.job_department || 'University Library'}</div>
                           </td>
                           <td className="py-3 px-4 whitespace-nowrap">
                             <div className="font-medium">{formatDate(log.work_date)}</div>
-                            <div className="text-[10px] text-gray-400">{log.clock_in} - {log.clock_out}</div>
+                            <div className="text-[0.72rem] text-[var(--ink-soft)]">{log.clock_in} - {log.clock_out}</div>
                           </td>
-                          <td className="py-3 px-4 font-bold text-gray-900">{log.hours_logged} hrs</td>
-                          <td className="py-3 px-4 font-extrabold text-emerald-700">{formatCurrency(pay)}</td>
+                          <td className="py-3 px-4 font-bold text-[var(--ink)]">{log.hours_logged} hrs</td>
+                          <td className="py-3 px-4 font-bold text-[var(--ok)]">{formatCurrency(pay)}</td>
                           <td className="py-3 px-4">
                             {log.status === 'Approved' ? (
-                              <Badge className="bg-emerald-100 text-emerald-800 border-emerald-300">
+                              <Badge className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
                                 <CheckCircle2 className="w-3 h-3 mr-1" /> Approved
                               </Badge>
                             ) : log.status === 'Rejected' ? (
-                              <Badge className="bg-rose-100 text-rose-800 border-rose-300">
+                              <Badge className="bg-[var(--danger-soft)] text-rose-800 border-rose-300">
                                 <XCircle className="w-3 h-3 mr-1" /> Rejected
                               </Badge>
                             ) : (
-                              <Badge className="bg-amber-100 text-amber-800 border-amber-300">
+                              <Badge className="bg-[var(--warn-soft)] text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)]">
                                 <AlertCircle className="w-3 h-3 mr-1" /> Pending Verification
                               </Badge>
                             )}
@@ -457,13 +457,13 @@ export const WorkStudyPage: React.FC = () => {
                               <Button
                                 size="sm"
                                 variant="outline"
-                                className="text-xs border-blue-300 text-blue-700 hover:bg-blue-50"
+                                className="text-xs border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
                                 onClick={() => setSelectedLog(log)}
                               >
                                 Verify & Approve
                               </Button>
                             ) : (
-                              <span className="text-[11px] text-gray-400 italic">
+                              <span className="text-[11px] text-[var(--ink-soft)] italic">
                                 {log.status === 'Approved' ? 'Verified' : 'Under Review'}
                               </span>
                             )}
@@ -483,12 +483,12 @@ export const WorkStudyPage: React.FC = () => {
         <Modal isOpen={isLogModalOpen} onClose={() => setIsLogModalOpen(false)} title="Log Work-Study Hours">
           <form onSubmit={handleLogSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Select Work Position</label>
+              <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Select Work Position</label>
               <select
                 required
                 value={logForm.job_id}
                 onChange={(e) => setLogForm({ ...logForm, job_id: e.target.value })}
-                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500"
+                className="w-full p-2.5 border border-gray-300 rounded-lg text-sm bg-[var(--surface)] focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">-- Choose Job --</option>
                 {jobs.map((j) => (
@@ -501,7 +501,7 @@ export const WorkStudyPage: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Date</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Date</label>
                 <input
                   type="date"
                   required
@@ -511,7 +511,7 @@ export const WorkStudyPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Clock In</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Clock In</label>
                 <input
                   type="time"
                   required
@@ -521,7 +521,7 @@ export const WorkStudyPage: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Clock Out</label>
+                <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Clock Out</label>
                 <input
                   type="time"
                   required
@@ -532,13 +532,13 @@ export const WorkStudyPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 text-xs flex justify-between items-center text-blue-900 font-medium">
+            <div className="p-3 bg-[var(--brand-soft)] rounded-lg border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-xs flex justify-between items-center text-[var(--heading)] font-medium">
               <span>Calculated Net Hours: <strong>{logForm.hours_logged} hrs</strong></span>
               <span>Est. Payout: <strong>₱{(logForm.hours_logged * 120).toFixed(2)}</strong></span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Tasks Completed / Deliverables</label>
+              <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Tasks Completed / Deliverables</label>
               <textarea
                 required
                 rows={3}
@@ -553,7 +553,7 @@ export const WorkStudyPage: React.FC = () => {
               <Button variant="outline" type="button" onClick={() => setIsLogModalOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" disabled={submittingLog} className="bg-blue-600 hover:bg-blue-500 text-white">
+              <Button type="submit" disabled={submittingLog} className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white">
                 {submittingLog ? 'Submitting...' : 'Submit Log for Verification'}
               </Button>
             </div>
@@ -563,31 +563,31 @@ export const WorkStudyPage: React.FC = () => {
 
       {selectedJob && (
         <Modal isOpen={Boolean(selectedJob)} onClose={() => setSelectedJob(null)} title={selectedJob.title}>
-          <div className="space-y-4 text-xs text-gray-700">
-            <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 flex justify-between items-center">
+          <div className="space-y-4 text-xs text-[var(--ink)]">
+            <div className="p-3 bg-[var(--brand-soft)] rounded-lg border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex justify-between items-center">
               <div>
-                <span className="font-semibold text-gray-900">{selectedJob.department}</span>
-                <div className="text-gray-500">{selectedJob.location}</div>
+                <span className="font-semibold text-[var(--ink)]">{selectedJob.department}</span>
+                <div className="text-[var(--ink-soft)]">{selectedJob.location}</div>
               </div>
               <div className="text-right">
-                <span className="text-lg font-extrabold text-emerald-600">₱{selectedJob.hourly_rate}/hr</span>
-                <div className="text-gray-500">Max {selectedJob.max_hours_per_week} hrs/wk</div>
+                <span className="text-lg font-bold text-[var(--ok)]">₱{selectedJob.hourly_rate}/hr</span>
+                <div className="text-[var(--ink-soft)]">Max {selectedJob.max_hours_per_week} hrs/wk</div>
               </div>
             </div>
 
             <div>
-              <h4 className="font-bold text-gray-900 uppercase tracking-wider mb-1 text-[11px]">Position Description</h4>
-              <p className="leading-relaxed bg-gray-50 p-3 rounded-lg border border-gray-100">{selectedJob.description}</p>
+              <h4 className="font-bold text-[var(--ink)] uppercase tracking-wider mb-1 text-[11px]">Position Description</h4>
+              <p className="leading-relaxed bg-[var(--surface-2)] p-3 rounded-lg border border-[var(--line-soft)]">{selectedJob.description}</p>
             </div>
 
             <div>
-              <h4 className="font-bold text-gray-900 uppercase tracking-wider mb-1 text-[11px]">Supervisor Contact</h4>
-              <p className="font-medium text-gray-800">{selectedJob.supervisor_name} ({selectedJob.supervisor_email})</p>
+              <h4 className="font-bold text-[var(--ink)] uppercase tracking-wider mb-1 text-[11px]">Supervisor Contact</h4>
+              <p className="font-medium text-[var(--ink)]">{selectedJob.supervisor_name} ({selectedJob.supervisor_email})</p>
             </div>
 
             {isStudent && !myJobApps[String(selectedJob.id)] && (
               <div>
-                <h4 className="font-bold text-gray-900 uppercase tracking-wider mb-1 text-[11px]">Apply for this position</h4>
+                <h4 className="font-bold text-[var(--ink)] uppercase tracking-wider mb-1 text-[11px]">Apply for this position</h4>
                 <textarea
                   rows={3}
                   placeholder="Optional: why are you a good fit for this role? (skills, availability)"
@@ -595,13 +595,13 @@ export const WorkStudyPage: React.FC = () => {
                   onChange={(e) => setApplyStatement(e.target.value)}
                   className="w-full p-2.5 border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-blue-500"
                 />
-                <p className="text-[10px] text-gray-500 mt-1">
+                <p className="text-[0.72rem] text-[var(--ink-soft)] mt-1">
                   One active work-study application per job. You can hold a work-study job together with your scholarship.
                 </p>
               </div>
             )}
             {isStudent && myJobApps[String(selectedJob.id)] && (
-              <div className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-medium">
+              <div className="p-3 rounded-lg bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[var(--warn)] font-medium">
                 You have applied for this position — status: {myJobApps[String(selectedJob.id)]}.
               </div>
             )}
@@ -612,7 +612,7 @@ export const WorkStudyPage: React.FC = () => {
               </Button>
               {isStudent && !myJobApps[String(selectedJob.id)] && (
                 <Button
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                  className="bg-[var(--ok)] hover:bg-[var(--ok)] text-white"
                   disabled={applying || selectedJob.status !== 'Open' || Number(selectedJob.slots_filled) >= Number(selectedJob.slots_available)}
                   onClick={() => handleApplyForJob(selectedJob)}
                 >
@@ -620,7 +620,7 @@ export const WorkStudyPage: React.FC = () => {
                 </Button>
               )}
               <Button
-                className="bg-blue-600 hover:bg-blue-500 text-white"
+                className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white"
                 onClick={() => {
                   const jobToLog = selectedJob;
                   setSelectedJob(null);
@@ -638,21 +638,21 @@ export const WorkStudyPage: React.FC = () => {
       {selectedLog && (
         <Modal isOpen={Boolean(selectedLog)} onClose={() => setSelectedLog(null)} title="Supervisor Time Log Verification">
           <div className="space-y-4 text-xs">
-            <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
-              <div className="font-bold text-gray-900 text-sm">{selectedLog.student_name || 'Student'}</div>
-              <div className="text-gray-500">{selectedLog.job_title} — {selectedLog.job_department}</div>
-              <div className="mt-2 text-blue-700 font-semibold">
+            <div className="p-3 bg-[var(--surface-2)] rounded-lg border border-[var(--line)]">
+              <div className="font-bold text-[var(--ink)] text-sm">{selectedLog.student_name || 'Student'}</div>
+              <div className="text-[var(--ink-soft)]">{selectedLog.job_title} — {selectedLog.job_department}</div>
+              <div className="mt-2 text-[var(--brand-dark)] font-semibold">
                 Date: {formatDate(selectedLog.work_date)} ({selectedLog.clock_in} - {selectedLog.clock_out}) — <strong>{selectedLog.hours_logged} hrs</strong>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Tasks Completed</label>
-              <p className="p-2.5 bg-white border border-gray-200 rounded-lg text-gray-700">{selectedLog.tasks_completed}</p>
+              <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Tasks Completed</label>
+              <p className="p-2.5 bg-[var(--surface)] border border-[var(--line)] rounded-lg text-[var(--ink)]">{selectedLog.tasks_completed}</p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">Supervisor Remarks / Verification Notes</label>
+              <label className="block text-xs font-semibold text-[var(--ink)] uppercase mb-1">Supervisor Remarks / Verification Notes</label>
               <textarea
                 rows={2}
                 placeholder="Optional comments for student or payroll record..."
@@ -665,14 +665,14 @@ export const WorkStudyPage: React.FC = () => {
             <div className="flex justify-end gap-2 pt-3 border-t">
               <Button
                 variant="outline"
-                className="border-rose-300 text-rose-700 hover:bg-rose-50"
+                className="border-rose-300 text-[var(--danger)] hover:bg-[var(--danger-soft)]"
                 disabled={updatingLog}
                 onClick={() => handleStatusUpdate('Rejected')}
               >
                 Reject Log
               </Button>
               <Button
-                className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                className="bg-[var(--ok)] hover:bg-[var(--ok)] text-white"
                 disabled={updatingLog}
                 onClick={() => handleStatusUpdate('Approved')}
               >

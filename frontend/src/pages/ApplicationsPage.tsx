@@ -56,7 +56,7 @@ const CountdownTimer: React.FC<{ submissionDate?: string }> = ({ submissionDate 
 
   if (timeLeft.expired) {
     return (
-      <span className="bg-rose-600 text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+      <span className="bg-[var(--danger)] text-white font-bold text-[0.72rem] px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
         🔴 Window Expired
       </span>
     );
@@ -67,12 +67,12 @@ const CountdownTimer: React.FC<{ submissionDate?: string }> = ({ submissionDate 
 
   return (
     <span
-      className={`font-extrabold text-[10px] px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs ${
-        isUrgent
-          ? 'bg-rose-600 text-white animate-pulse'
+      className={`font-bold text-[0.72rem] px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs ${
+ isUrgent
+ ? 'bg-[var(--danger)] text-white animate-pulse'
           : isModerate
-          ? 'bg-amber-600 text-white'
-          : 'bg-emerald-600 text-white'
+          ? 'bg-[var(--warn)] text-white'
+          : 'bg-[var(--ok)] text-white'
       }`}
     >
       <Clock className="h-3 w-3" />
@@ -244,24 +244,24 @@ export const ApplicationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           {isStaffOrCoordinator && (
             <div className="flex items-center gap-2 mb-1.5">
               <Link
                 to={partnerSchoolRoute}
-                className="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1 transition-colors"
+                className="text-xs font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] flex items-center gap-1 transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> Partner School Database
               </Link>
-              <span className="text-slate-400 text-xs">/</span>
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Applications & Document Tracker</span>
+              <span className="text-[var(--ink-soft)] text-xs">/</span>
+              <span className="text-xs font-bold text-[var(--ink-soft)] ">Applications & Document Tracker</span>
             </div>
           )}
-          <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
             Application Progress & Document Vault Tracker
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Track real-time status of submitted scholarship applications, review verification stages, and manage required document vault uploads.
           </p>
         </div>
@@ -271,7 +271,7 @@ export const ApplicationsPage: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={() => navigate(partnerSchoolRoute)}
-              className="font-bold text-xs border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950"
+              className="font-bold text-xs border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] "
               leftIcon={<Building2 className="h-4 w-4" />}
             >
               Partner Schools
@@ -290,13 +290,13 @@ export const ApplicationsPage: React.FC = () => {
 
       <div className="space-y-4">
         {applications.length === 0 ? (
-          <Card className="p-8 text-center bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+          <Card className="p-8 text-center bg-[var(--surface)] border-[var(--line)] ">
             <div className="max-w-md mx-auto space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center mx-auto text-xl font-bold">
+              <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center mx-auto text-xl font-bold">
                 📋
               </div>
-              <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white">No Submitted Applications Found</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-heading font-bold text-base text-[var(--ink)] ">No Submitted Applications Found</h3>
+              <p className="text-xs text-[var(--ink-soft)]">
                 You haven't submitted any scholarship applications for the current academic year yet.
               </p>
               {!isStaffOrCoordinator && (
@@ -308,12 +308,12 @@ export const ApplicationsPage: React.FC = () => {
           </Card>
         ) : (
           applications.map((app) => (
-            <Card key={app.id} hoverEffect className="overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card key={app.id} hoverEffect className="overflow-hidden bg-[var(--surface)] border-[var(--line)] ">
               <div className="p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="font-heading font-bold text-base text-slate-900 dark:text-white">{app.scholarshipTitle}</h3>
+                      <h3 className="font-heading font-bold text-base text-[var(--ink)] ">{app.scholarshipTitle}</h3>
                       <Badge
                         variant={
                           app.status === 'approved'
@@ -331,36 +331,36 @@ export const ApplicationsPage: React.FC = () => {
                         {app.status === 'action_required' && '5-Day Amendment Requested'}
                       </Badge>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">
+                    <p className="text-xs text-[var(--ink-soft)] mt-1 flex items-center gap-1.5 flex-wrap">
                       <span>Submitted on {formatDate(app.submissionDate || app.submission_date || new Date().toISOString())}</span>
                       <span>•</span>
                       <span>Reference ID:</span>
-                      <code className="font-mono font-bold text-[11px] text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-200 dark:border-blue-800">
+                      <code className="font-mono font-bold text-[11px] text-[var(--brand)] bg-[var(--brand-soft)] px-1.5 py-0.5 rounded border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                         {app.referenceId || app.scholarshipId || app.reference_id || (app.id ? `APP-QC-2026-${app.id}` : 'APP-QC-2026')}
                       </code>
                     </p>
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Award Amount</span>
-                    <span className="font-heading font-extrabold text-xl text-primary dark:text-blue-400">{formatCurrency(app.amount)}</span>
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Award Amount</span>
+                    <span className="font-heading font-bold text-xl text-primary ">{formatCurrency(app.amount)}</span>
                   </div>
                 </div>
 
                 {app.status === 'action_required' && (
-                  <div className="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+                  <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-amber-600 text-white shadow-xs shrink-0 mt-0.5">
+                      <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--warn)] text-white shadow-xs shrink-0 mt-0.5">
                         <Clock className="h-5 w-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-extrabold text-amber-950 dark:text-amber-200 text-xs">
+                          <span className="font-bold text-[var(--ink)] text-xs">
                             Targeted Amendment Required (5-Day Correction Window)
                           </span>
                           <CountdownTimer submissionDate={app.submissionDate || app.submission_date} />
                         </div>
-                        <p className="text-xs text-amber-900 dark:text-amber-300 mt-0.5">
+                        <p className="text-xs text-[var(--ink)] mt-0.5">
                           {app.notes || 'The review committee flagged an incomplete or unclear document. Please resubmit the requested item.'}
                         </p>
                       </div>
@@ -373,7 +373,7 @@ export const ApplicationsPage: React.FC = () => {
                         setResubmitModalApp(app);
                         setResubmitFile(null);
                       }}
-                      className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 shadow-xs flex items-center gap-1.5"
+                      className="bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white font-bold text-xs shrink-0 shadow-xs flex items-center gap-1.5"
                     >
                       <UploadCloud className="h-4 w-4" />
                       Resubmit Missing Document
@@ -382,24 +382,24 @@ export const ApplicationsPage: React.FC = () => {
                 )}
 
                 {app.status === 'approved' && (
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+                  <div className="p-4 rounded-[var(--gs-radius)] bg-[color-mix(in_srgb,var(--ok)_7%,var(--surface))] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-xs shrink-0 mt-0.5">
+                      <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--ok)] text-white shadow-xs shrink-0 mt-0.5">
                         <Award className="h-5 w-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-extrabold text-emerald-950 dark:text-emerald-200 text-xs">
+                          <span className="font-bold text-[var(--ink)] text-xs">
                             Official Government Scholar Qualification Conferred
                           </span>
-                          <Badge variant="success" className="text-[9px] py-0 px-1.5">
+                          <Badge variant="success" className="text-[0.7rem] py-0 px-1.5">
                             QCSP Certified
                           </Badge>
-                          <span className="text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md font-bold flex items-center gap-1">
+                          <span className="text-[0.72rem] bg-slate-200 text-[var(--ink)] px-2 py-0.5 rounded-md font-bold flex items-center gap-1">
                             <Lock className="h-3 w-3" /> Record Locked
                           </span>
                         </div>
-                        <p className="text-[11px] text-emerald-800 dark:text-emerald-300/90 mt-0.5 font-medium">
+                        <p className="text-[11px] text-[var(--ok)] mt-0.5 font-medium">
                           Your profile is locked for Treasury Batch Settlement. For amendments, raise a ticket via Messages.
                         </p>
                       </div>
@@ -411,8 +411,8 @@ export const ApplicationsPage: React.FC = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => setExamPermitApp(app)}
-                          leftIcon={<Calendar className="h-4 w-4 text-blue-600" />}
-                          className="font-bold text-xs bg-white dark:bg-slate-800 border-blue-200 text-blue-700 dark:text-blue-300"
+                          leftIcon={<Calendar className="h-4 w-4 text-[var(--brand)]" />}
+                          className="font-bold text-xs bg-[var(--surface)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] "
                         >
                           Exam Permit
                         </Button>
@@ -426,7 +426,7 @@ export const ApplicationsPage: React.FC = () => {
                           navigate('/applications/certificate');
                         }}
                         leftIcon={<Award className="h-4 w-4" />}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs"
+                        className="bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white font-bold text-xs shadow-xs"
                       >
                         View Certificate
                       </Button>
@@ -435,21 +435,21 @@ export const ApplicationsPage: React.FC = () => {
                 )}
 
                 {app.status === 'rejected' && (
-                  <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+                  <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-xl bg-rose-600 text-white shadow-xs shrink-0">
+                      <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--danger)] text-white shadow-xs shrink-0">
                         <XCircle className="h-5 w-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-extrabold text-rose-950 dark:text-rose-200 text-xs">
+                          <span className="font-bold text-[var(--ink)] text-xs">
                             Application Evaluation Decision: Not Approved
                           </span>
-                          <Badge variant="destructive" className="text-[9px] py-0 px-1.5">
+                          <Badge variant="destructive" className="text-[0.7rem] py-0 px-1.5">
                             Ineligible for Current Term
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-rose-800 dark:text-rose-300/90 mt-0.5 font-medium">
+                        <p className="text-[11px] text-rose-800 mt-0.5 font-medium">
                           {app.notes || 'Documentary requirements or academic threshold criteria were not met. You are welcome to submit updated documents in the next application window.'}
                         </p>
                       </div>
@@ -460,7 +460,7 @@ export const ApplicationsPage: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => navigate('/scholar-prog-available')}
-                        className="border-rose-300 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40 font-bold text-xs shrink-0"
+                        className="border-rose-300 text-[var(--danger)] hover:bg-[var(--danger-soft)] font-bold text-xs shrink-0"
                       >
                         Browse Other Programs
                       </Button>
@@ -469,17 +469,17 @@ export const ApplicationsPage: React.FC = () => {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-1">
-                    <span className="text-slate-500 dark:text-slate-400 font-semibold block">Requirements Completed</span>
+                  <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+                    <span className="text-[var(--ink-soft)] font-semibold block">Requirements Completed</span>
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 dark:text-white">
+                      <span className="font-bold text-[var(--ink)] ">
                         {app.completedRequirements ?? 4} / {app.requirementsCount ?? 4}
                       </span>
-                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">
+                      <span className="text-[11px] text-[var(--brand)] font-semibold">
                         {Math.round(((app.completedRequirements ?? 4) / (app.requirementsCount ?? 4)) * 100)}%
                       </span>
                     </div>
-                    <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                    <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                       <div
                         className="bg-primary h-full rounded-full"
                         style={{ width: `${Math.min(100, Math.round(((app.completedRequirements ?? 4) / (app.requirementsCount ?? 4)) * 100))}%` }}
@@ -487,16 +487,16 @@ export const ApplicationsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-1">
-                    <span className="text-slate-500 dark:text-slate-400 font-semibold block">Disbursement Channel</span>
-                    <p className="font-bold text-slate-900 dark:text-white">
+                  <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+                    <span className="text-[var(--ink-soft)] font-semibold block">Disbursement Channel</span>
+                    <p className="font-bold text-[var(--ink)] ">
                       Direct Tuition / Landbank ATM Payroll
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-1">
-                    <span className="text-slate-500 dark:text-slate-400 font-semibold block">Reviewer Notes</span>
-                    <p className="text-slate-600 dark:text-slate-300 text-[11px] line-clamp-2">{app.notes || 'Under review by QCYDO Secretariat.'}</p>
+                  <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+                    <span className="text-[var(--ink-soft)] font-semibold block">Reviewer Notes</span>
+                    <p className="text-[var(--ink-soft)] text-[11px] line-clamp-2">{app.notes || 'Under review by QCYDO Secretariat.'}</p>
                   </div>
                 </div>
               </div>
@@ -521,7 +521,7 @@ export const ApplicationsPage: React.FC = () => {
                 size="sm"
                 onClick={handleExecuteResubmission}
                 disabled={isSubmittingDoc || !resubmitFile}
-                className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                className="bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white font-bold"
               >
                 {isSubmittingDoc ? 'Uploading & Verifying...' : 'Submit Replacement Document'}
               </Button>
@@ -529,7 +529,7 @@ export const ApplicationsPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-900 dark:text-amber-200">
+            <div className="p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] ">
               <p className="font-bold">Evaluator Request:</p>
               <p className="text-[11px] mt-0.5">
                 {resubmitModalApp.notes || 'Please upload a clearer, certified copy of the requested document to proceed with evaluation.'}
@@ -537,11 +537,11 @@ export const ApplicationsPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-200">Requirement Category *</label>
+              <label className="font-bold text-[var(--ink)] ">Requirement Category *</label>
               <select
                 value={resubmitCategory}
                 onChange={(e) => setResubmitCategory(e.target.value)}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500"
               >
                 <option value="Proof of Income / Indigency">Proof of Income / Indigency (ITR or Barangay Certificate)</option>
                 <option value="Academic Transcript / Certified Grades">Academic Transcript / Certified Grades (COG / Form 137)</option>
@@ -552,15 +552,15 @@ export const ApplicationsPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-slate-200">Select Replacement File (PDF, PNG, JPG - Max 10MB) *</label>
+              <label className="font-bold text-[var(--ink)] ">Select Replacement File (PDF, PNG, JPG - Max 10MB) *</label>
               <input
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg"
                 onChange={handleFileChange}
-                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none cursor-pointer"
+                className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs outline-none cursor-pointer"
               />
               {resubmitFile && (
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">
+                <p className="text-[11px] text-[var(--ok)] font-bold mt-1">
                   Selected: {resubmitFile.name} ({(resubmitFile.size / (1024 * 1024)).toFixed(2)} MB)
                 </p>
               )}

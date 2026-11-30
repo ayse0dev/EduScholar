@@ -138,8 +138,8 @@ export const ProfileManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
-        <div className="h-36 sm:h-44 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 relative p-6 flex justify-between items-start">
+      <div className="relative overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow)]">
+        <div className="h-36 sm:h-44 bg-[linear-gradient(120deg,var(--navy)_0%,var(--brand-dark)_55%,var(--brand)_100%)] relative p-6 flex justify-between items-start">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-black/30 pointer-events-none" />
           <div className="relative z-10 flex items-center gap-2">
             <Badge variant="primary" size="md" className="bg-white/20 text-white backdrop-blur-md border border-white/30 font-bold">
@@ -152,36 +152,36 @@ export const ProfileManagementPage: React.FC = () => {
         </div>
 
         <div className="px-6 pb-6 pt-0 relative flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-14 sm:-mt-16 z-20">
-          <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
             <div className="relative group">
               <img
                 src={avatar}
                 alt={user?.name || 'User Profile Avatar'}
-                className="h-24 w-24 sm:h-28 sm:w-28 rounded-3xl object-cover border-4 border-white dark:border-slate-900 shadow-xl bg-slate-100 dark:bg-slate-800"
+                className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] object-cover border-4 border-white shadow-[var(--shadow)] bg-[var(--surface-3)] "
               />
               <button
                 type="button"
                 onClick={() => handleTabChange('profile')}
-                className="absolute bottom-1 right-1 p-2 rounded-xl bg-blue-600 text-white shadow-md hover:bg-blue-700 transition-all cursor-pointer"
+                className="absolute bottom-1 right-1 p-2 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] hover:bg-[var(--brand-dark)] transition-all cursor-pointer"
                 title="Change Avatar"
               >
                 <Camera className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1 sm:pt-[4.6rem]">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   {name || user?.name || 'PIA MARIE FANER'}
                 </h1>
                 <Badge variant="success" size="sm" className="font-bold">
                   <CheckCircle2 className="h-3 w-3 mr-1" /> Active
                 </Badge>
               </div>
-              <p className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center justify-center sm:justify-start gap-1">
+              <p className="text-xs font-bold text-[var(--brand)] flex items-center justify-center sm:justify-start gap-1">
                 <ShieldCheck className="h-4 w-4" /> {getRoleLabel()}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 {email || user?.email || 'student@qc.gov.ph'} • {barangay}
               </p>
             </div>
@@ -190,7 +190,7 @@ export const ProfileManagementPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2 md:pt-0">
             {user?.role === 'student' && (
               <Link to="/student/profile">
-                <Button variant="outline" size="sm" leftIcon={<Award className="h-4 w-4 text-amber-500" />}>
+                <Button variant="outline" size="sm" leftIcon={<Award className="h-4 w-4 text-[var(--warn)]" />}>
                   View Registry Certificate
                 </Button>
               </Link>
@@ -206,13 +206,13 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2">
+        <div className="border-t border-[var(--line)] bg-[var(--surface-2)] px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2">
           <button
             onClick={() => handleTabChange('profile')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'profile'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800/60 shadow-xs rounded-t-xl'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+ activeTab === 'profile'
+                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
+                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
             }`}
           >
             <UserIcon className="h-4 w-4" />
@@ -221,38 +221,38 @@ export const ProfileManagementPage: React.FC = () => {
 
           <button
             onClick={() => handleTabChange('appearance')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'appearance'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800/60 shadow-xs rounded-t-xl'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+ activeTab === 'appearance'
+                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
+                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
             }`}
           >
-            <Palette className="h-4 w-4 text-purple-500" />
+            <Palette className="h-4 w-4 text-[var(--brand)]" />
             <span>Customize UI & Colors</span>
-            <span className="bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[10px] px-1.5 py-0.2 rounded-full font-bold">New</span>
+            <span className="bg-[var(--brand-soft)] text-[var(--brand-dark)] text-[0.72rem] px-1.5 py-0.2 rounded-full font-bold">New</span>
           </button>
 
           <button
             onClick={() => handleTabChange('security')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'security'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800/60 shadow-xs rounded-t-xl'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+ activeTab === 'security'
+                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
+                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
             }`}
           >
-            <Lock className="h-4 w-4 text-emerald-500" />
+            <Lock className="h-4 w-4 text-[var(--ok)]" />
             <span>Security & Password</span>
           </button>
 
           <button
             onClick={() => handleTabChange('notifications')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'notifications'
-                ? 'border-blue-600 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800/60 shadow-xs rounded-t-xl'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+ activeTab === 'notifications'
+                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
+                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
             }`}
           >
-            <Bell className="h-4 w-4 text-amber-500" />
+            <Bell className="h-4 w-4 text-[var(--warn)]" />
             <span>Notifications</span>
           </button>
         </div>
@@ -261,12 +261,12 @@ export const ProfileManagementPage: React.FC = () => {
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-                  <UserIcon className="h-5 w-5 text-blue-600" /> Personal & Account Information
+                <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+                  <UserIcon className="h-5 w-5 text-[var(--brand)]" /> Personal & Account Information
                 </CardTitle>
-                <CardDescription className="text-slate-500 dark:text-slate-400">
+                <CardDescription className="text-[var(--ink-soft)] ">
                   Update your contact details, address, and profile photo used across GovServe services.
                 </CardDescription>
               </CardHeader>
@@ -274,16 +274,16 @@ export const ProfileManagementPage: React.FC = () => {
                 <form onSubmit={handleSaveProfile} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Full Name
                       </label>
                       <div className="relative">
-                        <UserIcon className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <UserIcon className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="text"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="Your Full Legal Name"
                           required
                         />
@@ -291,16 +291,16 @@ export const ProfileManagementPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Email Address
                       </label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <Mail className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="name@qc.gov.ph"
                           required
                         />
@@ -308,64 +308,64 @@ export const ProfileManagementPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Mobile Phone Number
                       </label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <Phone className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="text"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="09XX-XXX-XXXX"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Institution / Department
                       </label>
                       <div className="relative">
-                        <Building2 className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <Building2 className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="text"
                           value={department}
                           onChange={(e) => setDepartment(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="Department name"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Street Address
                       </label>
                       <div className="relative">
-                        <MapPin className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <MapPin className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="text"
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="House No., Street Name"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         QC Barangay Location
                       </label>
                       <div className="relative">
-                        <Globe className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                        <Globe className="absolute left-3 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                         <input
                           type="text"
                           value={barangay}
                           onChange={(e) => setBarangay(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                          className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-9 pr-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                           placeholder="Barangay, Quezon City"
                         />
                       </div>
@@ -373,14 +373,14 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                       Bio / Short Introduction
                     </label>
                     <textarea
                       rows={3}
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                      className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                       placeholder="Share a short bio or statement..."
                     />
                   </div>
@@ -396,12 +396,12 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Camera className="h-4 w-4 text-blue-600" /> Profile Picture & Swatches
+                <CardTitle className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                  <Camera className="h-4 w-4 text-[var(--brand)]" /> Profile Picture & Swatches
                 </CardTitle>
-                <CardDescription className="text-xs text-slate-500">
+                <CardDescription className="text-xs text-[var(--ink-soft)]">
                   Select a high-resolution avatar swatch or paste a custom image URL.
                 </CardDescription>
               </CardHeader>
@@ -410,12 +410,12 @@ export const ProfileManagementPage: React.FC = () => {
                   <img
                     src={avatar}
                     alt="Current Avatar"
-                    className="h-24 w-24 rounded-2xl object-cover border-2 border-blue-500 shadow-md"
+                    className="h-24 w-24 rounded-[var(--gs-radius)] object-cover border-2 border-[var(--brand)] shadow-[var(--shadow-sm)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase text-slate-400 mb-2">
+                  <label className="block text-[11px] font-bold uppercase text-[var(--ink-soft)] mb-2">
                     Preset Avatar Swatches
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -424,13 +424,13 @@ export const ProfileManagementPage: React.FC = () => {
                         key={idx}
                         type="button"
                         onClick={() => setAvatar(preset)}
-                        className={`relative rounded-xl overflow-hidden border-2 transition-all p-0.5 cursor-pointer ${
-                          avatar === preset ? 'border-blue-600 scale-105 shadow-md' : 'border-transparent opacity-70 hover:opacity-100'
+                        className={`relative rounded-[var(--gs-radius-sm)] overflow-hidden border-2 transition-all p-0.5 cursor-pointer ${
+ avatar === preset ? 'border-[var(--brand)] scale-105 shadow-[var(--shadow-sm)]' : 'border-transparent opacity-70 hover:opacity-100'
                         }`}
                       >
                         <img src={preset} alt={`Avatar Preset ${idx + 1}`} className="h-14 w-full object-cover rounded-lg" />
                         {avatar === preset && (
-                          <span className="absolute top-1 right-1 bg-blue-600 text-white rounded-full p-0.5 shadow-xs">
+                          <span className="absolute top-1 right-1 bg-[var(--brand)] text-white rounded-full p-0.5 shadow-xs">
                             <Check className="h-3 w-3" />
                           </span>
                         )}
@@ -440,21 +440,21 @@ export const ProfileManagementPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                     Custom Image URL
                   </label>
                   <input
                     type="url"
                     value={avatar}
                     onChange={(e) => setAvatar(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                    className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                     placeholder="https://example.com/avatar.jpg"
                   />
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white border-blue-800">
+            <Card className="bg-[linear-gradient(135deg,var(--navy),var(--brand-dark))] text-white border-transparent">
               <CardContent className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <Badge variant="success" size="sm" className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30">
@@ -463,8 +463,8 @@ export const ProfileManagementPage: React.FC = () => {
                   <ShieldCheck className="h-5 w-5 text-blue-300" />
                 </div>
                 <div>
-                  <p className="text-[10px] text-blue-200 uppercase font-mono tracking-wider">Account Standing</p>
-                  <h4 className="font-heading font-extrabold text-base text-white">Full Access Granted</h4>
+                  <p className="text-[0.72rem] text-blue-200 uppercase font-mono tracking-wider">Account Standing</p>
+                  <h4 className="font-heading font-bold text-base text-white">Full Access Granted</h4>
                 </div>
                 <p className="text-xs text-blue-200/80 leading-relaxed">
                   Your identity is cryptographically registered with Quezon City Citizens Charter database.
@@ -478,18 +478,18 @@ export const ProfileManagementPage: React.FC = () => {
       {activeTab === 'appearance' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-                  <Palette className="h-5 w-5 text-purple-600 dark:text-purple-400" /> Theme Color Accents
+                <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+                  <Palette className="h-5 w-5 text-[var(--brand)] " /> Theme Color Accents
                 </CardTitle>
-                <CardDescription className="text-slate-500 dark:text-slate-400">
+                <CardDescription className="text-[var(--ink-soft)] ">
                   Select your preferred primary color theme. Buttons, active highlights, and indicators will immediately update.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
+                  <label className="block text-xs font-bold text-[var(--ink)] mb-3">
                     Curated QC Theme Color Swatches
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -500,22 +500,22 @@ export const ProfileManagementPage: React.FC = () => {
                           key={preset.id}
                           type="button"
                           onClick={() => setAccentColor(preset.id as AccentColor)}
-                          className={`flex items-center gap-3 p-3 rounded-2xl border text-left transition-all cursor-pointer group ${
-                            isSelected
-                              ? 'border-slate-900 dark:border-white bg-slate-50 dark:bg-slate-800 shadow-md ring-2 ring-slate-900/10 dark:ring-white/20'
-                              : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/50'
+                          className={`flex items-center gap-3 p-3 rounded-[var(--gs-radius)] border text-left transition-all cursor-pointer group ${
+ isSelected
+ ? 'border-slate-900  bg-[var(--surface-2)]  shadow-[var(--shadow-sm)] ring-2 ring-slate-900/10 '
+                              : 'border-[var(--line)]  hover:border-[var(--line)]  hover:bg-[var(--surface-2)]'
                           }`}
                         >
                           <span
-                            className={`h-7 w-7 rounded-xl ${preset.bgClass} shadow-md flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform`}
+                            className={`h-7 w-7 rounded-[var(--gs-radius-sm)] ${preset.bgClass} shadow-[var(--shadow-sm)] flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform`}
                           >
                             {isSelected && <Check className="h-4 w-4 stroke-[3]" />}
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-black text-slate-900 dark:text-white leading-tight truncate">
+                            <p className="text-xs font-bold text-[var(--ink)] leading-tight truncate">
                               {preset.name}
                             </p>
-                            <p className="text-[10px] text-slate-400 font-mono truncate">
+                            <p className="text-[0.72rem] text-[var(--ink-soft)] font-mono truncate">
                               {preset.hex}
                             </p>
                           </div>
@@ -525,11 +525,11 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+                <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white">Custom Color Picker</h4>
-                      <p className="text-[11px] text-slate-500">Pick any custom HEX code for your personal theme accent.</p>
+                      <h4 className="text-xs font-bold text-[var(--ink)] ">Custom Color Picker</h4>
+                      <p className="text-[11px] text-[var(--ink-soft)]">Pick any custom HEX code for your personal theme accent.</p>
                     </div>
                     {accentColor === 'custom' && (
                       <Badge variant="primary" size="sm">Active Custom</Badge>
@@ -543,7 +543,7 @@ export const ProfileManagementPage: React.FC = () => {
                         setCustomHexInput(e.target.value);
                         setAccentColor('custom', e.target.value);
                       }}
-                      className="h-10 w-12 rounded-xl border border-slate-300 dark:border-slate-600 cursor-pointer bg-transparent"
+                      className="h-10 w-12 rounded-[var(--gs-radius-sm)] border border-[var(--line)] cursor-pointer bg-transparent"
                     />
                     <input
                       type="text"
@@ -554,7 +554,7 @@ export const ProfileManagementPage: React.FC = () => {
                           setAccentColor('custom', e.target.value);
                         }
                       }}
-                      className="w-36 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                      className="w-36 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs font-mono font-bold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                       placeholder="#2563eb"
                     />
                     <Button
@@ -567,51 +567,51 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
+                <div className="pt-2 border-t border-[var(--line-soft)] ">
+                  <label className="block text-xs font-bold text-[var(--ink)] mb-3">
                     Interface Theme Mode
                   </label>
                   <div className="grid grid-cols-2 gap-4">
                     <button
                       type="button"
                       onClick={() => setTheme('light')}
-                      className={`flex items-center gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${
-                        theme === 'light'
-                          ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-100 ring-2 ring-blue-500/30'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      className={`flex items-center gap-3 p-4 rounded-[var(--gs-radius)] border transition-all cursor-pointer ${
+ theme === 'light'
+                          ? 'border-[var(--brand)] bg-[var(--brand-soft)]  text-[var(--heading)]  ring-2 ring-blue-500/30'
+                          : 'border-[var(--line)]  text-[var(--ink)]  hover:bg-[var(--surface-2)] '
                       }`}
                     >
-                      <div className="h-10 w-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                      <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center shrink-0">
                         <Sun className="h-5 w-5" />
                       </div>
                       <div className="text-left">
-                        <p className="text-xs font-black">Light Mode</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400">Clean, crisp high-contrast layout</p>
+                        <p className="text-xs font-bold">Light Mode</p>
+                        <p className="text-[0.72rem] text-[var(--ink-soft)] ">Clean, crisp high-contrast layout</p>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setTheme('dark')}
-                      className={`flex items-center gap-3 p-4 rounded-2xl border transition-all cursor-pointer ${
-                        theme === 'dark'
-                          ? 'border-blue-600 bg-blue-950/50 text-blue-100 ring-2 ring-blue-500/30'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      className={`flex items-center gap-3 p-4 rounded-[var(--gs-radius)] border transition-all cursor-pointer ${
+ theme === 'dark'
+                          ? 'border-[var(--brand)] bg-blue-950/50 text-blue-100 ring-2 ring-blue-500/30'
+                          : 'border-[var(--line)]  text-[var(--ink)]  hover:bg-[var(--surface-2)] '
                       }`}
                     >
-                      <div className="h-10 w-10 rounded-xl bg-slate-800 text-indigo-400 flex items-center justify-center shrink-0">
+                      <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-slate-800 text-indigo-400 flex items-center justify-center shrink-0">
                         <Moon className="h-5 w-5" />
                       </div>
                       <div className="text-left">
-                        <p className="text-xs font-black">Dark Mode</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400">Sleek OLED-friendly dark palette</p>
+                        <p className="text-xs font-bold">Dark Mode</p>
+                        <p className="text-[0.72rem] text-[var(--ink-soft)] ">Sleek OLED-friendly dark palette</p>
                       </div>
                     </button>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
+                <div className="pt-2 border-t border-[var(--line-soft)] ">
+                  <label className="block text-xs font-bold text-[var(--ink)] mb-3">
                     Interface Font Scaling
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -620,14 +620,14 @@ export const ProfileManagementPage: React.FC = () => {
                         key={size}
                         type="button"
                         onClick={() => setFontSize(size)}
-                        className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
-                          fontSize === size
-                            ? 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 text-blue-600 dark:text-blue-300 font-extrabold ring-2 ring-blue-500/30'
-                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-bold hover:bg-slate-50 dark:hover:bg-slate-800'
+                        className={`p-3 rounded-[var(--gs-radius)] border text-center transition-all cursor-pointer ${
+ fontSize === size
+ ? 'border-[var(--brand)] bg-[var(--brand-soft)]  text-[var(--brand)]  font-bold ring-2 ring-blue-500/30'
+                            : 'border-[var(--line)]  text-[var(--ink-soft)]  font-bold hover:bg-[var(--surface-2)] '
                         }`}
                       >
                         <span className="text-sm uppercase block">{size}</span>
-                        <span className="text-[10px] opacity-75 font-normal">
+                        <span className="text-[0.72rem] opacity-75 font-normal">
                           {size === 'sm' ? 'Compact (93.75%)' : size === 'md' ? 'Default (100%)' : 'Large (106.25%)'}
                         </span>
                       </button>
@@ -648,29 +648,29 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 sticky top-20">
+            <Card className="bg-[var(--surface)] border-[var(--line)] sticky top-20">
               <CardHeader>
-                <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <CardTitle className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
                   <Sliders className="h-4 w-4 text-primary" /> Real-time Live UI Preview
                 </CardTitle>
-                <CardDescription className="text-xs text-slate-500">
+                <CardDescription className="text-xs text-[var(--ink-soft)]">
                   This preview updates dynamically as you toggle colors & modes.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 space-y-3">
+                <div className="p-4 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface-2)] space-y-3">
                   <div className="flex items-center justify-between">
                     <Badge variant="primary" size="sm" className="font-bold">
                       SAMPLE BADGE
                     </Badge>
-                    <span className="text-[10px] font-mono text-slate-400">LIVE PREVIEW</span>
+                    <span className="text-[0.72rem] font-mono text-[var(--ink-soft)]">LIVE PREVIEW</span>
                   </div>
 
                   <div>
-                    <h4 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                    <h4 className="font-heading font-bold text-sm text-[var(--ink)] ">
                       Quezon City Youth Grant 2026
                     </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-[var(--ink-soft)] mt-1">
                       Simulated interface element showing primary accent highlights.
                     </p>
                   </div>
@@ -686,21 +686,21 @@ export const ProfileManagementPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Sample Active Focus Input</label>
+                  <label className="text-xs font-bold text-[var(--ink)] ">Sample Active Focus Input</label>
                   <input
                     type="text"
                     readOnly
                     value="Active focus ring matches theme color"
-                    className="w-full rounded-xl border border-primary bg-white dark:bg-slate-900 p-2.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none ring-2 ring-primary/30"
+                    className="w-full rounded-[var(--gs-radius-sm)] border border-primary bg-[var(--surface)] p-2.5 text-xs font-semibold text-[var(--ink)] focus:outline-none ring-2 ring-primary/30"
                   />
                 </div>
 
                 <div className="space-y-1.5 pt-1">
                   <div className="flex justify-between text-xs font-bold">
-                    <span className="text-slate-700 dark:text-slate-300">Grant Progress</span>
+                    <span className="text-[var(--ink)] ">Grant Progress</span>
                     <span className="text-primary font-mono">85%</span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: '85%' }} />
                   </div>
                 </div>
@@ -713,19 +713,19 @@ export const ProfileManagementPage: React.FC = () => {
       {activeTab === 'security' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-                  <KeyRound className="h-5 w-5 text-emerald-600" /> Change Security Password
+                <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+                  <KeyRound className="h-5 w-5 text-[var(--ok)]" /> Change Security Password
                 </CardTitle>
-                <CardDescription className="text-slate-500 dark:text-slate-400">
+                <CardDescription className="text-[var(--ink-soft)] ">
                   Ensure your account uses a strong password with at least 8 characters.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleChangePasswordSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                       Current Password
                     </label>
                     <div className="relative">
@@ -733,14 +733,14 @@ export const ProfileManagementPage: React.FC = () => {
                         type={showPwd ? 'text' : 'password'}
                         value={currentPwd}
                         onChange={(e) => setCurrentPwd(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 py-2.5 pl-3 pr-10 text-xs font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                        className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] py-2.5 pl-3 pr-10 text-xs font-mono font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                         placeholder="••••••••••••"
                         required
                       />
                       <button
                         type="button"
                         onClick={() => setShowPwd(!showPwd)}
-                        className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
+                        className="absolute right-3 top-3 text-[var(--ink-soft)] hover:text-[var(--ink-soft)]"
                       >
                         {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
@@ -749,28 +749,28 @@ export const ProfileManagementPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         New Password
                       </label>
                       <input
                         type={showPwd ? 'text' : 'password'}
                         value={newPwd}
                         onChange={(e) => setNewPwd(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-2.5 text-xs font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                        className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-xs font-mono font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                         placeholder="••••••••••••"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-[var(--ink)] mb-1">
                         Confirm New Password
                       </label>
                       <input
                         type={showPwd ? 'text' : 'password'}
                         value={confirmPwd}
                         onChange={(e) => setConfirmPwd(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-2.5 text-xs font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                        className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-xs font-mono font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                         placeholder="••••••••••••"
                         required
                       />
@@ -786,24 +786,24 @@ export const ProfileManagementPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Smartphone className="h-4 w-4 text-blue-600" /> Active Authenticated Sessions
+                <CardTitle className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                  <Smartphone className="h-4 w-4 text-[var(--brand)]" /> Active Authenticated Sessions
                 </CardTitle>
-                <CardDescription className="text-xs text-slate-500">
+                <CardDescription className="text-xs text-[var(--ink-soft)]">
                   Devices currently signed into your GovServe profile.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                <div className="flex items-center justify-between p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs">
                   <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                    <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
                       PC
                     </div>
                     <div>
-                      <p className="font-extrabold text-slate-900 dark:text-white">Windows Chrome • Current Session</p>
-                      <p className="text-[10px] text-slate-400 font-mono">112.198.102.45 • Quezon City, PH</p>
+                      <p className="font-bold text-[var(--ink)] ">Windows Chrome • Current Session</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-mono">112.198.102.45 • Quezon City, PH</p>
                     </div>
                   </div>
                   <Badge variant="success" size="sm">Active Now</Badge>
@@ -813,17 +813,17 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader>
-                <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-emerald-600" /> Two-Factor Authentication (2FA)
+                <CardTitle className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-[var(--ok)]" /> Two-Factor Authentication (2FA)
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                <div className="flex items-center justify-between p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)]">
                   <div>
-                    <p className="text-xs font-bold text-slate-900 dark:text-white">Email OTP Verification</p>
-                    <p className="text-[10px] text-slate-400">Receive OTP code on login</p>
+                    <p className="text-xs font-bold text-[var(--ink)] ">Email OTP Verification</p>
+                    <p className="text-[0.72rem] text-[var(--ink-soft)]">Receive OTP code on login</p>
                   </div>
                   <button
                     type="button"
@@ -832,10 +832,10 @@ export const ProfileManagementPage: React.FC = () => {
                       toast.info(`Two-Factor Email OTP ${!twoFactor ? 'enabled' : 'disabled'}`);
                     }}
                     className={`h-6 w-11 rounded-full p-1 transition-colors cursor-pointer ${
-                      twoFactor ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'
+ twoFactor ? 'bg-[var(--brand)]' : 'bg-slate-300 '
                     }`}
                   >
-                    <div className={`h-4 w-4 rounded-full bg-white transition-transform ${twoFactor ? 'translate-x-5' : 'translate-x-0'}`} />
+                    <div className={`h-4 w-4 rounded-full bg-[var(--surface)] transition-transform ${twoFactor ? 'translate-x-5' : 'translate-x-0'}`} />
                   </button>
                 </div>
               </CardContent>
@@ -845,45 +845,45 @@ export const ProfileManagementPage: React.FC = () => {
       )}
 
       {activeTab === 'notifications' && (
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 animate-in fade-in duration-200">
+        <Card className="bg-[var(--surface)] border-[var(--line)] animate-in fade-in duration-200">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-              <Bell className="h-5 w-5 text-amber-500" /> Notification & Dispatch Preferences
+            <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+              <Bell className="h-5 w-5 text-[var(--warn)]" /> Notification & Dispatch Preferences
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">
+            <CardDescription className="text-[var(--ink-soft)] ">
               Choose how and when you receive automated scholarship updates from Quezon City Youth Development Office.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] ">
               <div>
-                <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">Email Notifications</h4>
-                <p className="text-[11px] text-slate-500">Receive application stage changes, disbursement notices, and document approvals via email.</p>
+                <h4 className="text-xs font-bold text-[var(--ink)] ">Email Notifications</h4>
+                <p className="text-[11px] text-[var(--ink-soft)]">Receive application stage changes, disbursement notices, and document approvals via email.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEmailNotifs(!emailNotifs)}
                 className={`h-6 w-11 rounded-full p-1 transition-colors cursor-pointer ${
-                  emailNotifs ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'
+ emailNotifs ? 'bg-[var(--brand)]' : 'bg-slate-300 '
                 }`}
               >
-                <div className={`h-4 w-4 rounded-full bg-white transition-transform ${emailNotifs ? 'translate-x-5' : 'translate-x-0'}`} />
+                <div className={`h-4 w-4 rounded-full bg-[var(--surface)] transition-transform ${emailNotifs ? 'translate-x-5' : 'translate-x-0'}`} />
               </button>
             </div>
 
-            <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] ">
               <div>
-                <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">SMS Mobile Alerts</h4>
-                <p className="text-[11px] text-slate-500">Receive urgent SMS alerts for payout schedules and appointment verifications.</p>
+                <h4 className="text-xs font-bold text-[var(--ink)] ">SMS Mobile Alerts</h4>
+                <p className="text-[11px] text-[var(--ink-soft)]">Receive urgent SMS alerts for payout schedules and appointment verifications.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSmsNotifs(!smsNotifs)}
                 className={`h-6 w-11 rounded-full p-1 transition-colors cursor-pointer ${
-                  smsNotifs ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'
+ smsNotifs ? 'bg-[var(--brand)]' : 'bg-slate-300 '
                 }`}
               >
-                <div className={`h-4 w-4 rounded-full bg-white transition-transform ${smsNotifs ? 'translate-x-5' : 'translate-x-0'}`} />
+                <div className={`h-4 w-4 rounded-full bg-[var(--surface)] transition-transform ${smsNotifs ? 'translate-x-5' : 'translate-x-0'}`} />
               </button>
             </div>
 
