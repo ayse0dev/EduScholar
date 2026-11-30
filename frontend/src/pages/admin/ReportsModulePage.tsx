@@ -23,10 +23,10 @@ export const ReportsModulePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Reports & Financial Analytics Hub</h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Reports & Financial Analytics Hub</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Generate executive summaries, export scholar demographics, monitor program metrics, and download audit sheets.
           </p>
         </div>
@@ -45,53 +45,53 @@ export const ReportsModulePage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Budget Allocated</p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">{formatCurrency(500000)}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Fiscal Year 2026</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Total Budget Allocated</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">{formatCurrency(500000)}</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Fiscal Year 2026</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <DollarSign className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Disbursed Funds</p>
-              <p className="font-heading font-extrabold text-2xl text-emerald-600 dark:text-emerald-400 mt-0.5">{formatCurrency(420000)}</p>
-              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold mt-1">84% Utilized</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Disbursed Funds</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ok)] mt-0.5">{formatCurrency(420000)}</p>
+              <p className="text-[11px] text-[var(--ok)] font-bold mt-1">84% Utilized</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
               <TrendingUp className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Beneficiaries</p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">1,248 Scholars</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Scholarships & Grants</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Total Beneficiaries</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">1,248 Scholars</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Scholarships & Grants</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-200 dark:border-indigo-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <Users className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Approval Conversion</p>
-              <p className="font-heading font-extrabold text-2xl text-purple-600 dark:text-purple-400 mt-0.5">94.2%</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">High Scholar Retention</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Approval Conversion</p>
+              <p className="font-heading font-bold text-2xl text-[var(--brand)] mt-0.5">94.2%</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">High Scholar Retention</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 border border-purple-200 dark:border-purple-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <Award className="h-5 w-5" />
             </div>
           </CardContent>
@@ -99,13 +99,13 @@ export const ReportsModulePage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card className="bg-[var(--surface)] border-[var(--line)] ">
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--ink)] ">
               <PieChart className="h-5 w-5 text-primary" />
               Financial Aid Disbursement by Program
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">Fund distribution across active financial grants</CardDescription>
+            <CardDescription className="text-[var(--ink-soft)] ">Fund distribution across active financial grants</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 pt-2">
             {[
@@ -115,11 +115,11 @@ export const ReportsModulePage: React.FC = () => {
               { program: 'First-Gen Hardship Emergency Grant', amount: 40000, percent: 10 },
             ].map((p, i) => (
               <div key={i} className="space-y-1 text-xs">
-                <div className="flex justify-between font-semibold text-slate-800 dark:text-slate-200">
+                <div className="flex justify-between font-semibold text-[var(--ink)] ">
                   <span>{p.program}</span>
-                  <span className="font-bold text-slate-900 dark:text-white">{formatCurrency(p.amount)} ({p.percent}%)</span>
+                  <span className="font-bold text-[var(--ink)] ">{formatCurrency(p.amount)} ({p.percent}%)</span>
                 </div>
-                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700">
+                <div className="w-full bg-[var(--surface-3)] h-2.5 rounded-full overflow-hidden border border-[var(--line)] ">
                   <div className="bg-primary h-full rounded-full" style={{ width: `${p.percent}%` }} />
                 </div>
               </div>
@@ -127,13 +127,13 @@ export const ReportsModulePage: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card className="bg-[var(--surface)] border-[var(--line)] ">
           <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
-              <BarChart3 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+            <CardTitle className="text-base flex items-center gap-2 text-[var(--ink)] ">
+              <BarChart3 className="h-5 w-5 text-[var(--ok)] " />
               Scholar Demographic Breakdown
             </CardTitle>
-            <CardDescription className="text-slate-500 dark:text-slate-400">Beneficiary distribution by department</CardDescription>
+            <CardDescription className="text-[var(--ink-soft)] ">Beneficiary distribution by department</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 pt-2">
             {[
@@ -143,12 +143,12 @@ export const ReportsModulePage: React.FC = () => {
               { dept: 'Arts, Humanities & Education', count: 188, percent: 15 },
             ].map((d, idx) => (
               <div key={idx} className="space-y-1 text-xs">
-                <div className="flex justify-between font-semibold text-slate-800 dark:text-slate-200">
+                <div className="flex justify-between font-semibold text-[var(--ink)] ">
                   <span>{d.dept}</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{d.count} Scholars ({d.percent}%)</span>
+                  <span className="font-bold text-[var(--ok)] ">{d.count} Scholars ({d.percent}%)</span>
                 </div>
-                <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${d.percent}%` }} />
+                <div className="w-full bg-[var(--surface-3)] h-2.5 rounded-full overflow-hidden border border-[var(--line)] ">
+                  <div className="bg-[var(--ok)] h-full rounded-full" style={{ width: `${d.percent}%` }} />
                 </div>
               </div>
             ))}

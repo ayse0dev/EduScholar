@@ -16,10 +16,10 @@ export const DatabaseManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Database Backup & Optimization</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Database Backup & Optimization</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             PostgreSQL relational database maintenance, automated snapshots, and point-in-time restores.
           </p>
         </div>
@@ -28,7 +28,7 @@ export const DatabaseManagementPage: React.FC = () => {
           <Button variant="outline" size="sm" onClick={handleOptimizeDb} leftIcon={<RefreshCw className="h-4 w-4" />}>
             Optimize DB Queries
           </Button>
-          <Button variant="primary" size="md" onClick={handleTriggerBackup} leftIcon={<Database className="h-4 w-4" />} className="font-bold shadow-md shadow-blue-600/20 shrink-0">
+          <Button variant="primary" size="md" onClick={handleTriggerBackup} leftIcon={<Database className="h-4 w-4" />} className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0">
             Create Manual Backup Now
           </Button>
         </div>
@@ -38,33 +38,33 @@ export const DatabaseManagementPage: React.FC = () => {
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">PostgreSQL Engine</p>
-              <p className="font-heading font-extrabold text-xl text-emerald-600">PostgreSQL 16.2</p>
-              <p className="text-[11px] text-slate-500">Connection Pool: 24 / 100 Active</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">PostgreSQL Engine</p>
+              <p className="font-heading font-bold text-xl text-[var(--ok)]">PostgreSQL 16.2</p>
+              <p className="text-[11px] text-[var(--ink-soft)]">Connection Pool: 24 / 100 Active</p>
             </div>
-            <Database className="h-8 w-8 text-emerald-500" />
+            <Database className="h-8 w-8 text-[var(--ok)]" />
           </CardContent>
         </Card>
 
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Database Storage Size</p>
-              <p className="font-heading font-extrabold text-xl text-blue-600">42.5 MB Used</p>
-              <p className="text-[11px] text-slate-500">34 Master Data Tables</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Database Storage Size</p>
+              <p className="font-heading font-bold text-xl text-[var(--brand)]">42.5 MB Used</p>
+              <p className="text-[11px] text-[var(--ink-soft)]">34 Master Data Tables</p>
             </div>
-            <HardDrive className="h-8 w-8 text-blue-500" />
+            <HardDrive className="h-8 w-8 text-[var(--brand)]" />
           </CardContent>
         </Card>
 
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground">Auto-Backup Frequency</p>
-              <p className="font-heading font-extrabold text-xl text-purple-600">Every 24 Hours</p>
-              <p className="text-[11px] text-slate-500">Retention: 30 Days Cloud Backup</p>
+              <p className="text-xs font-semibold text-[var(--ink-soft)]">Auto-Backup Frequency</p>
+              <p className="font-heading font-bold text-xl text-[var(--brand)]">Every 24 Hours</p>
+              <p className="text-[11px] text-[var(--ink-soft)]">Retention: 30 Days Cloud Backup</p>
             </div>
-            <RefreshCw className="h-8 w-8 text-purple-500" />
+            <RefreshCw className="h-8 w-8 text-[var(--brand)]" />
           </CardContent>
         </Card>
       </div>

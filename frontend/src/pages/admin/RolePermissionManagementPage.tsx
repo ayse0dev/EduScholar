@@ -115,10 +115,10 @@ export const RolePermissionManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Role & Permission Matrix</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Role & Permission Matrix</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Configure granular CRUD permission matrices (Create, Read, Update, Delete) across system modules.
           </p>
         </div>
@@ -128,7 +128,7 @@ export const RolePermissionManagementPage: React.FC = () => {
           size="md"
           onClick={() => setShowCreateModal(true)}
           leftIcon={<Plus className="h-4 w-4" />}
-          className="font-bold shadow-md shadow-blue-600/20 shrink-0"
+          className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0"
         >
           Create Custom Role
         </Button>
@@ -148,17 +148,17 @@ export const RolePermissionManagementPage: React.FC = () => {
               <div
                 key={r.roleId}
                 onClick={() => setSelectedRole(r)}
-                className={`p-3.5 rounded-2xl border cursor-pointer transition-all ${
-                  selectedRole.roleId === r.roleId
-                    ? 'bg-blue-50 border-blue-300 shadow-xs'
-                    : 'bg-white border-slate-200 hover:bg-slate-50'
+                className={`p-3.5 rounded-[var(--gs-radius)] border cursor-pointer transition-all ${
+ selectedRole.roleId === r.roleId
+ ? 'bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] shadow-xs'
+                    : 'bg-[var(--surface)] border-[var(--line)] hover:bg-[var(--surface-2)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-xs text-slate-900">{r.roleName}</span>
+                  <span className="font-bold text-xs text-[var(--ink)]">{r.roleName}</span>
                   <Badge variant="primary" size="sm">{r.userCount} Users</Badge>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{r.description}</p>
+                <p className="text-[11px] text-[var(--ink-soft)] mt-1 line-clamp-2">{r.description}</p>
               </div>
             ))}
           </CardContent>
@@ -182,7 +182,7 @@ export const RolePermissionManagementPage: React.FC = () => {
           <CardContent className="pt-4">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-500 uppercase group-label border-b border-border">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-border">
                   <tr>
                     <th className="p-3">Module Name</th>
                     <th className="p-3 text-center">Create</th>
@@ -191,16 +191,16 @@ export const RolePermissionManagementPage: React.FC = () => {
                     <th className="p-3 text-center">Delete</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-sans">
+                <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                   {Object.entries(selectedRole.permissions).map(([key, perm]) => (
-                    <tr key={key} className="hover:bg-slate-50/70">
-                      <td className="p-3 font-bold text-slate-800">{perm.moduleName}</td>
+                    <tr key={key} className="hover:bg-[var(--surface-2)]">
+                      <td className="p-3 font-bold text-[var(--ink)]">{perm.moduleName}</td>
                       <td className="p-3 text-center">
                         <input
                           type="checkbox"
                           checked={perm.create}
                           onChange={() => handleTogglePermission(key, 'create')}
-                          className="rounded border-slate-300 h-4 w-4 text-primary focus:ring-primary"
+                          className="rounded border-[var(--line)] h-4 w-4 text-primary focus:ring-primary"
                         />
                       </td>
                       <td className="p-3 text-center">
@@ -208,7 +208,7 @@ export const RolePermissionManagementPage: React.FC = () => {
                           type="checkbox"
                           checked={perm.read}
                           onChange={() => handleTogglePermission(key, 'read')}
-                          className="rounded border-slate-300 h-4 w-4 text-primary focus:ring-primary"
+                          className="rounded border-[var(--line)] h-4 w-4 text-primary focus:ring-primary"
                         />
                       </td>
                       <td className="p-3 text-center">
@@ -216,7 +216,7 @@ export const RolePermissionManagementPage: React.FC = () => {
                           type="checkbox"
                           checked={perm.update}
                           onChange={() => handleTogglePermission(key, 'update')}
-                          className="rounded border-slate-300 h-4 w-4 text-primary focus:ring-primary"
+                          className="rounded border-[var(--line)] h-4 w-4 text-primary focus:ring-primary"
                         />
                       </td>
                       <td className="p-3 text-center">
@@ -224,7 +224,7 @@ export const RolePermissionManagementPage: React.FC = () => {
                           type="checkbox"
                           checked={perm.delete}
                           onChange={() => handleTogglePermission(key, 'delete')}
-                          className="rounded border-slate-300 h-4 w-4 text-primary focus:ring-primary"
+                          className="rounded border-[var(--line)] h-4 w-4 text-primary focus:ring-primary"
                         />
                       </td>
                     </tr>
@@ -255,25 +255,25 @@ export const RolePermissionManagementPage: React.FC = () => {
         >
           <form onSubmit={handleCreateRole} className="space-y-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Role Title</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Role Title</label>
               <input
                 type="text"
                 placeholder="e.g. Audit Auditor"
                 value={newRoleName}
                 onChange={(e) => setNewRoleName(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Role Description</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Role Description</label>
               <textarea
                 rows={3}
                 value={newRoleDesc}
                 onChange={(e) => setNewRoleDesc(e.target.value)}
                 placeholder="Describe role responsibilities..."
-                className="w-full p-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
+                className="w-full p-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
               />
             </div>
           </form>

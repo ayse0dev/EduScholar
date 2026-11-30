@@ -458,7 +458,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           {selectedSchoolInfo ? (
             <div className="space-y-1">
@@ -469,30 +469,30 @@ export const SchoolAidDistributionPage: React.FC = () => {
                   setStatusFilter('all');
                   setCourseFilter('all');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer mb-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--brand)] hover:underline cursor-pointer mb-1"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to All Partner Schools Overview</span>
               </button>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   {selectedSchoolInfo.schoolName}
                 </h1>
                 <Badge variant="primary">{selectedSchoolInfo.schoolType}</Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Exclusive Enrolled LGU Scholarship Applicants & Aid Disbursement Roster
               </p>
             </div>
           ) : (
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+                <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                   School Aid Distribution
                 </h1>
                 <Badge variant="primary">LGU Disbursement Desk</Badge>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Electronic aid disbursements and exclusive student rosters for Quezon City accredited partner institutions.
               </p>
             </div>
@@ -504,7 +504,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={handleExportCSV}
-            leftIcon={<Download className="h-4 w-4 text-slate-600" />}
+            leftIcon={<Download className="h-4 w-4 text-[var(--ink-soft)]" />}
             className="font-bold text-xs"
           >
             Export Aid Masterlist
@@ -515,7 +515,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
             size="sm"
             onClick={() => setShowBatchModal(true)}
             leftIcon={<Send className="h-4 w-4" />}
-            className="font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md text-xs"
+            className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white shadow-[var(--shadow-sm)] text-xs"
           >
             {selectedSchoolInfo
               ? `Disburse ${selectedSchoolInfo.schoolName.split(' ')[0]} Batch (${formatCurrency(totalScopePending)})`
@@ -524,16 +524,16 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
+          <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
             <Building2 className="h-4 w-4" />
           </div>
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">
+            <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)] block">
               Partner School Database Filter
             </span>
-            <span className="font-bold text-xs text-slate-800 dark:text-slate-200">
+            <span className="font-bold text-xs text-[var(--ink)] ">
               {selectedSchoolInfo ? selectedSchoolInfo.schoolName : 'All Accredited Partner Institutions (City-Wide)'}
             </span>
           </div>
@@ -551,7 +551,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
                 setStatusFilter('all');
                 setCourseFilter('all');
               }}
-              className="w-full h-10 pl-3.5 pr-9 text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs appearance-none"
+              className="w-full h-10 pl-3.5 pr-9 text-xs font-bold bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs appearance-none"
             >
               <option value="all">🏛️ All Partner Schools (City-Wide Database)</option>
               <optgroup label="Accredited Partner Universities & Colleges">
@@ -565,13 +565,13 @@ export const SchoolAidDistributionPage: React.FC = () => {
                 })}
               </optgroup>
             </select>
-            <ChevronDown className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 h-4 w-4 text-[var(--ink-soft)] pointer-events-none" />
           </div>
 
           {selectedSchoolId && (
             <button
               onClick={() => setSelectedSchoolId(null)}
-              className="h-10 px-3 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-blue-600 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors cursor-pointer shrink-0"
+              className="h-10 px-3 text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--brand)] bg-[var(--surface-3)] hover:bg-slate-200 rounded-[var(--gs-radius-sm)] transition-colors cursor-pointer shrink-0"
             >
               Show All
             </button>
@@ -580,96 +580,96 @@ export const SchoolAidDistributionPage: React.FC = () => {
       </div>
 
       {selectedSchoolInfo && (
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs animate-in fade-in">
-          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-            <MapPin className="h-4 w-4 text-blue-600 shrink-0" />
+        <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs animate-in fade-in">
+          <div className="flex items-center gap-2 text-[var(--ink)] ">
+            <MapPin className="h-4 w-4 text-[var(--brand)] shrink-0" />
             <span className="truncate"><strong>Campus:</strong> {selectedSchoolInfo.address}</span>
           </div>
-          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-            <Users className="h-4 w-4 text-blue-600 shrink-0" />
+          <div className="flex items-center gap-2 text-[var(--ink)] ">
+            <Users className="h-4 w-4 text-[var(--brand)] shrink-0" />
             <span className="truncate"><strong>Coordinator:</strong> {selectedSchoolInfo.contactPerson} ({selectedSchoolInfo.email})</span>
           </div>
-          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-            <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 text-[var(--ink)] ">
+            <ShieldCheck className="h-4 w-4 text-[var(--ok)] shrink-0" />
             <span><strong>LGU Scholarship Allocation:</strong> {formatCurrency(totalScopeApprovedAid)}</span>
           </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">
                 {selectedSchoolInfo ? 'Enrolled LGU Scholars' : 'Total LGU Scholars'}
               </p>
-              <p className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5">
+              <p className="font-heading font-bold text-2xl text-[var(--ink)] mt-0.5">
                 {currentScopeDisbursements.length} Students
               </p>
-              <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-1">
+              <p className="text-[11px] text-[var(--brand)] font-semibold mt-1">
                 {selectedSchoolInfo ? selectedSchoolInfo.schoolName.split(' ')[0] : 'All Accredited Colleges'}
               </p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
               <GraduationCap className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Pending Disbursements</p>
-              <p className="font-heading font-extrabold text-2xl text-amber-600 dark:text-amber-400 mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Pending Disbursements</p>
+              <p className="font-heading font-bold text-2xl text-[var(--warn)] mt-0.5">
                 {formatCurrency(totalScopePending)}
               </p>
-              <p className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold mt-1">
+              <p className="text-[11px] text-[var(--warn)] font-semibold mt-1">
                 {currentScopeDisbursements.filter((d) => d.status === 'Pending').length} Awards Waiting
               </p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-200 dark:border-amber-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
               <DollarSign className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Successfully Released</p>
-              <p className="font-heading font-extrabold text-2xl text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Successfully Released</p>
+              <p className="font-heading font-bold text-2xl text-[var(--ok)] mt-0.5">
                 {formatCurrency(totalScopeCompleted)}
               </p>
-              <p className="text-[11px] text-emerald-600 font-semibold mt-1">
+              <p className="text-[11px] text-[var(--ok)] font-semibold mt-1">
                 {currentScopeDisbursements.filter((d) => d.status === 'Completed').length} Completed Payouts
               </p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200 dark:border-emerald-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
               <CheckCircle2 className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
 
-        <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+        <Card hoverEffect className="bg-[var(--surface)] border-[var(--line)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Failed / Flagged</p>
-              <p className="font-heading font-extrabold text-2xl text-rose-600 dark:text-rose-400 mt-0.5">
+              <p className="text-xs font-semibold text-[var(--ink-soft)] ">Failed / Flagged</p>
+              <p className="font-heading font-bold text-2xl text-[var(--danger)] mt-0.5">
                 {totalScopeFailedCount} Items
               </p>
-              <p className="text-[11px] text-slate-500 mt-1">Requires Account Correction</p>
+              <p className="text-[11px] text-[var(--ink-soft)] mt-1">Requires Account Correction</p>
             </div>
-            <div className="h-10 w-10 rounded-2xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200 dark:border-rose-800">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] text-[var(--danger)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] ">
               <AlertCircle className="h-5 w-5" />
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
           <div className="flex items-center gap-2 flex-1 max-w-md">
-            <Search className="h-4 w-4 text-slate-400" />
+            <Search className="h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder={
@@ -679,7 +679,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
               }
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-blue-600 shadow-xs"
+              className="w-full h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] shadow-xs"
             />
           </div>
 
@@ -688,7 +688,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
               <select
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value)}
-                className="h-9 px-3 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 cursor-pointer max-w-[190px]"
+                className="h-9 px-3 text-xs bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] cursor-pointer max-w-[190px]"
               >
                 <option value="all">All Degree Programs</option>
                 {availableCourses.map((c, i) => (
@@ -707,10 +707,10 @@ export const SchoolAidDistributionPage: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setStatusFilter(tab.id as any)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    statusFilter === tab.id
-                      ? 'bg-blue-600 text-white shadow-md border border-transparent font-bold'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-750'
+                  className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all cursor-pointer ${
+ statusFilter === tab.id
+ ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] border border-transparent font-bold'
+                      : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  shadow-xs hover:bg-[var(--surface-2)] '
                   }`}
                 >
                   {tab.label}
@@ -722,7 +722,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
 
         <CardContent className="p-0 overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
               <tr>
                 <th className="p-4">Student ID & Name</th>
                 <th className="p-4">Partner School</th>
@@ -735,15 +735,15 @@ export const SchoolAidDistributionPage: React.FC = () => {
                 <th className="p-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+            <tbody className="divide-y divide-[var(--line-soft)] font-sans">
               {filteredDisbursements.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="p-12 text-center text-slate-400">
-                    <GraduationCap className="h-10 w-10 text-slate-300 dark:text-slate-700 mx-auto mb-2" />
-                    <p className="font-semibold text-slate-700 dark:text-slate-300 text-sm">
+                  <td colSpan={9} className="p-12 text-center text-[var(--ink-soft)]">
+                    <GraduationCap className="h-10 w-10 text-slate-300 mx-auto mb-2" />
+                    <p className="font-semibold text-[var(--ink)] text-sm">
                       No student aid records found
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                       {selectedSchoolInfo
                         ? `No students in ${selectedSchoolInfo.schoolName} match the current search or filters.`
                         : 'Try searching with a different term or clear filters.'}
@@ -752,15 +752,15 @@ export const SchoolAidDistributionPage: React.FC = () => {
                 </tr>
               ) : (
                 filteredDisbursements.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                  <tr key={item.id} className="hover:bg-[var(--surface-2)] transition-colors">
                     <td className="p-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold flex items-center justify-center text-xs shrink-0">
+                        <div className="h-8 w-8 rounded-full bg-[var(--brand-soft)] text-[var(--brand-dark)] font-bold flex items-center justify-center text-xs shrink-0">
                           {item.studentName.charAt(0)}
                         </div>
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-white block">{item.studentName}</span>
-                          <span className="font-mono text-[11px] text-blue-600 dark:text-blue-400 font-semibold">{item.studentId}</span>
+                          <span className="font-bold text-[var(--ink)] block">{item.studentName}</span>
+                          <span className="font-mono text-[11px] text-[var(--brand)] font-semibold">{item.studentId}</span>
                         </div>
                       </div>
                     </td>
@@ -768,31 +768,31 @@ export const SchoolAidDistributionPage: React.FC = () => {
                     <td className="p-4">
                       <button
                         onClick={() => setSelectedSchoolId(item.schoolId)}
-                        className="font-semibold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline block text-left"
+                        className="font-semibold text-[var(--ink)] hover:text-[var(--brand)] hover:underline block text-left"
                       >
                         {item.schoolName}
                       </button>
-                      <span className="text-[10px] text-slate-400">{item.id}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)]">{item.id}</span>
                     </td>
 
                     <td className="p-4">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 block">{item.course}</span>
-                      <span className="text-[10px] text-slate-400">{item.yearLevel} • Regular</span>
+                      <span className="font-semibold text-[var(--ink)] block">{item.course}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)]">{item.yearLevel} • Regular</span>
                     </td>
 
                     <td className="p-4">
-                      <span className="font-bold text-slate-800 dark:text-slate-200 block text-xs">{item.scholarshipTitle}</span>
-                      <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">{item.lguCategory}</span>
+                      <span className="font-bold text-[var(--ink)] block text-xs">{item.scholarshipTitle}</span>
+                      <span className="text-[0.72rem] text-[var(--brand)] font-semibold">{item.lguCategory}</span>
                     </td>
 
                     <td className="p-4">
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 text-xs">
+                      <span className="font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-xs">
                         {item.gpa.toFixed(2)}
                       </span>
                     </td>
 
                     <td className="p-4">
-                      <span className="font-heading font-extrabold text-sm text-emerald-600 dark:text-emerald-400 block">
+                      <span className="font-heading font-bold text-sm text-[var(--ok)] block">
                         {formatCurrency(item.amount)}
                       </span>
                     </td>
@@ -800,13 +800,13 @@ export const SchoolAidDistributionPage: React.FC = () => {
                     <td className="p-4">
                       <div className="flex items-center gap-1.5">
                         {item.paymentMethod === 'GCash' ? (
-                          <Wallet className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                          <Wallet className="h-4 w-4 text-[var(--brand)] shrink-0" />
                         ) : (
-                          <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          <CreditCard className="h-4 w-4 text-[var(--ok)] shrink-0" />
                         )}
                         <div>
-                          <span className="font-bold text-slate-800 dark:text-slate-200">{item.paymentMethod}</span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-mono">{item.accountNumber}</span>
+                          <span className="font-bold text-[var(--ink)] ">{item.paymentMethod}</span>
+                          <span className="text-[0.72rem] text-[var(--ink-soft)] block font-mono">{item.accountNumber}</span>
                         </div>
                       </div>
                     </td>
@@ -814,21 +814,21 @@ export const SchoolAidDistributionPage: React.FC = () => {
                     <td className="p-4">
                       <div className="space-y-1">
                         {item.status === 'Completed' ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-950/80 px-2.5 py-1 rounded-xl">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Disbursed
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)]">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)]" /> Disbursed
                           </span>
                         ) : item.status === 'Pending' ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/80 px-2.5 py-1 rounded-xl">
-                            <Clock className="h-3.5 w-3.5 text-amber-600" /> Pending Payout
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)]">
+                            <Clock className="h-3.5 w-3.5 text-[var(--warn)]" /> Pending Payout
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-100/80 dark:bg-rose-950/80 px-2.5 py-1 rounded-xl">
-                            <AlertTriangle className="h-3.5 w-3.5 text-rose-600" /> Payout Failed
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--danger)] bg-[var(--danger-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)]">
+                            <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)]" /> Payout Failed
                           </span>
                         )}
 
                         {item.failureReason && (
-                          <p className="text-[10px] text-rose-600 dark:text-rose-400 font-medium max-w-[150px] leading-tight">
+                          <p className="text-[0.72rem] text-[var(--danger)] font-medium max-w-[150px] leading-tight">
                             ⚠️ {item.failureReason}
                           </p>
                         )}
@@ -843,7 +843,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
                             variant="primary"
                             onClick={() => handleSingleRelease(item.id)}
                             leftIcon={<Send className="h-3 w-3" />}
-                            className="h-7 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-2"
+                            className="h-7 text-xs font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white px-2"
                           >
                             Release
                           </Button>
@@ -855,7 +855,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
                             variant="outline"
                             onClick={() => handleRetryPayment(item.id)}
                             leftIcon={<RefreshCw className="h-3 w-3" />}
-                            className="h-7 text-xs font-bold text-amber-700 border-amber-300 hover:bg-amber-50 px-2"
+                            className="h-7 text-xs font-bold text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] hover:bg-[var(--warn-soft)] px-2"
                           >
                             Retry
                           </Button>
@@ -875,15 +875,15 @@ export const SchoolAidDistributionPage: React.FC = () => {
                             setShowNoticeModal(true);
                           }}
                           title="Send System Notice to Scholar"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer"
                         >
-                          <Send className="h-4 w-4 text-blue-600" />
+                          <Send className="h-4 w-4 text-[var(--brand)]" />
                         </button>
 
                         <button
                           onClick={() => setViewingStudent(item)}
                           title="View Full Student Aid Profile"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer"
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -891,7 +891,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
                         <button
                           onClick={() => handlePrintVoucher(item)}
                           title="Print Official Disbursement Voucher"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
                         >
                           <Printer className="h-4 w-4" />
                         </button>
@@ -920,47 +920,47 @@ export const SchoolAidDistributionPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setShowBatchModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleExecuteBatch} className="font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button variant="primary" size="sm" onClick={handleExecuteBatch} className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white">
                 Confirm & Dispatch Payout Batch ({formatCurrency(totalScopePending)})
               </Button>
             </div>
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-1.5">
-                <span className="text-slate-500 dark:text-slate-400">Target Institution:</span>
-                <span className="font-bold text-slate-900 dark:text-white">
+            <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2">
+              <div className="flex justify-between border-b border-[var(--line)] pb-1.5">
+                <span className="text-[var(--ink-soft)] ">Target Institution:</span>
+                <span className="font-bold text-[var(--ink)] ">
                   {selectedSchoolInfo ? selectedSchoolInfo.schoolName : 'All Accredited Partner Colleges'}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-1.5">
-                <span className="text-slate-500 dark:text-slate-400">Pending Awards Count:</span>
-                <span className="font-bold text-slate-900 dark:text-white">
+              <div className="flex justify-between border-b border-[var(--line)] pb-1.5">
+                <span className="text-[var(--ink-soft)] ">Pending Awards Count:</span>
+                <span className="font-bold text-[var(--ink)] ">
                   {currentScopeDisbursements.filter((d) => d.status === 'Pending').length} Scholars
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-slate-400">Total Batch Value:</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 font-heading text-sm">
+                <span className="text-[var(--ink-soft)] ">Total Batch Value:</span>
+                <span className="font-bold text-[var(--ok)] font-heading text-sm">
                   {formatCurrency(totalScopePending)}
                 </span>
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 dark:text-slate-200 mb-1">
+              <label className="block font-bold text-[var(--ink)] mb-1">
                 Official Settlement / Release Date
               </label>
               <input
                 type="date"
                 value={batchDate}
                 onChange={(e) => setBatchDate(e.target.value)}
-                className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-blue-600 shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-[var(--brand)] shadow-xs"
               />
             </div>
 
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[var(--ink-soft)]">
               Notice: Payouts are credited directly to scholars' registered GCash and Landbank e-wallets. Official digital receipt notifications will be sent automatically.
             </p>
           </div>
@@ -990,49 +990,49 @@ export const SchoolAidDistributionPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div className="grid grid-cols-2 gap-3 bg-[var(--surface-2)] p-3.5 rounded-[var(--gs-radius)] border border-[var(--line)] ">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Degree Program</span>
-                <span className="font-bold text-slate-900 dark:text-white text-xs">{viewingStudent.course}</span>
-                <span className="text-[10px] text-slate-500 block mt-0.5">{viewingStudent.yearLevel}</span>
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Degree Program</span>
+                <span className="font-bold text-[var(--ink)] text-xs">{viewingStudent.course}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">{viewingStudent.yearLevel}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Academic Standing</span>
-                <span className="font-bold text-emerald-600 text-xs">GWA {viewingStudent.gpa.toFixed(2)}</span>
-                <span className="text-[10px] text-slate-500 block mt-0.5">COR Verified ✓</span>
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Academic Standing</span>
+                <span className="font-bold text-[var(--ok)] text-xs">GWA {viewingStudent.gpa.toFixed(2)}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">COR Verified ✓</span>
               </div>
             </div>
 
-            <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-2xl space-y-2">
+            <div className="p-3.5 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)] space-y-2">
               <div className="flex justify-between">
-                <span className="text-blue-900 dark:text-blue-200">LGU Grant Program:</span>
-                <span className="font-bold text-blue-950 dark:text-white">{viewingStudent.scholarshipTitle}</span>
+                <span className="text-[var(--heading)] ">LGU Grant Program:</span>
+                <span className="font-bold text-[var(--heading)] ">{viewingStudent.scholarshipTitle}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-blue-900 dark:text-blue-200">Approved Award Value:</span>
-                <span className="font-bold text-emerald-600 font-heading text-sm">{formatCurrency(viewingStudent.amount)}</span>
+                <span className="text-[var(--heading)] ">Approved Award Value:</span>
+                <span className="font-bold text-[var(--ok)] font-heading text-sm">{formatCurrency(viewingStudent.amount)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-blue-900 dark:text-blue-200">Disbursement Status:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{viewingStudent.status}</span>
+                <span className="text-[var(--heading)] ">Disbursement Status:</span>
+                <span className="font-bold text-[var(--ink)] ">{viewingStudent.status}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-blue-900 dark:text-blue-200">Payment Channel:</span>
-                <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{viewingStudent.paymentMethod} ({viewingStudent.accountNumber})</span>
+                <span className="text-[var(--heading)] ">Payment Channel:</span>
+                <span className="font-mono font-bold text-[var(--ink)] ">{viewingStudent.paymentMethod} ({viewingStudent.accountNumber})</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-blue-900 dark:text-blue-200">Posting Date:</span>
-                <span className="font-semibold text-slate-800 dark:text-slate-200">{viewingStudent.scheduledDate}</span>
+                <span className="text-[var(--heading)] ">Posting Date:</span>
+                <span className="font-semibold text-[var(--ink)] ">{viewingStudent.scheduledDate}</span>
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1">
-              <span className="text-[10px] font-bold uppercase text-slate-400 block">Student Contact Information</span>
-              <p className="text-slate-700 dark:text-slate-300"><strong>Email:</strong> {viewingStudent.contactEmail || 'student@qc.edu.ph'}</p>
-              <p className="text-slate-700 dark:text-slate-300"><strong>Mobile:</strong> {viewingStudent.contactPhone || viewingStudent.accountNumber}</p>
+            <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-1">
+              <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] block">Student Contact Information</span>
+              <p className="text-[var(--ink)] "><strong>Email:</strong> {viewingStudent.contactEmail || 'student@qc.edu.ph'}</p>
+              <p className="text-[var(--ink)] "><strong>Mobile:</strong> {viewingStudent.contactPhone || viewingStudent.accountNumber}</p>
             </div>
 
-            <div className="pt-2 flex justify-end gap-2 border-t border-slate-200 dark:border-slate-700">
+            <div className="pt-2 flex justify-end gap-2 border-t border-[var(--line)] ">
               <Button
                 variant="outline"
                 size="sm"
@@ -1048,7 +1048,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
                   });
                   setShowNoticeModal(true);
                 }}
-                leftIcon={<Send className="h-3.5 w-3.5 text-blue-600" />}
+                leftIcon={<Send className="h-3.5 w-3.5 text-[var(--brand)]" />}
                 className="font-bold text-xs"
               >
                 Send System Notice to Scholar

@@ -247,9 +247,9 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
             Education Monitoring Reports
           </h1>
         </div>
@@ -261,7 +261,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               size="sm"
               onClick={handleBatchApproveRetention}
               leftIcon={<CheckSquare className="h-4 w-4" />}
-              className="font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20"
+              className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white shadow-[var(--shadow-sm)] shadow-emerald-600/20"
             >
               Approve Retention Batch
             </Button>
@@ -270,7 +270,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => handleExportMasterAudit('Excel')}
-            leftIcon={<FileSpreadsheet className="h-4 w-4 text-emerald-600" />}
+            leftIcon={<FileSpreadsheet className="h-4 w-4 text-[var(--ok)]" />}
             className="font-bold"
           >
             Export Ledger
@@ -279,7 +279,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => handleExportMasterAudit('PDF')}
-            leftIcon={<Download className="h-4 w-4 text-blue-600" />}
+            leftIcon={<Download className="h-4 w-4 text-[var(--brand)]" />}
             className="font-bold"
           >
             Audit PDF
@@ -288,95 +288,95 @@ export const EducationMonitoringReportsPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <Card className="border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50/60 via-white to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
           <CardContent className="p-4 flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand)] text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300 block">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand-dark)] block">
                 Audited Scholars
               </span>
-              <h2 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 {totalAudited} Active
               </h2>
-              <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold block">
+              <span className="text-[0.72rem] text-[var(--brand)] font-semibold block">
                 Synced with Registry
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-200 dark:border-emerald-800 bg-gradient-to-br from-emerald-50/60 via-white to-slate-50 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[color-mix(in_srgb,var(--ok)_7%,var(--surface))] ">
           <CardContent className="p-4 flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok)] text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]">
               <TrendingUp className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ok)] block">
                 Average GWA
               </span>
-              <h2 className="font-heading font-extrabold text-xl text-emerald-900 dark:text-emerald-200">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 {avgGwa}
               </h2>
-              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold block">
+              <span className="text-[0.72rem] text-[var(--ok)] font-semibold block">
                 Dean’s Honor Standing
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-indigo-200 dark:border-indigo-800 bg-gradient-to-br from-indigo-50/60 via-white to-slate-50 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
           <CardContent className="p-4 flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand)] text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 block">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand-dark)] block">
                 Unit Completion
               </span>
-              <h2 className="font-heading font-extrabold text-xl text-indigo-900 dark:text-indigo-200">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 {unitPassingRate}%
               </h2>
-              <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-semibold block">
+              <span className="text-[0.72rem] text-[var(--brand-dark)] font-semibold block">
                 {totalPassedUnits}/{totalEnrolledUnits} Units Passed
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-purple-200 dark:border-purple-800 bg-gradient-to-br from-purple-50/60 via-white to-slate-50 dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
           <CardContent className="p-4 flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand)] text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]">
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300 block">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand-dark)] block">
                 Class Attendance
               </span>
-              <h2 className="font-heading font-extrabold text-xl text-purple-900 dark:text-purple-200">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 {avgAttendance}%
               </h2>
-              <span className="text-[10px] text-purple-700 dark:text-purple-400 font-semibold block">
+              <span className="text-[0.72rem] text-[var(--brand-dark)] font-semibold block">
                 Biometrics Verified
               </span>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50/60 via-white to-slate-50 dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[color-mix(in_srgb,var(--warn)_7%,var(--surface))] ">
           <CardContent className="p-4 flex items-center gap-3.5">
-            <div className="h-11 w-11 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--warn)] text-white flex items-center justify-center shrink-0 shadow-[var(--shadow-sm)]">
               <Award className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 block">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--warn)] block">
                 Retention Qualified
               </span>
-              <h2 className="font-heading font-extrabold text-xl text-amber-900 dark:text-amber-200">
+              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
                 {retentionRate}%
               </h2>
-              <span className="text-[10px] text-amber-700 dark:text-amber-400 font-semibold block">
+              <span className="text-[0.72rem] text-[var(--warn)] font-semibold block">
                 Cleared for Payout
               </span>
             </div>
@@ -385,25 +385,25 @@ export const EducationMonitoringReportsPage: React.FC = () => {
       </div>
 
       <Card>
-        <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
+        <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative w-full sm:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-soft)]" />
               <input
                 type="text"
                 placeholder="Search scholar name, ID, or course..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-10 pl-9 pr-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 shadow-xs"
+                className="w-full h-10 pl-9 pr-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] shadow-xs"
               />
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Building2 className="h-4 w-4 text-slate-400 shrink-0" />
+              <Building2 className="h-4 w-4 text-[var(--ink-soft)] shrink-0" />
               <select
                 value={selectedSchool}
                 onChange={(e) => setSelectedSchool(e.target.value)}
-                className="h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 cursor-pointer shadow-xs max-w-[200px]"
+                className="h-10 px-3 text-xs font-semibold bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] cursor-pointer shadow-xs max-w-[200px]"
               >
                 <option value="All">All Partner Institutions</option>
                 <option value="Quezon City University">Quezon City University (QCU)</option>
@@ -416,11 +416,11 @@ export const EducationMonitoringReportsPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
+              <Calendar className="h-4 w-4 text-[var(--ink-soft)] shrink-0" />
               <select
                 value={selectedTerm}
                 onChange={(e) => setSelectedTerm(e.target.value)}
-                className="h-10 px-3 text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 cursor-pointer shadow-xs"
+                className="h-10 px-3 text-xs font-semibold bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] cursor-pointer shadow-xs"
               >
                 <option value="AY 2026-2027 1st Semester">AY 2026-2027 1st Semester (Current)</option>
                 <option value="AY 2025-2026 2nd Semester">AY 2025-2026 2nd Semester</option>
@@ -440,10 +440,10 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setSelectedStatus(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  selectedStatus === tab.id
-                    ? 'bg-blue-600 text-white shadow-md border border-transparent font-bold'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-750'
+                className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all cursor-pointer ${
+ selectedStatus === tab.id
+ ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] border border-transparent font-bold'
+                    : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  shadow-xs hover:bg-[var(--surface-2)] '
                 }`}
               >
                 {tab.label}
@@ -454,7 +454,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
         <CardContent className="p-0 overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
               <tr>
                 <th className="p-4">Scholar & Pass ID</th>
                 <th className="p-4">Partner Institution & Degree</th>
@@ -466,15 +466,15 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                 <th className="p-4 text-right">Audit Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+            <tbody className="divide-y divide-[var(--line-soft)] font-sans">
               {filteredRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="p-12 text-center text-slate-400">
-                    <GraduationCap className="h-10 w-10 text-slate-300 dark:text-slate-700 mx-auto mb-2" />
-                    <p className="font-semibold text-slate-700 dark:text-slate-300 text-sm">
+                  <td colSpan={8} className="p-12 text-center text-[var(--ink-soft)]">
+                    <GraduationCap className="h-10 w-10 text-slate-300 mx-auto mb-2" />
+                    <p className="font-semibold text-[var(--ink)] text-sm">
                       No scholar academic audit records match the current filter
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[var(--ink-soft)] mt-0.5">
                       Try selecting a different partner institution or clearing the search keyword.
                     </p>
                   </td>
@@ -483,7 +483,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                 filteredRecords.map((record) => (
                   <tr
                     key={record.id}
-                    className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
+                    className="hover:bg-[var(--surface-2)] transition-colors"
                   >
                     <td className="p-4">
                       <div className="flex items-center gap-3">
@@ -491,21 +491,21 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                           <img
                             src={record.avatar}
                             alt={record.name}
-                            className="h-10 w-10 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shrink-0 shadow-xs"
+                            className="h-10 w-10 rounded-[var(--gs-radius)] object-cover border border-[var(--line)] shrink-0 shadow-xs"
                           />
                         ) : (
-                          <div className="h-10 w-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                          <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand)] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                             {record.name.charAt(0)}
                           </div>
                         )}
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-white block">
+                          <span className="font-bold text-[var(--ink)] block">
                             {record.name}
                           </span>
-                          <span className="font-mono text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">
+                          <span className="font-mono text-[11px] text-[var(--brand)] font-semibold block">
                             {record.studentId}
                           </span>
-                          <span className="text-[10px] text-slate-400 truncate max-w-[140px] block">
+                          <span className="text-[0.72rem] text-[var(--ink-soft)] truncate max-w-[140px] block">
                             {record.barangay.split(',')[0]}
                           </span>
                         </div>
@@ -514,13 +514,13 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
                     <td className="p-4">
                       <div>
-                        <span className="font-bold text-slate-800 dark:text-slate-200 block">
+                        <span className="font-bold text-[var(--ink)] block">
                           {record.schoolName}
                         </span>
-                        <span className="text-[11px] text-slate-600 dark:text-slate-400 block font-medium">
+                        <span className="text-[11px] text-[var(--ink-soft)] block font-medium">
                           {record.course}
                         </span>
-                        <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold block">
+                        <span className="text-[0.72rem] text-[var(--brand)] font-semibold block">
                           {record.yearLevel}
                         </span>
                       </div>
@@ -528,10 +528,10 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
                     <td className="p-4">
                       <div>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                        <span className="font-semibold text-[var(--ink)] block">
                           {record.scholarshipTitle}
                         </span>
-                        <span className="font-heading font-extrabold text-xs text-emerald-600 dark:text-emerald-400 block mt-0.5">
+                        <span className="font-heading font-bold text-xs text-[var(--ok)] block mt-0.5">
                           {formatCurrency(record.semesterAidAmount)} / sem
                         </span>
                       </div>
@@ -540,20 +540,20 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                     <td className="p-4">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-heading font-black text-sm text-slate-900 dark:text-white">
+                          <span className="font-heading font-bold text-sm text-[var(--ink)] ">
                             {record.currentGwa.toFixed(2)}
                           </span>
                           {record.currentGwa <= 1.25 ? (
-                            <Badge variant="success" size="sm" className="text-[9px] font-bold">
+                            <Badge variant="success" size="sm" className="text-[0.7rem] font-bold">
                               TOP 5%
                             </Badge>
                           ) : (
-                            <Badge variant="primary" size="sm" className="text-[9px] font-bold">
+                            <Badge variant="primary" size="sm" className="text-[0.7rem] font-bold">
                               PASSED
                             </Badge>
                           )}
                         </div>
-                        <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold block">
+                        <span className="text-[0.72rem] text-[var(--ok)] font-semibold block">
                           ✓ GWA ≥ 1.75 Threshold
                         </span>
                       </div>
@@ -561,15 +561,15 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
                     <td className="p-4">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-slate-900 dark:text-white block">
+                        <span className="font-bold text-[var(--ink)] block">
                           {record.unitsPassed} / {record.unitsEnrolled} Units
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] block">
                           {record.incompleteUnits === 0 ? '0 Incomplete / Failed' : `${record.incompleteUnits} Units Pending`}
                         </span>
-                        <div className="w-20 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden mt-1">
+                        <div className="w-20 bg-slate-200 rounded-full h-1.5 overflow-hidden mt-1">
                           <div
-                            className="bg-indigo-600 h-full rounded-full"
+                            className="bg-[var(--brand)] h-full rounded-full"
                             style={{ width: `${(record.unitsPassed / record.unitsEnrolled) * 100}%` }}
                           />
                         </div>
@@ -579,12 +579,12 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                     <td className="p-4">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1">
-                          <span className="font-bold text-slate-900 dark:text-white">
+                          <span className="font-bold text-[var(--ink)] ">
                             {record.classAttendanceRate}%
                           </span>
-                          <span className="text-[10px] text-slate-400">Class</span>
+                          <span className="text-[0.72rem] text-[var(--ink-soft)]">Class</span>
                         </div>
-                        <span className="text-[10px] text-purple-700 dark:text-purple-400 font-semibold block">
+                        <span className="text-[0.72rem] text-[var(--brand-dark)] font-semibold block">
                           {record.communityServiceHours}/{record.requiredServiceHours}h Service ✓
                         </span>
                       </div>
@@ -593,23 +593,23 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                     <td className="p-4">
                       <div>
                         {record.retentionStatus === 'Dean’s List Honors' ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950/80 px-2.5 py-1 rounded-xl border border-emerald-300 dark:border-emerald-800">
-                            <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> Dean’s Honors
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
+                            <Sparkles className="h-3.5 w-3.5 text-[var(--ok)]" /> Dean’s Honors
                           </span>
                         ) : record.retentionStatus === 'Retention Cleared' ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-800 dark:text-blue-200 bg-blue-100/90 dark:bg-blue-950/80 px-2.5 py-1 rounded-xl border border-blue-300 dark:border-blue-800">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> Retention Cleared
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand-dark)] bg-[var(--brand-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brand)]" /> Retention Cleared
                           </span>
                         ) : record.retentionStatus === 'Renewal Processing' ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 dark:text-amber-200 bg-amber-100/90 dark:bg-amber-950/80 px-2.5 py-1 rounded-xl border border-amber-300 dark:border-amber-800">
-                            <Clock className="h-3.5 w-3.5 text-amber-600" /> Renewal Pending
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--warn)] bg-[var(--warn-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] ">
+                            <Clock className="h-3.5 w-3.5 text-[var(--warn)]" /> Renewal Pending
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-800 dark:text-rose-200 bg-rose-100/90 dark:bg-rose-950/80 px-2.5 py-1 rounded-xl border border-rose-300 dark:border-rose-800">
-                            <AlertTriangle className="h-3.5 w-3.5 text-rose-600" /> Academic Warning
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-800 bg-[var(--danger-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)] border border-rose-300 ">
+                            <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)]" /> Academic Warning
                           </span>
                         )}
-                        <span className="text-[10px] text-slate-400 block mt-1">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-1">
                           AY 2026-2027 Roster
                         </span>
                       </div>
@@ -621,7 +621,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                           variant="outline"
                           size="sm"
                           onClick={() => setViewingRecord(record)}
-                          leftIcon={<Eye className="h-3.5 w-3.5 text-blue-600" />}
+                          leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--brand)]" />}
                           className="font-bold text-xs"
                         >
                           Audit Sheet
@@ -640,7 +640,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                             });
                             setShowNoticeModal(true);
                           }}
-                          leftIcon={<Send className="h-3.5 w-3.5 text-blue-600" />}
+                          leftIcon={<Send className="h-3.5 w-3.5 text-[var(--brand)]" />}
                           className="font-bold text-xs"
                         >
                           Notify
@@ -682,7 +682,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                     });
                     setShowNoticeModal(true);
                   }}
-                  leftIcon={<Send className="h-3.5 w-3.5 text-blue-600" />}
+                  leftIcon={<Send className="h-3.5 w-3.5 text-[var(--brand)]" />}
                   className="font-bold text-xs"
                 >
                   Dispatch System Notice
@@ -692,7 +692,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                   size="sm"
                   onClick={() => handleClearIndividualScholar(viewingRecord.id, viewingRecord.name)}
                   leftIcon={<CheckCircle2 className="h-4 w-4" />}
-                  className="font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+                  className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white"
                 >
                   Approve Retention Clearance
                 </Button>
@@ -701,48 +701,48 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           }
         >
           <div className="space-y-5 text-xs">
-            <div className="p-4 bg-gradient-to-r from-blue-50 via-slate-50 to-white dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-blue-200 dark:border-blue-800 grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div className="p-4 bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Scholarship Program</span>
-                <span className="font-bold text-slate-900 dark:text-white block">{viewingRecord.scholarshipTitle}</span>
-                <span className="text-emerald-600 font-heading font-extrabold text-xs">{formatCurrency(viewingRecord.semesterAidAmount)} / sem</span>
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Scholarship Program</span>
+                <span className="font-bold text-[var(--ink)] block">{viewingRecord.scholarshipTitle}</span>
+                <span className="text-[var(--ok)] font-heading font-bold text-xs">{formatCurrency(viewingRecord.semesterAidAmount)} / sem</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Semester GWA & Rank</span>
-                <span className="font-heading font-black text-lg text-blue-600 dark:text-blue-400 block">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Semester GWA & Rank</span>
+                <span className="font-heading font-bold text-lg text-[var(--brand)] block">
                   {viewingRecord.currentGwa.toFixed(2)}
                 </span>
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">100% Compliant</span>
+                <span className="text-[0.72rem] text-[var(--ok)] font-semibold">100% Compliant</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Unit Completion</span>
-                <span className="font-bold text-slate-900 dark:text-white block">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Unit Completion</span>
+                <span className="font-bold text-[var(--ink)] block">
                   {viewingRecord.unitsPassed} / {viewingRecord.unitsEnrolled} Units Passed
                 </span>
-                <span className="text-[10px] text-slate-500">0 Incomplete / Backlogs</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)]">0 Incomplete / Backlogs</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Attendance & Service</span>
-                <span className="font-bold text-purple-700 dark:text-purple-400 block">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Attendance & Service</span>
+                <span className="font-bold text-[var(--brand-dark)] block">
                   {viewingRecord.classAttendanceRate}% Class Attendance
                 </span>
-                <span className="text-[10px] text-slate-500">{viewingRecord.communityServiceHours}/{viewingRecord.requiredServiceHours}h Service Hours</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)]">{viewingRecord.communityServiceHours}/{viewingRecord.requiredServiceHours}h Service Hours</span>
               </div>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h4 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <BookOpen className="h-4 w-4 text-blue-600" /> Course Subject Grade & Attendance Sheet ({viewingRecord.currentTerm})
+                <h4 className="font-heading font-bold text-sm text-[var(--ink)] flex items-center gap-1.5">
+                  <BookOpen className="h-4 w-4 text-[var(--brand)]" /> Course Subject Grade & Attendance Sheet ({viewingRecord.currentTerm})
                 </h4>
                 <Badge variant="success" size="sm">
                   Registrar Certified ✓
                 </Badge>
               </div>
 
-              <div className="border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-xs">
+              <div className="border border-[var(--line)] rounded-[var(--gs-radius)] overflow-hidden shadow-xs">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
                     <tr>
                       <th className="p-3">Course Code & Description</th>
                       <th className="p-3">Units</th>
@@ -751,21 +751,21 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       <th className="p-3 text-right">Standing</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[var(--line-soft)] ">
                     {viewingRecord.subjects.map((sub, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <tr key={idx} className="hover:bg-[var(--surface-2)] ">
                         <td className="p-3">
-                          <span className="font-mono font-bold text-blue-600 dark:text-blue-400 block">{sub.code}</span>
-                          <span className="font-medium text-slate-800 dark:text-slate-200">{sub.title}</span>
+                          <span className="font-mono font-bold text-[var(--brand)] block">{sub.code}</span>
+                          <span className="font-medium text-[var(--ink)] ">{sub.title}</span>
                         </td>
-                        <td className="p-3 font-bold text-slate-700 dark:text-slate-300">{sub.units}.0</td>
+                        <td className="p-3 font-bold text-[var(--ink)] ">{sub.units}.0</td>
                         <td className="p-3">
-                          <span className={`font-heading font-black text-sm ${sub.grade <= 1.25 ? 'text-emerald-600' : 'text-blue-600'}`}>
+                          <span className={`font-heading font-bold text-sm ${sub.grade <= 1.25 ? 'text-[var(--ok)]' : 'text-[var(--brand)]'}`}>
                             {sub.grade.toFixed(2)}
                           </span>
                         </td>
                         <td className="p-3">
-                          <span className="font-bold text-purple-700 dark:text-purple-400">{sub.attendanceRate}%</span>
+                          <span className="font-bold text-[var(--brand-dark)] ">{sub.attendanceRate}%</span>
                         </td>
                         <td className="p-3 text-right">
                           <Badge variant={sub.status.includes('Distinction') ? 'success' : 'primary'} size="sm">
@@ -779,12 +779,12 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1">
-              <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-1">
+              <div className="flex items-center gap-2 text-[var(--ink)] font-bold">
+                <CheckCircle2 className="h-4 w-4 text-[var(--ok)]" />
                 <span>QCYDO Academic Retention Audit Verification</span>
               </div>
-              <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">
+              <p className="text-[var(--ink-soft)] text-[11px] leading-relaxed">
                 {viewingRecord.remarks} Official evaluation synchronized with Quezon City Scholar Registry pass ID and School Aid Distribution disbursement roster.
               </p>
             </div>

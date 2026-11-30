@@ -216,29 +216,29 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden animate-in fade-in duration-200">
-      <div className="flex items-center justify-between px-6 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs shrink-0">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[var(--surface-3)] text-[var(--ink)] overflow-hidden animate-in fade-in duration-200">
+      <div className="flex items-center justify-between px-6 py-3.5 bg-[var(--surface)] border-b border-[var(--line)] shadow-xs shrink-0">
         <div className="flex items-center gap-3">
           <Button
             variant="outline"
             size="sm"
             onClick={onClose}
-            className="font-bold text-xs flex items-center gap-1.5 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            className="font-bold text-xs flex items-center gap-1.5 border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer shrink-0"
             leftIcon={<ArrowLeft className="h-4 w-4" />}
           >
             Back
           </Button>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="font-heading text-lg font-extrabold text-slate-900 dark:text-white">
+              <h2 className="font-heading text-lg font-bold text-[var(--ink)] ">
                 Attachment Inspection & Verification Desk
               </h2>
               <Badge variant="secondary" className="font-mono text-[11px]">
                 {applicantId}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Reviewing verified documentary submissions for <strong className="text-slate-800 dark:text-slate-200">{applicantName}</strong> • {programTitle}
+            <p className="text-xs text-[var(--ink-soft)] mt-0.5">
+              Reviewing verified documentary submissions for <strong className="text-[var(--ink)] ">{applicantName}</strong> • {programTitle}
             </p>
           </div>
         </div>
@@ -246,7 +246,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
         <div className="flex items-center gap-2">
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-[var(--gs-radius-sm)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
             title="Close Inspector"
           >
             <X className="h-5 w-5" />
@@ -256,12 +256,12 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
 
       <div className="flex-1 overflow-hidden p-3 sm:p-4 flex flex-col min-h-0">
         <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 flex-1 min-h-0">
-          <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-2.5 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 pb-3 lg:pb-0 lg:pr-3 bg-white dark:bg-slate-900 p-3 sm:p-3.5 rounded-2xl shadow-xs overflow-hidden">
+          <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-2.5 flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--line)] pb-3 lg:pb-0 lg:pr-3 bg-[var(--surface)] p-3 sm:p-3.5 rounded-[var(--gs-radius)] shadow-xs overflow-hidden">
             <div className="flex items-center justify-between shrink-0">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)] ">
                 Submitted Attachments ({documents.length})
               </span>
-              <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+              <span className="text-[0.72rem] font-semibold text-[var(--brand)] ">
                 Click to Open File
               </span>
             </div>
@@ -286,21 +286,21 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                     const hasImg = doc.fileData && (doc.fileData.startsWith('data:image/') || doc.fileData.startsWith('http'));
                     setActiveMediaView(hasImg ? 'raw_image' : 'canvas');
                   }}
-                  className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 cursor-pointer ${
-                    isSelected
-                      ? 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/40 dark:border-blue-500 shadow-sm ring-2 ring-blue-500/20'
-                      : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850'
+                  className={`w-full text-left p-3 rounded-[var(--gs-radius)] border transition-all flex items-start gap-3 cursor-pointer ${
+ isSelected
+ ? 'border-[var(--brand)] bg-[var(--brand-soft)]   shadow-sm ring-2 ring-blue-500/20'
+                      : 'border-[var(--line)]  hover:bg-[var(--surface-2)] '
                   }`}
                 >
                   <div
-                    className={`p-2.5 rounded-xl shrink-0 mt-0.5 ${
-                      isSelected
-                        ? 'bg-blue-600 text-white shadow-xs'
+                    className={`p-2.5 rounded-[var(--gs-radius-sm)] shrink-0 mt-0.5 ${
+ isSelected
+ ? 'bg-[var(--brand)] text-white shadow-xs'
                         : isFlag
-                        ? 'bg-rose-100 text-rose-600 dark:bg-rose-950/80 dark:text-rose-400'
+                        ? 'bg-[var(--danger-soft)] text-[var(--danger)]  '
                         : isVer
-                        ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                        ? 'bg-[var(--ok-soft)] text-[var(--ok)]  '
+                        : 'bg-[var(--surface-3)] text-[var(--ink-soft)]  '
                     }`}
                   >
                     {isItemJson ? (
@@ -316,28 +316,28 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <p className={`text-xs font-extrabold truncate ${isSelected ? 'text-blue-900 dark:text-blue-200' : 'text-slate-900 dark:text-white'}`}>
+                      <p className={`text-xs font-bold truncate ${isSelected ? 'text-[var(--heading)] ' : 'text-[var(--ink)] '}`}>
                         {doc.label || doc.name}
                       </p>
                     </div>
 
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-mono">
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] truncate mt-0.5 font-mono">
                       {doc.name}
                     </p>
 
-                    <div className="flex items-center gap-2 mt-1.5 text-[10px]">
-                      <span className="text-slate-400">{doc.size || '1.4 MB'}</span>
+                    <div className="flex items-center gap-2 mt-1.5 text-[0.72rem]">
+                      <span className="text-[var(--ink-soft)]">{doc.size || '1.4 MB'}</span>
                       <span>•</span>
                       {isFlag ? (
-                        <span className="text-rose-600 dark:text-rose-400 font-extrabold flex items-center gap-0.5">
+                        <span className="text-[var(--danger)] font-bold flex items-center gap-0.5">
                           <AlertTriangle className="h-3 w-3" /> Flagged
                         </span>
                       ) : isVer ? (
-                        <span className="text-emerald-600 dark:text-emerald-400 font-extrabold flex items-center gap-0.5">
+                        <span className="text-[var(--ok)] font-bold flex items-center gap-0.5">
                           <Check className="h-3 w-3" /> Verified Inside
                         </span>
                       ) : (
-                        <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                        <span className="text-[var(--warn)] font-semibold">
                           Needs Review
                         </span>
                       )}
@@ -348,28 +348,28 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             })}
           </div>
 
-          <div className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1 text-[11px] shrink-0">
+          <div className="p-2.5 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] space-y-1 text-[11px] shrink-0">
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Applicant:</span>
-              <span className="font-bold text-slate-900 dark:text-white truncate max-w-[150px]">{applicantName}</span>
+              <span className="text-[var(--ink-soft)] ">Applicant:</span>
+              <span className="font-bold text-[var(--ink)] truncate max-w-[150px]">{applicantName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">School:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[150px]">{studentSchool}</span>
+              <span className="text-[var(--ink-soft)] ">School:</span>
+              <span className="font-semibold text-[var(--ink)] truncate max-w-[150px]">{studentSchool}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Course:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[150px]">{studentCourse}</span>
+              <span className="text-[var(--ink-soft)] ">Course:</span>
+              <span className="font-semibold text-[var(--ink)] truncate max-w-[150px]">{studentCourse}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">Recorded GWA:</span>
-              <span className="font-bold text-emerald-600 dark:text-emerald-400">{studentGpa.toFixed(2)}</span>
+              <span className="text-[var(--ink-soft)] ">Recorded GWA:</span>
+              <span className="font-bold text-[var(--ok)] ">{studentGpa.toFixed(2)}</span>
             </div>
           </div>
         </div>
 
         <div className="flex-1 min-w-0 flex flex-col space-y-2.5 min-h-0">
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[var(--surface-3)] rounded-[var(--gs-radius)] border border-[var(--line)] shrink-0">
             <div className="flex items-center gap-1.5">
               <Button
                 variant="outline"
@@ -391,24 +391,24 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 px-2">
+              <span className="text-xs font-bold text-[var(--ink)] px-2">
                 Doc {selectedIndex + 1} / {documents.length}
               </span>
 
               {hasRealImageSource && (
-                <div className="flex items-center gap-1 bg-white dark:bg-slate-700 p-0.5 rounded-xl border border-slate-300 dark:border-slate-600 ml-2">
+                <div className="flex items-center gap-1 bg-[var(--surface)] p-0.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] ml-2">
                   <button
                     onClick={() => setActiveMediaView('canvas')}
-                    className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition-all ${
-                      activeMediaView === 'canvas' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
+                    className={`px-2 py-0.5 rounded-lg text-[0.72rem] font-bold transition-all ${
+ activeMediaView === 'canvas' ? 'bg-[var(--brand)] text-white' : 'text-[var(--ink-soft)] '
                     }`}
                   >
                     Digitized
                   </button>
                   <button
                     onClick={() => setActiveMediaView('raw_image')}
-                    className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition-all ${
-                      activeMediaView === 'raw_image' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
+                    className={`px-2 py-0.5 rounded-lg text-[0.72rem] font-bold transition-all ${
+ activeMediaView === 'raw_image' ? 'bg-[var(--brand)] text-white' : 'text-[var(--ink-soft)] '
                     }`}
                   >
                     Scan Image
@@ -420,38 +420,38 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setZoomLevel((z) => Math.max(z - 15, 60))}
-                className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 shadow-xs cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-slate-200 shadow-xs cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut className="h-3.5 w-3.5" />
               </button>
-              <span className="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-300 px-1.5">
+              <span className="text-[11px] font-mono font-bold text-[var(--ink-soft)] px-1.5">
                 {zoomLevel}%
               </span>
               <button
                 onClick={() => setZoomLevel((z) => Math.min(z + 15, 160))}
-                className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 shadow-xs cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-slate-200 shadow-xs cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => setRotation((r) => (r + 90) % 360)}
-                className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 shadow-xs ml-1 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-slate-200 shadow-xs ml-1 cursor-pointer"
                 title="Rotate 90°"
               >
                 <RotateCw className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => handleDownload(currentDoc)}
-                className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 shadow-xs ml-1 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-slate-200 shadow-xs ml-1 cursor-pointer"
                 title="Download File"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={handlePrint}
-                className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 shadow-xs ml-1 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-slate-200 shadow-xs ml-1 cursor-pointer"
                 title="Print Attachment"
               >
                 <Printer className="h-3.5 w-3.5" />
@@ -460,8 +460,8 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
 
             <div className="flex items-center gap-1.5">
               {isCurrentVerified ? (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-1 rounded-xl">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2.5 py-1 rounded-[var(--gs-radius-sm)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)]" />
                   Verified Correct
                 </span>
               ) : (
@@ -469,7 +469,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   variant="outline"
                   size="sm"
                   onClick={() => handleVerify(currentDoc.id)}
-                  className="h-8 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 border-emerald-300 hover:bg-emerald-100"
+                  className="h-8 text-xs font-bold text-[var(--ok)] bg-[var(--ok-soft)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] hover:bg-[var(--ok-soft)]"
                   leftIcon={<Check className="h-3.5 w-3.5" />}
                 >
                   Mark Verified
@@ -480,7 +480,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 variant="outline"
                 size="sm"
                 onClick={() => setFlagInputModal(true)}
-                className="h-8 text-xs font-bold text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/80 border-rose-300 hover:bg-rose-100"
+                className="h-8 text-xs font-bold text-[var(--danger)] bg-[var(--danger-soft)] border-rose-300 hover:bg-[var(--danger-soft)]"
                 leftIcon={<AlertTriangle className="h-3.5 w-3.5" />}
               >
                 Flag Issue
@@ -489,16 +489,16 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
           </div>
 
           {currentFlagReason && (
-            <div className="p-3 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 rounded-2xl flex items-center justify-between text-xs text-rose-900 dark:text-rose-200 animate-in fade-in">
+            <div className="p-3 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius)] flex items-center justify-between text-xs text-[var(--ink)] animate-in fade-in">
               <div className="flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" />
+                <AlertCircle className="h-4 w-4 text-[var(--danger)] shrink-0" />
                 <span>
                   <strong>Flagged by Admin:</strong> {currentFlagReason}
                 </span>
               </div>
               <button
                 onClick={() => handleVerify(currentDoc.id)}
-                className="text-[11px] font-bold underline hover:text-rose-700 cursor-pointer"
+                className="text-[11px] font-bold underline hover:text-[var(--danger)] cursor-pointer"
               >
                 Clear Flag & Verify
               </button>
@@ -506,8 +506,8 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
           )}
 
           {flagInputModal && (
-            <div className="p-4 bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800 rounded-2xl space-y-2 text-xs animate-in fade-in">
-              <p className="font-bold text-amber-900 dark:text-amber-200">
+            <div className="p-4 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius)] space-y-2 text-xs animate-in fade-in">
+              <p className="font-bold text-[var(--ink)] ">
                 Specify issue with attachment "{currentDoc.name}":
               </p>
               <div className="flex gap-2">
@@ -516,12 +516,12 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   value={flagReasonInput}
                   onChange={(e) => setFlagReasonInput(e.target.value)}
                   placeholder="e.g. Blurred photo, missing registrar stamp, wrong semester..."
-                  className="flex-1 px-3 py-1.5 bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 rounded-xl text-xs focus:outline-none"
+                  className="flex-1 px-3 py-1.5 bg-[var(--surface)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none"
                 />
                 <Button
                   size="sm"
                   onClick={() => handleFlag(currentDoc.id, flagReasonInput || 'Invalid documentary submission')}
-                  className="bg-rose-600 hover:bg-rose-700 text-white font-bold"
+                  className="bg-[var(--danger)] hover:bg-[color-mix(in_srgb,var(--danger)_85%,black)] text-white font-bold"
                 >
                   Confirm Flag
                 </Button>
@@ -532,7 +532,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             </div>
           )}
 
-          <div className="relative flex-1 bg-slate-950 dark:bg-black rounded-2xl border border-slate-800 p-2.5 sm:p-4 overflow-auto min-h-0 flex items-start justify-center shadow-2xl">
+          <div className="relative flex-1 bg-slate-950 rounded-[var(--gs-radius)] border border-slate-800 p-2.5 sm:p-4 overflow-auto min-h-0 flex items-start justify-center shadow-[var(--shadow-lg)]">
             
             {hasRealImageSource && activeMediaView === 'raw_image' ? (
               <div
@@ -546,7 +546,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 <img
                   src={currentDoc.fileData}
                   alt={currentDoc.name}
-                  className="max-h-[78vh] object-contain rounded-xl shadow-2xl border border-slate-700 bg-white"
+                  className="max-h-[78vh] object-contain rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] border border-slate-700 bg-[var(--surface)]"
                 />
               </div>
             ) : isJson ? (
@@ -556,7 +556,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-slate-900 text-slate-100 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-4 border border-slate-700 font-sans my-2 sm:my-3"
+                className="w-full max-w-4xl bg-slate-900 text-slate-100 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-6 sm:p-8 space-y-4 border border-slate-700 font-sans my-2 sm:my-3"
               >
                 <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                   <div className="flex items-center gap-2">
@@ -569,11 +569,11 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs">
+                  <div className="flex items-center gap-1 bg-slate-800 p-1 rounded-[var(--gs-radius-sm)] border border-slate-700 text-xs">
                     <button
                       onClick={() => setJsonViewTab('structured')}
                       className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                        jsonViewTab === 'structured' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+ jsonViewTab === 'structured' ? 'bg-[var(--brand)] text-white shadow-xs' : 'text-[var(--ink-soft)] hover:text-white'
                       }`}
                     >
                       Summary Inspector
@@ -581,7 +581,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                     <button
                       onClick={() => setJsonViewTab('raw')}
                       className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                        jsonViewTab === 'raw' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'
+ jsonViewTab === 'raw' ? 'bg-[var(--brand)] text-white shadow-xs' : 'text-[var(--ink-soft)] hover:text-white'
                       }`}
                     >
                       Raw JSON
@@ -592,37 +592,37 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 {jsonViewTab === 'structured' ? (
                   <div className="space-y-3 text-xs">
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">Citizen Full Name</span>
+                      <div className="p-3 bg-slate-800/80 rounded-[var(--gs-radius-sm)] border border-slate-700">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Citizen Full Name</span>
                         <span className="font-bold text-white text-sm">{applicantName}</span>
                       </div>
-                      <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">QCitizen ID Card</span>
+                      <div className="p-3 bg-slate-800/80 rounded-[var(--gs-radius-sm)] border border-slate-700">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">QCitizen ID Card</span>
                         <span className="font-mono font-bold text-emerald-400">QC-2024-88491</span>
                       </div>
-                      <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">Barangay Residency</span>
+                      <div className="p-3 bg-slate-800/80 rounded-[var(--gs-radius-sm)] border border-slate-700">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Barangay Residency</span>
                         <span className="font-semibold text-slate-200">Barangay Central, District IV</span>
                       </div>
-                      <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block">Residency Eligibility</span>
+                      <div className="p-3 bg-slate-800/80 rounded-[var(--gs-radius-sm)] border border-slate-700">
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Residency Eligibility</span>
                         <span className="font-bold text-emerald-400">Eligible (6+ Years Resident)</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-800/60 rounded-xl border border-slate-700 space-y-1 font-mono text-[11px]">
-                      <div className="flex justify-between text-slate-400">
+                    <div className="p-3 bg-slate-800/60 rounded-[var(--gs-radius-sm)] border border-slate-700 space-y-1 font-mono text-[11px]">
+                      <div className="flex justify-between text-[var(--ink-soft)]">
                         <span>Biometric Authenticity:</span>
                         <span className="text-emerald-400 font-bold">MATCHED (100%)</span>
                       </div>
-                      <div className="flex justify-between text-slate-400">
+                      <div className="flex justify-between text-[var(--ink-soft)]">
                         <span>Verification Stamp:</span>
                         <span className="text-slate-300">SHA256:e3b0c44298fc...52b855</span>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <pre className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-[350px]">
+                  <pre className="p-4 bg-slate-950 rounded-[var(--gs-radius-sm)] border border-slate-800 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-[350px]">
                     {JSON.stringify(sampleJsonData, null, 2)}
                   </pre>
                 )}
@@ -634,48 +634,48 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-[#fffdfa] text-slate-900 rounded-xl shadow-2xl p-8 sm:p-12 space-y-6 border-4 border-double border-amber-900/40 font-serif relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[#fffdfa] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-12 space-y-6 border-4 border-double border-amber-900/40 font-serif relative my-2 sm:my-3"
               >
-                <div className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none text-9xl font-black rotate-[-30deg] uppercase select-none text-slate-900">
+                <div className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none text-9xl font-bold rotate-[-30deg] uppercase select-none text-[var(--ink)]">
                   OFFICIAL
                 </div>
 
                 <div className="text-center space-y-1 border-b-2 border-amber-900/30 pb-4">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-600 font-sans font-bold">
+                  <p className="text-[0.72rem] uppercase tracking-widest text-[var(--ink-soft)] font-sans font-bold">
                     Republic of the Philippines • National Capital Region
                   </p>
-                  <p className="text-[11px] uppercase tracking-wider text-slate-700 font-sans font-bold">
+                  <p className="text-[11px] uppercase tracking-wider text-[var(--ink)] font-sans font-bold">
                     City of Quezon • District IV
                   </p>
-                  <h3 className="font-heading text-lg font-black text-slate-900 tracking-tight font-serif uppercase text-amber-950">
+                  <h3 className="font-heading text-lg font-bold text-[var(--ink)] tracking-tight font-serif uppercase text-[var(--ink)]">
                     BARANGAY CENTRAL
                   </h3>
-                  <p className="text-[10px] text-slate-500 italic font-serif">
+                  <p className="text-[0.72rem] text-[var(--ink-soft)] italic font-serif">
                     Office of the Punong Barangay & Sangguniang Barangay
                   </p>
                 </div>
 
                 <div className="text-center py-2">
-                  <span className="inline-block px-6 py-1 bg-amber-100/70 border border-amber-900/40 rounded-md font-sans font-extrabold text-xs uppercase tracking-widest text-amber-950">
+                  <span className="inline-block px-6 py-1 bg-[var(--warn-soft)] border border-amber-900/40 rounded-md font-sans font-bold text-xs uppercase tracking-widest text-[var(--ink)]">
                     CERTIFICATE OF INDIGENCY & BARANGAY RESIDENCY
                   </span>
-                  <p className="text-[10px] font-sans text-slate-400 mt-1 font-mono">
+                  <p className="text-[0.72rem] font-sans text-[var(--ink-soft)] mt-1 font-mono">
                     Control No: BC-IND-2026-088492
                   </p>
                 </div>
 
-                <div className="space-y-3 text-xs leading-relaxed text-slate-800 text-justify font-serif">
+                <div className="space-y-3 text-xs leading-relaxed text-[var(--ink)] text-justify font-serif">
                   <p className="font-bold">TO WHOM IT MAY CONCERN:</p>
                   <p>
-                    This is to certify that <strong className="font-sans font-black text-slate-900 underline">{applicantName}</strong>, of legal age, Single, Filipino citizen, is a bona fide permanent resident of this Barangay with registered residential address at <strong className="font-sans font-bold text-slate-900">Blk 11 Lot 15 Villa Alicia 1, Barangay Central, District IV, Quezon City</strong>.
+                    This is to certify that <strong className="font-sans font-bold text-[var(--ink)] underline">{applicantName}</strong>, of legal age, Single, Filipino citizen, is a bona fide permanent resident of this Barangay with registered residential address at <strong className="font-sans font-bold text-[var(--ink)]">Blk 11 Lot 15 Villa Alicia 1, Barangay Central, District IV, Quezon City</strong>.
                   </p>
                   <p>
-                    Records further certify that the above-named student belongs to the <strong className="font-sans font-bold text-amber-950">Low-Income / Indigent Household Bracket</strong> of our community with an annual household declaration of approximately <strong className="font-mono font-bold">₱60,000.00</strong>.
+                    Records further certify that the above-named student belongs to the <strong className="font-sans font-bold text-[var(--ink)]">Low-Income / Indigent Household Bracket</strong> of our community with an annual household declaration of approximately <strong className="font-mono font-bold">₱60,000.00</strong>.
                   </p>
                   <p>
-                    This certification is issued upon the request of the interested party for the purpose of her application for the <strong className="font-sans font-bold text-blue-900">QUEZON CITY SCHOLARSHIP PROGRAM (QCSP) — {programTitle.toUpperCase()}</strong>.
+                    This certification is issued upon the request of the interested party for the purpose of her application for the <strong className="font-sans font-bold text-[var(--heading)]">QUEZON CITY SCHOLARSHIP PROGRAM (QCSP) — {programTitle.toUpperCase()}</strong>.
                   </p>
-                  <p className="italic text-[11px] text-slate-600">
+                  <p className="italic text-[11px] text-[var(--ink-soft)]">
                     Issued this 25th day of August 2026 at Barangay Central Hall, Quezon City, Philippines.
                   </p>
                 </div>
@@ -683,24 +683,24 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 <div className="pt-6 grid grid-cols-2 gap-4 items-end border-t border-amber-900/20">
                   <div className="text-center space-y-1">
                     <div className="h-10 border-b border-slate-400 w-3/4 mx-auto flex items-end justify-center">
-                      <span className="text-[10px] font-cursive italic text-slate-600">C. M. Ramos</span>
+                      <span className="text-[0.72rem] font-cursive italic text-[var(--ink-soft)]">C. M. Ramos</span>
                     </div>
-                    <p className="text-[10px] font-sans font-bold text-slate-900 uppercase">Corazon M. Ramos</p>
-                    <p className="text-[9px] font-sans text-slate-500">Barangay Secretary</p>
+                    <p className="text-[0.72rem] font-sans font-bold text-[var(--ink)] uppercase">Corazon M. Ramos</p>
+                    <p className="text-[0.7rem] font-sans text-[var(--ink-soft)]">Barangay Secretary</p>
                   </div>
 
                   <div className="text-center space-y-1">
                     <div className="h-10 border-b border-slate-400 w-3/4 mx-auto flex items-end justify-center">
-                      <span className="text-[10px] font-cursive italic text-blue-900 font-bold">Hon. Mario V. Delos Reyes</span>
+                      <span className="text-[0.72rem] font-cursive italic text-[var(--heading)] font-bold">Hon. Mario V. Delos Reyes</span>
                     </div>
-                    <p className="text-[10px] font-sans font-black text-slate-900 uppercase">HON. MARIO V. DELOS REYES</p>
-                    <p className="text-[9px] font-sans text-slate-500 font-bold">Punong Barangay / Barangay Captain</p>
+                    <p className="text-[0.72rem] font-sans font-bold text-[var(--ink)] uppercase">HON. MARIO V. DELOS REYES</p>
+                    <p className="text-[0.7rem] font-sans text-[var(--ink-soft)] font-bold">Punong Barangay / Barangay Captain</p>
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[9px] font-sans text-slate-400 border-t border-dashed border-slate-300">
+                <div className="pt-2 flex items-center justify-between text-[0.7rem] font-sans text-[var(--ink-soft)] border-t border-dashed border-[var(--line)]">
                   <span className="flex items-center gap-1">
-                    <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                    <CheckCircle2 className="h-3 w-3 text-[var(--ok)]" />
                     Barangay Dry Seal Affixed & Authenticated
                   </span>
                   <span className="font-mono">Doc ID: {currentDoc.name}</span>
@@ -713,53 +713,53 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-white text-slate-900 rounded-xl shadow-2xl p-8 sm:p-10 space-y-4 border-2 border-slate-300 font-sans relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[var(--surface)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-10 space-y-4 border-2 border-[var(--line)] font-sans relative my-2 sm:my-3"
               >
-                <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none text-8xl font-black rotate-[-25deg] uppercase select-none text-blue-900">
+                <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none text-8xl font-bold rotate-[-25deg] uppercase select-none text-[var(--heading)]">
                   OFFICIAL COR
                 </div>
 
                 <div className="flex items-center justify-between border-b-2 border-blue-900 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-black text-xs shadow-xs">
+                    <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-dark)] text-white flex items-center justify-center font-bold text-xs shadow-xs">
                       QC
                     </div>
                     <div>
-                      <h3 className="font-heading text-sm font-black text-blue-950 uppercase tracking-tight">
+                      <h3 className="font-heading text-sm font-bold text-[var(--heading)] uppercase tracking-tight">
                         {studentSchool}
                       </h3>
-                      <p className="text-[10px] text-slate-600 font-medium">
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-medium">
                         Office of the University Registrar • Student Information & Grade System
                       </p>
                     </div>
                   </div>
-                  <Badge variant="primary" className="text-[10px] font-bold">
+                  <Badge variant="primary" className="text-[0.72rem] font-bold">
                     Official COR & Grade Report
                   </Badge>
                 </div>
 
-                <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Student Name</span>
-                    <span className="font-bold text-slate-900 truncate block">{applicantName}</span>
+                    <span className="text-[0.7rem] uppercase font-bold text-[var(--ink-soft)] block">Student Name</span>
+                    <span className="font-bold text-[var(--ink)] truncate block">{applicantName}</span>
                   </div>
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Student Number</span>
-                    <span className="font-mono font-bold text-blue-700 block">{applicantId}</span>
+                    <span className="text-[0.7rem] uppercase font-bold text-[var(--ink-soft)] block">Student Number</span>
+                    <span className="font-mono font-bold text-[var(--brand-dark)] block">{applicantId}</span>
                   </div>
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Degree / Program</span>
-                    <span className="font-bold text-slate-800 truncate block">{studentCourse}</span>
+                    <span className="text-[0.7rem] uppercase font-bold text-[var(--ink-soft)] block">Degree / Program</span>
+                    <span className="font-bold text-[var(--ink)] truncate block">{studentCourse}</span>
                   </div>
                   <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">GWA & Standing</span>
-                    <span className="font-bold text-emerald-700 block">{studentGpa.toFixed(2)} (Regular Enrollee)</span>
+                    <span className="text-[0.7rem] uppercase font-bold text-[var(--ink-soft)] block">GWA & Standing</span>
+                    <span className="font-bold text-[var(--ok)] block">{studentGpa.toFixed(2)} (Regular Enrollee)</span>
                   </div>
                 </div>
 
-                <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <div className="overflow-x-auto border border-[var(--line)] rounded-[var(--gs-radius-sm)]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100 text-slate-600 font-bold border-b text-[11px]">
+                    <thead className="bg-[var(--surface-3)] text-[var(--ink-soft)] font-bold border-b text-[11px]">
                       <tr>
                         <th className="p-2.5">Subject Code</th>
                         <th className="p-2.5">Descriptive Course Title</th>
@@ -768,63 +768,63 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                         <th className="p-2.5 text-center">Remark</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-medium">
+                    <tbody className="divide-y divide-[var(--line-soft)] font-medium">
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT401</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT401</td>
                         <td className="p-2.5">Capstone Project & Systems Development</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.25</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.25</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT402</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT402</td>
                         <td className="p-2.5">Information Assurance and Cybersecurity</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.50</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.50</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT403</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT403</td>
                         <td className="p-2.5">Advanced Database Systems & Management</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.50</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.50</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT404</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT404</td>
                         <td className="p-2.5">Cloud Computing Infrastructure & DevOps</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.75</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.75</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT405</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT405</td>
                         <td className="p-2.5">Web Application Architecture & RESTful APIs</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.25</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.25</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                       <tr>
-                        <td className="p-2.5 font-mono font-bold text-blue-700">IT406</td>
+                        <td className="p-2.5 font-mono font-bold text-[var(--brand-dark)]">IT406</td>
                         <td className="p-2.5">Professional Ethics, Governance & IPR</td>
                         <td className="p-2.5 text-center">3.0</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-700">1.50</td>
-                        <td className="p-2.5 text-center font-bold text-emerald-600">PASSED</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">1.50</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)]">PASSED</td>
                       </tr>
                     </tbody>
-                    <tfoot className="bg-blue-50/70 border-t font-bold text-slate-800">
+                    <tfoot className="bg-[var(--brand-soft)] border-t font-bold text-[var(--ink)]">
                       <tr>
                         <td colSpan={2} className="p-2.5 text-right">TOTAL ENROLLED UNITS & TERM GWA:</td>
-                        <td className="p-2.5 text-center text-blue-900">18.0</td>
-                        <td className="p-2.5 text-center font-extrabold text-emerald-700 text-xs">{studentGpa.toFixed(2)} GWA</td>
-                        <td className="p-2.5 text-center text-emerald-700">HONOR TIER</td>
+                        <td className="p-2.5 text-center text-[var(--heading)]">18.0</td>
+                        <td className="p-2.5 text-center font-bold text-[var(--ok)] text-xs">{studentGpa.toFixed(2)} GWA</td>
+                        <td className="p-2.5 text-center text-[var(--ok)]">HONOR TIER</td>
                       </tr>
                     </tfoot>
                   </table>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[10px] text-slate-500 border-t">
-                  <span className="flex items-center gap-1 font-semibold text-emerald-700">
+                <div className="pt-2 flex items-center justify-between text-[0.72rem] text-[var(--ink-soft)] border-t">
+                  <span className="flex items-center gap-1 font-semibold text-[var(--ok)]">
                     <ShieldCheck className="h-3.5 w-3.5" /> University Registrar Digital Seal Validated
                   </span>
                   <span className="font-mono">Verification Hash: SHA256-REG-{applicantId}</span>
@@ -837,47 +837,47 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-[#fafafa] text-slate-900 rounded-xl shadow-2xl p-8 sm:p-10 space-y-4 border-2 border-slate-300 font-sans relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[#fafafa] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-10 space-y-4 border-2 border-[var(--line)] font-sans relative my-2 sm:my-3"
               >
                 <div className="flex items-center justify-between border-b-2 border-slate-800 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-black text-xs shadow-xs">
+                    <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-indigo-700 text-white flex items-center justify-center font-bold text-xs shadow-xs">
                       <BookOpen className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading text-sm font-black text-slate-900 uppercase tracking-tight">
+                      <h3 className="font-heading text-sm font-bold text-[var(--ink)] uppercase tracking-tight">
                         OFFICIAL TRANSCRIPT OF RECORDS & PROGRESS REPORT
                       </h3>
-                      <p className="text-[10px] text-slate-500 font-medium">
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-medium">
                         {studentSchool} • Student Records & Evaluation Bureau
                       </p>
                     </div>
                   </div>
-                  <Badge variant="success" className="text-[10px] font-bold">
+                  <Badge variant="success" className="text-[0.72rem] font-bold">
                     Official Certified True Copy
                   </Badge>
                 </div>
 
-                <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs space-y-2">
+                <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs space-y-2">
                   <div className="grid grid-cols-2 gap-2">
-                    <div><span className="text-slate-400 font-bold text-[10px] block">CANDIDATE:</span> <strong className="text-slate-900">{applicantName}</strong></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">STUDENT NUMBER:</span> <span className="font-mono font-bold text-indigo-700">{applicantId}</span></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">ACADEMIC DEGREE:</span> <span className="font-semibold text-slate-800">{studentCourse}</span></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">CUMULATIVE GWA:</span> <strong className="text-emerald-700 text-sm">{studentGpa.toFixed(2)}</strong></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">CANDIDATE:</span> <strong className="text-[var(--ink)]">{applicantName}</strong></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">STUDENT NUMBER:</span> <span className="font-mono font-bold text-[var(--brand-dark)]">{applicantId}</span></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">ACADEMIC DEGREE:</span> <span className="font-semibold text-[var(--ink)]">{studentCourse}</span></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">CUMULATIVE GWA:</span> <strong className="text-[var(--ok)] text-sm">{studentGpa.toFixed(2)}</strong></div>
                   </div>
                 </div>
 
-                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs space-y-1 text-emerald-950">
+                <div className="p-3 bg-[var(--ok-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-xs space-y-1 text-[var(--ink)]">
                   <p className="font-bold flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0" />
                     Academic Standing & Units Clearance
                   </p>
-                  <p className="text-[11px] text-emerald-800">
+                  <p className="text-[11px] text-[var(--ok)]">
                     Candidate has completed all prerequisite units with zero failed or dropped subjects. Qualified for academic honors and scholarship stipend allocation.
                   </p>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[10px] text-slate-400 border-t">
+                <div className="pt-2 flex items-center justify-between text-[0.72rem] text-[var(--ink-soft)] border-t">
                   <span>Commission on Higher Education (CHED) Standard Transcript Format</span>
                   <span className="font-mono">TOR-REG-{applicantId}</span>
                 </div>
@@ -889,51 +889,51 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-[#fffdfa] text-slate-900 rounded-xl shadow-2xl p-8 sm:p-12 space-y-5 border-4 border-double border-blue-900/30 font-serif relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[#fffdfa] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-12 space-y-5 border-4 border-double border-blue-900/30 font-serif relative my-2 sm:my-3"
               >
                 <div className="text-center space-y-1 border-b-2 border-blue-900/30 pb-4">
-                  <div className="inline-flex items-center justify-center p-2 rounded-full bg-blue-100 text-blue-800 mb-1">
+                  <div className="inline-flex items-center justify-center p-2 rounded-full bg-[var(--brand-soft)] text-[var(--brand-dark)] mb-1">
                     <Award className="h-6 w-6" />
                   </div>
-                  <h3 className="font-heading text-base font-black text-blue-950 uppercase tracking-tight">
+                  <h3 className="font-heading text-base font-bold text-[var(--heading)] uppercase tracking-tight">
                     {studentSchool}
                   </h3>
-                  <p className="text-[11px] text-slate-600 font-sans font-bold uppercase">
+                  <p className="text-[11px] text-[var(--ink-soft)] font-sans font-bold uppercase">
                     Office of Student Affairs & Dean of Discipline
                   </p>
                 </div>
 
                 <div className="text-center py-1">
-                  <span className="inline-block px-5 py-1 bg-blue-50 border border-blue-200 rounded-md font-sans font-extrabold text-xs uppercase tracking-wider text-blue-950">
+                  <span className="inline-block px-5 py-1 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-md font-sans font-bold text-xs uppercase tracking-wider text-[var(--heading)]">
                     CERTIFICATE OF GOOD MORAL CHARACTER & FACULTY ENDORSEMENT
                   </span>
                 </div>
 
-                <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-slate-800 text-justify font-serif">
+                <div className="space-y-3 text-xs sm:text-sm leading-relaxed text-[var(--ink)] text-justify font-serif">
                   <p className="font-bold font-sans">TO THE SCHOLARSHIP SCREENING COMMITTEE:</p>
                   <p>
-                    This is to certify that <strong className="font-sans font-bold text-slate-900">{applicantName}</strong> (Student No. <span className="font-mono">{applicantId}</span>) is a student of good moral character and has maintained exemplary civic and academic conduct in this institution.
+                    This is to certify that <strong className="font-sans font-bold text-[var(--ink)]">{applicantName}</strong> (Student No. <span className="font-mono">{applicantId}</span>) is a student of good moral character and has maintained exemplary civic and academic conduct in this institution.
                   </p>
                   <p>
-                    The student has not been subjected to any disciplinary action or violation of university rules and regulations. We strongly endorse this student for the <strong className="font-sans font-bold text-blue-900">{programTitle}</strong>.
+                    The student has not been subjected to any disciplinary action or violation of university rules and regulations. We strongly endorse this student for the <strong className="font-sans font-bold text-[var(--heading)]">{programTitle}</strong>.
                   </p>
                 </div>
 
                 <div className="pt-6 flex justify-between items-end border-t border-blue-900/20 text-center font-sans text-xs">
                   <div className="space-y-1">
                     <div className="h-8 border-b border-slate-400 w-36 mx-auto flex items-end justify-center">
-                      <span className="text-[10px] italic text-slate-600">Dr. A. Vance</span>
+                      <span className="text-[0.72rem] italic text-[var(--ink-soft)]">Dr. A. Vance</span>
                     </div>
-                    <p className="font-bold text-slate-900 text-[11px]">Dr. Arthur Vance, Ph.D.</p>
-                    <p className="text-[9px] text-slate-500">Department Chairperson</p>
+                    <p className="font-bold text-[var(--ink)] text-[11px]">Dr. Arthur Vance, Ph.D.</p>
+                    <p className="text-[0.7rem] text-[var(--ink-soft)]">Department Chairperson</p>
                   </div>
 
                   <div className="space-y-1">
                     <div className="h-8 border-b border-slate-400 w-36 mx-auto flex items-end justify-center">
-                      <span className="text-[10px] italic text-blue-900 font-bold">Dean R. Martinez</span>
+                      <span className="text-[0.72rem] italic text-[var(--heading)] font-bold">Dean R. Martinez</span>
                     </div>
-                    <p className="font-black text-slate-900 text-[11px]">Dean Rosalinda Martinez</p>
-                    <p className="text-[9px] text-slate-500">Dean of Student Affairs</p>
+                    <p className="font-bold text-[var(--ink)] text-[11px]">Dean Rosalinda Martinez</p>
+                    <p className="text-[0.7rem] text-[var(--ink-soft)]">Dean of Student Affairs</p>
                   </div>
                 </div>
               </div>
@@ -944,34 +944,34 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-white text-slate-900 rounded-xl shadow-2xl p-8 sm:p-10 space-y-4 border-2 border-slate-300 font-sans relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[var(--surface)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-10 space-y-4 border-2 border-[var(--line)] font-sans relative my-2 sm:my-3"
               >
                 <div className="flex items-center justify-between border-b-2 border-slate-800 pb-3">
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-500">Republic of the Philippines • Bureau of Internal Revenue</p>
-                    <h3 className="font-heading text-sm font-black text-slate-900 uppercase">
+                    <p className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)]">Republic of the Philippines • Bureau of Internal Revenue</p>
+                    <h3 className="font-heading text-sm font-bold text-[var(--ink)] uppercase">
                       CERTIFICATE OF LOW INCOME & AFFIDAVIT OF TAX EXEMPTION
                     </h3>
                   </div>
-                  <Badge variant="primary" className="text-[10px] font-bold">
+                  <Badge variant="primary" className="text-[0.72rem] font-bold">
                     BIR Verified
                   </Badge>
                 </div>
 
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs space-y-2">
                   <div className="grid grid-cols-2 gap-2">
-                    <div><span className="text-slate-400 font-bold text-[10px] block">TAXPAYER / BENEFICIARY:</span> <strong className="text-slate-900">{applicantName}</strong></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">IDENTIFICATION:</span> <span className="font-mono font-bold text-slate-700">{applicantId}</span></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">HOUSEHOLD ANNUAL INCOME:</span> <span className="font-bold text-emerald-700">₱60,000.00 / Year</span></div>
-                    <div><span className="text-slate-400 font-bold text-[10px] block">EXEMPTION STATUS:</span> <span className="font-bold text-blue-700">Tax Exempt (Under Threshold)</span></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">TAXPAYER / BENEFICIARY:</span> <strong className="text-[var(--ink)]">{applicantName}</strong></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">IDENTIFICATION:</span> <span className="font-mono font-bold text-[var(--ink)]">{applicantId}</span></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">HOUSEHOLD ANNUAL INCOME:</span> <span className="font-bold text-[var(--ok)]">₱60,000.00 / Year</span></div>
+                    <div><span className="text-[var(--ink-soft)] font-bold text-[0.72rem] block">EXEMPTION STATUS:</span> <span className="font-bold text-[var(--brand-dark)]">Tax Exempt (Under Threshold)</span></div>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   The declaring party is certified to belong to the non-taxable minimum wage earner / indigent bracket, eligible for educational subsidies under the Quezon City Scholarship Code.
                 </p>
 
-                <div className="pt-2 flex items-center justify-between text-[10px] text-slate-400 border-t">
+                <div className="pt-2 flex items-center justify-between text-[0.72rem] text-[var(--ink-soft)] border-t">
                   <span>Revenue District Office • Quezon City District IV</span>
                   <span className="font-mono">BIR-EXEMPT-2026-{applicantId}</span>
                 </div>
@@ -983,50 +983,50 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-3xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-950 text-white rounded-2xl shadow-2xl p-7 sm:p-8 space-y-5 border border-blue-700 font-sans relative overflow-hidden my-2 sm:my-3"
+                className="w-full max-w-3xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-950 text-white rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-7 sm:p-8 space-y-5 border border-blue-700 font-sans relative overflow-hidden my-2 sm:my-3"
               >
                 <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="flex items-center justify-between border-b border-blue-700/60 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="h-9 w-9 rounded-xl bg-white text-blue-900 flex items-center justify-center font-black text-xs shadow-md">
+                    <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--surface)] text-[var(--heading)] flex items-center justify-center font-bold text-xs shadow-[var(--shadow-sm)]">
                       QC
                     </div>
                     <div>
-                      <h4 className="font-heading font-black text-sm text-white tracking-wide">QCITIZEN RESIDENT ID</h4>
-                      <p className="text-[10px] text-blue-200">Quezon City Government Unified Resident Card</p>
+                      <h4 className="font-heading font-bold text-sm text-white tracking-wide">QCITIZEN RESIDENT ID</h4>
+                      <p className="text-[0.72rem] text-blue-200">Quezon City Government Unified Resident Card</p>
                     </div>
                   </div>
                   <CreditCard className="h-6 w-6 text-blue-300" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-4 items-center">
-                  <div className="col-span-1 flex flex-col items-center justify-center bg-blue-950/70 border border-blue-600/40 rounded-xl p-3 text-center">
+                  <div className="col-span-1 flex flex-col items-center justify-center bg-blue-950/70 border border-blue-600/40 rounded-[var(--gs-radius-sm)] p-3 text-center">
                     <div className="h-16 w-16 rounded-full bg-blue-800 border-2 border-blue-400 flex items-center justify-center text-xl font-bold">
                       {applicantName.charAt(0)}
                     </div>
-                    <span className="text-[9px] text-emerald-400 font-bold mt-1.5 flex items-center gap-0.5">
+                    <span className="text-[0.7rem] text-emerald-400 font-bold mt-1.5 flex items-center gap-0.5">
                       <CheckCircle2 className="h-2.5 w-2.5" /> Biometrics Valid
                     </span>
                   </div>
 
                   <div className="col-span-2 space-y-1.5 text-xs">
                     <div>
-                      <span className="text-[9px] uppercase font-bold text-blue-300 block">CARDHOLDER NAME</span>
-                      <span className="font-extrabold text-white text-sm block">{applicantName}</span>
+                      <span className="text-[0.7rem] uppercase font-bold text-blue-300 block">CARDHOLDER NAME</span>
+                      <span className="font-bold text-white text-sm block">{applicantName}</span>
                     </div>
                     <div>
-                      <span className="text-[9px] uppercase font-bold text-blue-300 block">QCITIZEN NUMBER</span>
+                      <span className="text-[0.7rem] uppercase font-bold text-blue-300 block">QCITIZEN NUMBER</span>
                       <span className="font-mono font-bold text-amber-300 text-xs block">QC-2024-88491</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-1 text-[10px]">
+                    <div className="grid grid-cols-2 gap-1 text-[0.72rem]">
                       <div><span className="text-blue-300 block">BARANGAY</span><span>Central, Dist. IV</span></div>
                       <div><span className="text-blue-300 block">VALIDITY</span><span>2024–2029</span></div>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-[10px] text-blue-300 border-t border-blue-800/80 font-mono">
+                <div className="pt-2 flex items-center justify-between text-[0.72rem] text-blue-300 border-t border-blue-800/80 font-mono">
                   <span>Quezon City E-Services Smart ID</span>
                   <span>QCSP-AUTH-ACTIVE</span>
                 </div>
@@ -1038,41 +1038,41 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-white text-slate-900 rounded-xl shadow-2xl p-8 sm:p-10 space-y-4 border-2 border-slate-300 font-sans relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[var(--surface)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] shadow-[var(--shadow-lg)] p-8 sm:p-10 space-y-4 border-2 border-[var(--line)] font-sans relative my-2 sm:my-3"
               >
                 <div className="flex items-center justify-between border-b-2 border-slate-800 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-purple-700 text-white flex items-center justify-center font-black text-xs shadow-xs">
+                    <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-purple-700 text-white flex items-center justify-center font-bold text-xs shadow-xs">
                       <HeartHandshake className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading text-sm font-black text-slate-900 uppercase">
+                      <h3 className="font-heading text-sm font-bold text-[var(--ink)] uppercase">
                         SECTORAL ELIGIBILITY & SOCIAL WELFARE CERTIFICATION
                       </h3>
-                      <p className="text-[10px] text-slate-500 font-medium">
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-medium">
                         Social Services Development Department (SSDD) • Quezon City
                       </p>
                     </div>
                   </div>
-                  <Badge variant="primary" className="text-[10px] font-bold">
+                  <Badge variant="primary" className="text-[0.72rem] font-bold">
                     Official Priority Sector
                   </Badge>
                 </div>
 
-                <div className="p-3 bg-purple-50 rounded-xl border border-purple-200 text-xs space-y-2">
+                <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-xs space-y-2">
                   <div className="grid grid-cols-2 gap-2">
-                    <div><span className="text-purple-600 font-bold text-[10px] block">BENEFICIARY:</span> <strong className="text-slate-900">{applicantName}</strong></div>
-                    <div><span className="text-purple-600 font-bold text-[10px] block">STUDENT NUMBER:</span> <span className="font-mono font-bold text-slate-700">{applicantId}</span></div>
-                    <div><span className="text-purple-600 font-bold text-[10px] block">SECTORAL CLASSIFICATION:</span> <span className="font-bold text-purple-900">Priority Educational Assistance Bracket</span></div>
-                    <div><span className="text-purple-600 font-bold text-[10px] block">VERIFICATION STATUS:</span> <span className="font-bold text-emerald-700">Validated & Approved</span></div>
+                    <div><span className="text-[var(--brand)] font-bold text-[0.72rem] block">BENEFICIARY:</span> <strong className="text-[var(--ink)]">{applicantName}</strong></div>
+                    <div><span className="text-[var(--brand)] font-bold text-[0.72rem] block">STUDENT NUMBER:</span> <span className="font-mono font-bold text-[var(--ink)]">{applicantId}</span></div>
+                    <div><span className="text-[var(--brand)] font-bold text-[0.72rem] block">SECTORAL CLASSIFICATION:</span> <span className="font-bold text-[var(--ink)]">Priority Educational Assistance Bracket</span></div>
+                    <div><span className="text-[var(--brand)] font-bold text-[0.72rem] block">VERIFICATION STATUS:</span> <span className="font-bold text-[var(--ok)]">Validated & Approved</span></div>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
                   Official registry certification confirming sectoral eligibility, granting expedited evaluation and full educational grant entitlement.
                 </p>
 
-                <div className="pt-2 flex items-center justify-between text-[10px] text-slate-400 border-t">
+                <div className="pt-2 flex items-center justify-between text-[0.72rem] text-[var(--ink-soft)] border-t">
                   <span>Quezon City Social Services Registry</span>
                   <span className="font-mono">SSDD-VAL-{applicantId}</span>
                 </div>
@@ -1084,23 +1084,23 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-slate-900 text-slate-100 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-4 border border-slate-700 font-sans my-2 sm:my-3"
+                className="w-full max-w-4xl bg-slate-900 text-slate-100 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-6 sm:p-8 space-y-4 border border-slate-700 font-sans my-2 sm:my-3"
               >
                 <div className="flex items-center justify-between border-b border-slate-700 pb-3">
                   <div className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-blue-400" />
                     <div>
                       <h4 className="font-bold text-sm text-white">{currentDoc.name}</h4>
-                      <p className="text-[10px] text-slate-400">Applicant Study & Commitment Plan</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Applicant Study & Commitment Plan</p>
                     </div>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">{currentDoc.size || '6.2 KB'}</span>
+                  <span className="text-[11px] font-mono text-[var(--ink-soft)]">{currentDoc.size || '6.2 KB'}</span>
                 </div>
 
-                <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono text-slate-300 space-y-3 max-h-[400px] overflow-y-auto leading-relaxed">
+                <div className="p-4 bg-slate-950 rounded-[var(--gs-radius-sm)] border border-slate-800 text-xs font-mono text-slate-300 space-y-3 max-h-[400px] overflow-y-auto leading-relaxed">
                   <div className="border-b border-slate-800 pb-2">
                     <p className="text-emerald-400 font-bold text-sm"># Academic Goals & Study Plan (AY 2026-2027)</p>
-                    <p className="text-slate-400 text-[11px] mt-0.5">Applicant: {applicantName} • {studentCourse}</p>
+                    <p className="text-[var(--ink-soft)] text-[11px] mt-0.5">Applicant: {applicantName} • {studentCourse}</p>
                   </div>
 
                   <div className="space-y-1.5 text-[11px]">
@@ -1135,28 +1135,28 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl p-8 sm:p-10 space-y-4 border border-slate-200 font-sans my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[var(--surface)] text-[var(--ink)] rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-8 sm:p-10 space-y-4 border border-[var(--line)] font-sans my-2 sm:my-3"
               >
                 <div className="text-center space-y-1 border-b pb-3">
-                  <div className="inline-flex items-center justify-center p-3 rounded-full bg-emerald-50 text-emerald-600 mb-1">
+                  <div className="inline-flex items-center justify-center p-3 rounded-full bg-[var(--ok-soft)] text-[var(--ok)] mb-1">
                     <ShieldCheck className="h-8 w-8" />
                   </div>
-                  <h4 className="font-heading font-extrabold text-base text-slate-900">Multi-Factor Authentication & Identity Verification</h4>
-                  <p className="text-xs text-slate-500">Quezon City E-Services Student Identity Assurance Level 2 (IAL-2)</p>
+                  <h4 className="font-heading font-bold text-base text-[var(--ink)]">Multi-Factor Authentication & Identity Verification</h4>
+                  <p className="text-xs text-[var(--ink-soft)]">Quezon City E-Services Student Identity Assurance Level 2 (IAL-2)</p>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-xs">
+                <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] space-y-3 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Verified User:</span>
-                    <span className="font-bold text-slate-900">{applicantName}</span>
+                    <span className="text-[var(--ink-soft)]">Verified User:</span>
+                    <span className="font-bold text-[var(--ink)]">{applicantName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Authentication Method:</span>
-                    <span className="font-semibold text-slate-800">Email OTP & SMS 2-Factor Auth</span>
+                    <span className="text-[var(--ink-soft)]">Authentication Method:</span>
+                    <span className="font-semibold text-[var(--ink)]">Email OTP & SMS 2-Factor Auth</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Security Clearance:</span>
-                    <span className="font-bold text-emerald-600">PASSED & AUTHENTICATED</span>
+                    <span className="text-[var(--ink-soft)]">Security Clearance:</span>
+                    <span className="font-bold text-[var(--ok)]">PASSED & AUTHENTICATED</span>
                   </div>
                 </div>
               </div>
@@ -1167,21 +1167,21 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   transformOrigin: 'top center',
                   transition: 'transform 0.2s ease-out',
                 }}
-                className="w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl p-8 sm:p-12 space-y-6 border border-slate-200 font-serif relative my-2 sm:my-3"
+                className="w-full max-w-4xl bg-[var(--surface)] text-[var(--ink)] rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] p-8 sm:p-12 space-y-6 border border-[var(--line)] font-serif relative my-2 sm:my-3"
               >
                 <div className="text-center border-b-2 border-slate-800 pb-4 space-y-1">
                   <div className="flex items-center justify-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs font-sans">
+                    <div className="h-10 w-10 rounded-full bg-[var(--brand)] text-white flex items-center justify-center font-bold text-xs shadow-xs font-sans">
                       QC
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase tracking-widest text-slate-500 font-sans font-extrabold">
+                      <p className="text-[0.72rem] uppercase tracking-widest text-[var(--ink-soft)] font-sans font-bold">
                         Republic of the Philippines • Quezon City
                       </p>
-                      <h3 className="font-heading text-base font-extrabold text-slate-900 tracking-tight font-sans">
+                      <h3 className="font-heading text-base font-bold text-[var(--ink)] tracking-tight font-sans">
                         {studentSchool}
                       </h3>
-                      <p className="text-[10px] text-slate-600 font-sans">
+                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-sans">
                         Office of Academic Affairs & Registrar • Student Records Section
                       </p>
                     </div>
@@ -1189,33 +1189,33 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
 
                 <div className="text-center py-2 space-y-1">
-                  <h2 className="text-lg font-bold uppercase tracking-widest text-slate-900 font-sans">
+                  <h2 className="text-lg font-bold uppercase tracking-widest text-[var(--ink)] font-sans">
                     {currentDoc.label || currentDoc.name}
                   </h2>
-                  <p className="text-xs text-slate-500 font-sans font-medium">
+                  <p className="text-xs text-[var(--ink-soft)] font-sans font-medium">
                     Official Student Documentary Submission • AY 2026-2027
                   </p>
                 </div>
 
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs font-sans space-y-3">
+                <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-xs font-sans space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Bearer Name</span>
-                      <span className="font-bold text-slate-900">{applicantName}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Bearer Name</span>
+                      <span className="font-bold text-[var(--ink)]">{applicantName}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Student ID Number</span>
-                      <span className="font-mono font-bold text-blue-700">{applicantId}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Student ID Number</span>
+                      <span className="font-mono font-bold text-[var(--brand-dark)]">{applicantId}</span>
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Degree Program</span>
-                    <span className="font-bold text-slate-900">{studentCourse}</span>
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Degree Program</span>
+                    <span className="font-bold text-[var(--ink)]">{studentCourse}</span>
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-between text-[10px] font-sans text-slate-400 border-t">
+                <div className="pt-4 flex items-center justify-between text-[0.72rem] font-sans text-[var(--ink-soft)] border-t">
                   <span>Quezon City Scholarship Program Secure Archive</span>
                   <span className="font-mono">Doc ID: {currentDoc.id}</span>
                 </div>
@@ -1226,12 +1226,12 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
       </div>
     </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-3.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-lg shrink-0 gap-3 text-xs">
-        <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-          <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+      <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-3.5 bg-[var(--surface)] border-t border-[var(--line)] shadow-[var(--shadow)] shrink-0 gap-3 text-xs">
+        <div className="flex items-center gap-2 text-[var(--ink-soft)] ">
+          <ShieldCheck className="h-4 w-4 text-[var(--ok)] shrink-0" />
           <span>
-            Attachment <strong className="text-slate-900 dark:text-white font-bold">{selectedIndex + 1}</strong> of {documents.length} •{' '}
-            <strong className="text-emerald-600 dark:text-emerald-400 font-bold">
+            Attachment <strong className="text-[var(--ink)] font-bold">{selectedIndex + 1}</strong> of {documents.length} •{' '}
+            <strong className="text-[var(--ok)] font-bold">
               {Object.values(verifiedDocs).filter(Boolean).length} / {documents.length} Verified
             </strong>
           </span>
@@ -1250,18 +1250,18 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 onClose();
                 onRejectApplication();
               }}
-              className="font-bold text-xs text-rose-600 border-rose-200 hover:bg-rose-50 dark:border-rose-900/40 dark:hover:bg-rose-950/30 cursor-pointer"
+              className="font-bold text-xs text-[var(--danger)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)] hover:bg-[var(--danger-soft)] cursor-pointer"
             >
               Reject Application
             </Button>
           )}
 
           {onApproveApplication && (
-            <div className="flex items-center gap-2.5 bg-slate-100 dark:bg-slate-800/90 pl-3 pr-1.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700">
-              <label className="flex items-center gap-2 text-[11px] font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+            <div className="flex items-center gap-2.5 bg-[var(--surface-3)] pl-3 pr-1.5 py-1 rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+              <label className="flex items-center gap-2 text-[11px] font-medium text-[var(--ink)] cursor-pointer select-none">
                 <input 
                   type="checkbox" 
-                  className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+                  className="w-4 h-4 rounded border-[var(--line)] text-[var(--brand)] focus:ring-blue-500 cursor-pointer accent-blue-600"
                   checked={isManuallyVerified}
                   onChange={(e) => setIsManuallyVerified(e.target.checked)}
                 />
@@ -1279,8 +1279,8 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   toast.success('Application verified manually via LGU protocol.');
                 }}
                 className={`text-xs font-bold transition-all shadow-xs ${
-                  isManuallyVerified
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer'
+ isManuallyVerified
+ ? 'bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white cursor-pointer'
                     : 'opacity-40 cursor-not-allowed bg-slate-400 text-white'
                 }`}
               >

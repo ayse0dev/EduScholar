@@ -171,26 +171,26 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
       <div className="space-y-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold border border-blue-200 dark:border-blue-800 shrink-0">
+            <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] shrink-0">
               <Send className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
+              <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">
                 Dispatch Scholarship Notice to Student
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--ink-soft)] ">
                 Official scholarship communications and compliance advisories.
               </p>
             </div>
           </div>
 
-          <div className="mt-3 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-start gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
-            <Shield className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="mt-3 p-3 bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] rounded-[var(--gs-radius)] flex items-start gap-2.5 text-xs text-[var(--ink)] ">
+            <Shield className="h-4 w-4 text-[var(--ok)] shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold text-emerald-800 dark:text-emerald-300">
+              <p className="font-bold text-[var(--ok)] ">
                 🛡️ Automated System Dispatch Active (Admin Identity Masked)
               </p>
-              <p className="text-[11px] text-emerald-700 dark:text-emerald-400 mt-0.5 leading-relaxed">
+              <p className="text-[11px] text-[var(--ok)] mt-0.5 leading-relaxed">
                 When <strong>{recipient.studentName}</strong> receives this notice, the sender is strictly displayed as{' '}
                 <strong className="underline">GovServe Education Automated System (QCYDO)</strong>. Your individual admin name, staff ID, and personal credentials will never be exposed.
               </p>
@@ -198,34 +198,34 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </div>
         </div>
 
-        <div className="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div className="space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Recipient Scholar</span>
-            <span className="font-bold text-slate-900 dark:text-white block truncate">{recipient.studentName}</span>
-            <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400 font-semibold">{recipient.studentId}</span>
+            <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Recipient Scholar</span>
+            <span className="font-bold text-[var(--ink)] block truncate">{recipient.studentName}</span>
+            <span className="font-mono text-[0.72rem] text-[var(--brand)] font-semibold">{recipient.studentId}</span>
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Enrolled Scholarship</span>
-            <span className="font-semibold text-slate-800 dark:text-slate-200 block truncate">{recipient.scholarshipTitle}</span>
-            <span className="text-[10px] text-slate-500">{recipient.school || 'Quezon City Partner School'}</span>
+            <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Enrolled Scholarship</span>
+            <span className="font-semibold text-[var(--ink)] block truncate">{recipient.scholarshipTitle}</span>
+            <span className="text-[0.72rem] text-[var(--ink-soft)]">{recipient.school || 'Quezon City Partner School'}</span>
           </div>
           <div className="space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400 block">Official Sender Label</span>
-            <Badge variant="primary" size="sm" className="font-bold text-[10px]">
+            <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Official Sender Label</span>
+            <Badge variant="primary" size="sm" className="font-bold text-[0.72rem]">
               GovServe System Notice
             </Badge>
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+          <label className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
             <span>Choose Message Template / Subject Type:</span>
-            <span className="text-[11px] text-blue-600 font-normal">Pre-filled with official QCYDO format</span>
+            <span className="text-[11px] text-[var(--brand)] font-normal">Pre-filled with official QCYDO format</span>
           </label>
           <select
             value={selectedTemplateId}
             onChange={(e) => handleTemplateChange(e.target.value)}
-            className="w-full h-10 px-3 text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs"
+            className="w-full h-10 px-3 text-xs font-bold bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-xs"
           >
             {TEMPLATES.map((tmpl) => (
               <option key={tmpl.id} value={tmpl.id}>
@@ -236,7 +236,7 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-bold text-[var(--ink)] ">
             Notice Subject Line:
           </label>
           <input
@@ -244,19 +244,19 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Enter notification title..."
-            className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 shadow-xs"
+            className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-semibold text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] shadow-xs"
           />
         </div>
 
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            <label className="text-xs font-bold text-[var(--ink)] ">
               Official Message Content:
             </label>
             <button
               type="button"
               onClick={() => setShowPreview(!showPreview)}
-              className="text-[11px] font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] flex items-center gap-1 cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5" />
               {showPreview ? 'Edit Message' : 'Preview Student View'}
@@ -264,32 +264,32 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </div>
 
           {showPreview ? (
-            <div className="p-4 bg-gradient-to-br from-blue-50/70 via-white to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900 border-2 border-blue-300 dark:border-blue-700 rounded-2xl space-y-3 animate-in fade-in duration-150">
-              <div className="flex items-center justify-between border-b border-blue-200 dark:border-blue-800 pb-2">
+            <div className="p-4 bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] border-2 border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)] space-y-3 animate-in fade-in duration-150">
+              <div className="flex items-center justify-between border-b border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] pb-2">
                 <div className="flex items-center gap-2">
-                  <div className="h-7 w-7 rounded-full bg-white p-0.5 shadow-xs flex items-center justify-center">
+                  <div className="h-7 w-7 rounded-full bg-[var(--surface)] p-0.5 shadow-xs flex items-center justify-center">
                     <img src="/logo-system.webp" alt="QC Logo" className="h-6 w-6 object-contain rounded-full" />
                   </div>
                   <div>
-                    <h5 className="font-heading text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                    <h5 className="font-heading text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
                       GovServe Education Automated System
                     </h5>
-                    <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Official QCYDO Portal Notice</span>
+                    <span className="text-[0.72rem] text-[var(--brand)] font-semibold">Official QCYDO Portal Notice</span>
                   </div>
                 </div>
-                <Badge variant="success" size="sm" className="text-[9px]">
+                <Badge variant="success" size="sm" className="text-[0.7rem]">
                   VERIFIED DISPATCH
                 </Badge>
               </div>
 
               <div className="space-y-1">
-                <h4 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">{subject}</h4>
-                <p className="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed font-sans">
+                <h4 className="font-heading font-bold text-sm text-[var(--ink)] ">{subject}</h4>
+                <p className="text-xs text-[var(--ink)] whitespace-pre-line leading-relaxed font-sans">
                   {message}
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[10px] text-slate-400">
+              <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between text-[0.72rem] text-[var(--ink-soft)]">
                 <span>Timestamp: {new Date().toLocaleString()}</span>
                 <span>Automated Notice • Do Not Reply Directly</span>
               </div>
@@ -300,52 +300,52 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Write the official scholarship notification message here..."
-              className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-sans text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 leading-relaxed shadow-xs"
+              className="w-full p-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-sans text-[var(--ink)] focus:outline-none focus:border-[var(--brand)] leading-relaxed shadow-xs"
             />
           )}
         </div>
 
-        <div className="p-3.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
+        <div className="p-3.5 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2">
+          <span className="text-xs font-bold text-[var(--ink)] block">
             Automated Delivery Channels:
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label className="flex items-center gap-2 p-2 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer shadow-xs">
+            <label className="flex items-center gap-2 p-2 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] cursor-pointer shadow-xs">
               <input
                 type="checkbox"
                 checked={sendInApp}
                 onChange={(e) => setSendInApp(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                className="rounded border-[var(--line)] text-[var(--brand)] focus:ring-blue-500 h-4 w-4"
               />
-              <Bell className="h-3.5 w-3.5 text-blue-600" />
-              <span className="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">Portal Bell Alert</span>
+              <Bell className="h-3.5 w-3.5 text-[var(--brand)]" />
+              <span className="font-semibold text-[var(--ink)] text-[11px]">Portal Bell Alert</span>
             </label>
 
-            <label className="flex items-center gap-2 p-2 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer shadow-xs">
+            <label className="flex items-center gap-2 p-2 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] cursor-pointer shadow-xs">
               <input
                 type="checkbox"
                 checked={sendSms}
                 onChange={(e) => setSendSms(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                className="rounded border-[var(--line)] text-[var(--brand)] focus:ring-blue-500 h-4 w-4"
               />
-              <Smartphone className="h-3.5 w-3.5 text-emerald-600" />
-              <span className="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">SMS Broadcast</span>
+              <Smartphone className="h-3.5 w-3.5 text-[var(--ok)]" />
+              <span className="font-semibold text-[var(--ink)] text-[11px]">SMS Broadcast</span>
             </label>
 
-            <label className="flex items-center gap-2 p-2 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer shadow-xs">
+            <label className="flex items-center gap-2 p-2 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] cursor-pointer shadow-xs">
               <input
                 type="checkbox"
                 checked={sendEmail}
                 onChange={(e) => setSendEmail(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                className="rounded border-[var(--line)] text-[var(--brand)] focus:ring-blue-500 h-4 w-4"
               />
-              <Mail className="h-3.5 w-3.5 text-indigo-600" />
-              <span className="font-semibold text-slate-800 dark:text-slate-200 text-[11px]">Email Dispatch</span>
+              <Mail className="h-3.5 w-3.5 text-[var(--brand)]" />
+              <span className="font-semibold text-[var(--ink)] text-[11px]">Email Dispatch</span>
             </label>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
+        <div className="flex items-center justify-between pt-2 border-t border-[var(--line)] ">
           <Button variant="outline" size="sm" onClick={onClose} className="font-bold text-xs">
             Cancel
           </Button>
@@ -356,7 +356,7 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
             onClick={handleDispatch}
             disabled={isSending}
             leftIcon={<Send className="h-4 w-4" />}
-            className="font-bold text-xs bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/25"
+            className="font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] shadow-[var(--shadow-sm)] shadow-blue-600/25"
           >
             {isSending ? 'Dispatching...' : `Dispatch Notice to ${recipient.studentName.split(' ')[0]}`}
           </Button>

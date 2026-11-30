@@ -13,6 +13,7 @@ import { getMyApplications, updateApplicationStatus } from '../../api/applicatio
 import { ALL_SCHOLARSHIP_PROGRAMS, getProgramTermGrant } from '../../utils/scholarshipPrograms';
 import type { Application } from '../../types';
 import { useAutoRefresh } from '../../hooks/useAutoRefresh';
+import { PageHeader } from '../../components/ui/PageHeader';
 
 export interface ReviewDocItem {
   id: string;
@@ -487,19 +488,19 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
   if (selectedApp) {
     return (
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-        <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3.5">
+        <div className="bg-[var(--surface)] p-5 sm:p-6 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)] space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--line-soft)] pb-3.5">
             <Button
               variant="outline"
               size="sm"
               onClick={() => setSelectedApp(null)}
-              className="font-bold text-xs flex items-center gap-1.5 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer shadow-2xs"
+              className="font-bold text-xs flex items-center gap-1.5 border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer shadow-2xs"
               leftIcon={<ArrowLeft className="h-4 w-4" />}
             >
               Back to Review Queue
             </Button>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider hidden sm:inline">Status:</span>
+              <span className="text-[11px] font-semibold text-[var(--ink-soft)] uppercase tracking-wider hidden sm:inline">Status:</span>
               <Badge variant={selectedApp.status === 'Approved' ? 'success' : selectedApp.status === 'Rejected' ? 'destructive' : selectedApp.status === 'Waitlisted' ? 'info' : 'warning'} className="text-xs px-2.5 py-0.5 font-bold">
                 {selectedApp.status}
               </Badge>
@@ -509,20 +510,20 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs uppercase tracking-wider font-extrabold text-blue-600 dark:text-blue-400">
+                <span className="text-xs uppercase tracking-wider font-bold text-[var(--brand)] ">
                   Evaluation Desk
                 </span>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <code className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
+                <span className="text-slate-300 ">•</span>
+                <code className="bg-[var(--surface-3)] px-2 py-0.5 rounded text-xs font-mono font-bold text-[var(--ink)] ">
                   {selectedApp.id}
                 </code>
               </div>
-              <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
+              <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight">
                 {selectedApp.studentName}
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+              <p className="text-xs text-[var(--ink-soft)] flex items-center gap-2 flex-wrap">
                 <span>Scholarship Program:</span>
-                <strong className="text-slate-800 dark:text-slate-200 font-semibold">{selectedApp.scholarshipTitle}</strong>
+                <strong className="text-[var(--ink)] font-semibold">{selectedApp.scholarshipTitle}</strong>
               </p>
             </div>
 
@@ -531,8 +532,8 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="outline"
                 size="sm"
                 onClick={() => setDocViewerApp(selectedApp)}
-                className="font-bold text-xs bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 shadow-2xs"
-                leftIcon={<FileText className="h-4 w-4 text-blue-600 dark:text-blue-400" />}
+                className="font-bold text-xs bg-[var(--surface-2)] border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-3)] shadow-2xs"
+                leftIcon={<FileText className="h-4 w-4 text-[var(--brand)] " />}
               >
                 Inspect {selectedApp.documentsUploaded.length} Attachments
               </Button>
@@ -540,8 +541,8 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="outline"
                 size="sm"
                 onClick={handleEscalateFraud}
-                className="font-bold text-xs text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950/40"
-                leftIcon={<AlertTriangle className="h-4 w-4 text-amber-600" />}
+                className="font-bold text-xs text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] hover:bg-[var(--warn-soft)] "
+                leftIcon={<AlertTriangle className="h-4 w-4 text-[var(--warn)]" />}
               >
                 Escalate
               </Button>
@@ -549,7 +550,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="outline"
                 size="sm"
                 onClick={() => setShowRevisionModal(true)}
-                className="font-bold text-xs text-amber-600 dark:text-amber-400 border-amber-300 hover:bg-amber-50"
+                className="font-bold text-xs text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] hover:bg-[var(--warn-soft)]"
                 leftIcon={<AlertTriangle className="h-4 w-4" />}
               >
                 5-Day Revision
@@ -558,7 +559,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="outline"
                 size="sm"
                 onClick={() => handleReject(selectedApp.id)}
-                className="font-bold text-xs text-rose-600 border-rose-200 hover:bg-rose-50"
+                className="font-bold text-xs text-[var(--danger)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)] hover:bg-[var(--danger-soft)]"
                 leftIcon={<XCircle className="h-4 w-4" />}
               >
                 Reject
@@ -567,7 +568,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="outline"
                 size="sm"
                 onClick={() => handleWaitlist(selectedApp.id)}
-                className="font-bold text-xs text-violet-700 dark:text-violet-300 border-violet-300 hover:bg-violet-50"
+                className="font-bold text-xs text-[var(--brand-dark)] border-violet-300 hover:bg-[var(--brand-soft)]"
                 leftIcon={<Clock className="h-4 w-4" />}
               >
                 Waitlist
@@ -576,7 +577,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 variant="primary"
                 size="sm"
                 onClick={() => handleApprove(selectedApp.id)}
-                className="font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs px-3.5"
+                className="font-bold text-xs bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white shadow-xs px-3.5"
                 leftIcon={<CheckCircle2 className="h-4 w-4" />}
               >
                 Approve Application
@@ -588,38 +589,38 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             const isReassigned = assignedProgramId && selectedApp.programId && assignedProgramId !== selectedApp.programId;
 
             return (
-              <div className="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-800/40 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 sm:px-6 rounded-b-3xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="pt-3.5 border-t border-[var(--line-soft)] bg-[var(--surface-2)] -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 p-4 sm:px-6 rounded-b-3xl flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <div className="h-7 w-7 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                  <div className="h-7 w-7 rounded-lg bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
                     <Award className="h-4 w-4" />
                   </div>
                   <div>
-                    <span className="text-xs font-extrabold text-slate-900 dark:text-white block">
+                    <span className="text-xs font-bold text-[var(--ink)] block">
                       Admin Committee Program Assignment:
                     </span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Applicant applied for: <strong className="text-slate-700 dark:text-slate-300">{selectedApp.scholarshipTitle}</strong>
+                    <span className="text-[11px] text-[var(--ink-soft)] ">
+                      Applicant applied for: <strong className="text-[var(--ink)] ">{selectedApp.scholarshipTitle}</strong>
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {isReassigned && (
-                    <Badge variant="warning" className="text-[10px] font-bold">
+                    <Badge variant="warning" className="text-[0.72rem] font-bold">
                       Reclassified by Committee
                     </Badge>
                   )}
-                  <div className="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
-                    <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 bg-[var(--surface)] px-3 py-1.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] shadow-2xs">
+                    <span className="text-[11px] font-bold text-[var(--ink-soft)] uppercase tracking-wider">
                       Assign Track:
                     </span>
                     <select
                       value={assignedProgramId || selectedApp.programId || 'tertiary-academic'}
                       onChange={(e) => setAssignedProgramId(e.target.value)}
-                      className="text-xs font-bold text-blue-600 dark:text-blue-400 bg-transparent focus:outline-none cursor-pointer max-w-[280px] truncate"
+                      className="text-xs font-bold text-[var(--brand)] bg-transparent focus:outline-none cursor-pointer max-w-[280px] truncate"
                     >
                       {ALL_SCHOLARSHIP_PROGRAMS.map((prog) => (
-                        <option key={prog.id} value={prog.id} className="text-slate-900 dark:text-white font-medium">
+                        <option key={prog.id} value={prog.id} className="text-[var(--ink)] font-medium">
                           {prog.title} ({formatCurrency(prog.termGrantAmount)}/sem)
                         </option>
                       ))}
@@ -637,25 +638,25 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
           return (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
-                <span className="text-[11px] text-slate-400 dark:text-slate-400 uppercase font-bold block">Student ID Number</span>
-                <span className="text-base font-extrabold text-slate-900 dark:text-white mt-1 block">{selectedApp.studentId}</span>
+              <Card className="bg-[var(--surface)] border-[var(--line)] p-4">
+                <span className="text-[11px] text-[var(--ink-soft)] uppercase font-bold block">Student ID Number</span>
+                <span className="text-base font-bold text-[var(--ink)] mt-1 block">{selectedApp.studentId}</span>
               </Card>
-              <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
-                <span className="text-[11px] text-slate-400 dark:text-slate-400 uppercase font-bold block">General GWA (Weighted Average)</span>
-                <span className={`text-base font-extrabold mt-1 block ${selectedApp.gpa <= 2.5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
+              <Card className="bg-[var(--surface)] border-[var(--line)] p-4">
+                <span className="text-[11px] text-[var(--ink-soft)] uppercase font-bold block">General GWA (Weighted Average)</span>
+                <span className={`text-base font-bold mt-1 block ${selectedApp.gpa <= 2.5 ? 'text-[var(--ok)] ' : 'text-[var(--ink)] '}`}>
                   {selectedApp.gpa.toFixed(2)}
                 </span>
               </Card>
-              <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
-                <span className="text-[11px] text-slate-400 dark:text-slate-400 uppercase font-bold block">Term Grant Allocation</span>
-                <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 block">
-                  {formatCurrency(currentGrant)} <span className="text-xs font-normal text-slate-500">/ semester</span>
+              <Card className="bg-[var(--surface)] border-[var(--line)] p-4">
+                <span className="text-[11px] text-[var(--ink-soft)] uppercase font-bold block">Term Grant Allocation</span>
+                <span className="text-base font-bold text-[var(--ok)] mt-1 block">
+                  {formatCurrency(currentGrant)} <span className="text-xs font-normal text-[var(--ink-soft)]">/ semester</span>
                 </span>
               </Card>
-              <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
-                <span className="text-[11px] text-slate-400 dark:text-slate-400 uppercase font-bold block">Workflow Status</span>
-                <span className="text-base font-extrabold text-blue-600 dark:text-blue-400 mt-1 block">
+              <Card className="bg-[var(--surface)] border-[var(--line)] p-4">
+                <span className="text-[11px] text-[var(--ink-soft)] uppercase font-bold block">Workflow Status</span>
+                <span className="text-base font-bold text-[var(--brand)] mt-1 block">
                   {selectedApp.status}
                 </span>
               </Card>
@@ -665,50 +666,50 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <Card className="bg-blue-50/70 dark:bg-slate-900 border-blue-200 dark:border-slate-800">
-              <CardHeader className="border-b border-blue-100 dark:border-slate-800 pb-3">
+            <Card className="bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+              <CardHeader className="border-b border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] pb-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-blue-950 dark:text-blue-200 flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--heading)] flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-[var(--brand)] " />
                     Automated Ingestion & Fraud Pre-Check
                   </span>
-                  <Badge variant="success" className="text-[10px] py-0.5">
+                  <Badge variant="success" className="text-[0.72rem] py-0.5">
                     Pre-Check Passed
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent className="pt-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between shadow-2xs">
+                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
                     <div>
-                      <p className="text-slate-500 dark:text-slate-400 font-semibold text-[11px]">MIME & Hash Check</p>
-                      <p className="text-[10px] text-slate-400">SHA-256 cryptographic check</p>
+                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">MIME & Hash Check</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)]">SHA-256 cryptographic check</p>
                     </div>
-                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400 text-xs">✅ Clean</span>
+                    <span className="font-bold text-[var(--ok)] text-xs">✅ Clean</span>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between shadow-2xs">
+                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
                     <div>
-                      <p className="text-slate-500 dark:text-slate-400 font-semibold text-[11px]">OCR Grade Slip</p>
-                      <p className="text-[10px] text-slate-400">Confidence match ({selectedApp.gpa.toFixed(2)})</p>
+                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">OCR Grade Slip</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Confidence match ({selectedApp.gpa.toFixed(2)})</p>
                     </div>
-                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400 text-xs">✅ 97.4% Match</span>
+                    <span className="font-bold text-[var(--ok)] text-xs">✅ 97.4% Match</span>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between shadow-2xs">
+                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
                     <div>
-                      <p className="text-slate-500 dark:text-slate-400 font-semibold text-[11px]">QC Residency & QCID</p>
-                      <p className="text-[10px] text-slate-400">Cross-reference municipal records</p>
+                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">QC Residency & QCID</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Cross-reference municipal records</p>
                     </div>
-                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400 text-xs">✅ Validated</span>
+                    <span className="font-bold text-[var(--ok)] text-xs">✅ Validated</span>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-between shadow-2xs">
+                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
                     <div>
-                      <p className="text-slate-500 dark:text-slate-400 font-semibold text-[11px]">School Registry Match</p>
-                      <p className="text-[10px] text-slate-400">Accreditation registry</p>
+                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">School Registry Match</p>
+                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Accreditation registry</p>
                     </div>
-                    <span className={`font-extrabold text-xs ${selectedApp.school?.includes('Other') ? 'text-amber-600' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                    <span className={`font-bold text-xs ${selectedApp.school?.includes('Other') ? 'text-[var(--warn)]' : 'text-[var(--ok)] '}`}>
                       {selectedApp.school?.includes('Other') ? '⚠️ Unlisted School' : '✅ DepEd/CHED Verified'}
                     </span>
                   </div>
@@ -716,68 +717,68 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </CardContent>
             </Card>
 
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-              <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
+              <CardHeader className="border-b border-[var(--line-soft)] pb-3">
                 <div className="flex items-center gap-2">
                   <User className="h-4 w-4 text-primary" />
-                  <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                  <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                     Detailed Applicant Profile & Submitted Data
                   </h3>
                 </div>
               </CardHeader>
               <CardContent className="pt-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Contact / Mobile</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Contact / Mobile</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block">
                       {selectedApp.formData?.mobileNumber || selectedApp.phone || selectedApp.email || 'None Provided'}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Barangay & District</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Barangay & District</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block">
                       {selectedApp.formData?.barangay
                         ? `${selectedApp.formData.barangay}${selectedApp.formData.district ? `, District ${selectedApp.formData.district}` : ''}`
                         : (selectedApp.formData?.address || 'Not Provided')}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Annual Household Income</span>
-                    <span className="font-bold text-emerald-600 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Annual Household Income</span>
+                    <span className="font-bold text-[var(--ok)] text-sm mt-0.5 block">
                       {selectedApp.formData?.annualFamilyIncome
                         ? `₱${Number(selectedApp.formData.annualFamilyIncome).toLocaleString()}`
                         : (selectedApp.formData?.householdIncome ? `₱${Number(selectedApp.formData.householdIncome).toLocaleString()}` : 'Not Stated')}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Academic Level & Semester</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Academic Level & Semester</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block">
                       {selectedApp.formData?.yearLevel || selectedApp.formData?.gradeLevel || 'College / Tertiary'}
                       {selectedApp.formData?.semester ? ` (${selectedApp.formData.semester})` : ''}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Disbursement Channel</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block truncate">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Disbursement Channel</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block truncate">
                       {selectedApp.formData?.disbursementChannel ||
                        selectedApp.formData?.payoutMethod ||
                        selectedApp.formData?.preferredPayoutChannel ||
                        (selectedApp.formData?.accountNumber ? `Account: ${selectedApp.formData.accountNumber}` : 'Pending Assignment')}
                     </span>
                     {selectedApp.formData?.accountNumber && (
-                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 block mt-0.5">
+                      <span className="text-[0.72rem] font-mono text-[var(--ink-soft)] block mt-0.5">
                         {selectedApp.formData.accountName ? `${selectedApp.formData.accountName} • ` : ''}{selectedApp.formData.accountNumber}
                       </span>
                     )}
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">4Ps / Sectoral Status</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">4Ps / Sectoral Status</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block">
                       {selectedApp.formData?.is4PsBeneficiary || selectedApp.formData?.is4Ps
                         ? '4Ps Beneficiary'
                         : selectedApp.formData?.isSoloParent
@@ -788,9 +789,9 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800 sm:col-span-2 md:col-span-3">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">School & Degree Program</span>
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] sm:col-span-2 md:col-span-3">
+                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">School & Degree Program</span>
+                    <span className="font-bold text-[var(--ink)] text-sm mt-0.5 block">
                       {selectedApp.school || 'Unspecified Institution'}{selectedApp.program ? ` — ${selectedApp.program}` : ''}
                     </span>
                   </div>
@@ -799,11 +800,11 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             </Card>
 
             {selectedApp.complianceFlags.length > 0 && (
-              <div className="p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-2xl space-y-2">
-                <span className="font-bold text-rose-900 dark:text-rose-200 flex items-center gap-1.5 text-xs">
-                  <ShieldAlert className="h-4 w-4 text-rose-600 dark:text-rose-400" /> Compliance Flags Detected:
+              <div className="p-4 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius)] space-y-2">
+                <span className="font-bold text-[var(--ink)] flex items-center gap-1.5 text-xs">
+                  <ShieldAlert className="h-4 w-4 text-[var(--danger)] " /> Compliance Flags Detected:
                 </span>
-                <ul className="list-disc pl-5 text-rose-800 dark:text-rose-300 space-y-1 text-xs">
+                <ul className="list-disc pl-5 text-rose-800 space-y-1 text-xs">
                   {selectedApp.complianceFlags.map((flag, idx) => (
                     <li key={idx}>{flag}</li>
                   ))}
@@ -813,11 +814,11 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-              <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3 flex flex-row items-center justify-between">
+            <Card className="bg-[var(--surface)] border-[var(--line)] ">
+              <CardHeader className="border-b border-[var(--line-soft)] pb-3 flex flex-row items-center justify-between">
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-primary" />
-                  <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                  <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                     Attached Documents ({selectedApp.documentsUploaded.length})
                   </h3>
                 </div>
@@ -833,24 +834,24 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               <CardContent className="pt-4">
                 <div className="space-y-2.5">
                   {selectedApp.documentsUploaded.length === 0 ? (
-                    <p className="text-xs text-slate-400 italic">No attached documents found.</p>
+                    <p className="text-xs text-[var(--ink-soft)] italic">No attached documents found.</p>
                   ) : (
                     selectedApp.documentsUploaded.map((doc, idx) => (
                       <div
                         key={doc.id || idx}
                         onClick={() => setDocViewerApp(selectedApp)}
-                        className="p-3 bg-slate-50 dark:bg-slate-800/70 hover:bg-blue-50/60 dark:hover:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-between cursor-pointer transition-colors"
+                        className="p-3 bg-[var(--surface-2)] hover:bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="h-8 w-8 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                          <div className="h-8 w-8 rounded-lg bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
                             <FileText className="h-4 w-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{doc.label || doc.name}</p>
-                            <p className="text-[10px] text-slate-400">{doc.category || 'Verification Document'} • {doc.size || 'PDF'}</p>
+                            <p className="text-xs font-bold text-[var(--ink)] truncate">{doc.label || doc.name}</p>
+                            <p className="text-[0.72rem] text-[var(--ink-soft)]">{doc.category || 'Verification Document'} • {doc.size || 'PDF'}</p>
                           </div>
                         </div>
-                        <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 shrink-0 ml-2">Inspect →</span>
+                        <span className="text-[11px] font-bold text-[var(--brand)] shrink-0 ml-2">Inspect →</span>
                       </div>
                     ))
                   )}
@@ -858,15 +859,15 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </CardContent>
             </Card>
 
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm">
-              <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3">
-                <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+            <Card className="bg-[var(--surface)] border-[var(--line)] shadow-sm">
+              <CardHeader className="border-b border-[var(--line-soft)] pb-3">
+                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                   Evaluator Notes & Committee Resolution
                 </h3>
               </CardHeader>
               <CardContent className="pt-4 space-y-4">
                 <div className="space-y-1.5">
-                  <label className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                  <label className="font-bold text-xs text-[var(--ink)] block">
                     Evaluation Justification & Remarks:
                   </label>
                   <textarea
@@ -874,17 +875,17 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
                     placeholder="Enter evaluation justification, verified GWA grades, or reason for action..."
-                    className="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 resize-none text-xs placeholder:text-slate-400"
+                    className="w-full p-3 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] resize-none text-xs placeholder:text-[var(--ink-soft)]"
                   />
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                <div className="pt-2 border-t border-[var(--line-soft)] space-y-2.5">
                   <div className="grid grid-cols-2 gap-2">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setShowRevisionModal(true)}
-                      className="font-bold text-xs text-amber-600 dark:text-amber-400 border-amber-300 hover:bg-amber-50 justify-center"
+                      className="font-bold text-xs text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] hover:bg-[var(--warn-soft)] justify-center"
                       leftIcon={<AlertTriangle className="h-4 w-4" />}
                     >
                       5-Day Revision
@@ -893,7 +894,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                       variant="outline"
                       size="sm"
                       onClick={handleEscalateFraud}
-                      className="font-bold text-xs text-amber-700 dark:text-amber-300 border-amber-300 hover:bg-amber-50 justify-center"
+                      className="font-bold text-xs text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] hover:bg-[var(--warn-soft)] justify-center"
                       leftIcon={<AlertTriangle className="h-4 w-4" />}
                     >
                       Escalate to Audit
@@ -905,7 +906,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                       variant="outline"
                       size="sm"
                       onClick={() => handleReject(selectedApp.id)}
-                      className="font-bold text-xs text-rose-600 border-rose-200 hover:bg-rose-50 justify-center"
+                      className="font-bold text-xs text-[var(--danger)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)] hover:bg-[var(--danger-soft)] justify-center"
                       leftIcon={<XCircle className="h-4 w-4" />}
                     >
                       Reject Application
@@ -914,7 +915,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                       variant="outline"
                       size="sm"
                       onClick={() => handleWaitlist(selectedApp.id)}
-                      className="font-bold text-xs text-violet-700 dark:text-violet-300 border-violet-300 hover:bg-violet-50 justify-center"
+                      className="font-bold text-xs text-[var(--brand-dark)] border-violet-300 hover:bg-[var(--brand-soft)] justify-center"
                       leftIcon={<Clock className="h-4 w-4" />}
                     >
                       Waitlist
@@ -923,7 +924,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                       variant="primary"
                       size="sm"
                       onClick={() => handleApprove(selectedApp.id)}
-                      className="font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs justify-center"
+                      className="font-bold text-xs bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white shadow-xs justify-center"
                       leftIcon={<CheckCircle2 className="h-4 w-4" />}
                     >
                       Approve Application
@@ -934,7 +935,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                     variant="ghost"
                     size="sm"
                     onClick={() => setSelectedApp(null)}
-                    className="w-full font-bold text-xs text-slate-500 hover:text-slate-700 justify-center"
+                    className="w-full font-bold text-xs text-[var(--ink-soft)] hover:text-[var(--ink)] justify-center"
                   >
                     Close & Return to Queue
                   </Button>
@@ -971,14 +972,14 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                 <Button variant="outline" size="sm" onClick={() => setShowRevisionModal(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" onClick={handleRequestRevision} className="bg-amber-600 hover:bg-amber-700 text-white font-bold">
+                <Button variant="primary" size="sm" onClick={handleRequestRevision} className="bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white font-bold">
                   Send 5-Day Amendment Notice
                 </Button>
               </div>
             }
           >
             <div className="space-y-4 text-xs">
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-amber-900 dark:text-amber-200">
+              <div className="p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] ">
                 <p className="font-bold">5-Day Grace Period Policy:</p>
                 <p className="text-[11px] mt-0.5">
                   The applicant will receive an urgent in-app and email alert with a 5-day countdown timer. Prior entries are preserved—the applicant only needs to upload the targeted missing attachment.
@@ -986,11 +987,11 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-200">Target Incomplete Requirement *</label>
+                <label className="font-bold text-[var(--ink)] ">Target Incomplete Requirement *</label>
                 <select
                   value={revisionDocType}
                   onChange={(e) => setRevisionDocType(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="Proof of Household Income / Indigency">Proof of Household Income / Indigency (ITR or Barangay Certificate)</option>
                   <option value="Official Transcript / Certified Grades (COG)">Official Transcript / Certified Grades (COG / Form 137)</option>
@@ -1001,13 +1002,13 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-200">Specific Evaluator Instructions for Student</label>
+                <label className="font-bold text-[var(--ink)] ">Specific Evaluator Instructions for Student</label>
                 <textarea
                   rows={3}
                   value={revisionDetails}
                   onChange={(e) => setRevisionDetails(e.target.value)}
                   placeholder="e.g. The uploaded income certificate was blurred or cropped. Please upload a clear, signed copy with the barangay seal visible."
-                  className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-amber-500 resize-none"
+                  className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs outline-none focus:ring-2 focus:ring-amber-500 resize-none"
                 />
               </div>
             </div>
@@ -1019,44 +1020,32 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
   return (
     <div className="space-y-4 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Application Review Queue</h1>
-            <Badge variant="warning">
-              {pendingCount} Pending Review
-            </Badge>
-          </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            Review student eligibility credentials, verify document compliance flags, and render approval decisions. Processed applications automatically advance and notify applicants via system alert and official email.
-          </p>
-        </div>
-
-        {onBackToPrograms && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onBackToPrograms}
-            className="self-start md:self-auto font-bold text-xs flex items-center gap-1.5 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-            leftIcon={<ArrowLeft className="h-4 w-4" />}
-          >
-            Back to Programs Catalog
-          </Button>
-        )}
-      </div>
+      <PageHeader
+        eyebrow="Scholarship programs"
+        title="Application Review Queue"
+        badge={<Badge variant="warning">{pendingCount} Pending Review</Badge>}
+        description="Review student eligibility credentials, verify document compliance flags, and render approval decisions. Processed applications automatically advance and notify applicants via system alert and official email."
+        actions={
+          onBackToPrograms && (
+            <Button variant="outline" size="sm" onClick={onBackToPrograms} leftIcon={<ArrowLeft className="h-4 w-4" />}>
+              Back to Programs Catalog
+            </Button>
+          )
+        }
+      />
 
       {programFilter !== 'all' && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200/90 dark:border-blue-800/80 rounded-2xl text-xs shadow-xs animate-in fade-in">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] rounded-[var(--gs-radius)] text-xs shadow-xs animate-in fade-in">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="h-7 w-7 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+            <div className="h-7 w-7 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
               🎓
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-extrabold text-blue-950 dark:text-blue-200">Filtered Program:</span>
-              <span className="bg-blue-600 text-white font-extrabold px-3 py-1 rounded-full text-xs shadow-xs flex items-center gap-1.5">
+              <span className="font-bold text-[var(--heading)] ">Filtered Program:</span>
+              <span className="bg-[var(--brand)] text-white font-bold px-3 py-1 rounded-full text-xs shadow-xs flex items-center gap-1.5">
                 {getActiveProgramLabel(programFilter)}
               </span>
-              <span className="text-blue-700 dark:text-blue-300 font-bold bg-blue-100/80 dark:bg-blue-900/60 px-2.5 py-0.5 rounded-lg border border-blue-200 dark:border-blue-800">
+              <span className="text-[var(--brand-dark)] font-bold bg-[var(--brand-soft)] px-2.5 py-0.5 rounded-lg border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                 {filteredApps.length} {filteredApps.length === 1 ? 'Applicant' : 'Applicants'} Found
               </span>
             </div>
@@ -1064,7 +1053,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           
           <button
             onClick={clearProgramFilter}
-            className="text-xs font-extrabold text-blue-700 dark:text-blue-300 hover:text-blue-900 dark:hover:text-white bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 hover:bg-blue-100/60 dark:hover:bg-slate-700 px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1 shadow-xs shrink-0"
+            className="text-xs font-bold text-[var(--brand-dark)] hover:text-[var(--heading)] bg-[var(--surface)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] hover:bg-[var(--brand-soft)] px-3 py-1.5 rounded-[var(--gs-radius-sm)] transition-all cursor-pointer flex items-center gap-1 shadow-xs shrink-0"
           >
             <span>Show All Programs</span>
             <X className="h-3.5 w-3.5" />
@@ -1072,33 +1061,33 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         </div>
       )}
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--line-soft)] pb-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
             <div className="relative flex-1 sm:w-60">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--ink-soft)]" />
               <input
                 type="text"
                 placeholder="Search student, ID, school..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-primary shadow-xs placeholder:text-slate-400"
+                className="w-full h-9 pl-9 pr-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs placeholder:text-[var(--ink-soft)]"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
-              <Layers className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+            <div className="flex items-center gap-1.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] px-2.5 h-9 text-xs">
+              <Layers className="h-3.5 w-3.5 text-[var(--ink-soft)] shrink-0" />
               <select
                 value={programFilter}
                 onChange={(e) => setProgramFilter(e.target.value)}
                 aria-label="Filter by scholarship program"
-                className="bg-transparent font-bold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer pr-1 truncate max-w-[220px]"
+                className="bg-transparent font-bold text-[var(--ink)] focus:outline-none cursor-pointer pr-1 truncate max-w-[220px]"
               >
-                <option value="all" className="dark:bg-slate-900 dark:text-white">All Scholarship Programs ({applications.length})</option>
+                <option value="all" className=" ">All Scholarship Programs ({applications.length})</option>
                 {ALL_SCHOLARSHIP_PROGRAMS.map((prog) => {
                   const count = applications.filter(a => matchesProgram(a, prog.id) || matchesProgram(a, prog.title)).length;
                   return (
-                    <option key={prog.id} value={prog.title} className="dark:bg-slate-900 dark:text-white">
+                    <option key={prog.id} value={prog.title} className=" ">
                       {prog.shortTitle} ({count})
                     </option>
                   );
@@ -1119,10 +1108,10 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id as any)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  statusFilter === tab.id
-                    ? 'bg-primary text-white shadow-xs border border-transparent font-bold'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700'
+                className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all cursor-pointer ${
+ statusFilter === tab.id
+ ? 'bg-primary text-white shadow-xs border border-transparent font-bold'
+                    : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  shadow-xs hover:bg-[var(--surface-2)] '
                 }`}
               >
                 {tab.label}
@@ -1134,7 +1123,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         <CardContent className="pt-4">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase group-label border-b border-border dark:border-slate-800">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-border ">
                 <tr>
                   <th className="p-3">App ID & Student</th>
                   <th className="p-3">Applied Program Track</th>
@@ -1144,18 +1133,18 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                   <th className="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+              <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                 {filteredApps.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="p-10 text-center text-muted-foreground">
+                    <td colSpan={6} className="p-10 text-center text-[var(--ink-soft)]">
                       <div className="max-w-md mx-auto space-y-2">
-                        <Inbox className="h-10 w-10 mx-auto text-slate-300 dark:text-slate-600" />
-                        <p className="font-extrabold text-slate-800 dark:text-slate-200 text-sm">
+                        <Inbox className="h-10 w-10 mx-auto text-slate-300 " />
+                        <p className="font-bold text-[var(--ink)] text-sm">
                           {programFilter !== 'all'
                             ? `No applicants found for "${getActiveProgramLabel(programFilter)}"`
                             : 'No applications pending evaluation in this filter.'}
                         </p>
-                        <p className="text-xs text-slate-400 dark:text-slate-500">
+                        <p className="text-xs text-[var(--ink-soft)] ">
                           {programFilter !== 'all'
                             ? 'No student applicants have submitted applications for this specific program yet.'
                             : 'Try adjusting your search keywords or switching status filters.'}
@@ -1165,7 +1154,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                             variant="outline"
                             size="sm"
                             onClick={clearProgramFilter}
-                            className="mt-2 font-bold text-xs text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800 hover:bg-blue-50 dark:hover:bg-blue-950/50"
+                            className="mt-2 font-bold text-xs text-[var(--brand)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] hover:bg-[var(--brand-soft)] "
                           >
                             View All Program Applications ({applications.length})
                           </Button>
@@ -1175,59 +1164,59 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                   </tr>
                 ) : (
                   filteredApps.map((app) => (
-                    <tr key={app.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
+                    <tr key={app.id} className="hover:bg-[var(--surface-2)] transition-colors">
                       <td className="p-3">
                         <div>
                           <span className="font-mono font-bold text-primary block">{app.id}</span>
-                          <span className="font-bold text-slate-900 dark:text-slate-100">{app.studentName}</span>
-                          <span className="text-[11px] text-slate-400 dark:text-slate-500 block">{app.studentId}</span>
+                          <span className="font-bold text-[var(--ink)] ">{app.studentName}</span>
+                          <span className="text-[11px] text-[var(--ink-soft)] block">{app.studentId}</span>
                         </div>
                       </td>
                       <td className="p-3">
-                        <span className="font-bold text-slate-800 dark:text-slate-200 block">{app.scholarshipTitle}</span>
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400">{app.school}</span>
+                        <span className="font-bold text-[var(--ink)] block">{app.scholarshipTitle}</span>
+                        <span className="text-[0.72rem] text-[var(--ink-soft)] ">{app.school}</span>
                         <div className="mt-0.5 flex flex-wrap gap-1 items-center">
-                          <span className={`inline-block text-[10px] font-bold px-1.5 py-0.2 rounded-md ${
-                            app.status === 'Approved' ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300' :
-                            app.status === 'Rejected' ? 'bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300' :
-                            app.status === 'Waitlisted' ? 'bg-violet-100 dark:bg-violet-950/80 text-violet-800 dark:text-violet-300' :
-                            app.status === 'Under Review' ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300' :
-                            'bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300'
+                          <span className={`inline-block text-[0.72rem] font-bold px-1.5 py-0.2 rounded-md ${
+ app.status === 'Approved' ? 'bg-[var(--ok-soft)]  text-[var(--ok)] ' :
+                            app.status === 'Rejected' ? 'bg-[var(--danger-soft)]  text-rose-800 ' :
+                            app.status === 'Waitlisted' ? 'bg-violet-100  text-violet-800 ' :
+                            app.status === 'Under Review' ? 'bg-[var(--warn-soft)]  text-[var(--warn)] ' :
+                            'bg-[var(--brand-soft)]  text-[var(--brand-dark)] '
                           }`}>
                             {app.status}
                           </span>
                           {app.schoolEndorsed && (
-                            <span className="inline-flex items-center gap-0.5 text-[9px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-                              <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600 dark:text-emerald-400" /> Endorsed by John Steaven Balansag
+                            <span className="inline-flex items-center gap-0.5 text-[0.7rem] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-1.5 py-0.5 rounded border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
+                              <CheckCircle2 className="h-2.5 w-2.5 text-[var(--ok)] " /> Endorsed by John Steaven Balansag
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="p-3">
-                        <span className={`font-bold ${app.gpa <= 2.5 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-300'}`}>
+                        <span className={`font-bold ${app.gpa <= 2.5 ? 'text-[var(--ok)] ' : 'text-[var(--ink)] '}`}>
                           GWA: {app.gpa.toFixed(2)}
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate max-w-[150px]">{app.program}</span>
+                        <span className="text-[11px] text-[var(--ink-soft)] block truncate max-w-[150px]">{app.program}</span>
                       </td>
-                      <td className="p-3 font-extrabold text-emerald-600 dark:text-emerald-400">
+                      <td className="p-3 font-bold text-[var(--ok)] ">
                         {formatCurrency(app.amount)}
-                        <span className="block text-[10px] text-slate-400 dark:text-slate-500 font-medium">/ semester</span>
+                        <span className="block text-[0.72rem] text-[var(--ink-soft)] font-medium">/ semester</span>
                       </td>
                       <td className="p-3">
                         <div className="space-y-1">
                           {app.complianceFlags.length > 0 ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800">
-                              <AlertTriangle className="h-3 w-3 shrink-0 text-rose-600 dark:text-rose-400" /> Flagged ({app.complianceFlags.length})
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--danger)] bg-[var(--danger-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] ">
+                              <AlertTriangle className="h-3 w-3 shrink-0 text-[var(--danger)] " /> Flagged ({app.complianceFlags.length})
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800">
-                              <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" /> Verified Clean
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--ok)] bg-[var(--ok-soft)] px-2 py-0.5 rounded-md border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
+                              <CheckCircle2 className="h-3 w-3 shrink-0 text-[var(--ok)] " /> Verified Clean
                             </span>
                           )}
                           <div>
                             <button
                               onClick={() => setDocViewerApp(app)}
-                              className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] hover:underline cursor-pointer"
                             >
                               <FileText className="h-3.5 w-3.5" />
                               <span>{app.documentsUploaded.length} Attachments (View)</span>
@@ -1243,7 +1232,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                               setReviewNotes(app.notes || '');
                             }}
                             title="Evaluate Application"
-                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all cursor-pointer shadow-xs"
+                            className="p-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] transition-all cursor-pointer shadow-xs"
                           >
                             <Eye className="h-4 w-4" />
                           </button>
@@ -1259,28 +1248,28 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
                               setShowNoticeModal(true);
                             }}
                             title="Send Official Notice Email"
-                            className="p-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all cursor-pointer shadow-xs"
+                            className="p-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)] hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] transition-all cursor-pointer shadow-xs"
                           >
                             <Send className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => handleApprove(app.id)}
                             title="Quick Approve"
-                            className="p-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-all cursor-pointer shadow-xs"
+                            className="p-1.5 rounded-lg bg-[var(--ok)] text-white hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] transition-all cursor-pointer shadow-xs"
                           >
                             <CheckCircle2 className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => handleWaitlist(app.id)}
                             title="Waitlist"
-                            className="p-1.5 rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-all cursor-pointer shadow-xs"
+                            className="p-1.5 rounded-lg bg-[var(--brand)] text-white hover:bg-violet-700 transition-all cursor-pointer shadow-xs"
                           >
                             <Clock className="h-4 w-4" />
                           </button>
                           <button
                             onClick={() => handleReject(app.id)}
                             title="Quick Reject"
-                            className="p-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition-all cursor-pointer shadow-xs"
+                            className="p-1.5 rounded-lg bg-[var(--danger)] text-white hover:bg-[color-mix(in_srgb,var(--danger)_85%,black)] transition-all cursor-pointer shadow-xs"
                           >
                             <XCircle className="h-4 w-4" />
                           </button>

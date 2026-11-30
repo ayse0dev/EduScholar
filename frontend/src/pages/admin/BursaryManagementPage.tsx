@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HandCoins, Plus, RefreshCw, Landmark, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/cn';
@@ -35,7 +36,7 @@ const EMPTY: FormState = {
 };
 
 const inputCls =
-  'w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/40';
+  'w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)]  bg-[var(--surface)]  px-3 py-2 text-sm text-[var(--ink)]  focus:outline-none focus:ring-2 focus:ring-primary/40';
 
 export const BursaryManagementPage: React.FC = () => {
   const navigate = useNavigate();
@@ -124,62 +125,58 @@ export const BursaryManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
-          <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white flex items-center gap-2">
-            <HandCoins className="h-6 w-6 text-amber-600" /> Bursary Management
-          </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-medium max-w-2xl">
-            Create and manage need-based aid programs. Students apply from the Bursary page; applications are reviewed in the
-            Review Queue. Closing a program stops new applications but keeps its history.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={load} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
-          <Button variant="primary" size="sm" onClick={openNew} leftIcon={<Plus className="h-4 w-4" />}>New program</Button>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow={<span className="inline-flex items-center gap-1.5"><HandCoins className="h-3.5 w-3.5" /> Programs</span>}
+        title="Bursary Management"
+        description="Create and manage need-based aid programs. Students apply from the Bursary page; applications are reviewed in the Review Queue. Closing a program stops new applications but keeps its history."
+        actions={
+          <>
+            <Button variant="outline" size="sm" onClick={load} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
+            <Button variant="primary" size="sm" onClick={openNew} leftIcon={<Plus className="h-4 w-4" />}>New program</Button>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+          <div className="flex items-center gap-1.5 text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">
             <Landmark className="h-3.5 w-3.5" /> Bursary fund pool
           </div>
-          <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-1">{formatCurrency(poolTotal)}</div>
-          <div className="text-[10px] text-slate-500">
+          <div className="font-heading font-bold text-lg text-[var(--ink)] mt-1">{formatCurrency(poolTotal)}</div>
+          <div className="text-[0.72rem] text-[var(--ink-soft)]">
             {pools.length ? `${formatCurrency(poolCommitted)} already committed` : 'No bursary fund pool set up yet'}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
-          <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Funds set on open programs</div>
-          <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-1">{formatCurrency(programFunds)}</div>
-          <div className={`text-[10px] ${poolTotal && programFunds > poolTotal ? 'text-red-600 font-bold' : 'text-slate-500'}`}>
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+          <div className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">Funds set on open programs</div>
+          <div className="font-heading font-bold text-lg text-[var(--ink)] mt-1">{formatCurrency(programFunds)}</div>
+          <div className={`text-[0.72rem] ${poolTotal && programFunds > poolTotal ? 'text-[var(--danger)] font-bold' : 'text-[var(--ink-soft)]'}`}>
             {poolTotal && programFunds > poolTotal
               ? 'More than the fund pool holds. Lower a program’s funds.'
               : 'Should not be more than the fund pool'}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
-          <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Waiting for review</div>
-          <div className="font-heading font-extrabold text-lg text-slate-900 dark:text-white mt-1">
+        <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
+          <div className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">Waiting for review</div>
+          <div className="font-heading font-bold text-lg text-[var(--ink)] mt-1">
             {items.reduce((n, b) => n + Number(b.to_review || 0), 0)}
           </div>
-          <button className="text-[10px] text-primary font-bold hover:underline" onClick={() => navigate('/admin/review-queue')}>
+          <button className="text-[0.72rem] text-primary font-bold hover:underline" onClick={() => navigate('/admin/review-queue')}>
             Open Review Queue →
           </button>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         {loading ? (
-          <div className="text-sm text-slate-500 py-8 text-center">Loading…</div>
+          <div className="text-sm text-[var(--ink-soft)] py-8 text-center">Loading…</div>
         ) : items.length === 0 ? (
-          <div className="text-sm text-slate-500 py-8 text-center">No bursary programs yet. Click “New program”.</div>
+          <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No bursary programs yet. Click “New program”.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr className="text-left text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] border-b border-[var(--line)] ">
                   <th className="py-2">Program</th>
                   <th>Per student</th>
                   <th>Funds used</th>
@@ -189,7 +186,7 @@ export const BursaryManagementPage: React.FC = () => {
                   <th className="text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[var(--line-soft)] ">
                 {items.map((b) => {
                   const funds = Number(b.funds_available || 0);
                   const used = Number(b.awarded_amount || 0);
@@ -197,20 +194,20 @@ export const BursaryManagementPage: React.FC = () => {
                   return (
                     <tr key={b.id} className="align-top">
                       <td className="py-3 pr-3">
-                        <div className="font-semibold text-slate-800 dark:text-slate-200">{b.title}</div>
-                        <div className="text-[10px] text-slate-400">{b.type}</div>
+                        <div className="font-semibold text-[var(--ink)] ">{b.title}</div>
+                        <div className="text-[0.72rem] text-[var(--ink-soft)]">{b.type}</div>
                       </td>
                       <td className="font-bold">{formatCurrency(Number(b.amount))}</td>
                       <td className="min-w-[150px]">
                         <div>{formatCurrency(used)} of {formatCurrency(funds)}</div>
-                        <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-1">
-                          <div className={`h-1.5 rounded-full ${pct >= 100 ? 'bg-red-500' : 'bg-emerald-500'}`} style={{ width: `${pct}%` }} />
+                        <div className="h-1.5 rounded-full bg-[var(--surface-3)] mt-1">
+                          <div className={`h-1.5 rounded-full ${pct >= 100 ? 'bg-red-500' : 'bg-[var(--ok)]'}`} style={{ width: `${pct}%` }} />
                         </div>
-                        <div className="text-[10px] text-slate-400 mt-0.5">{b.awarded_count} awarded</div>
+                        <div className="text-[0.72rem] text-[var(--ink-soft)] mt-0.5">{b.awarded_count} awarded</div>
                       </td>
                       <td>
                         <div>{b.applicants} total</div>
-                        <div className="text-[10px] text-slate-400">{b.to_review} to review · {b.waitlisted} waitlisted</div>
+                        <div className="text-[0.72rem] text-[var(--ink-soft)]">{b.to_review} to review · {b.waitlisted} waitlisted</div>
                       </td>
                       <td>{b.deadline ? new Date(b.deadline).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' }) : '—'}</td>
                       <td><Badge variant={STATUS_VARIANT[b.status] || 'secondary'} size="sm">{b.status}</Badge></td>
@@ -235,46 +232,46 @@ export const BursaryManagementPage: React.FC = () => {
 
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={save} className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4">
+          <form onSubmit={save} className="bg-[var(--surface)] rounded-[var(--gs-radius)] shadow-[var(--shadow)] w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-lg text-slate-900 dark:text-white">
+              <h2 className="font-heading font-bold text-lg text-[var(--ink)] ">
                 {editing === 'new' ? 'New bursary program' : 'Edit bursary program'}
               </h2>
-              <button type="button" onClick={() => setEditing(null)} aria-label="Close" className="p-1 text-slate-500 hover:text-slate-800">
+              <button type="button" onClick={() => setEditing(null)} aria-label="Close" className="p-1 text-[var(--ink-soft)] hover:text-[var(--ink)]">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Title
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Title
               <input className={inputCls} required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             </label>
             <div className="grid grid-cols-2 gap-3">
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Amount per student (₱)
+              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Amount per student (₱)
                 <input className={inputCls} type="number" min="1" required value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
               </label>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Total funds for this program (₱)
+              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Total funds for this program (₱)
                 <input className={inputCls} type="number" min="0" required value={form.funds_available} onChange={(e) => setForm({ ...form, funds_available: e.target.value })} />
               </label>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Type
+              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Type
                 <input className={inputCls} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} />
               </label>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Deadline
+              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Deadline
                 <input className={inputCls} type="date" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
               </label>
             </div>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Status
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Status
               <select className={inputCls} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as FormState['status'] })}>
                 <option value="Ongoing">Ongoing (accepting applications)</option>
                 <option value="Upcoming">Upcoming</option>
                 <option value="Closed">Closed</option>
               </select>
             </label>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Who is eligible
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Who is eligible
               <textarea className={inputCls} rows={2} value={form.eligibility} onChange={(e) => setForm({ ...form, eligibility: e.target.value })} />
             </label>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Description
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Description
               <textarea className={inputCls} rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </label>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">Requirements / notes for applicants
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Requirements / notes for applicants
               <textarea className={inputCls} rows={2} value={form.requirement_notes} onChange={(e) => setForm({ ...form, requirement_notes: e.target.value })} />
             </label>
             <div className="flex justify-end gap-2 pt-2">

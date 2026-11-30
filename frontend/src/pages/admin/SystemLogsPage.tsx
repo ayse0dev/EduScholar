@@ -69,15 +69,15 @@ export const SystemLogsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Audit Trails & System Logs</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Audit Trails & System Logs</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Real-time security event monitoring, administrative action audit trails, and error logs.
           </p>
         </div>
 
-        <Button variant="primary" size="md" onClick={handleExportLogs} leftIcon={<Download className="h-4 w-4" />} className="font-bold shadow-md shadow-blue-600/20 shrink-0">
+        <Button variant="primary" size="md" onClick={handleExportLogs} leftIcon={<Download className="h-4 w-4" />} className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0">
           Export Logs CSV
         </Button>
       </div>
@@ -85,13 +85,13 @@ export const SystemLogsPage: React.FC = () => {
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder="Search user or event..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+              className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
             />
           </div>
 
@@ -100,10 +100,10 @@ export const SystemLogsPage: React.FC = () => {
               <button
                 key={t}
                 onClick={() => setFilterType(t)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
-                  filterType === t
-                    ? 'bg-primary border-transparent text-white shadow-md font-bold'
-                    : 'bg-white border-slate-200 text-slate-700 shadow-xs hover:bg-slate-50'
+                className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all border ${
+ filterType === t
+ ? 'bg-primary border-transparent text-white shadow-[var(--shadow-sm)] font-bold'
+                    : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] shadow-xs hover:bg-[var(--surface-2)]'
                 }`}
               >
                 {t}
@@ -115,7 +115,7 @@ export const SystemLogsPage: React.FC = () => {
         <CardContent className="pt-4">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase group-label border-b border-border">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase group-label border-b border-border">
                 <tr>
                   <th className="p-3">Log ID & Timestamp</th>
                   <th className="p-3">User Account</th>
@@ -124,15 +124,15 @@ export const SystemLogsPage: React.FC = () => {
                   <th className="p-3 text-right">IP Address</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-sans">
+              <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                 {filtered.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-50/70">
+                  <tr key={l.id} className="hover:bg-[var(--surface-2)]">
                     <td className="p-3">
                       <span className="font-mono font-bold text-primary block">{l.id}</span>
-                      <span className="text-[11px] text-slate-400 font-mono">{l.timestamp}</span>
+                      <span className="text-[11px] text-[var(--ink-soft)] font-mono">{l.timestamp}</span>
                     </td>
-                    <td className="p-3 font-bold text-slate-900">{l.user}</td>
-                    <td className="p-3 text-slate-700 font-medium">{l.action}</td>
+                    <td className="p-3 font-bold text-[var(--ink)]">{l.user}</td>
+                    <td className="p-3 text-[var(--ink)] font-medium">{l.action}</td>
                     <td className="p-3">
                       <Badge
                         variant={
@@ -146,7 +146,7 @@ export const SystemLogsPage: React.FC = () => {
                         {l.type}
                       </Badge>
                     </td>
-                    <td className="p-3 text-right font-mono text-slate-500">{l.ipAddress}</td>
+                    <td className="p-3 text-right font-mono text-[var(--ink-soft)]">{l.ipAddress}</td>
                   </tr>
                 ))}
               </tbody>

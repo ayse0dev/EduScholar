@@ -28,15 +28,15 @@ export const MaintenanceModePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-foreground">Maintenance Mode & Portal Rollover Lock</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Maintenance Mode & Portal Rollover Lock</h1>
             <Badge variant={maintenanceMode ? 'destructive' : 'success'}>
               {maintenanceMode ? 'Portal Locked' : 'System Live'}
             </Badge>
           </div>
-          <p className="text-xs text-muted-foreground mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Lock application access during fiscal year-end financial rollovers and schedule maintenance announcements.
           </p>
         </div>
@@ -46,7 +46,7 @@ export const MaintenanceModePage: React.FC = () => {
           size="md"
           onClick={handleToggleMaintenance}
           leftIcon={<Wrench className="h-4 w-4" />}
-          className="font-bold shadow-md shrink-0"
+          className="font-bold shadow-[var(--shadow-sm)] shrink-0"
         >
           {maintenanceMode ? 'Deactivate Maintenance Mode' : 'Activate Maintenance Lock'}
         </Button>
@@ -55,7 +55,7 @@ export const MaintenanceModePage: React.FC = () => {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5 text-amber-500" />
+            <ShieldAlert className="h-5 w-5 text-[var(--warn)]" />
             Scheduled Maintenance Public Banner Broadcast
           </CardTitle>
           <CardDescription>Broadcast banner displayed to all students and applicants on the portal header</CardDescription>
@@ -64,12 +64,12 @@ export const MaintenanceModePage: React.FC = () => {
         <CardContent>
           <form onSubmit={handleSaveBanner} className="space-y-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Public Maintenance Announcement Text</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Public Maintenance Announcement Text</label>
               <textarea
                 rows={4}
                 value={announcement}
                 onChange={(e) => setAnnouncement(e.target.value)}
-                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
+                className="w-full p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] text-xs focus:outline-none focus:border-primary resize-none shadow-xs"
               />
             </div>
 

@@ -122,15 +122,15 @@ export const ProgramsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="bg-[var(--surface)] p-6 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shrink-0">
+            <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] shrink-0">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="font-heading font-extrabold text-2xl text-foreground">Scholarship Program Management</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Scholarship Program Management</h1>
+              <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
                 Create, monitor, and configure city-sponsored scholarship and bursary programs.
               </p>
             </div>
@@ -171,22 +171,22 @@ export const ProgramsPage: React.FC = () => {
               <CardDescription className="line-clamp-3">{prog.description}</CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-3 text-xs text-slate-600">
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <CardContent className="space-y-3 text-xs text-[var(--ink-soft)]">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Grant Amount:</span>
+                  <span className="text-[var(--ink-soft)]">Grant Amount:</span>
                   <span className="font-bold text-primary">{formatCurrency(prog.amount)}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Period:</span>
-                  <span className="font-semibold text-slate-800 flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-slate-400" /> {prog.period.split(' - ')[1]}
+                  <span className="text-[var(--ink-soft)]">Period:</span>
+                  <span className="font-semibold text-[var(--ink)] flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5 text-[var(--ink-soft)]" /> {prog.period.split(' - ')[1]}
                   </span>
                 </div>
               </div>
               <div>
-                <span className="font-bold text-slate-700 block mb-1">Eligibility Criteria:</span>
-                <p className="p-2.5 bg-blue-50/50 border border-blue-100 rounded-lg text-blue-900 leading-relaxed font-medium">
+                <span className="font-bold text-[var(--ink)] block mb-1">Eligibility Criteria:</span>
+                <p className="p-2.5 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-lg text-[var(--heading)] leading-relaxed font-medium">
                   {prog.eligibility}
                 </p>
               </div>
@@ -200,7 +200,7 @@ export const ProgramsPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => handleDelete(prog.id)}
-                className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 border-rose-200"
+                className="text-[var(--danger)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)]"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
@@ -236,12 +236,12 @@ export const ProgramsPage: React.FC = () => {
               required
             />
             <div className="space-y-1">
-              <label className="block text-xs font-bold text-slate-800">Program Description</label>
+              <label className="block text-xs font-bold text-[var(--ink)]">Program Description</label>
               <textarea
                 value={desc}
                 onChange={(e) => setDesc(e.target.value)}
                 placeholder="Describe the purpose and goals of the scholarship..."
-                className="w-full h-20 p-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary"
+                className="w-full h-20 p-2.5 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary"
                 required
               />
             </div>
@@ -263,11 +263,11 @@ export const ProgramsPage: React.FC = () => {
                 required
               />
               <div className="space-y-1">
-                <label className="block text-xs font-bold text-slate-800">Category</label>
+                <label className="block text-xs font-bold text-[var(--ink)]">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary"
                 >
                   <option value="Need-Based">Need-Based Assistance</option>
                   <option value="Merit-Based">Merit-Based Scholarship</option>

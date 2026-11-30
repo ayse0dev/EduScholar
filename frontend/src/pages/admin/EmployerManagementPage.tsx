@@ -105,15 +105,15 @@ export const EmployerManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Corporate & Industry Grant Partners</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Corporate & Industry Grant Partners</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Manage corporate scholarship partner agreements, foundation sponsors, and grant allocations.
           </p>
         </div>
 
-        <Button variant="primary" size="md" onClick={() => setShowModal(true)} leftIcon={<Plus className="h-4 w-4" />} className="font-bold shadow-md shadow-blue-600/20 shrink-0">
+        <Button variant="primary" size="md" onClick={() => setShowModal(true)} leftIcon={<Plus className="h-4 w-4" />} className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0">
           Add Grant Partner
         </Button>
       </div>
@@ -123,7 +123,7 @@ export const EmployerManagementPage: React.FC = () => {
           <Card key={emp.id} hoverEffect className="flex flex-col justify-between">
             <CardHeader className="space-y-2">
               <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-200 font-extrabold">
+                <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] font-bold">
                   <Building2 className="h-5 w-5" />
                 </div>
                 <Badge variant={emp.contractStatus === 'Active Contract' ? 'success' : 'warning'}>
@@ -135,23 +135,23 @@ export const EmployerManagementPage: React.FC = () => {
             </CardHeader>
 
             <CardContent className="space-y-2 text-xs pt-0">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+              <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Contact Email:</span>
-                  <span className="font-bold text-slate-800">{emp.contactEmail}</span>
+                  <span className="text-[var(--ink-soft)]">Contact Email:</span>
+                  <span className="font-bold text-[var(--ink)]">{emp.contactEmail}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Funded Grant Slots:</span>
+                  <span className="text-[var(--ink-soft)]">Funded Grant Slots:</span>
                   <span className="font-bold text-primary">{emp.activePositions} Slots</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Agreement Expiry:</span>
-                  <span className="font-medium text-slate-700">{emp.expiryDate}</span>
+                  <span className="text-[var(--ink-soft)]">Agreement Expiry:</span>
+                  <span className="font-medium text-[var(--ink)]">{emp.expiryDate}</span>
                 </div>
               </div>
             </CardContent>
 
-            <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+            <div className="p-4 border-t border-[var(--line-soft)] bg-[var(--surface-2)] flex justify-end">
               <Button variant="outline" size="sm" leftIcon={<FileText className="h-3.5 w-3.5" />}>
                 View Agreement
               </Button>
@@ -179,37 +179,37 @@ export const EmployerManagementPage: React.FC = () => {
         >
           <form onSubmit={handleAddEmployer} className="space-y-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Company / Organization Name</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Company / Organization Name</label>
               <input
                 type="text"
                 placeholder="e.g. Globe Telecom Corp"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Industry Sector</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Industry Sector</label>
               <input
                 type="text"
                 placeholder="Telecommunications"
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Contact Email Address</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Contact Email Address</label>
               <input
                 type="email"
                 placeholder="hr@globe.com.ph"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
           </form>

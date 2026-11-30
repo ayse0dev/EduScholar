@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card, CardHeader, CardContent } from '../../components/ui/Card';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Modal } from '../../components/ui/Modal';
@@ -221,53 +222,39 @@ export const UserManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="p-2 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-xl">
-              <Users className="h-6 w-6" />
-            </span>
-            <div>
-              <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
-                User Management & Security Audits
-              </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Manage institutional accounts, role authorizations, and review immutable user audit logs across the portal.
-              </p>
-            </div>
-          </div>
-        </div>
+      <PageHeader
+        eyebrow={<span className="inline-flex items-center gap-1.5"><Users className="h-3.5 w-3.5" /> Administration</span>}
+        title="User Management & Security Audits"
+        description="Manage institutional accounts, role authorizations, and review immutable user audit logs across the portal."
+        actions={
+          <>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => { fetchUsers(); fetchAuditLogs(); }}
+              leftIcon={<RefreshCw className={`h-4 w-4 ${loadingUsers || loadingAudits ? 'animate-spin' : ''}`} />}
+            >
+              Refresh
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => { resetForm(); setShowAddModal(true); }}
+              leftIcon={<UserPlus className="h-4 w-4" />}
+            >
+              Create New User Account
+            </Button>
+          </>
+        }
+      />
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="md"
-            onClick={() => { fetchUsers(); fetchAuditLogs(); }}
-            leftIcon={<RefreshCw className={`h-4 w-4 ${loadingUsers || loadingAudits ? 'animate-spin' : ''}`} />}
-            className="font-bold text-xs"
-          >
-            Refresh
-          </Button>
-
-          <Button
-            variant="primary"
-            size="md"
-            onClick={() => { resetForm(); setShowAddModal(true); }}
-            leftIcon={<UserPlus className="h-4 w-4" />}
-            className="font-bold shadow-md shadow-blue-600/20 shrink-0 text-xs"
-          >
-            Create New User Account
-          </Button>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
+      <div className="flex items-center gap-3 border-b border-[var(--line)] pb-2">
         <button
           onClick={() => setActiveTab('users')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'users'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
+          className={`flex items-center gap-2 px-4 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all ${
+ activeTab === 'users'
+              ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)]'
+              : 'bg-[var(--surface)]  text-[var(--ink-soft)]  hover:bg-[var(--surface-3)]  border border-[var(--line)] '
           }`}
         >
           <Users className="h-4 w-4" />
@@ -276,10 +263,10 @@ export const UserManagementPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('audit_logs')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-            activeTab === 'audit_logs'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
+          className={`flex items-center gap-2 px-4 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all ${
+ activeTab === 'audit_logs'
+              ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)]'
+              : 'bg-[var(--surface)]  text-[var(--ink-soft)]  hover:bg-[var(--surface-3)]  border border-[var(--line)] '
           }`}
         >
           <History className="h-4 w-4" />
@@ -291,7 +278,7 @@ export const UserManagementPage: React.FC = () => {
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex items-center gap-2">
-              <Search className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-[var(--ink-soft)]" />
               <input
                 id="admin-user-search-query"
                 name="searchQuery"
@@ -299,7 +286,7 @@ export const UserManagementPage: React.FC = () => {
                 placeholder="Search user name or email..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-64 h-9 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-primary shadow-xs"
+                className="w-full sm:w-64 h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
@@ -308,10 +295,10 @@ export const UserManagementPage: React.FC = () => {
                 <button
                   key={r}
                   onClick={() => setRoleFilter(r)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
-                    roleFilter === r
-                      ? 'bg-blue-600 border-transparent text-white shadow-md font-bold'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-xs hover:bg-slate-50'
+                  className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all border ${
+ roleFilter === r
+ ? 'bg-[var(--brand)] border-transparent text-white shadow-[var(--shadow-sm)] font-bold'
+                      : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink)]  shadow-xs hover:bg-[var(--surface-2)]'
                   }`}
                 >
                   {r}
@@ -323,7 +310,7 @@ export const UserManagementPage: React.FC = () => {
           <CardContent className="pt-4">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase font-bold border-b border-border">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase font-bold border-b border-border">
                   <tr>
                     <th className="p-3">User ID & Name</th>
                     <th className="p-3">Email Address</th>
@@ -333,23 +320,23 @@ export const UserManagementPage: React.FC = () => {
                     <th className="p-3 text-right">Security & Action Controls</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+                <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                   {filteredUsers.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="text-center py-8 text-slate-500">
+                      <td colSpan={6} className="text-center py-8 text-[var(--ink-soft)]">
                         No user accounts matched your search.
                       </td>
                     </tr>
                   ) : (
                     filteredUsers.map((u) => (
-                      <tr key={u.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                      <tr key={u.id} className="hover:bg-[var(--surface-2)] transition-colors">
                         <td className="p-3">
                           <div>
-                            <span className="font-mono font-bold text-blue-600 dark:text-blue-400 block">{u.id}</span>
-                            <span className="font-bold text-slate-900 dark:text-white">{u.name}</span>
+                            <span className="font-mono font-bold text-[var(--brand)] block">{u.id}</span>
+                            <span className="font-bold text-[var(--ink)] ">{u.name}</span>
                           </div>
                         </td>
-                        <td className="p-3 text-slate-700 dark:text-slate-300 font-medium">{u.email}</td>
+                        <td className="p-3 text-[var(--ink)] font-medium">{u.email}</td>
                         <td className="p-3">
                           <Badge
                             variant={
@@ -365,7 +352,7 @@ export const UserManagementPage: React.FC = () => {
                             {u.role}
                           </Badge>
                         </td>
-                        <td className="p-3 text-slate-600 dark:text-slate-400">{u.department}</td>
+                        <td className="p-3 text-[var(--ink-soft)] ">{u.department}</td>
                         <td className="p-3">
                           <Badge
                             variant={u.status === 'Active' ? 'success' : u.status === 'Locked' ? 'destructive' : 'warning'}
@@ -379,7 +366,7 @@ export const UserManagementPage: React.FC = () => {
                               variant="outline"
                               size="sm"
                               onClick={() => handleResetPassword(u)}
-                              leftIcon={<Key className="h-3.5 w-3.5 text-slate-500" />}
+                              leftIcon={<Key className="h-3.5 w-3.5 text-[var(--ink-soft)]" />}
                               title="Reset Password to January10"
                             >
                               Reset Pass
@@ -388,7 +375,7 @@ export const UserManagementPage: React.FC = () => {
                               variant="outline"
                               size="sm"
                               onClick={() => handleToggleLock(u)}
-                              leftIcon={u.status === 'Locked' ? <Unlock className="h-3.5 w-3.5 text-emerald-600" /> : <Lock className="h-3.5 w-3.5 text-amber-600" />}
+                              leftIcon={u.status === 'Locked' ? <Unlock className="h-3.5 w-3.5 text-[var(--ok)]" /> : <Lock className="h-3.5 w-3.5 text-[var(--warn)]" />}
                             >
                               {u.status === 'Locked' ? 'Unlock' : 'Lock'}
                             </Button>
@@ -417,7 +404,7 @@ export const UserManagementPage: React.FC = () => {
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
             <div className="flex items-center gap-2">
-              <Search className="h-4 w-4 text-slate-400" />
+              <Search className="h-4 w-4 text-[var(--ink-soft)]" />
               <input
                 id="admin-audit-search-query"
                 name="auditSearchQuery"
@@ -425,12 +412,12 @@ export const UserManagementPage: React.FC = () => {
                 placeholder="Search actor, action, rationale, ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-72 h-9 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-primary shadow-xs"
+                className="w-full sm:w-72 h-9 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-500 flex items-center gap-1">
+              <span className="text-xs text-[var(--ink-soft)] flex items-center gap-1">
                 <Filter className="h-3.5 w-3.5" /> Category:
               </span>
               {[
@@ -442,10 +429,10 @@ export const UserManagementPage: React.FC = () => {
                 <button
                   key={c.value}
                   onClick={() => setAuditActionFilter(c.value)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
-                    auditActionFilter === c.value
-                      ? 'bg-blue-600 border-transparent text-white shadow-md font-bold'
-                      : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-xs hover:bg-slate-50'
+                  className={`px-3 py-1.5 rounded-[var(--gs-radius-sm)] text-xs font-semibold transition-all border ${
+ auditActionFilter === c.value
+ ? 'bg-[var(--brand)] border-transparent text-white shadow-[var(--shadow-sm)] font-bold'
+                      : 'bg-[var(--surface)]  border-[var(--line)]  text-[var(--ink)]  shadow-xs hover:bg-[var(--surface-2)]'
                   }`}
                 >
                   {c.label}
@@ -457,7 +444,7 @@ export const UserManagementPage: React.FC = () => {
           <CardContent className="pt-4">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase font-bold border-b border-border">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase font-bold border-b border-border">
                   <tr>
                     <th className="p-3">Log ID & Timestamp</th>
                     <th className="p-3">Actor / User</th>
@@ -468,10 +455,10 @@ export const UserManagementPage: React.FC = () => {
                     <th className="p-3 text-right">Inspect</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+                <tbody className="divide-y divide-[var(--line-soft)] font-sans">
                   {filteredAudits.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="text-center py-8 text-slate-500">
+                      <td colSpan={7} className="text-center py-8 text-[var(--ink-soft)]">
                         {loadingAudits ? 'Loading audit logs...' : 'No audit log records found for this filter.'}
                       </td>
                     </tr>
@@ -482,22 +469,22 @@ export const UserManagementPage: React.FC = () => {
                       const isLock = log.action.includes('LOCKED');
 
                       return (
-                        <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr key={log.id} className="hover:bg-[var(--surface-2)] transition-colors">
                           <td className="p-3 font-mono">
-                            <span className="font-bold text-slate-900 dark:text-white block">#{log.id}</span>
-                            <span className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                            <span className="font-bold text-[var(--ink)] block">#{log.id}</span>
+                            <span className="text-[11px] text-[var(--ink-soft)] flex items-center gap-1 mt-0.5">
                               <Clock className="h-3 w-3" />
                               {new Date(log.timestamp).toLocaleString()}
                             </span>
                           </td>
 
                           <td className="p-3">
-                            <div className="font-medium text-slate-900 dark:text-white">
+                            <div className="font-medium text-[var(--ink)] ">
                               {log.actor_name || log.actor_id}
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-[var(--ink-soft)]">
                               {log.actor_email ? log.actor_email : log.actor_id} •{' '}
-                              <span className="uppercase font-bold text-blue-600 dark:text-blue-400">
+                              <span className="uppercase font-bold text-[var(--brand)] ">
                                 {log.actor_role}
                               </span>
                             </div>
@@ -514,35 +501,35 @@ export const UserManagementPage: React.FC = () => {
                                   ? 'primary'
                                   : 'secondary'
                               }
-                              className="font-mono text-[10px]"
+                              className="font-mono text-[0.72rem]"
                             >
                               {log.action}
                             </Badge>
                           </td>
 
                           <td className="p-3">
-                            <span className="font-bold text-slate-800 dark:text-slate-200 block capitalize">
+                            <span className="font-bold text-[var(--ink)] block capitalize">
                               {log.entity_type}
                             </span>
-                            <span className="font-mono text-[11px] text-slate-500">
+                            <span className="font-mono text-[11px] text-[var(--ink-soft)]">
                               {log.entity_id || 'N/A'}
                             </span>
                           </td>
 
                           <td className="p-3 max-w-[280px]">
-                            <p className="truncate text-slate-700 dark:text-slate-300 font-medium" title={log.rationale || ''}>
+                            <p className="truncate text-[var(--ink)] font-medium" title={log.rationale || ''}>
                               {log.rationale || 'System recorded event'}
                             </p>
                             {log.previous_state && log.new_state && (
-                              <span className="text-[10px] text-slate-500 block mt-0.5">
-                                State: <span className="line-through">{log.previous_state}</span> → <span className="font-bold text-emerald-600">{log.new_state}</span>
+                              <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">
+                                State: <span className="line-through">{log.previous_state}</span> → <span className="font-bold text-[var(--ok)]">{log.new_state}</span>
                               </span>
                             )}
                           </td>
 
-                          <td className="p-3 font-mono text-[11px] text-slate-500">
+                          <td className="p-3 font-mono text-[11px] text-[var(--ink-soft)]">
                             <div className="flex items-center gap-1">
-                              <Globe className="h-3 w-3 text-slate-400" />
+                              <Globe className="h-3 w-3 text-[var(--ink-soft)]" />
                               {log.ip_address || '127.0.0.1'}
                             </div>
                           </td>
@@ -552,7 +539,7 @@ export const UserManagementPage: React.FC = () => {
                               variant="outline"
                               size="sm"
                               onClick={() => setSelectedAudit(log)}
-                              leftIcon={<Eye className="h-3.5 w-3.5 text-blue-600" />}
+                              leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--brand)]" />}
                               className="text-xs"
                             >
                               View
@@ -577,30 +564,30 @@ export const UserManagementPage: React.FC = () => {
           maxWidth="md"
         >
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-                <span className="text-slate-500">Action Code:</span>
-                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{selectedAudit.action}</span>
+            <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2.5">
+              <div className="flex justify-between border-b border-[var(--line)] pb-2">
+                <span className="text-[var(--ink-soft)]">Action Code:</span>
+                <span className="font-mono font-bold text-[var(--brand)] ">{selectedAudit.action}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-                <span className="text-slate-500">Timestamp:</span>
-                <span className="font-medium text-slate-900 dark:text-white">{new Date(selectedAudit.timestamp).toUTCString()}</span>
+              <div className="flex justify-between border-b border-[var(--line)] pb-2">
+                <span className="text-[var(--ink-soft)]">Timestamp:</span>
+                <span className="font-medium text-[var(--ink)] ">{new Date(selectedAudit.timestamp).toUTCString()}</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-                <span className="text-slate-500">Actor ID / Email:</span>
-                <span className="font-bold text-slate-900 dark:text-white">{selectedAudit.actor_id} ({selectedAudit.actor_role})</span>
+              <div className="flex justify-between border-b border-[var(--line)] pb-2">
+                <span className="text-[var(--ink-soft)]">Actor ID / Email:</span>
+                <span className="font-bold text-[var(--ink)] ">{selectedAudit.actor_id} ({selectedAudit.actor_role})</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-                <span className="text-slate-500">Target Entity:</span>
-                <span className="font-medium text-slate-900 dark:text-white">{selectedAudit.entity_type} (ID: {selectedAudit.entity_id})</span>
+              <div className="flex justify-between border-b border-[var(--line)] pb-2">
+                <span className="text-[var(--ink-soft)]">Target Entity:</span>
+                <span className="font-medium text-[var(--ink)] ">{selectedAudit.entity_type} (ID: {selectedAudit.entity_id})</span>
               </div>
-              <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
-                <span className="text-slate-500">IP Address:</span>
-                <span className="font-mono text-slate-700 dark:text-slate-300">{selectedAudit.ip_address || 'Local / Proxied'}</span>
+              <div className="flex justify-between border-b border-[var(--line)] pb-2">
+                <span className="text-[var(--ink-soft)]">IP Address:</span>
+                <span className="font-mono text-[var(--ink)] ">{selectedAudit.ip_address || 'Local / Proxied'}</span>
               </div>
               <div>
-                <span className="text-slate-500 block mb-1">Audit Rationale / Event Payload:</span>
-                <div className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-800 dark:text-slate-200 whitespace-pre-wrap">
+                <span className="text-[var(--ink-soft)] block mb-1">Audit Rationale / Event Payload:</span>
+                <div className="p-2.5 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] font-mono text-[11px] text-[var(--ink)] whitespace-pre-wrap">
                   {selectedAudit.rationale || 'No additional rationale provided.'}
                 </div>
               </div>
@@ -634,7 +621,7 @@ export const UserManagementPage: React.FC = () => {
         >
           <form onSubmit={handleSaveUser} className="space-y-4 text-xs">
             <div>
-              <label htmlFor="user-full-name-input" className="block font-bold text-slate-800 dark:text-slate-200 mb-1">User Full Name</label>
+              <label htmlFor="user-full-name-input" className="block font-bold text-[var(--ink)] mb-1">User Full Name</label>
               <input
                 id="user-full-name-input"
                 name="userFullName"
@@ -643,12 +630,12 @@ export const UserManagementPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs dark:text-white"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs "
               />
             </div>
 
             <div>
-              <label htmlFor="user-email-input" className="block font-bold text-slate-800 dark:text-slate-200 mb-1">Email Address</label>
+              <label htmlFor="user-email-input" className="block font-bold text-[var(--ink)] mb-1">Email Address</label>
               <input
                 id="user-email-input"
                 name="userEmail"
@@ -657,12 +644,12 @@ export const UserManagementPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs dark:text-white"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs "
               />
             </div>
 
             <div>
-              <label htmlFor="user-password-input" className="block font-bold text-slate-800 dark:text-slate-200 mb-1">Initial Password</label>
+              <label htmlFor="user-password-input" className="block font-bold text-[var(--ink)] mb-1">Initial Password</label>
               <input
                 id="user-password-input"
                 name="userPassword"
@@ -671,19 +658,19 @@ export const UserManagementPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs dark:text-white"
+                className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs "
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="user-role-select" className="block font-bold text-slate-800 dark:text-slate-200 mb-1">Assign Role</label>
+                <label htmlFor="user-role-select" className="block font-bold text-[var(--ink)] mb-1">Assign Role</label>
                 <select
                   id="user-role-select"
                   name="userRole"
                   value={role}
                   onChange={(e) => setRole(e.target.value as any)}
-                  className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs dark:text-white"
+                  className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs "
                 >
                   <option value="Staff">Financial Aid Staff / Treasury</option>
                   <option value="Admin">Super Admin</option>
@@ -694,7 +681,7 @@ export const UserManagementPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="user-department-input" className="block font-bold text-slate-800 dark:text-slate-200 mb-1">Department / Campus</label>
+                <label htmlFor="user-department-input" className="block font-bold text-[var(--ink)] mb-1">Department / Campus</label>
                 <input
                   id="user-department-input"
                   name="userDepartment"
@@ -703,7 +690,7 @@ export const UserManagementPage: React.FC = () => {
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
                   required
-                  className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-primary shadow-xs dark:text-white"
+                  className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] text-xs focus:outline-none focus:border-primary shadow-xs "
                 />
               </div>
             </div>

@@ -136,19 +136,19 @@ export const FundPoolsManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               Scholarship Funds & Revenue Treasury
             </h1>
             <Badge variant="primary" size="sm">
               LGU Treasury Desk
             </Badge>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Monitor revenue streams, Special Education Funds (SEF), and submit formal{' '}
-            <strong className="text-blue-700 dark:text-blue-400">Funder Drawdown Pull Requests</strong> for grant
+            <strong className="text-[var(--brand-dark)] ">Funder Drawdown Pull Requests</strong> for grant
             disbursements.
           </p>
         </div>
@@ -158,7 +158,7 @@ export const FundPoolsManagementPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => setShowCreatePoolModal(true)}
-            leftIcon={<Plus className="h-4 w-4 text-blue-600" />}
+            leftIcon={<Plus className="h-4 w-4 text-[var(--brand)]" />}
             className="font-bold whitespace-nowrap"
           >
             Add Revenue Pool
@@ -169,7 +169,7 @@ export const FundPoolsManagementPage: React.FC = () => {
             size="sm"
             onClick={() => setShowDrawdownModal(true)}
             leftIcon={<Send className="h-4 w-4" />}
-            className="font-bold bg-blue-600 text-white shadow-md shadow-blue-600/20 whitespace-nowrap"
+            className="font-bold bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/20 whitespace-nowrap"
           >
             Create Funder Pull Request
           </Button>
@@ -177,95 +177,95 @@ export const FundPoolsManagementPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="border-blue-100 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-950/30">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--brand-soft)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand-dark)] ">
                 Total Budget Allocation
               </span>
-              <h3 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+              <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 ₱{(totalAllocatedBudget / 1000000).toFixed(1)}M
               </h3>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Across {funds.length} Active Fund Pools</span>
+              <span className="text-[0.72rem] text-[var(--ink-soft)] block mt-0.5">Across {funds.length} Active Fund Pools</span>
             </div>
-            <Landmark className="h-8 w-8 text-blue-600 opacity-80" />
+            <Landmark className="h-8 w-8 text-[var(--brand)] opacity-80" />
           </CardContent>
         </Card>
 
-        <Card className="border-emerald-100 dark:border-emerald-900 bg-emerald-50/30 dark:bg-emerald-950/30">
+        <Card className="border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--ok-soft)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ok)] ">
                 Released Disbursements
               </span>
-              <h3 className="font-heading font-extrabold text-2xl text-emerald-950 dark:text-emerald-200">
+              <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 ₱{(totalDisbursedAmount / 1000000).toFixed(1)}M
               </h3>
-              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold block mt-0.5">
+              <span className="text-[0.72rem] text-[var(--ok)] font-bold block mt-0.5">
                 {Math.round((totalDisbursedAmount / totalAllocatedBudget) * 100 || 0)}% Disbursed to Scholars
               </span>
             </div>
-            <CheckCircle2 className="h-8 w-8 text-emerald-600 opacity-80" />
+            <CheckCircle2 className="h-8 w-8 text-[var(--ok)] opacity-80" />
           </CardContent>
         </Card>
 
-        <Card className="border-amber-100 dark:border-amber-900 bg-amber-50/30 dark:bg-amber-950/30">
+        <Card className="border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--warn)] ">
                 Committed in Drawdowns
               </span>
-              <h3 className="font-heading font-extrabold text-2xl text-amber-950 dark:text-amber-200">
+              <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 ₱{(totalCommittedAmount / 1000000).toFixed(1)}M
               </h3>
-              <span className="text-[10px] text-amber-700 dark:text-amber-400 font-semibold block mt-0.5">
+              <span className="text-[0.72rem] text-[var(--warn)] font-semibold block mt-0.5">
                 {drawdowns.filter((d) => d.status.includes('Review') || d.status.includes('Submitted')).length} Pending Pull Requests
               </span>
             </div>
-            <Clock className="h-8 w-8 text-amber-600 opacity-80" />
+            <Clock className="h-8 w-8 text-[var(--warn)] opacity-80" />
           </CardContent>
         </Card>
 
-        <Card className="border-indigo-100 dark:border-indigo-900 bg-indigo-50/30 dark:bg-indigo-950/30">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--brand-soft)] ">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand-dark)] ">
                 Available Liquid Balance
               </span>
-              <h3 className="font-heading font-extrabold text-2xl text-indigo-950 dark:text-indigo-200">
+              <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
                 ₱{(totalRemainingBalance / 1000000).toFixed(1)}M
               </h3>
-              <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-semibold block mt-0.5">
+              <span className="text-[0.72rem] text-[var(--brand-dark)] font-semibold block mt-0.5">
                 Ready for Next Drawdown
               </span>
             </div>
-            <DollarSign className="h-8 w-8 text-indigo-600 opacity-80" />
+            <DollarSign className="h-8 w-8 text-[var(--brand)] opacity-80" />
           </CardContent>
         </Card>
       </div>
 
-      <div className="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl flex gap-1 border border-slate-200 dark:border-slate-700 max-w-md">
+      <div className="bg-[var(--surface-3)] p-1 rounded-[var(--gs-radius)] flex gap-1 border border-[var(--line)] max-w-md">
         <button
           onClick={() => setActiveTab('pools')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'pools'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'pools'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <Landmark className="h-4 w-4 text-blue-600" />
+          <Landmark className="h-4 w-4 text-[var(--brand)]" />
           <span>Fund Revenue Pools ({funds.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('drawdowns')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'drawdowns'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'drawdowns'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <Send className="h-4 w-4 text-indigo-600" />
+          <Send className="h-4 w-4 text-[var(--brand)]" />
           <span>Funder Pull Requests ({drawdowns.length})</span>
         </button>
       </div>
@@ -279,49 +279,49 @@ export const FundPoolsManagementPage: React.FC = () => {
               <Card
                 key={f.id}
                 hoverEffect
-                className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between"
+                className="border border-[var(--line)] bg-[var(--surface)] flex flex-col justify-between"
               >
                 <div>
-                  <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <CardHeader className="pb-3 border-b border-[var(--line-soft)] ">
                     <div className="flex justify-between items-center">
-                      <Badge variant="primary" size="sm" className="font-mono text-[10px]">
+                      <Badge variant="primary" size="sm" className="font-mono text-[0.72rem]">
                         {f.id}
                       </Badge>
                       <Badge variant={f.status === 'Active' ? 'success' : 'warning'} size="sm">
                         {f.status}
                       </Badge>
                     </div>
-                    <CardTitle className="text-base font-bold text-slate-900 dark:text-white mt-1.5 leading-snug">
+                    <CardTitle className="text-base font-bold text-[var(--ink)] mt-1.5 leading-snug">
                       {f.name}
                     </CardTitle>
-                    <CardDescription className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                      <Building className="h-3 w-3 text-slate-400" /> {f.funder_agency}
+                    <CardDescription className="text-[11px] text-[var(--ink-soft)] flex items-center gap-1 mt-0.5">
+                      <Building className="h-3 w-3 text-[var(--ink-soft)]" /> {f.funder_agency}
                     </CardDescription>
                   </CardHeader>
 
                   <CardContent className="pt-4 space-y-3.5 text-xs">
-                    <div className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 block">Revenue Source</span>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
+                    <div className="p-2.5 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
+                      <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Revenue Source</span>
+                      <span className="font-semibold text-[var(--ink)] text-xs">
                         {f.revenue_source}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="p-2.5 bg-blue-50/50 dark:bg-blue-950/20 rounded-xl border border-blue-100 dark:border-blue-900">
-                        <span className="text-blue-700 dark:text-blue-300 block text-[10px] font-bold uppercase">
+                      <div className="p-2.5 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+                        <span className="text-[var(--brand-dark)] block text-[0.72rem] font-bold uppercase">
                           Total Budget
                         </span>
-                        <span className="font-heading font-extrabold text-blue-950 dark:text-blue-100 text-sm">
+                        <span className="font-heading font-bold text-[var(--heading)] text-sm">
                           ₱{f.total_budget.toLocaleString()}
                         </span>
                       </div>
 
-                      <div className="p-2.5 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl border border-emerald-100 dark:border-emerald-900">
-                        <span className="text-emerald-700 dark:text-emerald-300 block text-[10px] font-bold uppercase">
+                      <div className="p-2.5 bg-[var(--ok-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
+                        <span className="text-[var(--ok)] block text-[0.72rem] font-bold uppercase">
                           Remaining Balance
                         </span>
-                        <span className="font-heading font-extrabold text-emerald-950 dark:text-emerald-100 text-sm">
+                        <span className="font-heading font-bold text-[var(--ink)] text-sm">
                           ₱{f.remaining_balance.toLocaleString()}
                         </span>
                       </div>
@@ -329,16 +329,16 @@ export const FundPoolsManagementPage: React.FC = () => {
 
                     <div className="space-y-1">
                       <div className="flex justify-between text-[11px] font-bold">
-                        <span className="text-slate-500">Utilization Rate</span>
-                        <span className="text-blue-700 dark:text-blue-400">{pct}% Committed</span>
+                        <span className="text-[var(--ink-soft)]">Utilization Rate</span>
+                        <span className="text-[var(--brand-dark)] ">{pct}% Committed</span>
                       </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--surface-3)] h-2 rounded-full overflow-hidden">
                         <div
                           className="bg-gradient-to-r from-blue-600 to-indigo-600 h-2 rounded-full transition-all"
                           style={{ width: `${Math.min(100, pct)}%` }}
                         />
                       </div>
-                      <div className="flex justify-between text-[10px] text-slate-400 pt-0.5">
+                      <div className="flex justify-between text-[0.72rem] text-[var(--ink-soft)] pt-0.5">
                         <span>Disbursed: ₱{(f.disbursed_amount / 1000000).toFixed(1)}M</span>
                         <span>Committed: ₱{(f.committed_amount / 1000000).toFixed(1)}M</span>
                       </div>
@@ -354,7 +354,7 @@ export const FundPoolsManagementPage: React.FC = () => {
                       setSelectedFundId(f.id);
                       setShowDrawdownModal(true);
                     }}
-                    leftIcon={<Send className="h-3.5 w-3.5 text-blue-600" />}
+                    leftIcon={<Send className="h-3.5 w-3.5 text-[var(--brand)]" />}
                     className="w-full font-bold text-xs"
                   >
                     Request Drawdown Tranche
@@ -367,10 +367,10 @@ export const FundPoolsManagementPage: React.FC = () => {
       )}
 
       {activeTab === 'drawdowns' && (
-        <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+          <CardHeader className="pb-3 border-b border-[var(--line-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <CardTitle className="text-base text-slate-900 dark:text-white">
+              <CardTitle className="text-base text-[var(--ink)] ">
                 Funder Drawdown Pull Requests & Treasury Tranches
               </CardTitle>
               <CardDescription className="text-xs">
@@ -383,7 +383,7 @@ export const FundPoolsManagementPage: React.FC = () => {
               size="sm"
               onClick={() => setShowDrawdownModal(true)}
               leftIcon={<Plus className="h-4 w-4" />}
-              className="font-bold bg-blue-600 text-white shadow-xs"
+              className="font-bold bg-[var(--brand)] text-white shadow-xs"
             >
               New Pull Request
             </Button>
@@ -391,7 +391,7 @@ export const FundPoolsManagementPage: React.FC = () => {
 
           <CardContent className="pt-0 p-0 overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[10px] border-b border-slate-200 dark:border-slate-700">
+              <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase font-bold text-[0.72rem] border-b border-[var(--line)] ">
                 <tr>
                   <th className="p-3.5">Request Ref & Tranche</th>
                   <th className="p-3.5">Fund Source & Sponsoring Agency</th>
@@ -402,34 +402,34 @@ export const FundPoolsManagementPage: React.FC = () => {
                   <th className="p-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-[var(--line-soft)] ">
                 {drawdowns.map((req) => (
-                  <tr key={req.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/60 transition-colors">
+                  <tr key={req.id} className="hover:bg-[var(--surface-2)] transition-colors">
                     <td className="p-3.5">
-                      <div className="font-bold text-slate-900 dark:text-white">{req.tranche_name}</div>
-                      <code className="text-[10px] text-blue-700 dark:text-blue-400 font-mono font-semibold block mt-0.5">
+                      <div className="font-bold text-[var(--ink)] ">{req.tranche_name}</div>
+                      <code className="text-[0.72rem] text-[var(--brand-dark)] font-mono font-semibold block mt-0.5">
                         {req.id} • VCH: {req.voucher_number}
                       </code>
                     </td>
 
                     <td className="p-3.5">
-                      <div className="font-semibold text-slate-800 dark:text-slate-200">{req.fund_name}</div>
-                      <span className="text-[11px] text-slate-400 block">{req.funder_agency}</span>
+                      <div className="font-semibold text-[var(--ink)] ">{req.fund_name}</div>
+                      <span className="text-[11px] text-[var(--ink-soft)] block">{req.funder_agency}</span>
                     </td>
 
                     <td className="p-3.5">
-                      <span className="font-heading font-extrabold text-sm text-blue-700 dark:text-blue-300 block">
+                      <span className="font-heading font-bold text-sm text-[var(--brand-dark)] block">
                         ₱{req.requested_amount.toLocaleString()}
                       </span>
                     </td>
 
-                    <td className="p-3.5 text-slate-600 dark:text-slate-400">
-                      <span className="bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded text-[11px] font-medium block w-fit">
+                    <td className="p-3.5 text-[var(--ink-soft)] ">
+                      <span className="bg-[var(--surface-3)] px-2 py-1 rounded text-[11px] font-medium block w-fit">
                         {req.target_programs[0]}
                       </span>
                     </td>
 
-                    <td className="p-3.5 text-slate-600 dark:text-slate-400 font-medium">
+                    <td className="p-3.5 text-[var(--ink-soft)] font-medium">
                       {req.requested_date}
                     </td>
 
@@ -454,7 +454,7 @@ export const FundPoolsManagementPage: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => setSelectedDrawdown(req)}
-                        leftIcon={<Eye className="h-3.5 w-3.5 text-slate-500" />}
+                        leftIcon={<Eye className="h-3.5 w-3.5 text-[var(--ink-soft)]" />}
                         className="font-bold text-xs"
                       >
                         Voucher
@@ -476,7 +476,7 @@ export const FundPoolsManagementPage: React.FC = () => {
           maxWidth="2xl"
         >
           <form onSubmit={handleCreateDrawdown} className="space-y-4 text-xs">
-            <div className="p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-xl text-blue-950 dark:text-blue-200">
+            <div className="p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] text-[var(--heading)] ">
               <span className="font-bold block mb-0.5">Official City Treasury Allocation Request</span>
               <p className="text-[11px] leading-relaxed">
                 Submitting this formal pull request authorizes the city treasury or sponsoring agency to release the
@@ -485,13 +485,13 @@ export const FundPoolsManagementPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="font-bold text-[var(--ink)] block mb-1">
                 Select Revenue Fund Source:
               </label>
               <select
                 value={selectedFundId}
                 onChange={(e) => setSelectedFundId(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-semibold"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold"
               >
                 {funds.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -503,7 +503,7 @@ export const FundPoolsManagementPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="font-bold text-[var(--ink)] block mb-1">
                   Requested Tranche Amount (₱):
                 </label>
                 <input
@@ -511,12 +511,12 @@ export const FundPoolsManagementPage: React.FC = () => {
                   step="500000"
                   value={drawdownAmount}
                   onChange={(e) => setDrawdownAmount(e.target.value)}
-                  className="w-full h-10 px-3 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                  className="w-full h-10 px-3 text-xs font-mono font-bold bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="font-bold text-[var(--ink)] block mb-1">
                   Tranche / Semester Name:
                 </label>
                 <input
@@ -524,36 +524,36 @@ export const FundPoolsManagementPage: React.FC = () => {
                   value={trancheName}
                   onChange={(e) => setTrancheName(e.target.value)}
                   placeholder="e.g. Tranche 2: 1st Sem AY 2026-2027..."
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
                 />
               </div>
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="font-bold text-[var(--ink)] block mb-1">
                 Target Scholarship Program:
               </label>
               <input
                 type="text"
                 value={targetProgram}
                 onChange={(e) => setTargetProgram(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="font-bold text-[var(--ink)] block mb-1">
                 Official Treasury Justification:
               </label>
               <textarea
                 rows={3}
                 value={justification}
                 onChange={(e) => setJustification(e.target.value)}
-                className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full p-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--line-soft)] ">
               <Button variant="outline" size="sm" type="button" onClick={() => setShowDrawdownModal(false)}>
                 Cancel
               </Button>
@@ -562,7 +562,7 @@ export const FundPoolsManagementPage: React.FC = () => {
                 size="sm"
                 type="submit"
                 leftIcon={<Send className="h-4 w-4" />}
-                className="font-bold bg-blue-600 text-white"
+                className="font-bold bg-[var(--brand)] text-white"
               >
                 Submit Drawdown to Treasury
               </Button>
@@ -580,53 +580,53 @@ export const FundPoolsManagementPage: React.FC = () => {
         >
           <form onSubmit={handleCreateFundPool} className="space-y-3.5 text-xs">
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Fund Pool Title:</label>
+              <label className="font-bold text-[var(--ink)] block mb-1">Fund Pool Title:</label>
               <input
                 type="text"
                 placeholder="e.g. QC Mayor's Special Innovation Grant Pool..."
                 value={newPoolName}
                 onChange={(e) => setNewPoolName(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-semibold"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold"
               />
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Sponsoring Agency / Funder:</label>
+              <label className="font-bold text-[var(--ink)] block mb-1">Sponsoring Agency / Funder:</label>
               <input
                 type="text"
                 placeholder="e.g. Quezon City Local School Board..."
                 value={newFunderAgency}
                 onChange={(e) => setNewFunderAgency(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Revenue Source:</label>
+              <label className="font-bold text-[var(--ink)] block mb-1">Revenue Source:</label>
               <input
                 type="text"
                 placeholder="e.g. Real Property Tax / Local Ordinance Allocation..."
                 value={newRevenueSource}
                 onChange={(e) => setNewRevenueSource(e.target.value)}
-                className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
               />
             </div>
 
             <div>
-              <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">Total Annual Budget (₱):</label>
+              <label className="font-bold text-[var(--ink)] block mb-1">Total Annual Budget (₱):</label>
               <input
                 type="number"
                 value={newBudget}
                 onChange={(e) => setNewBudget(e.target.value)}
-                className="w-full h-10 px-3 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                className="w-full h-10 px-3 text-xs font-mono font-bold bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[var(--line-soft)] ">
               <Button variant="outline" size="sm" type="button" onClick={() => setShowCreatePoolModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" type="submit" className="font-bold bg-blue-600 text-white">
+              <Button variant="primary" size="sm" type="submit" className="font-bold bg-[var(--brand)] text-white">
                 Save Fund Pool
               </Button>
             </div>
@@ -642,11 +642,11 @@ export const FundPoolsManagementPage: React.FC = () => {
           maxWidth="lg"
         >
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-2">
+            <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-2">
+              <div className="flex justify-between items-center border-b border-[var(--line)] pb-2">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Voucher Reference</span>
-                  <code className="text-xs font-mono font-bold text-blue-700 dark:text-blue-400">
+                  <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Voucher Reference</span>
+                  <code className="text-xs font-mono font-bold text-[var(--brand-dark)] ">
                     {selectedDrawdown.voucher_number}
                   </code>
                 </div>
@@ -656,33 +656,33 @@ export const FundPoolsManagementPage: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Drawdown Tranche</span>
-                <span className="font-bold text-slate-900 dark:text-white text-sm">{selectedDrawdown.tranche_name}</span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Drawdown Tranche</span>
+                <span className="font-bold text-[var(--ink)] text-sm">{selectedDrawdown.tranche_name}</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200 dark:border-slate-700">
+              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--line)] ">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Funder Source</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedDrawdown.fund_name}</span>
+                  <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Funder Source</span>
+                  <span className="font-semibold text-[var(--ink)] ">{selectedDrawdown.fund_name}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Funder Agency</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">{selectedDrawdown.funder_agency}</span>
+                  <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Funder Agency</span>
+                  <span className="font-semibold text-[var(--ink)] ">{selectedDrawdown.funder_agency}</span>
                 </div>
               </div>
 
-              <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-100 dark:border-blue-900">
-                <span className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 block">
+              <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--brand-dark)] block">
                   Tranche Release Amount
                 </span>
-                <span className="font-heading font-extrabold text-blue-900 dark:text-blue-100 text-lg">
+                <span className="font-heading font-bold text-[var(--heading)] text-lg">
                   ₱{selectedDrawdown.requested_amount.toLocaleString()}
                 </span>
               </div>
 
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-bold block">Justification</span>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">{selectedDrawdown.justification}</p>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase font-bold block">Justification</span>
+                <p className="text-[var(--ink-soft)] leading-relaxed font-medium">{selectedDrawdown.justification}</p>
               </div>
             </div>
 
@@ -691,7 +691,7 @@ export const FundPoolsManagementPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => toast.success(`Exported Drawdown Voucher ${selectedDrawdown.voucher_number} (PDF)`)}
-                leftIcon={<Download className="h-3.5 w-3.5 text-blue-600" />}
+                leftIcon={<Download className="h-3.5 w-3.5 text-[var(--brand)]" />}
                 className="font-bold text-xs"
               >
                 Download Voucher PDF

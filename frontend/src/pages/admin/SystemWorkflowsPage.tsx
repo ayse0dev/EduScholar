@@ -136,17 +136,17 @@ export const SystemWorkflowsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               End-to-End System Workflow & Automation Engine
             </h1>
-            <Badge variant="primary" className="text-[10px]">
+            <Badge variant="primary" className="text-[0.72rem]">
               6-Phase Architecture
             </Badge>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Visual governance architecture aligned with UCC / QCYDO local government scholarship lifecycle and automated triggers.
           </p>
         </div>
@@ -156,16 +156,16 @@ export const SystemWorkflowsPage: React.FC = () => {
           size="md"
           onClick={handleSave}
           leftIcon={<Save className="h-4 w-4" />}
-          className="font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 shrink-0"
+          className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0"
         >
           Save Workflow Settings
         </Button>
       </div>
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="border-b border-[var(--line-soft)] pb-4">
           <CardTitle className="text-base flex items-center gap-2">
-            <GitBranch className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+            <GitBranch className="h-5 w-5 text-[var(--brand)] " />
             Scholarship Application Lifecycle Blueprint
           </CardTitle>
           <CardDescription>
@@ -181,43 +181,43 @@ export const SystemWorkflowsPage: React.FC = () => {
                 <div
                   key={phase.num}
                   onClick={() => setActivePhase(isSelected ? null : phase.num)}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer space-y-3 ${
-                    isSelected
-                      ? 'bg-blue-50/90 dark:bg-blue-950/50 border-blue-500 shadow-md ring-2 ring-blue-500/20'
-                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                  className={`p-4 rounded-[var(--gs-radius)] border transition-all cursor-pointer space-y-3 ${
+ isSelected
+ ? 'bg-[var(--brand-soft)]  border-[var(--brand)] shadow-[var(--shadow-sm)] ring-2 ring-blue-500/20'
+                      : 'bg-[var(--surface-2)]  border-[var(--line)]  hover:border-[var(--line)] '
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="p-2 rounded-xl bg-blue-600 text-white shadow-xs">
+                      <div className="p-2 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white shadow-xs">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                      <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--brand)] ">
                         Phase {phase.num}
                       </span>
                     </div>
-                    <Badge variant="outline" className="text-[9px] py-0">
+                    <Badge variant="outline" className="text-[0.7rem] py-0">
                       Active
                     </Badge>
                   </div>
 
-                  <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
+                  <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
                     {phase.title}
                   </h3>
 
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-2">
+                  <p className="text-[11px] text-[var(--ink-soft)] line-clamp-2">
                     {phase.desc}
                   </p>
 
-                  <div className="space-y-1 pt-2 border-t border-slate-200/80 dark:border-slate-700">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <div className="space-y-1 pt-2 border-t border-[var(--line)] ">
+                    <span className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)] block">
                       Core Checkpoints:
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {phase.nodes.map((node, nIdx) => (
                         <span
                           key={nIdx}
-                          className="text-[10px] bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 font-semibold"
+                          className="text-[0.72rem] bg-[var(--surface)] text-[var(--ink)] px-2 py-0.5 rounded-md border border-[var(--line)] font-semibold"
                         >
                           {node}
                         </span>
@@ -231,10 +231,10 @@ export const SystemWorkflowsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-        <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <Card className="bg-[var(--surface)] border-[var(--line)] ">
+        <CardHeader className="border-b border-[var(--line-soft)] pb-4">
           <CardTitle className="text-base flex items-center gap-2">
-            <Zap className="h-5 w-5 text-amber-500" />
+            <Zap className="h-5 w-5 text-[var(--warn)]" />
             Automated Lifecycle Triggers & System Rules
           </CardTitle>
           <CardDescription>Event-driven trigger rules attached to each phase</CardDescription>
@@ -243,18 +243,18 @@ export const SystemWorkflowsPage: React.FC = () => {
           {rules.map((r) => (
             <div
               key={r.id}
-              className="p-4 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
+              className="p-4 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">{r.id}</span>
-                  <Badge variant="outline" className="text-[9px]">
+                  <span className="font-mono text-xs font-bold text-[var(--brand)] ">{r.id}</span>
+                  <Badge variant="outline" className="text-[0.7rem]">
                     {r.phase}
                   </Badge>
-                  <p className="font-bold text-slate-900 dark:text-white">{r.triggerEvent}</p>
+                  <p className="font-bold text-[var(--ink)] ">{r.triggerEvent}</p>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 font-medium">{r.actionTarget}</p>
-                <p className="text-[11px] text-slate-400 font-mono">{r.templateName}</p>
+                <p className="text-[var(--ink-soft)] font-medium">{r.actionTarget}</p>
+                <p className="text-[11px] text-[var(--ink-soft)] font-mono">{r.templateName}</p>
               </div>
 
               <button
@@ -263,9 +263,9 @@ export const SystemWorkflowsPage: React.FC = () => {
                 className="cursor-pointer self-end sm:self-center"
               >
                 {r.enabled ? (
-                  <ToggleRight className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
+                  <ToggleRight className="h-8 w-8 text-[var(--ok)] " />
                 ) : (
-                  <ToggleLeft className="h-8 w-8 text-slate-400" />
+                  <ToggleLeft className="h-8 w-8 text-[var(--ink-soft)]" />
                 )}
               </button>
             </div>

@@ -171,17 +171,17 @@ export const ApiIntegrationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               Data Integrations & Verification Gateway
             </h1>
-            <Badge variant="success" size="sm" className="bg-emerald-50 text-emerald-800 border-emerald-200">
+            <Badge variant="success" size="sm" className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)]">
               Adapters Active
             </Badge>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Unified government verification gateway. Execute real-time data pulls against Quezon City Citizen ID,
             Partner University Registrars, and Cloud Financial Storage.
           </p>
@@ -195,7 +195,7 @@ export const ApiIntegrationsPage: React.FC = () => {
               toast.info('Pinging all integration gateways...');
               setTimeout(() => toast.success('All 16 Partner SIS Gateways & QC ID Services: 100% Operational (24ms)'), 900);
             }}
-            leftIcon={<Activity className="h-4 w-4 text-blue-600" />}
+            leftIcon={<Activity className="h-4 w-4 text-[var(--brand)]" />}
             className="font-bold whitespace-nowrap"
           >
             Gateway Health Check
@@ -203,66 +203,66 @@ export const ApiIntegrationsPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl flex flex-wrap gap-1 border border-slate-200 dark:border-slate-700 max-w-4xl">
+      <div className="bg-[var(--surface-3)] p-1 rounded-[var(--gs-radius)] flex flex-wrap gap-1 border border-[var(--line)] max-w-4xl">
         <button
           onClick={() => setActiveTab('qc-mesh')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'qc-mesh'
-              ? 'bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'qc-mesh'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <Network className="h-4 w-4 text-purple-600" />
+          <Network className="h-4 w-4 text-[var(--brand)]" />
           <span>QC Government Service Mesh (10 Systems)</span>
         </button>
 
         <button
           onClick={() => setActiveTab('qcid')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'qcid'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'qcid'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <ShieldCheck className="h-4 w-4 text-blue-600" />
+          <ShieldCheck className="h-4 w-4 text-[var(--brand)]" />
           <span>QC ID Verification</span>
         </button>
 
         <button
           onClick={() => setActiveTab('schools')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'schools'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'schools'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <Building2 className="h-4 w-4 text-indigo-600" />
+          <Building2 className="h-4 w-4 text-[var(--brand)]" />
           <span>Partner School Sync</span>
         </button>
 
         <button
           onClick={() => setActiveTab('adapters')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            activeTab === 'adapters'
-              ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs border border-slate-200 dark:border-slate-700'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/50'
+          className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ activeTab === 'adapters'
+              ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs border border-[var(--line)] '
+              : 'text-[var(--ink-soft)]  hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          <Server className="h-4 w-4 text-emerald-600" />
+          <Server className="h-4 w-4 text-[var(--ok)]" />
           <span>System Adapters</span>
         </button>
       </div>
 
       {activeTab === 'qc-mesh' && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 p-6 text-white border border-purple-800/40 shadow-xl">
+          <div className="relative overflow-hidden rounded-[var(--gs-radius)] bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 p-6 text-white border border-purple-800/40 shadow-[var(--shadow)]">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-bold">
                   <Network className="w-3.5 h-3.5" />
                   Quezon City LGU Enterprise Interoperability System (EIS)
                 </div>
-                <h2 className="text-xl md:text-2xl font-extrabold tracking-tight font-heading">
+                <h2 className="text-xl md:text-2xl font-bold tracking-tight font-heading">
                   Subsystem 5: Education & Scholarship Management Mesh
                 </h2>
                 <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
@@ -278,11 +278,11 @@ export const ApiIntegrationsPage: React.FC = () => {
                   onClick={fetchMeshCatalog}
                   isLoading={isLoadingMesh}
                   leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-                  className="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs"
+                  className="bg-[var(--brand)] hover:bg-[var(--brand)] text-white font-bold text-xs"
                 >
                   Refresh Mesh Status
                 </Button>
-                <div className="px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-xs text-[11px] font-mono text-purple-200 flex items-center gap-1.5 border border-white/10">
+                <div className="px-3 py-1.5 rounded-[var(--gs-radius-sm)] bg-white/10 backdrop-blur-xs text-[11px] font-mono text-purple-200 flex items-center gap-1.5 border border-white/10">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Gateway: Traefik v3.0 / WSS
                 </div>
@@ -290,32 +290,32 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-purple-800/50">
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Subsystems</span>
-                <span className="text-xl font-heading font-extrabold text-white">10 Municipal Depts</span>
+              <div className="p-3 rounded-[var(--gs-radius)] bg-white/5 border border-white/10">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Total Subsystems</span>
+                <span className="text-xl font-heading font-bold text-white">10 Municipal Depts</span>
               </div>
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Active Live Bridges</span>
-                <span className="text-xl font-heading font-extrabold text-emerald-400">4 Active Adapters</span>
+              <div className="p-3 rounded-[var(--gs-radius)] bg-white/5 border border-white/10">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Active Live Bridges</span>
+                <span className="text-xl font-heading font-bold text-emerald-400">4 Active Adapters</span>
               </div>
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Integration Ready</span>
-                <span className="text-xl font-heading font-extrabold text-indigo-300">6 Subsystem Adapters</span>
+              <div className="p-3 rounded-[var(--gs-radius)] bg-white/5 border border-white/10">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Integration Ready</span>
+                <span className="text-xl font-heading font-bold text-indigo-300">6 Subsystem Adapters</span>
               </div>
-              <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Security & Privacy</span>
-                <span className="text-xl font-heading font-extrabold text-purple-300">RA 10173 • TLS 1.3</span>
+              <div className="p-3 rounded-[var(--gs-radius)] bg-white/5 border border-white/10">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">Security & Privacy</span>
+                <span className="text-xl font-heading font-bold text-purple-300">RA 10173 • TLS 1.3</span>
               </div>
             </div>
           </div>
 
           {simulationResult && (
-            <Card className="border border-purple-300 dark:border-purple-800/80 bg-purple-50/50 dark:bg-purple-950/20 shadow-md">
+            <Card className="border border-purple-300 bg-[var(--brand-soft)] shadow-[var(--shadow-sm)]">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Terminal className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                    <CardTitle className="text-sm font-bold text-purple-950 dark:text-purple-200">
+                    <Terminal className="w-4 h-4 text-[var(--brand)] " />
+                    <CardTitle className="text-sm font-bold text-[var(--ink)] ">
                       Live Subsystem Handshake Response
                     </CardTitle>
                   </div>
@@ -323,14 +323,14 @@ export const ApiIntegrationsPage: React.FC = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => setSimulationResult(null)}
-                    className="text-xs h-7 text-slate-500 hover:text-slate-800"
+                    className="text-xs h-7 text-[var(--ink-soft)] hover:text-[var(--ink)]"
                   >
                     Clear Output
                   </Button>
                 </div>
               </CardHeader>
               <CardContent className="pt-0">
-                <pre className="p-3 bg-slate-900 text-purple-300 rounded-xl text-[11px] font-mono overflow-x-auto max-h-60 border border-slate-800">
+                <pre className="p-3 bg-slate-900 text-purple-300 rounded-[var(--gs-radius-sm)] text-[11px] font-mono overflow-x-auto max-h-60 border border-slate-800">
                   {JSON.stringify(simulationResult, null, 2)}
                 </pre>
               </CardContent>
@@ -340,11 +340,11 @@ export const ApiIntegrationsPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-purple-600" />
+                <h3 className="text-base font-bold text-[var(--ink)] flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[var(--brand)]" />
                   Quezon City Government Service Management System Subsystems
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--ink-soft)]">
                   Department matrix defined in municipal IT governance plan. Select any subsystem to run a live handshake.
                 </p>
               </div>
@@ -358,28 +358,28 @@ export const ApiIntegrationsPage: React.FC = () => {
                   <Card
                     key={subsystem.code}
                     className={`border transition-all ${
-                      isCore
-                        ? 'border-purple-500/70 bg-purple-50/30 dark:bg-purple-950/15 shadow-md ring-1 ring-purple-500/30'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-300 dark:hover:border-purple-800'
+ isCore
+ ? 'border-purple-500/70 bg-[var(--brand-soft)]  shadow-[var(--shadow-sm)] ring-1 ring-purple-500/30'
+                        : 'border-[var(--line)]  bg-[var(--surface)]  hover:border-purple-300 '
                     }`}
                   >
                     <CardHeader className="pb-2">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                          <span className="text-[0.72rem] font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--surface-3)] text-[var(--ink)] ">
                             {subsystem.code}
                           </span>
-                          <CardTitle className="text-sm font-bold text-slate-900 dark:text-white mt-1">
+                          <CardTitle className="text-sm font-bold text-[var(--ink)] mt-1">
                             {subsystem.name}
                           </CardTitle>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] text-[var(--ink-soft)] ">
                             {subsystem.department}
                           </p>
                         </div>
                         <Badge
                           variant={isCore ? 'primary' : isActive ? 'success' : 'outline'}
                           size="sm"
-                          className="font-bold whitespace-nowrap text-[10px]"
+                          className="font-bold whitespace-nowrap text-[0.72rem]"
                         >
                           {isCore ? 'YOUR SYSTEM' : isActive ? 'Active Connected' : 'Adapter Ready'}
                         </Badge>
@@ -391,14 +391,14 @@ export const ApiIntegrationsPage: React.FC = () => {
 
                     <CardContent className="pt-0 space-y-3">
                       <div>
-                        <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                        <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block mb-1">
                           Integration Capabilities:
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {subsystem.capabilities.map((cap, i) => (
                             <span
                               key={i}
-                              className="text-[10px] px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-700"
+                              className="text-[0.72rem] px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--ink)] border border-[var(--line-soft)] "
                             >
                               • {cap}
                             </span>
@@ -406,8 +406,8 @@ export const ApiIntegrationsPage: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-purple-700 dark:text-purple-400 font-semibold truncate max-w-[200px]">
+                      <div className="pt-2 border-t border-[var(--line-soft)] flex items-center justify-between">
+                        <span className="text-[0.72rem] font-mono text-[var(--brand-dark)] font-semibold truncate max-w-[200px]">
                           {subsystem.adapter_route}
                         </span>
                         {!isCore && (
@@ -416,14 +416,14 @@ export const ApiIntegrationsPage: React.FC = () => {
                             size="sm"
                             isLoading={simulatingCode === subsystem.code}
                             onClick={() => handleSimulateSubsystem(subsystem.code, subsystem.name)}
-                            leftIcon={<Play className="w-3 h-3 text-purple-600" />}
-                            className="text-xs h-7 font-bold border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/50"
+                            leftIcon={<Play className="w-3 h-3 text-[var(--brand)]" />}
+                            className="text-xs h-7 font-bold border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] "
                           >
                             Simulate Handshake
                           </Button>
                         )}
                         {isCore && (
-                          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                          <span className="text-[11px] font-bold text-[var(--ok)] flex items-center gap-1">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Core Orchestrator
                           </span>
                         )}
@@ -435,52 +435,52 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
           </div>
 
-          <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
+          <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+            <CardHeader className="pb-3 border-b border-[var(--line-soft)] ">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle className="text-sm font-bold text-slate-900 dark:text-white">
+                  <CardTitle className="text-sm font-bold text-[var(--ink)] ">
                     Municipal Interoperability Transaction Log (Immutable Audit)
                   </CardTitle>
                   <CardDescription className="text-xs">
                     Real-time audit records of payloads exchanged between EduScholar and peer QC departments.
                   </CardDescription>
                 </div>
-                <Badge variant="secondary" size="sm" className="font-mono text-[10px]">
+                <Badge variant="secondary" size="sm" className="font-mono text-[0.72rem]">
                   {interopLogs.length} Events Captured
                 </Badge>
               </div>
             </CardHeader>
             <CardContent className="pt-0">
               {interopLogs.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-[var(--ink-soft)]">
                   No inter-system transactions logged yet. Click "Simulate Handshake" on any subsystem to initiate a live event.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-100 dark:border-slate-800 text-slate-400 font-semibold text-[10px] uppercase">
+                      <tr className="border-b border-[var(--line-soft)] text-[var(--ink-soft)] font-semibold text-[0.72rem] uppercase">
                         <th className="py-2.5 px-3">Timestamp</th>
                         <th className="py-2.5 px-3">Source Subsystem</th>
                         <th className="py-2.5 px-3">Event Type</th>
                         <th className="py-2.5 px-3">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-[11px]">
+                    <tbody className="divide-y divide-[var(--line-soft)] font-mono text-[11px]">
                       {interopLogs.map((log, idx) => (
-                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
-                          <td className="py-2 px-3 text-slate-500">
+                        <tr key={idx} className="hover:bg-[var(--surface-2)] ">
+                          <td className="py-2 px-3 text-[var(--ink-soft)]">
                             {new Date(log.created_at || Date.now()).toLocaleTimeString()}
                           </td>
-                          <td className="py-2 px-3 font-semibold text-slate-800 dark:text-slate-200">
+                          <td className="py-2 px-3 font-semibold text-[var(--ink)] ">
                             {log.source_system}
                           </td>
-                          <td className="py-2 px-3 text-purple-600 dark:text-purple-400">
+                          <td className="py-2 px-3 text-[var(--brand)] ">
                             {log.event_type}
                           </td>
                           <td className="py-2 px-3">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[0.72rem] font-bold bg-[var(--ok-soft)] text-[var(--ok)] ">
                               {log.status || 'SUCCESS'}
                             </span>
                           </td>
@@ -497,10 +497,10 @@ export const ApiIntegrationsPage: React.FC = () => {
 
       {activeTab === 'qcid' && (
         <div className="space-y-6">
-          <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
-                <ShieldCheck className="h-5 w-5 text-blue-600" />
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--ink)] ">
+                <ShieldCheck className="h-5 w-5 text-[var(--brand)]" />
                 Live QCitizen Identity & Residency Verification Pull
               </CardTitle>
               <CardDescription className="text-xs">
@@ -511,13 +511,13 @@ export const ApiIntegrationsPage: React.FC = () => {
             <CardContent className="pt-0">
               <div className="flex flex-col sm:flex-row gap-3 items-center">
                 <div className="relative flex-1 w-full">
-                  <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                  <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                   <input
                     type="text"
                     value={qcIdQuery}
                     onChange={(e) => setQcIdQuery(e.target.value)}
                     placeholder="Enter QCitizen ID (e.g. QC-2024-884920, QC-2023-110293)..."
-                    className="w-full h-10 pl-10 pr-4 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                    className="w-full h-10 pl-10 pr-4 text-xs font-mono font-bold bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                   />
                 </div>
                 <Button
@@ -526,7 +526,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                   onClick={() => handleRunQcIdVerification()}
                   isLoading={isVerifyingQcId}
                   leftIcon={<Search className="h-4 w-4" />}
-                  className="font-bold bg-blue-600 text-white w-full sm:w-auto shrink-0"
+                  className="font-bold bg-[var(--brand)] text-white w-full sm:w-auto shrink-0"
                 >
                   Verify Residency & Voter
                 </Button>
@@ -536,10 +536,10 @@ export const ApiIntegrationsPage: React.FC = () => {
 
           {activeVerification && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
+              <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+                <CardHeader className="pb-3 border-b border-[var(--line-soft)] ">
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase">QCitizen Card Record</span>
+                    <span className="text-[11px] font-bold text-[var(--ink-soft)] uppercase">QCitizen Card Record</span>
                     <Badge
                       variant={activeVerification.verified ? 'success' : 'destructive'}
                       size="sm"
@@ -548,63 +548,63 @@ export const ApiIntegrationsPage: React.FC = () => {
                       {activeVerification.verified ? 'Bona Fide QC Resident' : 'Unverified'}
                     </Badge>
                   </div>
-                  <CardTitle className="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                  <CardTitle className="text-lg font-bold text-[var(--ink)] mt-1">
                     {activeVerification.resident.full_name}
                   </CardTitle>
-                  <code className="text-xs text-blue-700 dark:text-blue-400 font-mono font-semibold">
+                  <code className="text-xs text-[var(--brand-dark)] font-mono font-semibold">
                     {activeVerification.resident.qcitizen_id}
                   </code>
                 </CardHeader>
 
                 <CardContent className="space-y-3 pt-4 text-xs">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1.5">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1.5">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Registered Address</span>
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Registered Address</span>
+                      <span className="font-semibold text-[var(--ink)] ">
                         {activeVerification.resident.address}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700">
+                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--line)] ">
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Barangay & District</span>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Barangay & District</span>
+                        <span className="font-semibold text-[var(--ink)] ">
                           {activeVerification.resident.barangay} ({activeVerification.resident.district})
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Residency Tenure</span>
-                        <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Residency Tenure</span>
+                        <span className="font-bold text-[var(--ok)] ">
                           {activeVerification.resident.residency_years} Years in QC
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1.5">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1.5">
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Voter Status</span>
-                        <span className="font-bold text-slate-800 dark:text-slate-200">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Voter Status</span>
+                        <span className="font-bold text-[var(--ink)] ">
                           {activeVerification.resident.voter_status}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Precinct No.</span>
-                        <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Precinct No.</span>
+                        <span className="font-mono font-semibold text-[var(--ink)] ">
                           {activeVerification.resident.precinct_number}
                         </span>
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700">
+                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--line)] ">
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Monthly Income</span>
-                        <span className="font-bold text-slate-900 dark:text-white">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Monthly Income</span>
+                        <span className="font-bold text-[var(--ink)] ">
                           ₱{activeVerification.resident.monthly_household_income.toLocaleString()}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Indigency Cert.</span>
-                        <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Indigency Cert.</span>
+                        <span className="font-semibold text-[var(--ok)] ">
                           {activeVerification.resident.indigency_certified ? 'Authenticated' : 'Standard'}
                         </span>
                       </div>
@@ -613,16 +613,16 @@ export const ApiIntegrationsPage: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="lg:col-span-2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
+              <Card className="lg:col-span-2 border border-[var(--line)] bg-[var(--surface)] ">
+                <CardHeader className="pb-3 border-b border-[var(--line-soft)] ">
                   <div className="flex justify-between items-center">
-                    <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                    <CardTitle className="text-base flex items-center gap-2 text-[var(--ink)] ">
+                      <CheckCircle2 className="h-5 w-5 text-[var(--ok)]" />
                       QCSP Ordinance Eligibility Audit & Security Verification
                     </CardTitle>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block uppercase font-bold">Confidence Score</span>
-                      <span className="font-heading font-extrabold text-emerald-600 text-base">
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] block uppercase font-bold">Confidence Score</span>
+                      <span className="font-heading font-bold text-[var(--ok)] text-base">
                         {activeVerification.confidence_score}
                       </span>
                     </div>
@@ -637,45 +637,45 @@ export const ApiIntegrationsPage: React.FC = () => {
                     {activeVerification.eligibility_checklist.map((item, idx) => (
                       <div
                         key={idx}
-                        className={`p-3 rounded-xl border flex items-start gap-3 text-xs ${
-                          item.passed
-                            ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800'
-                            : 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800'
+                        className={`p-3 rounded-[var(--gs-radius-sm)] border flex items-start gap-3 text-xs ${
+ item.passed
+ ? 'bg-[var(--ok-soft)]  border-[color-mix(in_srgb,var(--ok)_30%,transparent)] '
+                            : 'bg-[var(--danger-soft)]  border-[color-mix(in_srgb,var(--danger)_30%,transparent)] '
                         }`}
                       >
                         {item.passed ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0 mt-0.5" />
                         ) : (
-                          <XCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+                          <XCircle className="h-4 w-4 text-[var(--danger)] shrink-0 mt-0.5" />
                         )}
                         <div className="flex-1">
                           <div className="flex justify-between items-center">
-                            <span className="font-bold text-slate-900 dark:text-white">{item.rule}</span>
+                            <span className="font-bold text-[var(--ink)] ">{item.rule}</span>
                             <Badge variant={item.passed ? 'success' : 'destructive'} size="sm">
                               {item.passed ? 'PASSED' : 'FLAGGED'}
                             </Badge>
                           </div>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{item.details}</p>
+                          <p className="text-[11px] text-[var(--ink-soft)] mt-0.5">{item.details}</p>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-3 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900 rounded-xl flex items-center justify-between text-xs">
+                  <div className="p-3 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius-sm)] flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <Lock className="h-4 w-4 text-blue-600" />
+                      <Lock className="h-4 w-4 text-[var(--brand)]" />
                       <div>
-                        <span className="font-bold text-blue-950 dark:text-blue-200 block text-[11px]">
+                        <span className="font-bold text-[var(--heading)] block text-[11px]">
                           Cryptographic Security Token
                         </span>
-                        <code className="text-[10px] text-blue-700 dark:text-blue-300 font-mono">
+                        <code className="text-[0.72rem] text-[var(--brand-dark)] font-mono">
                           {activeVerification.security_audit.certificate_hash}
                         </code>
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 block font-semibold">Fraud Risk Level</span>
-                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] block font-semibold">Fraud Risk Level</span>
+                      <span className="text-[11px] font-bold text-[var(--ok)] ">
                         {activeVerification.security_audit.fraud_risk}
                       </span>
                     </div>
@@ -685,10 +685,10 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
           )}
 
-          <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+            <CardHeader className="pb-3 border-b border-[var(--line-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <CardTitle className="text-base text-slate-900 dark:text-white">
+                <CardTitle className="text-base text-[var(--ink)] ">
                   Quezon City Citizen Master Registry (Dummy Integration Store)
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -697,20 +697,20 @@ export const ApiIntegrationsPage: React.FC = () => {
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[var(--ink-soft)]" />
                 <input
                   type="text"
                   placeholder="Filter citizen name or ID..."
                   value={dirSearch}
                   onChange={(e) => setDirSearch(e.target.value)}
-                  className="w-full h-8 pl-8 pr-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:border-blue-600"
+                  className="w-full h-8 pl-8 pr-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-lg focus:outline-none focus:border-[var(--brand)]"
                 />
               </div>
             </CardHeader>
 
             <CardContent className="pt-0 p-0 overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase font-bold text-[10px] border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] uppercase font-bold text-[0.72rem] border-b border-[var(--line)] ">
                   <tr>
                     <th className="p-3">QCitizen ID</th>
                     <th className="p-3">Citizen Name</th>
@@ -721,22 +721,22 @@ export const ApiIntegrationsPage: React.FC = () => {
                     <th className="p-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-[var(--line-soft)] ">
                   {filteredDirectory.map((cit) => (
                     <tr
                       key={cit.qcitizen_id}
-                      className="hover:bg-blue-50/40 dark:hover:bg-slate-800/60 transition-colors"
+                      className="hover:bg-[var(--brand-soft)] transition-colors"
                     >
-                      <td className="p-3 font-mono font-bold text-blue-700 dark:text-blue-400">
+                      <td className="p-3 font-mono font-bold text-[var(--brand-dark)] ">
                         {cit.qcitizen_id}
                       </td>
-                      <td className="p-3 font-semibold text-slate-900 dark:text-white">
+                      <td className="p-3 font-semibold text-[var(--ink)] ">
                         {cit.full_name}
                       </td>
-                      <td className="p-3 text-slate-600 dark:text-slate-300">
+                      <td className="p-3 text-[var(--ink-soft)] ">
                         {cit.barangay} ({cit.district})
                       </td>
-                      <td className="p-3 font-bold text-emerald-700 dark:text-emerald-400">
+                      <td className="p-3 font-bold text-[var(--ok)] ">
                         {cit.residency_years} Years
                       </td>
                       <td className="p-3">
@@ -744,7 +744,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                           {cit.is_registered_voter ? 'QC Voter (Active)' : 'Non-Voter'}
                         </Badge>
                       </td>
-                      <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">
+                      <td className="p-3 font-semibold text-[var(--ink)] ">
                         ₱{cit.monthly_household_income.toLocaleString()} / mo
                       </td>
                       <td className="p-3 text-right">
@@ -755,7 +755,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                             setQcIdQuery(cit.qcitizen_id);
                             handleRunQcIdVerification(cit.qcitizen_id);
                           }}
-                          leftIcon={<ShieldCheck className="h-3.5 w-3.5 text-blue-600" />}
+                          leftIcon={<ShieldCheck className="h-3.5 w-3.5 text-[var(--brand)]" />}
                           className="font-bold text-xs"
                         >
                           Pull & Verify
@@ -772,10 +772,10 @@ export const ApiIntegrationsPage: React.FC = () => {
 
       {activeTab === 'schools' && (
         <div className="space-y-6">
-          <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
-                <Building2 className="h-5 w-5 text-indigo-600" />
+              <CardTitle className="text-base flex items-center gap-2 text-[var(--ink)] ">
+                <Building2 className="h-5 w-5 text-[var(--brand)]" />
                 Live University Registrar & SIS Academic Data Pull
               </CardTitle>
               <CardDescription className="text-xs">
@@ -786,13 +786,13 @@ export const ApiIntegrationsPage: React.FC = () => {
             <CardContent className="pt-0">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label className="text-[11px] font-bold text-[var(--ink-soft)] block mb-1">
                     Select Accredited Partner Institution:
                   </label>
                   <select
                     value={selectedSchoolCode}
                     onChange={(e) => setSelectedSchoolCode(e.target.value)}
-                    className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600 font-medium"
+                    className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium"
                   >
                     {partnerSchools.map((sch) => (
                       <option key={sch.school_id} value={sch.school_id}>
@@ -803,7 +803,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-600 dark:text-slate-400 block mb-1">
+                  <label className="text-[11px] font-bold text-[var(--ink-soft)] block mb-1">
                     Student ID Number:
                   </label>
                   <input
@@ -811,7 +811,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                     value={studentIdQuery}
                     onChange={(e) => setStudentIdQuery(e.target.value)}
                     placeholder="Enter Student ID (e.g. 23010366)..."
-                    className="w-full h-10 px-3 text-xs font-mono font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                    className="w-full h-10 px-3 text-xs font-mono font-bold bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                   />
                 </div>
 
@@ -822,7 +822,7 @@ export const ApiIntegrationsPage: React.FC = () => {
                     onClick={handleRunSchoolSync}
                     isLoading={isSyncingSchool}
                     leftIcon={<RefreshCw className="h-4 w-4" />}
-                    className="font-bold bg-indigo-600 text-white w-full h-10"
+                    className="font-bold bg-[var(--brand)] text-white w-full h-10"
                   >
                     Execute SIS Data Pull
                   </Button>
@@ -833,76 +833,76 @@ export const ApiIntegrationsPage: React.FC = () => {
 
           {schoolSyncResult && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
+              <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+                <CardHeader className="pb-3 border-b border-[var(--line-soft)] ">
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase">SIS Student Profile</span>
+                    <span className="text-[11px] font-bold text-[var(--ink-soft)] uppercase">SIS Student Profile</span>
                     <Badge variant="success" size="sm" className="font-bold">
                       {schoolSyncResult.student_record.enrollment_status}
                     </Badge>
                   </div>
-                  <CardTitle className="text-lg font-bold text-slate-900 dark:text-white mt-1">
+                  <CardTitle className="text-lg font-bold text-[var(--ink)] mt-1">
                     {schoolSyncResult.student_record.full_name}
                   </CardTitle>
-                  <p className="text-xs text-indigo-700 dark:text-indigo-400 font-semibold">
+                  <p className="text-xs text-[var(--brand-dark)] font-semibold">
                     {schoolSyncResult.student_record.school_name}
                   </p>
                 </CardHeader>
 
                 <CardContent className="space-y-3 pt-4 text-xs">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1.5">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1.5">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Degree Program</span>
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Degree Program</span>
+                      <span className="font-semibold text-[var(--ink)] ">
                         {schoolSyncResult.student_record.degree_program}
                       </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700">
+                    <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--line)] ">
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Current Term</span>
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Current Term</span>
+                        <span className="font-semibold text-[var(--ink)] ">
                           {schoolSyncResult.student_record.current_term}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase font-bold">Units Enrolled</span>
-                        <span className="font-bold text-blue-700 dark:text-blue-400">
+                        <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Units Enrolled</span>
+                        <span className="font-bold text-[var(--brand-dark)] ">
                           {schoolSyncResult.student_record.units_enrolled} Units
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-emerald-50/60 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-800 space-y-1">
+                  <div className="p-3 bg-[var(--ok-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] space-y-1">
                     <div className="flex justify-between items-center">
-                      <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300">
+                      <span className="text-[0.72rem] uppercase font-bold text-[var(--ok)] ">
                         Official Cumulative GWA
                       </span>
-                      <span className="font-heading font-extrabold text-emerald-700 dark:text-emerald-400 text-base">
+                      <span className="font-heading font-bold text-[var(--ok)] text-base">
                         {schoolSyncResult.student_record.gwa.toFixed(2)}
                       </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 block">
+                    <span className="text-[11px] font-semibold text-[var(--ink)] block">
                       {schoolSyncResult.student_record.academic_standing}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700 flex justify-between items-center">
+                  <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] flex justify-between items-center">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Good Moral Clearance</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Good Moral Clearance</span>
+                      <span className="font-bold text-[var(--ink)] ">
                         {schoolSyncResult.student_record.good_moral_cleared ? 'Cleared (No Infractions)' : 'Flagged'}
                       </span>
                     </div>
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                    <CheckCircle2 className="h-5 w-5 text-[var(--ok)]" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="lg:col-span-2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+              <Card className="lg:col-span-2 border border-[var(--line)] bg-[var(--surface)] ">
+                <CardHeader className="pb-3 border-b border-[var(--line-soft)] flex justify-between items-center">
                   <div>
-                    <CardTitle className="text-base text-slate-900 dark:text-white">
+                    <CardTitle className="text-base text-[var(--ink)] ">
                       Statement of Account (SOA) & Enrolled Courses
                     </CardTitle>
                     <CardDescription className="text-xs">
@@ -916,43 +916,43 @@ export const ApiIntegrationsPage: React.FC = () => {
 
                 <CardContent className="pt-4 space-y-4">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Tuition Fee</span>
-                      <span className="font-bold text-slate-900 dark:text-white text-sm">
+                    <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Tuition Fee</span>
+                      <span className="font-bold text-[var(--ink)] text-sm">
                         ₱{schoolSyncResult.student_record.statement_of_account.tuition_fee.toLocaleString()}
                       </span>
                     </div>
-                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Misc & Lab Fees</span>
-                      <span className="font-bold text-slate-900 dark:text-white text-sm">
+                    <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Misc & Lab Fees</span>
+                      <span className="font-bold text-[var(--ink)] text-sm">
                         ₱{(
                           schoolSyncResult.student_record.statement_of_account.misc_fee +
                           schoolSyncResult.student_record.statement_of_account.laboratory_fee
                         ).toLocaleString()}
                       </span>
                     </div>
-                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Total Assessment</span>
-                      <span className="font-bold text-slate-900 dark:text-white text-sm">
+                    <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+                      <span className="text-[var(--ink-soft)] block text-[0.72rem] uppercase font-bold">Total Assessment</span>
+                      <span className="font-bold text-[var(--ink)] text-sm">
                         ₱{schoolSyncResult.student_record.statement_of_account.total_assessment.toLocaleString()}
                       </span>
                     </div>
-                    <div className="p-3 bg-blue-50/60 dark:bg-blue-950/20 rounded-xl border border-blue-200 dark:border-blue-800">
-                      <span className="text-blue-700 dark:text-blue-400 block text-[10px] uppercase font-bold">
+                    <div className="p-3 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
+                      <span className="text-[var(--brand-dark)] block text-[0.72rem] uppercase font-bold">
                         Outstanding Balance
                       </span>
-                      <span className="font-heading font-extrabold text-blue-800 dark:text-blue-300 text-sm">
+                      <span className="font-heading font-bold text-[var(--brand-dark)] text-sm">
                         ₱{schoolSyncResult.student_record.statement_of_account.outstanding_balance.toLocaleString()}
                       </span>
                     </div>
                   </div>
 
-                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden text-xs">
-                    <div className="bg-slate-50 dark:bg-slate-800 px-3.5 py-2 font-bold text-slate-700 dark:text-slate-300 text-[11px] border-b border-slate-200 dark:border-slate-700">
+                  <div className="border border-[var(--line)] rounded-[var(--gs-radius-sm)] overflow-hidden text-xs">
+                    <div className="bg-[var(--surface-2)] px-3.5 py-2 font-bold text-[var(--ink)] text-[11px] border-b border-[var(--line)] ">
                       Enrolled Subject Load ({schoolSyncResult.student_record.enrolled_courses.length} Courses)
                     </div>
                     <table className="w-full text-left">
-                      <thead className="bg-slate-100/50 dark:bg-slate-800/50 text-slate-500 font-bold text-[10px]">
+                      <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold text-[0.72rem]">
                         <tr>
                           <th className="p-2.5">Course Code</th>
                           <th className="p-2.5">Subject Title</th>
@@ -960,15 +960,15 @@ export const ApiIntegrationsPage: React.FC = () => {
                           <th className="p-2.5 text-right">Midterm Grade</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tbody className="divide-y divide-[var(--line-soft)] ">
                         {schoolSyncResult.student_record.enrolled_courses.map((crs, i) => (
-                          <tr key={i} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50">
-                            <td className="p-2.5 font-mono font-semibold text-blue-700 dark:text-blue-400">
+                          <tr key={i} className="hover:bg-[var(--surface-2)] ">
+                            <td className="p-2.5 font-mono font-semibold text-[var(--brand-dark)] ">
                               {crs.code}
                             </td>
-                            <td className="p-2.5 font-medium text-slate-900 dark:text-white">{crs.title}</td>
+                            <td className="p-2.5 font-medium text-[var(--ink)] ">{crs.title}</td>
                             <td className="p-2.5 text-center font-bold">{crs.units}</td>
-                            <td className="p-2.5 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                            <td className="p-2.5 text-right font-mono font-bold text-[var(--ok)] ">
                               {crs.grade}
                             </td>
                           </tr>
@@ -985,12 +985,12 @@ export const ApiIntegrationsPage: React.FC = () => {
 
       {activeTab === 'adapters' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card hoverEffect className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card hoverEffect className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-blue-600" />
-                  <CardTitle className="text-base text-slate-900 dark:text-white">
+                  <ShieldCheck className="h-5 w-5 text-[var(--brand)]" />
+                  <CardTitle className="text-base text-[var(--ink)] ">
                     Quezon City QCitizen Authentication Gateway
                   </CardTitle>
                 </div>
@@ -1001,26 +1001,26 @@ export const ApiIntegrationsPage: React.FC = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-xs pt-0">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-1 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono text-[11px] border border-[var(--line)] ">
                 <p>
-                  <span className="text-slate-400">Endpoint:</span> https://qcitizen.quezoncity.gov.ph/api/v3/auth/verify
+                  <span className="text-[var(--ink-soft)]">Endpoint:</span> https://qcitizen.quezoncity.gov.ph/api/v3/auth/verify
                 </p>
                 <p>
-                  <span className="text-slate-400">Protocol:</span> REST JSON over TLS 1.3 • AES-256 GCM
+                  <span className="text-[var(--ink-soft)]">Protocol:</span> REST JSON over TLS 1.3 • AES-256 GCM
                 </p>
                 <p>
-                  <span className="text-slate-400">Status:</span> 200 OK • Average Latency: 18ms
+                  <span className="text-[var(--ink-soft)]">Status:</span> 200 OK • Average Latency: 18ms
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          <Card hoverEffect className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card hoverEffect className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <Server className="h-5 w-5 text-indigo-600" />
-                  <CardTitle className="text-base text-slate-900 dark:text-white">
+                  <Server className="h-5 w-5 text-[var(--brand)]" />
+                  <CardTitle className="text-base text-[var(--ink)] ">
                     Partner HEI Student Information System (SIS) Hub
                   </CardTitle>
                 </div>
@@ -1031,26 +1031,26 @@ export const ApiIntegrationsPage: React.FC = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-xs pt-0">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-1 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono text-[11px] border border-[var(--line)] ">
                 <p>
-                  <span className="text-slate-400">Hub Gateway:</span> https://sis-connector.qc.edu.ph/v2/institutions
+                  <span className="text-[var(--ink-soft)]">Hub Gateway:</span> https://sis-connector.qc.edu.ph/v2/institutions
                 </p>
                 <p>
-                  <span className="text-slate-400">Accreditation:</span> CHED-NCR / LGU Higher Education Directorate
+                  <span className="text-[var(--ink-soft)]">Accreditation:</span> CHED-NCR / LGU Higher Education Directorate
                 </p>
                 <p>
-                  <span className="text-slate-400">Health:</span> 100% Uptime across 16 Partner Universities
+                  <span className="text-[var(--ink-soft)]">Health:</span> 100% Uptime across 16 Partner Universities
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          <Card hoverEffect className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card hoverEffect className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-emerald-600" />
-                  <CardTitle className="text-base text-slate-900 dark:text-white">
+                  <CreditCard className="h-5 w-5 text-[var(--ok)]" />
+                  <CardTitle className="text-base text-[var(--ink)] ">
                     Landbank / GCash Direct Disbursement Treasury
                   </CardTitle>
                 </div>
@@ -1061,23 +1061,23 @@ export const ApiIntegrationsPage: React.FC = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-xs pt-0">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-1 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono text-[11px] border border-[var(--line)] ">
                 <p>
-                  <span className="text-slate-400">ACH Gateway:</span> https://lgu-epay.landbank.com/v4/direct-credit
+                  <span className="text-[var(--ink-soft)]">ACH Gateway:</span> https://lgu-epay.landbank.com/v4/direct-credit
                 </p>
                 <p>
-                  <span className="text-slate-400">Security:</span> Mutually Authenticated TLS (mTLS) + RSA Signature
+                  <span className="text-[var(--ink-soft)]">Security:</span> Mutually Authenticated TLS (mTLS) + RSA Signature
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          <Card hoverEffect className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <Card hoverEffect className="border border-[var(--line)] bg-[var(--surface)] ">
             <CardHeader>
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <Cloud className="h-5 w-5 text-sky-600" />
-                  <CardTitle className="text-base text-slate-900 dark:text-white">
+                  <Cloud className="h-5 w-5 text-[var(--brand)]" />
+                  <CardTitle className="text-base text-[var(--ink)] ">
                     AWS S3 Encrypted Document Vault
                   </CardTitle>
                 </div>
@@ -1088,12 +1088,12 @@ export const ApiIntegrationsPage: React.FC = () => {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2 text-xs pt-0">
-              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl space-y-1 font-mono text-[11px] border border-slate-200 dark:border-slate-700">
+              <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono text-[11px] border border-[var(--line)] ">
                 <p>
-                  <span className="text-slate-400">S3 Bucket:</span> s3://eduscholar-vault-prod-qc
+                  <span className="text-[var(--ink-soft)]">S3 Bucket:</span> s3://eduscholar-vault-prod-qc
                 </p>
                 <p>
-                  <span className="text-slate-400">Encrypted Objects:</span> 2,840 PDF Attachments Stored
+                  <span className="text-[var(--ink-soft)]">Encrypted Objects:</span> 2,840 PDF Attachments Stored
                 </p>
               </div>
             </CardContent>

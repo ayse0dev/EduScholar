@@ -8,6 +8,25 @@ import MobileMoreSheet from './MobileMoreSheet';
 import { AIChatWidget } from '../layout/AIChatWidget';
 import type { NavItem } from './types';
 
+const EXTRA_TITLES: [RegExp, string][] = [
+  [/^\/admin\/(review-queue|application-review|review|queue|applications|review-applications)$/, 'Application review queue'],
+  [/^\/admin\/endorsements$/, 'Review endorsements'],
+  [/^\/admin\/(students|master-students)$/, 'Master student database'],
+  [/^\/admin\/student-profiles$/, 'Student profiles'],
+  [/^\/admin\/reports$/, 'Reports'],
+  [/^\/admin\/(super|roles|config)$/, 'Administration'],
+  [/^\/admin\/funds$/, 'Fund pools'],
+  [/^\/scholarships\/[^/]+/, 'Scholarship programs'],
+  [/^\/support$/, 'Help desk & support'],
+];
+
+function titleFromPath(pathname: string): string {
+  const last = pathname.split('/').filter(Boolean).pop();
+  if (!last || /^\d+$/.test(last)) return 'EduScholar';
+  const words = last.replace(/[-_]+/g, ' ').trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export default function PortalShell({ title, items }: { title: string; items: NavItem[] }) {
   const { logout } = useAuth();
   const { pathname } = useLocation();
@@ -19,7 +38,7 @@ export default function PortalShell({ title, items }: { title: string; items: Na
   const active = [...items]
     .sort((a, b) => b.to.length - a.to.length)
     .find((i) => (i.end ? pathname === i.to : pathname === i.to || pathname.startsWith(i.to + '/')));
-  const pageTitle = active?.label ?? 'EduScholar';
+  const pageTitle = active?.label ?? EXTRA_TITLES.find(([re]) => re.test(pathname))?.[1] ?? titleFromPath(pathname);
 
   return (
     <div className="gs-shell">

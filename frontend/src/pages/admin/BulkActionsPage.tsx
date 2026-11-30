@@ -61,32 +61,32 @@ export const BulkActionsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">Bulk Approve & Batch Actions Console</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Bulk Approve & Batch Actions Console</h1>
             <Badge variant="primary">Batch Operations</Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Perform mass status approvals, bulk rejections, and batch notification dispatches across application queues.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <Button
             variant="outline"
             size="sm"
             onClick={toggleSelectAll}
-            leftIcon={selectedIds.length === rows.length ? <CheckSquare className="h-4 w-4 text-primary" /> : <Square className="h-4 w-4 text-slate-400" />}
+            leftIcon={selectedIds.length === rows.length ? <CheckSquare className="h-4 w-4 text-primary" /> : <Square className="h-4 w-4 text-[var(--ink-soft)]" />}
             className="font-bold text-xs"
           >
             {selectedIds.length === rows.length ? 'Deselect All' : 'Select All'}
           </Button>
 
-          <span className="text-xs font-bold text-slate-600">
-            Selected: <strong className="text-primary font-black">{selectedIds.length}</strong> Applications
+          <span className="text-xs font-bold text-[var(--ink-soft)]">
+            Selected: <strong className="text-primary font-bold">{selectedIds.length}</strong> Applications
           </span>
         </div>
 
@@ -97,7 +97,7 @@ export const BulkActionsPage: React.FC = () => {
             onClick={() => handleBulkStatus('Approved')}
             disabled={selectedIds.length === 0}
             leftIcon={<CheckCircle2 className="h-4 w-4" />}
-            className="font-bold bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="font-bold bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white"
           >
             Bulk Approve Selected
           </Button>
@@ -106,19 +106,19 @@ export const BulkActionsPage: React.FC = () => {
             size="sm"
             onClick={() => handleBulkStatus('Rejected')}
             disabled={selectedIds.length === 0}
-            leftIcon={<XCircle className="h-4 w-4 text-red-500" />}
-            className="font-bold text-red-600 hover:bg-red-50"
+            leftIcon={<XCircle className="h-4 w-4 text-[var(--danger)]" />}
+            className="font-bold text-[var(--danger)] hover:bg-[var(--danger-soft)]"
           >
             Bulk Reject Selected
           </Button>
         </div>
       </div>
 
-      <Card className="bg-white border border-slate-200 shadow-soft overflow-hidden">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+              <thead className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem]">
                 <tr>
                   <th className="p-3.5 pl-5 w-10">Select</th>
                   <th className="p-3.5">App Ref</th>
@@ -129,7 +129,7 @@ export const BulkActionsPage: React.FC = () => {
                   <th className="p-3.5 text-right pr-5">Current Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-[var(--line-soft)] font-medium">
                 {filteredRows.map((r) => {
                   const isSelected = selectedIds.includes(r.id);
                   return (
@@ -137,7 +137,7 @@ export const BulkActionsPage: React.FC = () => {
                       key={r.id}
                       onClick={() => toggleSelectRow(r.id)}
                       className={`cursor-pointer transition-colors ${
-                        isSelected ? 'bg-blue-50/60' : 'hover:bg-slate-50/80'
+ isSelected ? 'bg-[var(--brand-soft)]' : 'hover:bg-[var(--surface-2)]'
                       }`}
                     >
                       <td className="p-3.5 pl-5">
@@ -147,14 +147,14 @@ export const BulkActionsPage: React.FC = () => {
                           <Square className="h-4 w-4 text-slate-300" />
                         )}
                       </td>
-                      <td className="p-3.5 font-bold text-slate-900">{r.id}</td>
+                      <td className="p-3.5 font-bold text-[var(--ink)]">{r.id}</td>
                       <td className="p-3.5">
-                        <span className="font-bold text-slate-900 block">{r.studentName}</span>
-                        <span className="text-[10px] text-slate-500">{r.studentId}</span>
+                        <span className="font-bold text-[var(--ink)] block">{r.studentName}</span>
+                        <span className="text-[0.72rem] text-[var(--ink-soft)]">{r.studentId}</span>
                       </td>
-                      <td className="p-3.5 font-semibold text-slate-800">{r.program}</td>
-                      <td className="p-3.5 font-black text-emerald-700">{r.gwa.toFixed(2)}</td>
-                      <td className="p-3.5 font-heading font-extrabold text-primary">{formatCurrency(r.amount)}</td>
+                      <td className="p-3.5 font-semibold text-[var(--ink)]">{r.program}</td>
+                      <td className="p-3.5 font-bold text-[var(--ok)]">{r.gwa.toFixed(2)}</td>
+                      <td className="p-3.5 font-heading font-bold text-primary">{formatCurrency(r.amount)}</td>
                       <td className="p-3.5 text-right pr-5">
                         <Badge
                           variant={

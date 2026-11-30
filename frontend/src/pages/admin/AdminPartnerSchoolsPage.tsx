@@ -360,14 +360,15 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
-        <div className="space-y-1">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
+        <div className="space-y-1.5 min-w-0 max-w-[70ch]">
+          <p className="m-0 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--brand)]">Records</p>
           {viewMode === 'students' && !isCoordinator && (
             <div className="flex items-center gap-2 mb-1">
               <button
                 type="button"
                 onClick={() => setViewMode('directory')}
-                className="text-xs font-extrabold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-xs font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> Back to Partner School Directory
               </button>
@@ -375,19 +376,19 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
           )}
           {viewMode === 'students' ? (
             <>
-              <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                 Students & Applicants: {currentSchool.schoolName}
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                Institution ID: <strong className="text-slate-700 dark:text-slate-300 font-mono">{currentSchool.schoolId}</strong> • Classification: <strong className="text-slate-700 dark:text-slate-300">{currentSchool.schoolType}</strong> • Quota: <strong className="text-blue-600 dark:text-blue-400">{currentSchool.scholarshipSlots} Slots</strong>
+              <p className="text-xs text-[var(--ink-soft)] font-medium">
+                Institution ID: <strong className="text-[var(--ink)] font-mono">{currentSchool.schoolId}</strong> • Classification: <strong className="text-[var(--ink)] ">{currentSchool.schoolType}</strong> • Quota: <strong className="text-[var(--brand)] ">{currentSchool.scholarshipSlots} Slots</strong>
               </p>
             </>
           ) : (
             <>
-              <h1 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
                 Partner School Database & Institutions
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <p className="text-xs text-[var(--ink-soft)] font-medium">
                 Accredited universities, state colleges, and partner institutions with active LGU scholarship partnerships.
               </p>
             </>
@@ -395,16 +396,16 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-            <Building2 className="h-4 w-4 text-slate-400" />
+          <div className="flex items-center gap-1.5 bg-[var(--surface-2)] px-3 py-1.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
+            <Building2 className="h-4 w-4 text-[var(--ink-soft)]" />
             <select
               value={selectedSchoolId}
               onChange={(e) => setSelectedSchoolId(e.target.value)}
-              className="text-xs font-bold bg-transparent text-slate-800 dark:text-white focus:outline-none cursor-pointer max-w-[200px] sm:max-w-[240px] truncate"
+              className="text-xs font-bold bg-transparent text-[var(--ink)] focus:outline-none cursor-pointer max-w-[200px] sm:max-w-[240px] truncate"
               title="Select Partner School"
             >
               {schools.map((s) => (
-                <option key={s.schoolId} value={s.schoolId} className="dark:bg-slate-900 dark:text-white">
+                <option key={s.schoolId} value={s.schoolId} className=" ">
                   {s.schoolName}
                 </option>
               ))}
@@ -417,7 +418,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               size="sm"
               onClick={() => setViewMode(viewMode === 'students' ? 'directory' : 'students')}
               className="font-bold text-xs"
-              leftIcon={<Building2 className="h-4 w-4 text-slate-600" />}
+              leftIcon={<Building2 className="h-4 w-4 text-[var(--ink-soft)]" />}
             >
               {viewMode === 'students' ? 'All Institutions' : 'Students & Applicants'}
             </Button>
@@ -427,7 +428,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => navigate('/admin/master-students')}
-            className="font-bold text-xs border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-50"
+            className="font-bold text-xs border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
             leftIcon={<ExternalLink className="h-3.5 w-3.5" />}
           >
             Master Student DB
@@ -437,7 +438,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => navigate(isCoordinator ? '/school/endorsements' : '/admin/applications')}
-            className="font-bold text-xs border-blue-200 dark:border-blue-900 text-blue-700 dark:text-blue-300 hover:bg-blue-50"
+            className="font-bold text-xs border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
             leftIcon={<ExternalLink className="h-3.5 w-3.5" />}
           >
             {isCoordinator ? 'Review Endorsements' : 'All Applications'}
@@ -447,7 +448,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             variant="primary"
             size="sm"
             onClick={() => (activeRosterTab === 'enrolled' ? handleExportSchoolRoster(currentSchool) : handleExportApplicantsRoster(currentSchool))}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs"
+            className="bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white font-bold text-xs shadow-xs"
             leftIcon={<Download className="h-4 w-4" />}
           >
             Export CSV
@@ -457,15 +458,15 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
       {viewMode === 'students' ? (
         <div className="space-y-4">
-          <div className="p-4 bg-blue-50/70 dark:bg-slate-900/80 rounded-3xl border border-blue-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+          <div className="p-4 bg-[var(--brand-soft)] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
             <div>
-              <span className="font-heading font-extrabold text-blue-950 dark:text-blue-200 text-base block">
+              <span className="font-heading font-bold text-[var(--heading)] text-base block">
                 {currentSchool.schoolName}
               </span>
-              <span className="text-slate-600 dark:text-slate-400 text-xs font-medium mt-0.5 block">
+              <span className="text-[var(--ink-soft)] text-xs font-medium mt-0.5 block">
                 Campus Coordinator: <strong>{currentSchool.contactPerson}</strong> ({currentSchool.email})
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-500 mt-1 block">
+              <span className="text-[11px] text-[var(--ink-soft)] mt-1 block">
                 📍 {currentSchool.address} • MOU Validity: {currentSchool.partnershipStart} to {currentSchool.partnershipEnd}
               </span>
             </div>
@@ -475,7 +476,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/admin/master-students')}
-                className="text-xs font-bold border-blue-200 dark:border-blue-900/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40"
+                className="text-xs font-bold border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] "
                 leftIcon={<ExternalLink className="h-3.5 w-3.5" />}
               >
                 Master Student DB
@@ -484,7 +485,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => navigate(isCoordinator ? '/school/endorsements' : '/admin/applications')}
-                className="text-xs font-bold border-blue-200 dark:border-blue-900/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40"
+                className="text-xs font-bold border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] "
                 leftIcon={<ExternalLink className="h-3.5 w-3.5" />}
               >
                 {isCoordinator ? 'Review Endorsements' : 'Review Applications'}
@@ -492,23 +493,23 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex border-b border-slate-200 dark:border-slate-800 gap-2 pt-1">
+          <div className="flex border-b border-[var(--line)] gap-2 pt-1">
             <button
               type="button"
               onClick={() => setActiveRosterTab('enrolled')}
               className={`pb-3 px-5 font-bold text-xs sm:text-sm flex items-center gap-2.5 border-b-2 transition-all cursor-pointer ${
-                activeRosterTab === 'enrolled'
-                  ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+ activeRosterTab === 'enrolled'
+                  ? 'border-[var(--brand)] text-[var(--brand)] '
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)] '
               }`}
             >
               <GraduationCap className="h-4 w-4" />
               <span>Currently Enrolled Scholars</span>
               <span
-                className={`text-[11px] px-2.5 py-0.5 rounded-full font-extrabold ${
-                  activeRosterTab === 'enrolled'
-                    ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+ activeRosterTab === 'enrolled'
+                    ? 'bg-[var(--brand-soft)]  text-[var(--brand-dark)] '
+                    : 'bg-[var(--surface-3)]  text-[var(--ink-soft)] '
                 }`}
               >
                 {currentSchoolScholars.length}
@@ -519,18 +520,18 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               type="button"
               onClick={() => setActiveRosterTab('applicants')}
               className={`pb-3 px-5 font-bold text-xs sm:text-sm flex items-center gap-2.5 border-b-2 transition-all cursor-pointer ${
-                activeRosterTab === 'applicants'
-                  ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+ activeRosterTab === 'applicants'
+                  ? 'border-[var(--brand)] text-[var(--brand)] '
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)] '
               }`}
             >
               <FileText className="h-4 w-4" />
               <span>Scholarship Applicants</span>
               <span
-                className={`text-[11px] px-2.5 py-0.5 rounded-full font-extrabold ${
-                  activeRosterTab === 'applicants'
-                    ? 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${
+ activeRosterTab === 'applicants'
+                    ? 'bg-[var(--warn-soft)]  text-[var(--warn)] '
+                    : 'bg-[var(--surface-3)]  text-[var(--ink-soft)] '
                 }`}
               >
                 {currentSchoolApplicants.length}
@@ -539,7 +540,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
           </div>
 
           <div className="relative">
-            <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder={
@@ -549,20 +550,20 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               }
               value={scholarSearchQuery}
               onChange={(e) => setScholarSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:border-blue-600 text-slate-900 dark:text-white shadow-xs"
+              className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] focus:outline-none focus:border-[var(--brand)] text-[var(--ink)] shadow-xs"
             />
           </div>
 
           {loading ? (
-            <div className="p-12 text-center text-slate-400 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-              <Clock className="h-8 w-8 animate-spin mx-auto mb-2 text-blue-600" />
+            <div className="p-12 text-center text-[var(--ink-soft)] bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] ">
+              <Clock className="h-8 w-8 animate-spin mx-auto mb-2 text-[var(--brand)]" />
               <p className="font-bold text-sm">Loading institution database & records...</p>
             </div>
           ) : activeRosterTab === 'enrolled' ? (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+            <div className="bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
                     <tr>
                       <th className="p-4">Student & ID</th>
                       <th className="p-4">Course / Program</th>
@@ -572,7 +573,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                       <th className="p-4">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[var(--line-soft)] ">
                     {currentSchoolScholars
                       .filter((s) => {
                         if (!scholarSearchQuery) return true;
@@ -585,24 +586,24 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                         );
                       })
                       .map((scholar) => (
-                        <tr key={scholar.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                        <tr key={scholar.id} className="hover:bg-[var(--surface-2)] transition-colors">
                           <td className="p-4">
-                            <div className="font-bold text-slate-900 dark:text-white text-sm">{scholar.full_name}</div>
-                            <code className="text-[11px] text-blue-600 font-mono font-semibold">{scholar.student_id}</code>
-                            <div className="text-[11px] text-slate-400">{scholar.email}</div>
+                            <div className="font-bold text-[var(--ink)] text-sm">{scholar.full_name}</div>
+                            <code className="text-[11px] text-[var(--brand)] font-mono font-semibold">{scholar.student_id}</code>
+                            <div className="text-[11px] text-[var(--ink-soft)]">{scholar.email}</div>
                           </td>
                           <td className="p-4">
-                            <span className="font-semibold text-slate-800 dark:text-slate-200 block">{scholar.program_name}</span>
+                            <span className="font-semibold text-[var(--ink)] block">{scholar.program_name}</span>
                           </td>
-                          <td className="p-4 text-slate-500 dark:text-slate-400 text-xs">
+                          <td className="p-4 text-[var(--ink-soft)] text-xs">
                             {scholar.current_term || '1st Sem AY 2026-2027'}
                           </td>
-                          <td className="p-4 text-center font-bold text-emerald-600 text-sm">
+                          <td className="p-4 text-center font-bold text-[var(--ok)] text-sm">
                             {scholar.gwa ? Number(scholar.gwa).toFixed(2) : '1.75'}
                           </td>
-                          <td className="p-4 font-bold text-slate-900 dark:text-white">
+                          <td className="p-4 font-bold text-[var(--ink)] ">
                             {formatCurrency(scholar.grant_amount || 15000)}
-                            <div className="text-[10px] text-emerald-600 font-semibold">{scholar.disbursement_status || 'Scheduled'}</div>
+                            <div className="text-[0.72rem] text-[var(--ok)] font-semibold">{scholar.disbursement_status || 'Scheduled'}</div>
                           </td>
                           <td className="p-4">
                             <Badge variant={scholar.status?.includes('Active') ? 'success' : 'primary'} size="sm">
@@ -613,10 +614,10 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                       ))}
                     {currentSchoolScholars.length === 0 && (
                       <tr>
-                        <td colSpan={6} className="p-12 text-center text-slate-400">
-                          <GraduationCap className="h-10 w-10 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-                          <p className="font-bold text-slate-700 dark:text-slate-300 text-sm">No scholars currently enrolled for this institution</p>
-                          <p className="text-xs text-slate-400 mt-1">Enrolled students will appear here once applications are officially approved for this partner school.</p>
+                        <td colSpan={6} className="p-12 text-center text-[var(--ink-soft)]">
+                          <GraduationCap className="h-10 w-10 mx-auto mb-2 text-slate-300 " />
+                          <p className="font-bold text-[var(--ink)] text-sm">No scholars currently enrolled for this institution</p>
+                          <p className="text-xs text-[var(--ink-soft)] mt-1">Enrolled students will appear here once applications are officially approved for this partner school.</p>
                         </td>
                       </tr>
                     )}
@@ -625,10 +626,10 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+            <div className="bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+                  <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
                     <tr>
                       <th className="p-4">Applicant & Ref ID</th>
                       <th className="p-4">Track / Program</th>
@@ -639,7 +640,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                       <th className="p-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-[var(--line-soft)] ">
                     {currentSchoolApplicants
                       .filter((app) => {
                         if (!scholarSearchQuery) return true;
@@ -680,30 +681,30 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                         };
 
                         return (
-                          <tr key={app.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                          <tr key={app.id} className="hover:bg-[var(--surface-2)] transition-colors">
                             <td className="p-4">
-                              <div className="font-bold text-slate-900 dark:text-white text-sm">{applicantName}</div>
+                              <div className="font-bold text-[var(--ink)] text-sm">{applicantName}</div>
                               <div className="flex items-center gap-1.5 mt-0.5">
-                                <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Ref ID:</span>
-                                <code className="text-[11px] text-blue-600 dark:text-blue-400 font-mono font-bold bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded border border-blue-200 dark:border-blue-800">
+                                <span className="text-[0.72rem] text-[var(--ink-soft)] font-semibold uppercase tracking-wider">Ref ID:</span>
+                                <code className="text-[11px] text-[var(--brand)] font-mono font-bold bg-[var(--brand-soft)] px-1.5 py-0.5 rounded border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
                                   {app.reference_id || app.application_code || (app.id ? `APP-QC-2026-${String(app.id).padStart(4, '0')}` : 'APP-QC-2026')}
                                 </code>
                               </div>
-                              {email && <div className="text-[11px] text-slate-400 mt-0.5">{email}</div>}
+                              {email && <div className="text-[11px] text-[var(--ink-soft)] mt-0.5">{email}</div>}
                             </td>
                             <td className="p-4">
-                              <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                              <span className="font-semibold text-[var(--ink)] block">
                                 {app.program_name || app.title || 'QCSP Scholarship'}
                               </span>
                             </td>
-                            <td className="p-4 text-slate-600 dark:text-slate-300">
+                            <td className="p-4 text-[var(--ink-soft)] ">
                               <div className="font-medium">{course}</div>
-                              <div className="text-[11px] text-slate-400">{yearLevel}</div>
+                              <div className="text-[11px] text-[var(--ink-soft)]">{yearLevel}</div>
                             </td>
-                            <td className="p-4 text-center font-bold text-blue-600 text-sm">
+                            <td className="p-4 text-center font-bold text-[var(--brand)] text-sm">
                               {gwa}
                             </td>
-                            <td className="p-4 text-slate-500 text-xs">
+                            <td className="p-4 text-[var(--ink-soft)] text-xs">
                               {dateApplied}
                             </td>
                             <td className="p-4">
@@ -720,7 +721,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                                       : '/admin/applications'
                                   )
                                 }
-                                className="font-bold text-xs border-blue-300 text-blue-700 hover:bg-blue-50"
+                                className="font-bold text-xs border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] hover:bg-[var(--brand-soft)]"
                                 rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
                               >
                                 {isCoordinator ? 'Review & Endorse' : 'Review App'}
@@ -731,10 +732,10 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                       })}
                     {currentSchoolApplicants.length === 0 && (
                       <tr>
-                        <td colSpan={7} className="p-12 text-center text-slate-400">
-                          <FileText className="h-10 w-10 mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-                          <p className="font-bold text-slate-700 dark:text-slate-300 text-sm">No applicants currently applying from this institution</p>
-                          <p className="text-xs text-slate-400 mt-1">Students who select {currentSchool.schoolName} in their application form will show up here.</p>
+                        <td colSpan={7} className="p-12 text-center text-[var(--ink-soft)]">
+                          <FileText className="h-10 w-10 mx-auto mb-2 text-slate-300 " />
+                          <p className="font-bold text-[var(--ink)] text-sm">No applicants currently applying from this institution</p>
+                          <p className="text-xs text-[var(--ink-soft)] mt-1">Students who select {currentSchool.schoolName} in their application form will show up here.</p>
                         </td>
                       </tr>
                     )}
@@ -744,13 +745,13 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 shadow-soft">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-[var(--surface)] rounded-[var(--gs-radius)] border border-[var(--line)] text-xs font-semibold text-[var(--ink-soft)] shadow-[var(--shadow-sm)]">
             <div className="flex items-center gap-3">
-              <span>Enrolled Scholars: <strong className="text-slate-900 dark:text-white font-extrabold">{currentSchoolScholars.length}</strong></span>
+              <span>Enrolled Scholars: <strong className="text-[var(--ink)] font-bold">{currentSchoolScholars.length}</strong></span>
               <span>•</span>
-              <span>Active Applicants: <strong className="text-slate-900 dark:text-white font-extrabold">{currentSchoolApplicants.length}</strong></span>
+              <span>Active Applicants: <strong className="text-[var(--ink)] font-bold">{currentSchoolApplicants.length}</strong></span>
               <span>•</span>
-              <span>Institution Quota: <strong className="text-blue-600 font-extrabold">{currentSchool.scholarshipSlots}</strong></span>
+              <span>Institution Quota: <strong className="text-[var(--brand)] font-bold">{currentSchool.scholarshipSlots}</strong></span>
             </div>
 
             <Button
@@ -766,26 +767,26 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-4">
-          <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-            <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <Card className="border border-[var(--line)] bg-[var(--surface)] ">
+            <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--line-soft)] pb-4">
               <div className="relative flex-1 w-full">
-                <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
                 <input
                   type="text"
                   placeholder="Search partner school by name, ID, contact coordinator, or eligible programs..."
                   value={directorySearchQuery}
                   onChange={(e) => setDirectorySearchQuery(e.target.value)}
-                  className="w-full h-10 pl-10 pr-4 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 shadow-xs placeholder:text-slate-400"
+                  className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] shadow-xs placeholder:text-[var(--ink-soft)]"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">MOU:</span>
+                  <span className="text-xs font-semibold text-[var(--ink-soft)] ">MOU:</span>
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-blue-600 cursor-pointer"
+                    className="h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] cursor-pointer"
                   >
                     <option value="All">All Statuses</option>
                     <option value="Active">Active</option>
@@ -795,11 +796,11 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Type:</span>
+                  <span className="text-xs font-semibold text-[var(--ink-soft)] ">Type:</span>
                   <select
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
-                    className="h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl focus:outline-none focus:border-blue-600 cursor-pointer"
+                    className="h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] cursor-pointer"
                   >
                     <option value="All">All Types</option>
                     <option value="Private">Private</option>
@@ -813,7 +814,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                   size="sm"
                   onClick={handleOpenAddModal}
                   leftIcon={<Plus className="h-4 w-4" />}
-                  className="font-bold bg-blue-600 text-white"
+                  className="font-bold bg-[var(--brand)] text-white"
                 >
                   Add Partner School
                 </Button>
@@ -822,7 +823,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
             <CardContent className="p-0 overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+                <thead className="bg-[var(--surface-2)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] tracking-wider border-b border-[var(--line)] ">
                   <tr>
                     <th className="p-4">School ID & Name</th>
                     <th className="p-4">Type</th>
@@ -833,7 +834,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                     <th className="p-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-[var(--line-soft)] ">
                   {filteredDirectorySchools.map((school) => {
                     const enrolledCount = allScholars.filter((s) => matchPartnerSchool(s.school, school)).length;
                     const applicantsCount = allApplications.filter((app) => {
@@ -843,7 +844,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                     }).length;
 
                     return (
-                    <tr key={school.schoolId} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors">
+                    <tr key={school.schoolId} className="hover:bg-[var(--surface-2)] transition-colors">
                       <td className="p-4">
                         <button
                           onClick={() => {
@@ -853,35 +854,35 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                           className="text-left group/btn cursor-pointer block"
                           title="Click to view students and applicants for this school"
                         >
-                          <div className="font-bold text-slate-900 dark:text-white text-sm group-hover/btn:text-blue-600 transition-colors flex items-center gap-1.5">
+                          <div className="font-bold text-[var(--ink)] text-sm group-hover/btn:text-blue-600 transition-colors flex items-center gap-1.5">
                             {school.schoolName}
-                            <ExternalLink className="h-3 w-3 text-slate-400 opacity-0 group-hover/btn:opacity-100 transition-opacity" />
+                            <ExternalLink className="h-3 w-3 text-[var(--ink-soft)] opacity-0 group-hover/btn:opacity-100 transition-opacity" />
                           </div>
-                          <code className="text-[11px] text-blue-700 dark:text-blue-400 font-mono font-semibold">{school.schoolId}</code>
+                          <code className="text-[11px] text-[var(--brand-dark)] font-mono font-semibold">{school.schoolId}</code>
                         </button>
                       </td>
-                      <td className="p-4 font-semibold text-slate-700 dark:text-slate-300">
-                        <span className="bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md text-[11px]">
+                      <td className="p-4 font-semibold text-[var(--ink)] ">
+                        <span className="bg-[var(--surface-3)] px-2.5 py-1 rounded-md text-[11px]">
                           {school.schoolType}
                         </span>
                       </td>
                       <td className="p-4 space-y-0.5">
-                        <div className="font-bold text-slate-900 dark:text-white">{school.contactPerson}</div>
-                        <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                          <Mail className="h-3 w-3 text-slate-400" /> {school.email}
+                        <div className="font-bold text-[var(--ink)] ">{school.contactPerson}</div>
+                        <div className="text-[11px] text-[var(--ink-soft)] flex items-center gap-1">
+                          <Mail className="h-3 w-3 text-[var(--ink-soft)]" /> {school.email}
                         </div>
                       </td>
                       <td className="p-4">{getStatusBadge(school.partnershipStatus)}</td>
-                      <td className="p-4 text-slate-600 dark:text-slate-400 text-[11px] whitespace-nowrap">
+                      <td className="p-4 text-[var(--ink-soft)] text-[11px] whitespace-nowrap">
                         <div className="font-semibold">{school.partnershipStart ? String(school.partnershipStart).split('T')[0] : 'N/A'}</div>
-                        <div className="text-slate-400">to {school.partnershipEnd ? String(school.partnershipEnd).split('T')[0] : 'N/A'}</div>
+                        <div className="text-[var(--ink-soft)]">to {school.partnershipEnd ? String(school.partnershipEnd).split('T')[0] : 'N/A'}</div>
                       </td>
                       <td className="p-4 text-center">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-extrabold text-xs">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] font-bold text-xs">
                           <GraduationCap className="h-3.5 w-3.5" />
                           <span>{enrolledCount} {enrolledCount === 1 ? 'Scholar' : 'Scholars'}</span>
                         </div>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-1">
+                        <span className="text-[11px] text-[var(--ink-soft)] block mt-1">
                           {Number(school.scholarshipSlots).toLocaleString()} slots • {applicantsCount} {applicantsCount === 1 ? 'applicant' : 'applicants'}
                         </span>
                       </td>
@@ -892,21 +893,21 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                             setViewMode('students');
                           }}
                           title="View Students & Applicants"
-                          className="p-1.5 rounded-lg text-blue-600 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 transition-colors cursor-pointer border border-blue-200 dark:border-blue-800"
+                          className="p-1.5 rounded-lg text-[var(--brand)] bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] "
                         >
                           <Users className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => handleOpenEditModal(school)}
                           title="Edit Institution Record"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--warn)] hover:bg-[var(--warn-soft)] transition-colors cursor-pointer"
                         >
                           <Edit2 className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setDeletingSchool(school)}
                           title="Delete Record"
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition-colors cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -932,7 +933,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setShowAddModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleSaveAdd} className="bg-blue-600 text-white font-bold">
+              <Button variant="primary" size="sm" onClick={handleSaveAdd} className="bg-[var(--brand)] text-white font-bold">
                 Register Partner School
               </Button>
             </div>
@@ -944,7 +945,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
                 label="School ID (Auto-generated)"
                 value={form.schoolId}
                 disabled
-                className="bg-slate-100 dark:bg-slate-800 font-mono text-xs"
+                className="bg-[var(--surface-3)] font-mono text-xs"
               />
               <Input
                 label="Institution Name *"
@@ -957,11 +958,11 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="block font-semibold text-slate-700 dark:text-slate-300">Institution Classification *</label>
+                <label className="block font-semibold text-[var(--ink)] ">Institution Classification *</label>
                 <select
                   value={form.schoolType}
                   onChange={(e) => updateForm('schoolType', e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                 >
                   <option value="LGU State University">LGU State University</option>
                   <option value="State University">State University</option>
@@ -1026,7 +1027,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setEditingSchool(null)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleSaveEdit} className="bg-blue-600 text-white font-bold">
+              <Button variant="primary" size="sm" onClick={handleSaveEdit} className="bg-[var(--brand)] text-white font-bold">
                 Save Changes
               </Button>
             </div>
@@ -1034,7 +1035,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         >
           <form onSubmit={handleSaveEdit} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Input label="School ID" value={form.schoolId} disabled className="bg-slate-100 dark:bg-slate-800 font-mono text-xs" />
+              <Input label="School ID" value={form.schoolId} disabled className="bg-[var(--surface-3)] font-mono text-xs" />
               <Input
                 label="Institution Name *"
                 value={form.schoolName}
@@ -1045,11 +1046,11 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="block font-semibold text-slate-700 dark:text-slate-300">Partnership Status</label>
+                <label className="block font-semibold text-[var(--ink)] ">Partnership Status</label>
                 <select
                   value={form.partnershipStatus}
                   onChange={(e) => updateForm('partnershipStatus', e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-600"
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                 >
                   <option value="Active">Active MOU</option>
                   <option value="Pending">Renewal Pending</option>
@@ -1086,7 +1087,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </div>
           }
         >
-          <div className="p-4 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 rounded-2xl text-xs text-rose-900 dark:text-rose-200">
+          <div className="p-4 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius)] text-xs text-[var(--ink)] ">
             Warning: Deleting this partner school will unassign active quotas for {deletingSchool.schoolName}. This action cannot be undone.
           </div>
         </Modal>

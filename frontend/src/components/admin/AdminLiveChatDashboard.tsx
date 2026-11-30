@@ -212,11 +212,11 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
   const statusDot = (status: string) =>
     status === 'Active'
-      ? 'bg-emerald-500'
+      ? 'bg-[var(--ok)]'
       : status === 'Waiting'
-      ? 'bg-amber-500'
+      ? 'bg-[var(--warn)]'
       : status === 'Resolved'
-      ? 'bg-blue-500'
+      ? 'bg-[var(--brand)]'
       : 'bg-slate-400';
 
   const isClosedStatus = (status: string) =>
@@ -231,13 +231,13 @@ export const AdminLiveChatDashboard: React.FC = () => {
               key={f.id}
               onClick={() => setActiveTab(f.id)}
               className={`h-9 px-3.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
-                activeTab === f.id
-                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+ activeTab === f.id
+ ? 'bg-slate-900 text-white  '
+                  : 'text-[var(--ink-soft)]  hover:bg-[var(--surface-3)] '
               }`}
             >
               {f.label}
-              <span className={`ml-1.5 text-xs ${activeTab === f.id ? 'opacity-70' : 'text-slate-400'}`}>
+              <span className={`ml-1.5 text-xs ${activeTab === f.id ? 'opacity-70' : 'text-[var(--ink-soft)]'}`}>
                 {f.count}
               </span>
             </button>
@@ -246,20 +246,20 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
         <div className="flex items-center gap-2 lg:ml-auto lg:w-96">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-soft)]" />
             <input
               type="text"
               placeholder="Search by name, code or concern"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-9 pl-9 pr-3 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600"
+              className="w-full h-9 pl-9 pr-3 text-sm bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
             />
           </div>
           <button
             onClick={fetchSessionsList}
             aria-label="Refresh chats"
             title="Refresh"
-            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
@@ -268,16 +268,16 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-5">
-          <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200">
-              {activeLabel} chats <span className="font-normal text-slate-400">· {sessions.length}</span>
+          <Card className="bg-[var(--surface)] border-[var(--line)] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[var(--line-soft)] text-sm font-semibold text-[var(--ink)] ">
+              {activeLabel} chats <span className="font-normal text-[var(--ink-soft)]">· {sessions.length}</span>
             </div>
 
-            <div className="max-h-[560px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="max-h-[560px] overflow-y-auto divide-y divide-[var(--line-soft)] ">
               {sessions.length === 0 ? (
                 <div className="px-6 py-14 text-center">
-                  <MessageSquare className="h-8 w-8 mx-auto text-slate-300 dark:text-slate-600" />
-                  <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                  <MessageSquare className="h-8 w-8 mx-auto text-slate-300 " />
+                  <p className="mt-3 text-sm text-[var(--ink-soft)] ">
                     No {activeLabel.toLowerCase()} chats right now.
                   </p>
                 </div>
@@ -290,20 +290,20 @@ export const AdminLiveChatDashboard: React.FC = () => {
                     onClick={() => handleSelectSession(sess)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSelectSession(sess)}
                     className={`px-4 py-3 cursor-pointer transition-colors ${
-                      selectedSession?.id === sess.id
-                        ? 'bg-blue-50 dark:bg-blue-950/30'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+ selectedSession?.id === sess.id
+ ? 'bg-[var(--brand-soft)] '
+                        : 'hover:bg-[var(--surface-2)] '
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                      <span className="font-semibold text-sm text-[var(--ink)] truncate">
                         {sess.guest_name}
                       </span>
-                      <span className="text-xs text-slate-400 shrink-0">{formatStartedTime(sess.created_at)}</span>
+                      <span className="text-xs text-[var(--ink-soft)] shrink-0">{formatStartedTime(sess.created_at)}</span>
                     </div>
                     <div className="mt-0.5 flex items-center justify-between gap-3">
-                      <span className="text-xs text-slate-500 dark:text-slate-400 truncate">{sess.category}</span>
-                      <span className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                      <span className="text-xs text-[var(--ink-soft)] truncate">{sess.category}</span>
+                      <span className="flex items-center gap-1.5 text-xs text-[var(--ink-soft)] shrink-0">
                         <span className={`h-1.5 w-1.5 rounded-full ${statusDot(sess.status)}`} />
                         {sess.status === 'Waiting' ? `Waiting · #${sess.queue_position}` : sess.status}
                       </span>
@@ -332,18 +332,18 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
         <div className="lg:col-span-7">
           {!selectedSession ? (
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 h-[560px] flex flex-col items-center justify-center text-center px-6">
-              <MessageSquare className="h-9 w-9 text-slate-300 dark:text-slate-600" />
-              <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">Select a chat to read and reply.</p>
+            <Card className="bg-[var(--surface)] border-[var(--line)] h-[560px] flex flex-col items-center justify-center text-center px-6">
+              <MessageSquare className="h-9 w-9 text-slate-300 " />
+              <p className="mt-3 text-sm text-[var(--ink-soft)] ">Select a chat to read and reply.</p>
             </Card>
           ) : (
-            <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex flex-col h-[560px] overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <Card className="bg-[var(--surface)] border-[var(--line)] flex flex-col h-[560px] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[var(--line-soft)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-sm text-slate-900 dark:text-white truncate">
+                  <h3 className="font-semibold text-sm text-[var(--ink)] truncate">
                     {selectedSession.guest_name}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs text-[var(--ink-soft)] truncate">
                     {selectedSession.category} · {selectedSession.guest_email || 'No email'} · {selectedSession.session_code}
                   </p>
                 </div>
@@ -371,7 +371,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
                         size="sm"
                         onClick={() => handleMarkResolved(selectedSession.id)}
                         leftIcon={<CheckCircle2 className="h-3.5 w-3.5" />}
-                        className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
+                        className="text-xs bg-[var(--ok)] hover:bg-[color-mix(in_srgb,var(--ok)_85%,black)] text-white border-transparent"
                       >
                         Resolve
                       </Button>
@@ -379,8 +379,8 @@ export const AdminLiveChatDashboard: React.FC = () => {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEndChat(selectedSession.id)}
-                        leftIcon={<XCircle className="h-3.5 w-3.5 text-rose-500" />}
-                        className="text-xs text-rose-600 border-rose-200 dark:border-rose-900"
+                        leftIcon={<XCircle className="h-3.5 w-3.5 text-[var(--danger)]" />}
+                        className="text-xs text-[var(--danger)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)] "
                       >
                         End
                       </Button>
@@ -390,20 +390,20 @@ export const AdminLiveChatDashboard: React.FC = () => {
               </div>
 
               {isClosedStatus(selectedSession.status) && (
-                <div className="px-4 py-2 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <div className="px-4 py-2 bg-[var(--surface-2)] border-b border-[var(--line-soft)] text-xs text-[var(--ink-soft)] flex items-center gap-2">
                   <Archive className="h-3.5 w-3.5 shrink-0" />
                   Archived for reference.
                 </div>
               )}
 
-              <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-sm">
+              <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[var(--surface-2)] text-sm">
                 {messages.map((m) => {
                   const isAdmin = m.sender_type === 'admin';
                   const isSystem = m.sender_type === 'system';
 
                   if (isSystem) {
                     return (
-                      <p key={m.id} className="text-center text-xs text-slate-400">
+                      <p key={m.id} className="text-center text-xs text-[var(--ink-soft)]">
                         {m.message}
                       </p>
                     );
@@ -411,12 +411,12 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
                   return (
                     <div key={m.id} className={`flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`}>
-                      <span className="text-[11px] text-slate-400 mb-0.5 px-1">{m.sender_name}</span>
+                      <span className="text-[11px] text-[var(--ink-soft)] mb-0.5 px-1">{m.sender_name}</span>
                       <div
-                        className={`px-3.5 py-2.5 rounded-2xl max-w-[85%] leading-relaxed ${
-                          isAdmin
-                            ? 'bg-blue-600 text-white rounded-br-md'
-                            : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-bl-md'
+                        className={`px-3.5 py-2.5 rounded-[var(--gs-radius)] max-w-[85%] leading-relaxed ${
+ isAdmin
+ ? 'bg-[var(--brand)] text-white rounded-br-md'
+                            : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  rounded-bl-md'
                         }`}
                       >
                         {m.message}
@@ -427,7 +427,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
                 <div ref={messagesEndRef} />
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+              <div className="p-3 bg-[var(--surface)] border-t border-[var(--line-soft)] flex items-center gap-2">
                 <input
                   type="text"
                   placeholder={
@@ -441,7 +441,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
                   value={adminReplyText}
                   onChange={(e) => setAdminReplyText(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendReply()}
-                  className="flex-1 h-10 px-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-sm focus:outline-none focus:border-blue-600 disabled:opacity-50"
+                  className="flex-1 h-10 px-3.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-sm focus:outline-none focus:border-[var(--brand)] disabled:opacity-50"
                 />
                 <Button
                   variant="primary"
@@ -476,11 +476,11 @@ export const AdminLiveChatDashboard: React.FC = () => {
           }
         >
           <div className="space-y-3 text-xs">
-            <label className="block font-bold text-slate-900 dark:text-white">Target Department Queue</label>
+            <label className="block font-bold text-[var(--ink)] ">Target Department Queue</label>
             <select
               value={targetDepartment}
               onChange={(e) => setTargetDepartment(e.target.value)}
-              className="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl text-xs font-medium"
+              className="w-full h-10 px-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] text-xs font-medium"
             >
               <option value="Scholarship Admin">Financial Aid & Scholarship Admin</option>
               <option value="City Treasury">City Treasury Payouts</option>

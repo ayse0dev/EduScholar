@@ -197,12 +197,12 @@ export const ConditionalOffersPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">Applicant Renewal</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Applicant Renewal</h1>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Automated system audit scanner reading student renewal compliance, detecting missing documents (COG, SOA, COR), and managing non-compliance transaction terminations.
           </p>
         </div>
@@ -212,19 +212,19 @@ export const ConditionalOffersPage: React.FC = () => {
             size="md"
             onClick={handleRunAiAuditScan}
             disabled={isScanning}
-            leftIcon={isScanning ? <RefreshCw className="h-4 w-4 animate-spin text-primary" /> : <Sparkles className="h-4 w-4 text-amber-500" />}
-            className="font-bold border-amber-300 bg-amber-50/50 hover:bg-amber-100/60 text-slate-900"
+            leftIcon={isScanning ? <RefreshCw className="h-4 w-4 animate-spin text-primary" /> : <Sparkles className="h-4 w-4 text-[var(--warn)]" />}
+            className="font-bold border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] hover:bg-[var(--warn-soft)] text-[var(--ink)]"
           >
             {isScanning ? 'Scanning Documents...' : 'Re-Scan Documents'}
           </Button>
         </div>
       </div>
 
-      <Card className="bg-white border border-slate-200 shadow-soft overflow-hidden">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+              <thead className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem]">
                 <tr>
                   <th className="p-3.5 pl-5">Offer Ref</th>
                   <th className="p-3.5">Student Info</th>
@@ -235,53 +235,53 @@ export const ConditionalOffersPage: React.FC = () => {
                   <th className="p-3.5 text-right pr-5">Admin Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-[var(--line-soft)] font-medium">
                 {offers.map((off) => (
-                  <tr key={off.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="p-3.5 pl-5 font-bold text-slate-900">{off.id}</td>
+                  <tr key={off.id} className="hover:bg-[var(--surface-2)] transition-colors">
+                    <td className="p-3.5 pl-5 font-bold text-[var(--ink)]">{off.id}</td>
                     <td className="p-3.5">
-                      <span className="font-bold text-slate-900 block">{off.studentName}</span>
-                      <span className="text-[10px] text-slate-500">{off.studentId}</span>
+                      <span className="font-bold text-[var(--ink)] block">{off.studentName}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)]">{off.studentId}</span>
                     </td>
                     <td className="p-3.5">
-                      <span className="font-bold text-slate-900 block">{off.programTitle}</span>
-                      <span className="text-[10px] text-slate-500 block font-semibold">{off.renewalTerm}</span>
-                      <span className="text-xs font-heading font-extrabold text-primary block mt-0.5">
+                      <span className="font-bold text-[var(--ink)] block">{off.programTitle}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] block font-semibold">{off.renewalTerm}</span>
+                      <span className="text-xs font-heading font-bold text-primary block mt-0.5">
                         {formatCurrency(off.awardValue)}
                       </span>
                     </td>
-                    <td className="p-3.5 max-w-sm text-slate-600 leading-relaxed">
+                    <td className="p-3.5 max-w-sm text-[var(--ink-soft)] leading-relaxed">
                       <div className="space-y-2">
                         <div
-                          className={`p-2.5 rounded-xl border text-[11px] font-medium space-y-1.5 ${
-                            off.status === 'Accepted & Confirmed'
-                              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+                          className={`p-2.5 rounded-[var(--gs-radius-sm)] border text-[11px] font-medium space-y-1.5 ${
+ off.status === 'Accepted & Confirmed'
+                              ? 'bg-[var(--ok-soft)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-[var(--ink)]'
                               : off.status === 'Transaction Ended (Non-Compliant)'
-                              ? 'bg-red-50/90 border-red-200 text-red-950'
-                              : 'bg-amber-50/80 border-amber-200/90 text-amber-950'
+                              ? 'bg-[var(--danger-soft)] border-[color-mix(in_srgb,var(--danger)_30%,transparent)] text-[var(--ink)]'
+                              : 'bg-[var(--warn-soft)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[var(--ink)]'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 font-bold text-xs">
-                            <ShieldCheck className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand)] shrink-0" />
                             <span>{off.aiAuditSummary}</span>
                           </div>
 
-                          <div className="space-y-1 pt-1 border-t border-slate-200/60">
+                          <div className="space-y-1 pt-1 border-t border-[var(--line)]">
                             {off.complianceItems.map((item, idx) => (
                               <div key={idx} className="flex items-center justify-between text-[11px] gap-2">
                                 <span className="flex items-center gap-1.5">
                                   {item.status === 'Met' ? (
-                                    <Check className="h-3 w-3 text-emerald-600 shrink-0" />
+                                    <Check className="h-3 w-3 text-[var(--ok)] shrink-0" />
                                   ) : (
-                                    <XCircle className="h-3 w-3 text-red-600 shrink-0" />
+                                    <XCircle className="h-3 w-3 text-[var(--danger)] shrink-0" />
                                   )}
-                                  <span className={item.status === 'Met' ? 'text-slate-700' : 'font-bold text-red-700'}>
+                                  <span className={item.status === 'Met' ? 'text-[var(--ink)]' : 'font-bold text-[var(--danger)]'}>
                                     {item.name}
                                   </span>
                                 </span>
                                 <span
-                                  className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                                    item.status === 'Met' ? 'bg-emerald-100/80 text-emerald-800' : 'bg-red-100 text-red-700'
+                                  className={`text-[0.72rem] px-1.5 py-0.5 rounded font-bold ${
+ item.status === 'Met' ? 'bg-[var(--ok-soft)] text-[var(--ok)]' : 'bg-[var(--danger-soft)] text-[var(--danger)]'
                                   }`}
                                 >
                                   {item.status === 'Met' ? item.details || 'MET' : 'UNMET / MISSING'}
@@ -292,14 +292,14 @@ export const ConditionalOffersPage: React.FC = () => {
                         </div>
 
                         {off.endReason && (
-                          <div className="text-[11px] text-red-700 font-semibold p-2 bg-red-100/70 rounded-lg border border-red-200 flex items-start gap-1.5">
-                            <AlertTriangle className="h-3.5 w-3.5 text-red-600 shrink-0 mt-0.5" />
+                          <div className="text-[11px] text-[var(--danger)] font-semibold p-2 bg-[var(--danger-soft)] rounded-lg border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] flex items-start gap-1.5">
+                            <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)] shrink-0 mt-0.5" />
                             <span>Termination Reason: {off.endReason}</span>
                           </div>
                         )}
                       </div>
                     </td>
-                    <td className="p-3.5 font-bold text-slate-700">{formatDate(off.deadline)}</td>
+                    <td className="p-3.5 font-bold text-[var(--ink)]">{formatDate(off.deadline)}</td>
                     <td className="p-3.5">
                       <Badge
                         variant={
@@ -321,8 +321,8 @@ export const ConditionalOffersPage: React.FC = () => {
                               variant="outline"
                               size="sm"
                               onClick={() => handleApproveRenewal(off.id)}
-                              leftIcon={<CheckCircle className="h-3.5 w-3.5 text-emerald-600" />}
-                              className="font-bold text-emerald-700 border-emerald-300 hover:bg-emerald-50 text-xs px-2.5 py-1"
+                              leftIcon={<CheckCircle className="h-3.5 w-3.5 text-[var(--ok)]" />}
+                              className="font-bold text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] hover:bg-[var(--ok-soft)] text-xs px-2.5 py-1"
                             >
                               Approve Renewal
                             </Button>
@@ -331,19 +331,19 @@ export const ConditionalOffersPage: React.FC = () => {
                               size="sm"
                               onClick={() => openEndTransactionModal(off)}
                               leftIcon={<UserX className="h-3.5 w-3.5" />}
-                              className="font-bold bg-red-600 hover:bg-red-700 text-white text-xs px-2.5 py-1"
+                              className="font-bold bg-[var(--danger)] hover:bg-[color-mix(in_srgb,var(--danger)_85%,black)] text-white text-xs px-2.5 py-1"
                             >
                               End Transaction
                             </Button>
                           </>
                         )}
                         {off.status === 'Accepted & Confirmed' && (
-                          <span className="text-[11px] font-bold text-emerald-600 flex items-center justify-end gap-1">
+                          <span className="text-[11px] font-bold text-[var(--ok)] flex items-center justify-end gap-1">
                             <CheckCircle className="h-3.5 w-3.5" /> Renewal Active
                           </span>
                         )}
                         {off.status === 'Transaction Ended (Non-Compliant)' && (
-                          <span className="text-[11px] font-bold text-red-600 flex items-center justify-end gap-1">
+                          <span className="text-[11px] font-bold text-[var(--danger)] flex items-center justify-end gap-1">
                             <XCircle className="h-3.5 w-3.5" /> Student Notified
                           </span>
                         )}
@@ -375,9 +375,9 @@ export const ConditionalOffersPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-950 space-y-2">
+            <div className="p-4 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius)] text-[var(--ink)] space-y-2">
               <div className="flex items-center gap-2 font-bold text-red-800 text-sm">
-                <AlertTriangle className="h-4 w-4 text-red-600 shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-[var(--danger)] shrink-0" />
                 <span>Non-Compliance Disqualification Warning</span>
               </div>
               <p className="leading-relaxed">
@@ -386,13 +386,13 @@ export const ConditionalOffersPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Reason for Non-Compliance Termination (Auto-Filled)</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Reason for Non-Compliance Termination (Auto-Filled)</label>
               <textarea
                 rows={3}
                 placeholder="Auto-filled reason for student notification..."
                 value={endReason}
                 onChange={(e) => setEndReason(e.target.value)}
-                className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-red-500 font-medium text-slate-900"
+                className="w-full p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-red-500 font-medium text-[var(--ink)]"
               />
             </div>
           </div>

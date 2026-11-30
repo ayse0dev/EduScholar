@@ -399,7 +399,7 @@ export const ScholarshipsPage: React.FC = () => {
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       {isAdminOrStaff && (
-        <div className="bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl flex gap-1 border border-slate-200/80 dark:border-slate-700/80 max-w-xl">
+        <div className="bg-[var(--surface-2)] p-1 rounded-[var(--gs-radius)] flex gap-1 border border-[var(--line)] max-w-xl">
           {[
             { id: 'programs', label: 'Programs & Catalog', icon: Layers },
             { id: 'reviews', label: 'Review Queue', icon: Inbox },
@@ -411,13 +411,13 @@ export const ScholarshipsPage: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setAdminActiveTab(tab.id as any)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs font-extrabold border border-slate-200/60 dark:border-slate-700'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-700/50'
+                className={`flex-1 flex items-center justify-center gap-2 py-2 px-3.5 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer ${
+ isActive
+ ? 'bg-[var(--surface)]  text-[var(--brand-dark)]  shadow-xs font-bold border border-[var(--line)] '
+                    : 'text-[var(--ink-soft)]  hover:text-[var(--ink)]  hover:bg-[var(--surface-2)] '
                 }`}
               >
-                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
+                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[var(--brand)] ' : 'text-[var(--ink-soft)]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -426,10 +426,10 @@ export const ScholarshipsPage: React.FC = () => {
       )}
 
       {(!isAdminOrStaff || adminActiveTab === 'programs') && (
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Scholarship Application Portal</h1>
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Scholarship Application Portal</h1>
               {!isAdminOrStaff && (
                 <Badge variant="primary" size="md">
                   <GraduationCap className="h-3.5 w-3.5 mr-1" />
@@ -437,7 +437,7 @@ export const ScholarshipsPage: React.FC = () => {
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">
+            <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
               {isAdminOrStaff
                 ? 'Configure city-sponsored scholarships, manage slots & criteria, and review active applicant pools.'
                 : 'Browse and apply for all Quezon City institutional scholarships, bursaries, and merit awards in one portal.'}
@@ -450,14 +450,14 @@ export const ScholarshipsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePortalToggle}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                    isPortalOpen
-                      ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/60'
-                      : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 hover:bg-rose-100/70 dark:hover:bg-rose-900/60'
+                  className={`flex items-center gap-2 px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-semibold border transition-all cursor-pointer ${
+ isPortalOpen
+ ? 'bg-[var(--ok-soft)]  text-[var(--ok)]  border-[color-mix(in_srgb,var(--ok)_30%,transparent)]  hover:bg-[var(--ok-soft)] '
+                      : 'bg-[var(--danger-soft)]  text-[var(--danger)]  border-[color-mix(in_srgb,var(--danger)_30%,transparent)]  hover:bg-[var(--danger-soft)] '
                   }`}
                   title="Toggle student application submissions"
                 >
-                  <span className={`h-2 w-2 rounded-full ${isPortalOpen ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`} />
+                  <span className={`h-2 w-2 rounded-full ${isPortalOpen ? 'bg-[var(--ok)] animate-pulse' : 'bg-rose-500'}`} />
                   <span>{isPortalOpen ? 'Accepting Applications' : 'Submissions Closed'}</span>
                 </button>
 
@@ -466,13 +466,13 @@ export const ScholarshipsPage: React.FC = () => {
                   size="md"
                   onClick={() => setShowAdminCreateModal(true)}
                   leftIcon={<Plus className="h-4 w-4" />}
-                  className="font-bold shadow-md shadow-blue-600/20 cursor-pointer"
+                  className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 cursor-pointer"
                 >
                   Create Program
                 </Button>
               </>
             ) : (
-              <Badge variant="success" size="md" className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
+              <Badge variant="success" size="md" className="bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
                 <ShieldCheck className="h-3.5 w-3.5 mr-1" /> Profile Active {profile?.studentId || user?.studentId ? `(${profile?.studentId || user?.studentId})` : ''}
               </Badge>
             )}
@@ -482,25 +482,25 @@ export const ScholarshipsPage: React.FC = () => {
 
       {isAdminOrStaff && adminActiveTab === 'programs' && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
-          <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-            <span className="text-slate-400 dark:text-slate-400 font-bold uppercase text-[10px] block">Active Programs</span>
-            <span className="font-heading font-extrabold text-xl text-blue-600 dark:text-blue-400 mt-0.5 block">{items.length} Programs</span>
+          <div className="p-4 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)]">
+            <span className="text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] block">Active Programs</span>
+            <span className="font-heading font-bold text-xl text-[var(--brand)] mt-0.5 block">{items.length} Programs</span>
           </div>
-          <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-            <span className="text-slate-400 dark:text-slate-400 font-bold uppercase text-[10px] block">Total Budget Allocation</span>
-            <span className="font-heading font-extrabold text-xl text-emerald-600 dark:text-emerald-400 mt-0.5 block">
+          <div className="p-4 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)]">
+            <span className="text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] block">Total Budget Allocation</span>
+            <span className="font-heading font-bold text-xl text-[var(--ok)] mt-0.5 block">
               ₱{(items.reduce((sum, it) => sum + ((Number(it.amount) || 0) * (Number(it.slots) || 0)), 0) / 1000000).toFixed(1)}M
             </span>
           </div>
-          <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-            <span className="text-slate-400 dark:text-slate-400 font-bold uppercase text-[10px] block">Total Open Slots</span>
-            <span className="font-heading font-extrabold text-xl text-indigo-600 dark:text-indigo-400 mt-0.5 block">
+          <div className="p-4 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)]">
+            <span className="text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] block">Total Open Slots</span>
+            <span className="font-heading font-bold text-xl text-[var(--brand)] mt-0.5 block">
               {items.reduce((sum, it) => sum + (Number(it.slots) || 0), 0).toLocaleString()} Slots
             </span>
           </div>
-          <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
-            <span className="text-slate-400 dark:text-slate-400 font-bold uppercase text-[10px] block">Review Queue</span>
-            <span className="font-heading font-extrabold text-xl text-amber-600 dark:text-amber-400 mt-0.5 block">{pendingReviewsCount} Applications</span>
+          <div className="p-4 bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)]">
+            <span className="text-[var(--ink-soft)] font-bold uppercase text-[0.72rem] block">Review Queue</span>
+            <span className="font-heading font-bold text-xl text-[var(--warn)] mt-0.5 block">{pendingReviewsCount} Applications</span>
           </div>
         </div>
       )}
@@ -508,23 +508,23 @@ export const ScholarshipsPage: React.FC = () => {
       {(!isAdminOrStaff || adminActiveTab === 'programs') && (
         <>
           {!isPortalOpen && !isAdminOrStaff && (
-            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-start gap-3 text-xs text-amber-950 dark:text-amber-200 shadow-sm">
-              <div className="h-8 w-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold shrink-0">
+            <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] flex items-start gap-3 text-xs text-[var(--ink)] shadow-sm">
+              <div className="h-8 w-8 rounded-[var(--gs-radius-sm)] bg-amber-500/20 text-[var(--warn)] flex items-center justify-center font-bold shrink-0">
                 ⚠️
               </div>
               <div className="space-y-1 flex-1">
                 <div className="flex items-center justify-between">
-                  <p className="font-extrabold text-sm text-amber-900 dark:text-amber-200">Application Intake Currently Closed</p>
-                  <span className="text-[10px] font-bold bg-amber-200/60 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded-md">
+                  <p className="font-bold text-sm text-[var(--ink)] ">Application Intake Currently Closed</p>
+                  <span className="text-[0.72rem] font-bold bg-[var(--warn-soft)] text-[var(--ink)] px-2 py-0.5 rounded-md">
                     Portal Locked
                   </span>
                 </div>
-                <p className="text-amber-800 dark:text-amber-300/90 leading-relaxed font-medium">
+                <p className="text-[var(--warn)] leading-relaxed font-medium">
                   {portalSettings?.closedMessage ||
                     'The Quezon City Scholarship Application Portal is currently closed for new submissions. Evaluators are processing active candidate queues.'}
                 </p>
                 {portalSettings?.nextCycleOpening && (
-                  <p className="text-[11px] font-bold text-amber-900 dark:text-amber-200 pt-0.5">
+                  <p className="text-[11px] font-bold text-[var(--ink)] pt-0.5">
                     Expected Next Intake Cycle: <strong>{portalSettings.nextCycleOpening}</strong> ({portalSettings.academicYear} • {portalSettings.term})
                   </p>
                 )}
@@ -533,58 +533,58 @@ export const ScholarshipsPage: React.FC = () => {
           )}
 
           {!isAdminOrStaff && (
-            <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/80 flex items-start gap-3 text-xs text-blue-900 dark:text-blue-300">
-              <Sparkles className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] flex items-start gap-3 text-xs text-[var(--heading)] ">
+              <Sparkles className="h-5 w-5 text-[var(--brand)] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-bold">✨ No need to re-enter basic information!</p>
-                <p className="text-blue-800 dark:text-blue-300/90">
+                <p className="text-[var(--brand-dark)] ">
                   Your basic details (Name, Student ID, Email, Course, GPA, Barangay) are automatically linked. When applying, you only fill program-specific statements and submit required document attachments.
                 </p>
               </div>
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
+          <div className="flex flex-col sm:flex-row items-center gap-3 bg-[var(--surface)] p-3 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
             <div className="relative flex-1 w-full">
-              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[var(--ink-soft)]" />
               <input
                 type="text"
                 placeholder="Search programs by title, eligibility, or category..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full h-9 pl-9 pr-4 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:outline-none focus:border-blue-600 transition-all placeholder:text-slate-400"
+                className="w-full h-9 pl-9 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] transition-all placeholder:text-[var(--ink-soft)]"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
-                <Filter className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+              <div className="flex items-center gap-1.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] px-2.5 h-9 text-xs">
+                <Filter className="h-3.5 w-3.5 text-[var(--ink-soft)] shrink-0" />
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
                   aria-label="Filter by category"
-                  className="bg-transparent font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer pr-1"
+                  className="bg-transparent font-medium text-[var(--ink)] focus:outline-none cursor-pointer pr-1"
                 >
-                  <option value="All" className="dark:bg-slate-900 dark:text-white">All Categories</option>
-                  <option value="Need-Based" className="dark:bg-slate-900 dark:text-white">Need-Based</option>
-                  <option value="Merit-Based" className="dark:bg-slate-900 dark:text-white">Merit-Based</option>
-                  <option value="STEM" className="dark:bg-slate-900 dark:text-white">STEM Field</option>
-                  <option value="School Aid" className="dark:bg-slate-900 dark:text-white">School Aid</option>
+                  <option value="All" className=" ">All Categories</option>
+                  <option value="Need-Based" className=" ">Need-Based</option>
+                  <option value="Merit-Based" className=" ">Merit-Based</option>
+                  <option value="STEM" className=" ">STEM Field</option>
+                  <option value="School Aid" className=" ">School Aid</option>
                 </select>
               </div>
 
-              <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
-                <span className="text-slate-400 font-medium">Status:</span>
+              <div className="flex items-center gap-1.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] px-2.5 h-9 text-xs">
+                <span className="text-[var(--ink-soft)] font-medium">Status:</span>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as any)}
                   aria-label="Filter by status"
-                  className="bg-transparent font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer pr-1"
+                  className="bg-transparent font-medium text-[var(--ink)] focus:outline-none cursor-pointer pr-1"
                 >
-                  <option value="all" className="dark:bg-slate-900 dark:text-white">All Statuses</option>
-                  <option value="ongoing" className="dark:bg-slate-900 dark:text-white">Active / Ongoing</option>
-                  <option value="upcoming" className="dark:bg-slate-900 dark:text-white">Upcoming</option>
-                  <option value="expired" className="dark:bg-slate-900 dark:text-white">Closed</option>
+                  <option value="all" className=" ">All Statuses</option>
+                  <option value="ongoing" className=" ">Active / Ongoing</option>
+                  <option value="upcoming" className=" ">Upcoming</option>
+                  <option value="expired" className=" ">Closed</option>
                 </select>
               </div>
             </div>
@@ -613,11 +613,11 @@ export const ScholarshipsPage: React.FC = () => {
                           [groupTitle]: !isExpanded,
                         }));
                       }}
-                      className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-slate-800/70 rounded-xl px-2 py-1 transition-all group"
+                      className="flex items-center justify-between pb-2 border-b border-[var(--line)] cursor-pointer hover:bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] px-2 py-1 transition-all group"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="h-4 w-1 bg-blue-600 rounded-full" />
-                        <h3 className="font-heading font-extrabold text-xs text-slate-800 dark:text-slate-200 tracking-wider uppercase group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        <div className="h-4 w-1 bg-[var(--brand)] rounded-full" />
+                        <h3 className="font-heading font-bold text-xs text-[var(--ink)] tracking-wider uppercase group-hover:text-[var(--brand)] transition-colors">
                           {groupTitle}
                         </h3>
                         <Badge variant="primary" size="sm">
@@ -626,7 +626,7 @@ export const ScholarshipsPage: React.FC = () => {
                       </div>
                       <button
                         type="button"
-                        className="text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors p-1 cursor-pointer"
+                        className="text-[var(--ink-soft)] group-hover:text-[var(--brand)] transition-colors p-1 cursor-pointer"
                       >
                         {isExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
                       </button>
@@ -638,7 +638,7 @@ export const ScholarshipsPage: React.FC = () => {
                           const isApplied = appliedIds.includes(sch.id);
 
                           return (
-                            <Card key={sch.id} hoverEffect className="flex flex-col justify-between border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                            <Card key={sch.id} hoverEffect className="flex flex-col justify-between border-[var(--line)] bg-[var(--surface)] ">
                               <CardHeader className="space-y-2 pb-3">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
@@ -655,7 +655,7 @@ export const ScholarshipsPage: React.FC = () => {
                                       <button
                                         type="button"
                                         onClick={() => handleToggleStatus(sch.id)}
-                                        className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer"
+                                        className="p-1.5 text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-3)] rounded-lg transition-all cursor-pointer"
                                         title={sch.status === 'Closed' ? 'Re-open program' : 'Close program'}
                                       >
                                         <Edit3 className="h-3.5 w-3.5" />
@@ -663,7 +663,7 @@ export const ScholarshipsPage: React.FC = () => {
                                       <button
                                         type="button"
                                         onClick={() => handleDeleteProgram(sch.id)}
-                                        className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-all cursor-pointer"
+                                        className="p-1.5 text-[var(--ink-soft)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] rounded-lg transition-all cursor-pointer"
                                         title="Delete Program"
                                       >
                                         <Trash2 className="h-3.5 w-3.5" />
@@ -672,31 +672,31 @@ export const ScholarshipsPage: React.FC = () => {
                                   )}
                                 </div>
 
-                                <CardTitle className="text-base font-bold text-slate-900 dark:text-white leading-snug">{sch.title}</CardTitle>
-                                <CardDescription className="line-clamp-2 text-slate-600 dark:text-slate-400 text-xs">{sch.description}</CardDescription>
+                                <CardTitle className="text-base font-bold text-[var(--ink)] leading-snug">{sch.title}</CardTitle>
+                                <CardDescription className="line-clamp-2 text-[var(--ink-soft)] text-xs">{sch.description}</CardDescription>
                               </CardHeader>
 
-                              <CardContent className="space-y-3 text-xs text-slate-600 dark:text-slate-300 pt-0">
+                              <CardContent className="space-y-3 text-xs text-[var(--ink-soft)] pt-0">
                                 {(() => {
                                   const totalSlots = sch.slots || 500;
                                   const usedSlots = sch.applied_count || sch.appliedCount || 0;
                                   const availSlots = sch.available_slots !== undefined ? sch.available_slots : Math.max(0, totalSlots - usedSlots);
 
                                   return (
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 bg-slate-50/80 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] ">
                                       <div>
-                                        <span className="text-[11px] text-slate-400 dark:text-slate-400 block">Grant Amount</span>
-                                        <span className="font-bold text-slate-900 dark:text-white text-sm">{formatCurrency(sch.amount)}</span>
+                                        <span className="text-[11px] text-[var(--ink-soft)] block">Grant Amount</span>
+                                        <span className="font-bold text-[var(--ink)] text-sm">{formatCurrency(sch.amount)}</span>
                                       </div>
                                       <div>
-                                        <span className="text-[11px] text-slate-400 dark:text-slate-400 block">Deadline</span>
-                                        <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1 mt-0.5">
-                                          <Calendar className="h-3.5 w-3.5 text-slate-400" /> {formatDate(sch.deadline)}
+                                        <span className="text-[11px] text-[var(--ink-soft)] block">Deadline</span>
+                                        <span className="font-semibold text-[var(--ink)] flex items-center gap-1 mt-0.5">
+                                          <Calendar className="h-3.5 w-3.5 text-[var(--ink-soft)]" /> {formatDate(sch.deadline)}
                                         </span>
                                       </div>
                                       <div>
-                                        <span className="text-[11px] text-slate-400 dark:text-slate-400 block">Live Available Slots</span>
-                                        <span className={`font-bold text-sm flex items-center gap-1 mt-0.5 ${availSlots > 50 ? 'text-emerald-600 dark:text-emerald-400' : availSlots > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                        <span className="text-[11px] text-[var(--ink-soft)] block">Live Available Slots</span>
+                                        <span className={`font-bold text-sm flex items-center gap-1 mt-0.5 ${availSlots > 50 ? 'text-[var(--ok)] ' : availSlots > 0 ? 'text-[var(--warn)] ' : 'text-[var(--danger)] '}`}>
                                           <span className="h-2 w-2 rounded-full bg-current animate-pulse shrink-0" />
                                           {availSlots.toLocaleString()} / {totalSlots.toLocaleString()}
                                         </span>
@@ -706,14 +706,14 @@ export const ScholarshipsPage: React.FC = () => {
                                 })()}
 
                                 <div>
-                                  <span className="font-bold text-slate-700 dark:text-slate-300 block mb-1 text-[11px]">Eligibility Criteria:</span>
-                                  <p className="p-2.5 bg-blue-50/50 dark:bg-blue-950/40 border border-blue-100/80 dark:border-blue-800/80 text-blue-900 dark:text-blue-300 rounded-xl leading-relaxed font-medium text-xs">
+                                  <span className="font-bold text-[var(--ink)] block mb-1 text-[11px]">Eligibility Criteria:</span>
+                                  <p className="p-2.5 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] text-[var(--heading)] rounded-[var(--gs-radius-sm)] leading-relaxed font-medium text-xs">
                                     {sch.eligibility}
                                   </p>
                                 </div>
                               </CardContent>
 
-                              <CardFooter className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                              <CardFooter className="pt-3 border-t border-[var(--line-soft)] flex items-center justify-between gap-3">
                                 {isAdminOrStaff ? (
                                   <Button
                                     variant="primary"
@@ -722,7 +722,7 @@ export const ScholarshipsPage: React.FC = () => {
                                       setSelectedProgramFilter(sch.title);
                                       setAdminActiveTab('reviews');
                                     }}
-                                    className="w-full font-bold text-xs bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                                    className="w-full font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                                     rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
                                   >
                                     Review Queue ({getAppliedCountForProgram(sch.id, sch.title)} Applicants)
@@ -732,7 +732,7 @@ export const ScholarshipsPage: React.FC = () => {
                                     <button
                                       type="button"
                                       onClick={() => setActiveModalScholarship(sch)}
-                                      className="text-xs font-bold text-slate-600 hover:text-blue-600 transition-colors"
+                                      className="text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--brand)] transition-colors"
                                     >
                                       View Details
                                     </button>
@@ -740,7 +740,7 @@ export const ScholarshipsPage: React.FC = () => {
                                       variant={isApplied ? 'secondary' : 'primary'}
                                       size="sm"
                                       onClick={() => handleStartApplication(sch)}
-                                      className="font-bold bg-blue-600 hover:bg-blue-700 text-white px-5"
+                                      className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white px-5"
                                       rightIcon={!isApplied && <ArrowRight className="h-3.5 w-3.5" />}
                                     >
                                       {isApplied ? 'Applied' : 'Apply Now'}
@@ -791,7 +791,7 @@ export const ScholarshipsPage: React.FC = () => {
               <Button variant="outline" size="sm" onClick={() => setShowAdminCreateModal(false)}>
                 Cancel
               </Button>
-              <Button variant="primary" size="sm" onClick={handleCreateProgram} className="font-bold bg-blue-600 text-white">
+              <Button variant="primary" size="sm" onClick={handleCreateProgram} className="font-bold bg-[var(--brand)] text-white">
                 Submit & Publish Program
               </Button>
             </div>
@@ -808,13 +808,13 @@ export const ScholarshipsPage: React.FC = () => {
             />
 
             <div className="space-y-1">
-              <label className="block font-bold text-slate-800">Program Description *</label>
+              <label className="block font-bold text-[var(--ink)]">Program Description *</label>
               <textarea
                 rows={3}
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Detailed explanation of the grant award and objectives..."
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 resize-none"
+                className="w-full p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] resize-none"
                 required
               />
             </div>
@@ -849,11 +849,11 @@ export const ScholarshipsPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="block font-bold text-slate-800">Category *</label>
+                <label className="block font-bold text-[var(--ink)]">Category *</label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value as any)}
-                  className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"
+                  className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
                 >
                   <option value="STEM">STEM Field Grant</option>
                   <option value="Need-Based">Need-Based Financial Assistance</option>
@@ -891,7 +891,7 @@ export const ScholarshipsPage: React.FC = () => {
                 variant="primary"
                 size="sm"
                 onClick={() => handleStartApplication(activeModalScholarship)}
-                className="font-bold bg-blue-600 hover:bg-blue-700 text-white"
+                className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white"
               >
                 Fill Application Form
               </Button>
@@ -900,26 +900,26 @@ export const ScholarshipsPage: React.FC = () => {
         >
           <div className="space-y-4 text-xs">
             <div>
-              <h4 className="font-bold text-slate-900 mb-1">Program Overview</h4>
-              <p className="text-slate-600 leading-relaxed">{activeModalScholarship.description}</p>
+              <h4 className="font-bold text-[var(--ink)] mb-1">Program Overview</h4>
+              <p className="text-[var(--ink-soft)] leading-relaxed">{activeModalScholarship.description}</p>
             </div>
 
-            <div className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 space-y-1">
-              <h4 className="font-bold text-blue-950">Eligibility & Qualifications</h4>
-              <p className="text-blue-900 font-medium">{activeModalScholarship.eligibility}</p>
+            <div className="p-3.5 bg-[var(--brand-soft)] rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] space-y-1">
+              <h4 className="font-bold text-[var(--heading)]">Eligibility & Qualifications</h4>
+              <p className="text-[var(--heading)] font-medium">{activeModalScholarship.eligibility}</p>
             </div>
 
             <div className="space-y-2">
-              <h4 className="font-bold text-slate-900">Required Vault Documents:</h4>
-              <ul className="space-y-1.5 text-slate-700">
+              <h4 className="font-bold text-[var(--ink)]">Required Vault Documents:</h4>
+              <ul className="space-y-1.5 text-[var(--ink)]">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" /> Certificate of Indigency / Proof of Income
+                  <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0" /> Certificate of Indigency / Proof of Income
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" /> Official Transcript of Records (GPA 3.5+)
+                  <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0" /> Official Transcript of Records (GPA 3.5+)
                 </li>
                 <li className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-blue-600 shrink-0" /> Statement of Financial Need Essay
+                  <FileText className="h-4 w-4 text-[var(--brand)] shrink-0" /> Statement of Financial Need Essay
                 </li>
               </ul>
             </div>

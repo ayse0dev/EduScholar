@@ -34,15 +34,15 @@ export const SecurityManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">Security, SSL & Firewall Management</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Security, SSL & Firewall Management</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             SSL/TLS certificates, Web Application Firewall (WAF) rules, IP blocklists, and vulnerability scanners.
           </p>
         </div>
 
-        <Button variant="primary" size="md" onClick={handleRunVulnerabilityScan} leftIcon={<ShieldCheck className="h-4 w-4" />} className="font-bold shadow-md shadow-blue-600/20 shrink-0">
+        <Button variant="primary" size="md" onClick={handleRunVulnerabilityScan} leftIcon={<ShieldCheck className="h-4 w-4" />} className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0">
           Run Security Vulnerability Audit
         </Button>
       </div>
@@ -52,7 +52,7 @@ export const SecurityManagementPage: React.FC = () => {
           <CardHeader>
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <Lock className="h-5 w-5 text-emerald-600" />
+                <Lock className="h-5 w-5 text-[var(--ok)]" />
                 <CardTitle className="text-base">SSL / TLS 1.3 Encryption</CardTitle>
               </div>
               <Badge variant="success">Active (Valid)</Badge>
@@ -60,9 +60,9 @@ export const SecurityManagementPage: React.FC = () => {
             <CardDescription>Wildcard SSL Certificate (*.eduscholar.qc.edu.ph)</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1 text-xs pt-0">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1 font-mono">
-              <p><span className="text-slate-400">Issuer:</span> DigiCert Global TLS RSA SHA256</p>
-              <p><span className="text-slate-400">Expiration:</span> 2027-05-15 (Automated Renewal)</p>
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono">
+              <p><span className="text-[var(--ink-soft)]">Issuer:</span> DigiCert Global TLS RSA SHA256</p>
+              <p><span className="text-[var(--ink-soft)]">Expiration:</span> 2027-05-15 (Automated Renewal)</p>
             </div>
           </CardContent>
         </Card>
@@ -71,7 +71,7 @@ export const SecurityManagementPage: React.FC = () => {
           <CardHeader>
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <Globe className="h-5 w-5 text-blue-600" />
+                <Globe className="h-5 w-5 text-[var(--brand)]" />
                 <CardTitle className="text-base">Cloudflare Web Application Firewall</CardTitle>
               </div>
               <Badge variant="success">WAF Active</Badge>
@@ -79,9 +79,9 @@ export const SecurityManagementPage: React.FC = () => {
             <CardDescription>DDoS mitigation and automated bot protection active.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1 text-xs pt-0">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1 font-mono">
-              <p><span className="text-slate-400">DDoS Mitigation:</span> Enabled (Under Attack Mode Ready)</p>
-              <p><span className="text-slate-400">Blocked Requests Today:</span> 14 Threat Events</p>
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] space-y-1 font-mono">
+              <p><span className="text-[var(--ink-soft)]">DDoS Mitigation:</span> Enabled (Under Attack Mode Ready)</p>
+              <p><span className="text-[var(--ink-soft)]">Blocked Requests Today:</span> 14 Threat Events</p>
             </div>
           </CardContent>
         </Card>
@@ -90,7 +90,7 @@ export const SecurityManagementPage: React.FC = () => {
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5 text-rose-500" />
+            <ShieldAlert className="h-5 w-5 text-[var(--danger)]" />
             Firewall IP Blocklist Manager
           </CardTitle>
           <CardDescription>Block specific IP addresses from accessing the portal</CardDescription>
@@ -103,7 +103,7 @@ export const SecurityManagementPage: React.FC = () => {
               placeholder="e.g. 192.168.1.1"
               value={newIp}
               onChange={(e) => setNewIp(e.target.value)}
-              className="flex-1 h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs font-mono"
+              className="flex-1 h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs font-mono"
             />
             <Button type="submit" variant="primary" size="md" leftIcon={<Plus className="h-4 w-4" />} className="font-bold">
               Block IP Address
@@ -112,8 +112,8 @@ export const SecurityManagementPage: React.FC = () => {
 
           <div className="space-y-2">
             {ipBlocklist.map((ip) => (
-              <div key={ip} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between font-mono">
-                <span className="font-bold text-slate-800">{ip}</span>
+              <div key={ip} className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between font-mono">
+                <span className="font-bold text-[var(--ink)]">{ip}</span>
                 <Button
                   variant="destructive"
                   size="sm"

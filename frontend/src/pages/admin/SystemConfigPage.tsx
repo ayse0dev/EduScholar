@@ -69,25 +69,25 @@ export const SystemConfigPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
-          <h1 className="font-heading font-extrabold text-2xl text-foreground">System Configuration & Feature Flags</h1>
-          <p className="text-xs text-muted-foreground mt-1">
+          <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">System Configuration & Feature Flags</h1>
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Global application settings, payment gateways, MFA security policies, and live feature toggles.
           </p>
         </div>
 
-        <Button variant="primary" size="md" onClick={handleSaveConfig} leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-md shadow-blue-600/20 shrink-0">
+        <Button variant="primary" size="md" onClick={handleSaveConfig} leftIcon={<Save className="h-4 w-4" />} className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/20 shrink-0">
           Save All System Configs
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="border-blue-200 dark:border-blue-900/50 bg-gradient-to-br from-blue-50/40 via-white to-white dark:from-slate-900 dark:to-slate-900">
+        <Card className="border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[color-mix(in_srgb,var(--brand)_7%,var(--surface))] ">
           <CardHeader>
             <CardTitle className="text-base flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <Globe className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                <Globe className="h-5 w-5 text-[var(--brand)] " />
                 Application Portal Intake Control
               </span>
               <button
@@ -97,14 +97,14 @@ export const SystemConfigPage: React.FC = () => {
                 title="Toggle Application Intake"
               >
                 {portalSettings.isOpen ? (
-                  <ToggleRight className="h-8 w-8 text-emerald-600" />
+                  <ToggleRight className="h-8 w-8 text-[var(--ok)]" />
                 ) : (
-                  <ToggleLeft className="h-8 w-8 text-rose-500" />
+                  <ToggleLeft className="h-8 w-8 text-[var(--danger)]" />
                 )}
               </button>
             </CardTitle>
             <CardDescription>
-              Status: <strong className={portalSettings.isOpen ? 'text-emerald-600' : 'text-rose-600'}>
+              Status: <strong className={portalSettings.isOpen ? 'text-[var(--ok)]' : 'text-[var(--danger)]'}>
                 {portalSettings.isOpen ? 'OPEN (Accepting Applications)' : 'CLOSED (Submissions Locked)'}
               </strong>
             </CardDescription>
@@ -112,43 +112,43 @@ export const SystemConfigPage: React.FC = () => {
           <CardContent className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Academic Year</label>
+                <label className="block font-bold text-[var(--ink)] mb-1">Academic Year</label>
                 <input
                   type="text"
                   value={portalSettings.academicYear}
                   onChange={(e) => setPortalSettings({ ...portalSettings, academicYear: e.target.value })}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-semibold"
+                  className="w-full h-9 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-semibold"
                 />
               </div>
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Academic Term</label>
+                <label className="block font-bold text-[var(--ink)] mb-1">Academic Term</label>
                 <input
                   type="text"
                   value={portalSettings.term}
                   onChange={(e) => setPortalSettings({ ...portalSettings, term: e.target.value })}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-semibold"
+                  className="w-full h-9 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-semibold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Next Cycle Expected Opening Date</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Next Cycle Expected Opening Date</label>
               <input
                 type="text"
                 value={portalSettings.nextCycleOpening}
                 onChange={(e) => setPortalSettings({ ...portalSettings, nextCycleOpening: e.target.value })}
                 placeholder="e.g. October 15, 2026"
-                className="w-full h-9 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-medium"
+                className="w-full h-9 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-medium"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Intake Closed Notice to Students</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Intake Closed Notice to Students</label>
               <textarea
                 rows={2}
                 value={portalSettings.closedMessage}
                 onChange={(e) => setPortalSettings({ ...portalSettings, closedMessage: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-medium"
+                className="w-full p-2.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] font-medium"
               />
             </div>
           </CardContent>
@@ -164,22 +164,22 @@ export const SystemConfigPage: React.FC = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">System Portal Title</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">System Portal Title</label>
               <input
                 type="text"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Support Desk Contact Email</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">Support Desk Contact Email</label>
               <input
                 type="email"
                 value={supportEmail}
                 onChange={(e) => setSupportEmail(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs"
               />
             </div>
           </CardContent>
@@ -188,49 +188,49 @@ export const SystemConfigPage: React.FC = () => {
         <Card className="md:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+              <ShieldCheck className="h-5 w-5 text-[var(--ok)]" />
               System Feature Toggles
             </CardTitle>
             <CardDescription>Enable or disable live application capabilities</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between">
               <div>
-                <p className="font-bold text-slate-900">System Maintenance Lock</p>
-                <p className="text-[11px] text-slate-500">Lock application during fiscal year-end rollover</p>
+                <p className="font-bold text-[var(--ink)]">System Maintenance Lock</p>
+                <p className="text-[11px] text-[var(--ink-soft)]">Lock application during fiscal year-end rollover</p>
               </div>
               <button type="button" onClick={() => setMaintenanceMode(!maintenanceMode)}>
-                {maintenanceMode ? <ToggleRight className="h-7 w-7 text-rose-600" /> : <ToggleLeft className="h-7 w-7 text-slate-400" />}
+                {maintenanceMode ? <ToggleRight className="h-7 w-7 text-[var(--danger)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
               </button>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between">
               <div>
-                <p className="font-bold text-slate-900">Automated Document Verification</p>
-                <p className="text-[11px] text-slate-500">AI auto-verification of OCR transcript uploads</p>
+                <p className="font-bold text-[var(--ink)]">Automated Document Verification</p>
+                <p className="text-[11px] text-[var(--ink-soft)]">AI auto-verification of OCR transcript uploads</p>
               </div>
               <button type="button" onClick={() => setAutoVerification(!autoVerification)}>
-                {autoVerification ? <ToggleRight className="h-7 w-7 text-emerald-600" /> : <ToggleLeft className="h-7 w-7 text-slate-400" />}
+                {autoVerification ? <ToggleRight className="h-7 w-7 text-[var(--ok)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
               </button>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between">
               <div>
-                <p className="font-bold text-slate-900">Public Pre-Checker Calculator</p>
-                <p className="text-[11px] text-slate-500">Allow unauthenticated pre-checker on public portal</p>
+                <p className="font-bold text-[var(--ink)]">Public Pre-Checker Calculator</p>
+                <p className="text-[11px] text-[var(--ink-soft)]">Allow unauthenticated pre-checker on public portal</p>
               </div>
               <button type="button" onClick={() => setPublicPreChecker(!publicPreChecker)}>
-                {publicPreChecker ? <ToggleRight className="h-7 w-7 text-emerald-600" /> : <ToggleLeft className="h-7 w-7 text-slate-400" />}
+                {publicPreChecker ? <ToggleRight className="h-7 w-7 text-[var(--ok)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
               </button>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between">
               <div>
-                <p className="font-bold text-slate-900">Enforce Multi-Factor Auth (MFA)</p>
-                <p className="text-[11px] text-slate-500">Require TOTP authenticator app for staff & admin logins</p>
+                <p className="font-bold text-[var(--ink)]">Enforce Multi-Factor Auth (MFA)</p>
+                <p className="text-[11px] text-[var(--ink-soft)]">Require TOTP authenticator app for staff & admin logins</p>
               </div>
               <button type="button" onClick={() => setMfaEnforced(!mfaEnforced)}>
-                {mfaEnforced ? <ToggleRight className="h-7 w-7 text-emerald-600" /> : <ToggleLeft className="h-7 w-7 text-slate-400" />}
+                {mfaEnforced ? <ToggleRight className="h-7 w-7 text-[var(--ok)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
               </button>
             </div>
           </CardContent>
@@ -239,29 +239,29 @@ export const SystemConfigPage: React.FC = () => {
         <Card className="md:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Key className="h-5 w-5 text-indigo-600" />
+              <Key className="h-5 w-5 text-[var(--brand)]" />
               API Gateway & Payment Integration Credentials
             </CardTitle>
             <CardDescription>Configure external API keys for disbursements and email servers</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-800 mb-1">GCash Payout Merchant API Key</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">GCash Payout Merchant API Key</label>
               <input
                 type="password"
                 value={gcashApiKey}
                 onChange={(e) => setGcashApiKey(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs font-mono"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">SendGrid Email Dispatch Key</label>
+              <label className="block font-bold text-[var(--ink)] mb-1">SendGrid Email Dispatch Key</label>
               <input
                 type="password"
                 value={sendgridKey}
                 onChange={(e) => setSendgridKey(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary shadow-xs font-mono"
+                className="w-full h-10 px-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary shadow-xs font-mono"
               />
             </div>
           </CardContent>

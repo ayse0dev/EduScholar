@@ -118,54 +118,54 @@ export const FraudDetectionDashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900">AI Fraud & Compliance Dashboard</h1>
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">AI Fraud & Compliance Dashboard</h1>
             <Badge variant="destructive">Security AI</Badge>
           </div>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Real-time automated flags for duplicate applications, OCR discrepancies, metadata forgery, and essay plagiarism.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="p-4 bg-red-50/70 border border-red-200 rounded-2xl">
-          <span className="text-[10px] font-bold text-red-800 uppercase tracking-wider block">Critical Flags</span>
-          <span className="text-2xl font-black text-red-700 mt-1 block">
+        <div className="p-4 bg-[var(--danger-soft)] border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] rounded-[var(--gs-radius)]">
+          <span className="text-[0.72rem] font-bold text-red-800 uppercase tracking-wider block">Critical Flags</span>
+          <span className="text-2xl font-bold text-[var(--danger)] mt-1 block">
             {alerts.filter((a) => a.severity === 'Critical' && a.status === 'Pending Review').length}
           </span>
         </div>
-        <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl">
-          <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block">High Severity</span>
-          <span className="text-2xl font-black text-amber-700 mt-1 block">
+        <div className="p-4 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius)]">
+          <span className="text-[0.72rem] font-bold text-[var(--warn)] uppercase tracking-wider block">High Severity</span>
+          <span className="text-2xl font-bold text-[var(--warn)] mt-1 block">
             {alerts.filter((a) => a.severity === 'High' && a.status === 'Pending Review').length}
           </span>
         </div>
-        <div className="p-4 bg-blue-50/70 border border-blue-200 rounded-2xl">
-          <span className="text-[10px] font-bold text-blue-800 uppercase tracking-wider block">Pending Resolution</span>
-          <span className="text-2xl font-black text-blue-700 mt-1 block">
+        <div className="p-4 bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] rounded-[var(--gs-radius)]">
+          <span className="text-[0.72rem] font-bold text-[var(--brand-dark)] uppercase tracking-wider block">Pending Resolution</span>
+          <span className="text-2xl font-bold text-[var(--brand-dark)] mt-1 block">
             {alerts.filter((a) => a.status === 'Pending Review').length}
           </span>
         </div>
-        <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl">
-          <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">Resolved Today</span>
-          <span className="text-2xl font-black text-emerald-700 mt-1 block">
+        <div className="p-4 bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] rounded-[var(--gs-radius)]">
+          <span className="text-[0.72rem] font-bold text-[var(--ok)] uppercase tracking-wider block">Resolved Today</span>
+          <span className="text-2xl font-bold text-[var(--ok)] mt-1 block">
             {alerts.filter((a) => a.status !== 'Pending Review').length}
           </span>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         <div className="relative flex-1 w-full sm:w-auto">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--ink-soft)]" />
           <input
             type="text"
             placeholder="Search by student name, ID, or alert type..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 pl-10 pr-4 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-primary"
+            className="w-full h-10 pl-10 pr-4 text-xs bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-primary"
           />
         </div>
 
@@ -174,10 +174,10 @@ export const FraudDetectionDashboardPage: React.FC = () => {
             <button
               key={sev}
               onClick={() => setFilterSeverity(sev)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border ${
-                filterSeverity === sev
-                  ? 'bg-primary border-transparent text-white shadow-xs'
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              className={`px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all border ${
+ filterSeverity === sev
+ ? 'bg-primary border-transparent text-white shadow-xs'
+                  : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:bg-[var(--surface-2)]'
               }`}
             >
               {sev}
@@ -186,11 +186,11 @@ export const FraudDetectionDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <Card className="bg-white border border-slate-200 shadow-soft overflow-hidden">
+      <Card className="bg-[var(--surface)] border border-[var(--line)] shadow-[var(--shadow-sm)] overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase text-[10px]">
+              <thead className="bg-[var(--surface-2)] border-b border-[var(--line)] text-[var(--ink-soft)] font-bold uppercase text-[0.72rem]">
                 <tr>
                   <th className="p-3.5 pl-5">Alert ID & Timestamp</th>
                   <th className="p-3.5">Student</th>
@@ -200,16 +200,16 @@ export const FraudDetectionDashboardPage: React.FC = () => {
                   <th className="p-3.5 text-right pr-5">Resolution Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-[var(--line-soft)] font-medium">
                 {filteredAlerts.map((a) => (
-                  <tr key={a.id} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={a.id} className="hover:bg-[var(--surface-2)] transition-colors">
                     <td className="p-3.5 pl-5">
-                      <span className="font-bold text-slate-900 block">{a.id}</span>
-                      <span className="text-[10px] text-slate-500">{a.timestamp}</span>
+                      <span className="font-bold text-[var(--ink)] block">{a.id}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)]">{a.timestamp}</span>
                     </td>
                     <td className="p-3.5">
-                      <span className="font-bold text-slate-900 block">{a.studentName}</span>
-                      <span className="text-[10px] text-slate-500">{a.studentId}</span>
+                      <span className="font-bold text-[var(--ink)] block">{a.studentName}</span>
+                      <span className="text-[0.72rem] text-[var(--ink-soft)]">{a.studentId}</span>
                     </td>
                     <td className="p-3.5">
                       <Badge variant={a.alertType === 'Forged Document' || a.alertType === 'GPA Mismatch' ? 'destructive' : 'warning'}>
@@ -219,17 +219,17 @@ export const FraudDetectionDashboardPage: React.FC = () => {
                     <td className="p-3.5">
                       <span
                         className={`font-bold text-[11px] px-2.5 py-0.5 rounded-full border ${
-                          a.severity === 'Critical'
-                            ? 'bg-red-100 text-red-800 border-red-200'
+ a.severity === 'Critical'
+                            ? 'bg-[var(--danger-soft)] text-red-800 border-[color-mix(in_srgb,var(--danger)_30%,transparent)]'
                             : a.severity === 'High'
-                            ? 'bg-amber-100 text-amber-800 border-amber-200'
-                            : 'bg-blue-100 text-blue-800 border-blue-200'
+                            ? 'bg-[var(--warn-soft)] text-[var(--warn)] border-[color-mix(in_srgb,var(--warn)_30%,transparent)]'
+                            : 'bg-[var(--brand-soft)] text-[var(--brand-dark)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))]'
                         }`}
                       >
                         {a.severity}
                       </span>
                     </td>
-                    <td className="p-3.5 max-w-xs text-slate-600 leading-relaxed">
+                    <td className="p-3.5 max-w-xs text-[var(--ink-soft)] leading-relaxed">
                       {a.description}
                     </td>
                     <td className="p-3.5 text-right pr-5">
@@ -247,7 +247,7 @@ export const FraudDetectionDashboardPage: React.FC = () => {
                             variant="primary"
                             size="sm"
                             onClick={() => handleResolve(a.id, 'Resolved')}
-                            className="font-bold text-xs bg-red-600 hover:bg-red-700 text-white"
+                            className="font-bold text-xs bg-[var(--danger)] hover:bg-[color-mix(in_srgb,var(--danger)_85%,black)] text-white"
                           >
                             Flag / Reject
                           </Button>

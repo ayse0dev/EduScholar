@@ -86,17 +86,17 @@ export const StudentRegistryPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-x-6 gap-y-4 pb-5 mb-1 border-b border-[var(--line)]">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
+            <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">
               Student Registry
             </h1>
             <Badge variant={isVerified ? 'success' : 'outline'} size="md">
               <ShieldCheck className="h-3.5 w-3.5 mr-1" /> {isVerified ? 'Active QC Scholar Registry' : 'Student Applicant Registry'}
             </Badge>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">
+          <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
             Official verified enrollment profile, digital scholar pass, and accredited scholarship standing under the Quezon City Youth Development Office.
           </p>
         </div>
@@ -119,62 +119,62 @@ export const StudentRegistryPage: React.FC = () => {
         </div>
 
         <div className="lg:col-span-2 space-y-6">
-          <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+          <Card className="bg-[var(--surface)] border-[var(--line)] ">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-                <UserCheck className="h-5 w-5 text-blue-600 dark:text-blue-400" /> Student Profile & Registrar Verification
+              <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+                <UserCheck className="h-5 w-5 text-[var(--brand)] " /> Student Profile & Registrar Verification
               </CardTitle>
-              <CardDescription className="text-slate-500 dark:text-slate-400">
+              <CardDescription className="text-[var(--ink-soft)] ">
                 Synchronized live with the PostgreSQL database & Quezon City Youth Development Office.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     Student ID Number
                   </span>
-                  <span className="font-bold text-slate-900 dark:text-white text-sm font-mono">
+                  <span className="font-bold text-[var(--ink)] text-sm font-mono">
                     {studentId}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     Registered Email
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white">
+                  <span className="font-semibold text-[var(--ink)] ">
                     {scholarRecord?.email || profile?.email || user?.email || 'student@qc.edu.ph'}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     Institution / Partner School
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
-                    <Building2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" /> {schoolName}
+                  <span className="font-semibold text-[var(--ink)] flex items-center gap-1">
+                    <Building2 className="h-3.5 w-3.5 text-[var(--brand)] " /> {schoolName}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     Department & Course
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white">
+                  <span className="font-semibold text-[var(--ink)] ">
                     {department}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     Year Level & Standing
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1">
-                    <GraduationCap className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" /> {yearLevel} — GWA: {gwa}
+                  <span className="font-semibold text-[var(--ink)] flex items-center gap-1">
+                    <GraduationCap className="h-3.5 w-3.5 text-[var(--brand)] " /> {yearLevel} — GWA: {gwa}
                   </span>
                 </div>
-                <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
+                <div className="p-3 bg-[var(--surface-2)] rounded-[var(--gs-radius-sm)] border border-[var(--line-soft)] space-y-1">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] block">
                     QC Residency Barangay
                   </span>
-                  <span className="font-semibold text-slate-900 dark:text-white">
+                  <span className="font-semibold text-[var(--ink)] ">
                     {barangay}
                   </span>
                 </div>
@@ -182,63 +182,63 @@ export const StudentRegistryPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+          <Card className="bg-[var(--surface)] border-[var(--line)] ">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
-                <Award className="h-5 w-5 text-blue-600 dark:text-blue-400" /> Official Scholarship Enrolment & Status
+              <CardTitle className="flex items-center gap-2 text-[var(--ink)] ">
+                <Award className="h-5 w-5 text-[var(--brand)] " /> Official Scholarship Enrolment & Status
               </CardTitle>
-              <CardDescription className="text-slate-500 dark:text-slate-400">
+              <CardDescription className="text-[var(--ink-soft)] ">
                 Current grant award, academic tenure, term registration, and standing verified by QCYDO.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 bg-blue-50/60 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 space-y-1.5">
-                  <span className="text-[10px] font-extrabold uppercase text-blue-700 dark:text-blue-300 block flex items-center gap-1">
-                    <BookOpen className="h-3.5 w-3.5 text-blue-600" /> Scholarship Program
+                <div className="p-4 bg-[var(--brand-soft)] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] space-y-1.5">
+                  <span className="text-[0.72rem] font-bold uppercase text-[var(--brand-dark)] block flex items-center gap-1">
+                    <BookOpen className="h-3.5 w-3.5 text-[var(--brand)]" /> Scholarship Program
                   </span>
-                  <h4 className="font-heading font-extrabold text-slate-900 dark:text-white text-sm">
+                  <h4 className="font-heading font-bold text-[var(--ink)] text-sm">
                     {programName}
                   </h4>
-                  <span className="text-[11px] text-emerald-600 font-bold block">
+                  <span className="text-[11px] text-[var(--ok)] font-bold block">
                     Award Value: {formatCurrency(grantAmount)} / Semester
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1.5">
-                  <span className="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400 block flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-indigo-600" /> Current Term & Application
+                <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-1.5">
+                  <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] block flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5 text-[var(--brand)]" /> Current Term & Application
                   </span>
-                  <h4 className="font-heading font-extrabold text-slate-900 dark:text-white text-sm">
+                  <h4 className="font-heading font-bold text-[var(--ink)] text-sm">
                     {currentTerm}
                   </h4>
-                  <span className="font-mono text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">
+                  <span className="font-mono text-[11px] text-[var(--brand)] font-semibold block">
                     App Reference: APP-QC-2026-{studentId}
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1.5">
-                  <span className="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400 block flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-amber-600" /> Age / Tenure of Scholarship
+                <div className="p-4 bg-[var(--surface-2)] rounded-[var(--gs-radius)] border border-[var(--line)] space-y-1.5">
+                  <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] block flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5 text-[var(--warn)]" /> Age / Tenure of Scholarship
                   </span>
-                  <h4 className="font-heading font-extrabold text-slate-900 dark:text-white text-sm">
+                  <h4 className="font-heading font-bold text-[var(--ink)] text-sm">
                     {scholarshipAge}
                   </h4>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                  <span className="text-[11px] text-[var(--ink-soft)] block">
                     Enrolled since Aug 2024 • Active Semester
                   </span>
                 </div>
 
-                <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-1.5">
-                  <span className="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 block flex items-center gap-1">
-                    <FileCheck className="h-3.5 w-3.5 text-emerald-600" /> Status of Scholarship
+                <div className="p-4 bg-[var(--ok-soft)] rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] space-y-1.5">
+                  <span className="text-[0.72rem] font-bold uppercase text-[var(--ok)] block flex items-center gap-1">
+                    <FileCheck className="h-3.5 w-3.5 text-[var(--ok)]" /> Status of Scholarship
                   </span>
                   <div className="pt-0.5">
                     <Badge variant="success" size="md" className="font-bold">
                       <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> {status}
                     </Badge>
                   </div>
-                  <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium block">
+                  <span className="text-[11px] text-[var(--ok)] font-medium block">
                     Disbursement: {scholarRecord?.disbursement_status || 'Scheduled / Active'}
                   </span>
                 </div>
