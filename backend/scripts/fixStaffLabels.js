@@ -1,10 +1,3 @@
-/**
- * backend/scripts/fixStaffLabels.js
- * 
- * Fixes any chat messages in the database where sender_name was incorrectly set to 'Staff'
- * by updating them with the user's actual registered full name from the users table.
- */
-
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
 
@@ -22,7 +15,6 @@ async function fixTarget(url, dbName) {
     await pool.query('SELECT 1');
     console.log(`🛠️ Fixing chat message sender names in: ${dbName}...`);
 
-    // 1. Update chat_messages from users table by matching sender_id
     const res1 = await pool.query(`
       UPDATE chat_messages 
       SET sender_name = users.name 
@@ -31,7 +23,6 @@ async function fixTarget(url, dbName) {
         AND (chat_messages.sender_name = 'Staff' OR chat_messages.sender_name IS NULL OR chat_messages.sender_name = '')
     `);
 
-    // 2. Fix live_chat_messages as well if sender_id exists
     const res2 = await pool.query(`
       UPDATE live_chat_messages 
       SET sender_name = users.name 

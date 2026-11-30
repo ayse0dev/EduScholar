@@ -30,7 +30,6 @@ interface SupportTicket {
 }
 
 const ALL_ROLE_FAQS: FAQItem[] = [
-  // Student FAQs
   {
     id: 'faq-std-1',
     category: 'scholarships',
@@ -53,7 +52,6 @@ const ALL_ROLE_FAQS: FAQItem[] = [
     answer: 'Approved scholarship grants are disbursed according to the official academic calendar directly to your registered payment method (GCash or Landbank ATM Account).',
   },
 
-  // School Coordinator FAQs
   {
     id: 'faq-coor-1',
     category: 'registrar_csv',
@@ -83,7 +81,6 @@ const ALL_ROLE_FAQS: FAQItem[] = [
     answer: 'Clicking "Endorse to Admin" flags the record as School Endorsed and pushes it directly into the QCYDO Scholarship Admin approval queue with full audit history.',
   },
 
-  // Treasury FAQs
   {
     id: 'faq-tre-1',
     category: 'reconciliation',
@@ -110,7 +107,6 @@ const ALL_ROLE_FAQS: FAQItem[] = [
 export const SupportPage: React.FC = () => {
   const { user } = useAuth();
   
-  // Tickets are 100% database-driven — no hardcoded fallback data
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
 
   useEffect(() => {
@@ -140,7 +136,6 @@ export const SupportPage: React.FC = () => {
   const [faqSearch, setFaqSearch] = useState('');
   const [expandedFaqId, setExpandedFaqId] = useState<string | null>(null);
 
-  // Ticket Modal Form
   const [showTicketModal, setShowTicketModal] = useState(false);
   const [ticketTitle, setTicketTitle] = useState('');
   const [ticketCategory, setTicketCategory] = useState(
@@ -153,7 +148,6 @@ export const SupportPage: React.FC = () => {
   const [ticketPriority, setTicketPriority] = useState<'Low' | 'Medium' | 'High'>('Medium');
   const [ticketDesc, setTicketDesc] = useState('');
 
-  // Filter FAQs according to current user role and active tab category
   const filteredFaqs = ALL_ROLE_FAQS.filter((faq) => {
     if (user?.role === 'school_coordinator' && faq.roleScope !== 'school_coordinator') return false;
     if (user?.role === 'treasury' && faq.roleScope !== 'treasury') return false;
@@ -231,10 +225,8 @@ export const SupportPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
-          {/* Breadcrumb Navigation Matching Exact Design */}
           <div className="flex items-center gap-2 mb-1.5">
             <Link
               to={backNav.path}
@@ -268,7 +260,6 @@ export const SupportPage: React.FC = () => {
         )}
       </div>
 
-      {/* Main Tab Switcher for Admin / Officers / System Admin */}
       {isOfficer && (
         <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/60 dark:bg-slate-800/80 rounded-2xl w-fit text-xs font-bold">
           <button
@@ -299,7 +290,6 @@ export const SupportPage: React.FC = () => {
       ) : (
         <>
 
-      {/* Quick Access Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white shadow-soft">
           <CardContent className="p-5 flex items-center justify-between">
@@ -343,7 +333,6 @@ export const SupportPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Knowledge Base FAQs Section */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
@@ -437,7 +426,6 @@ export const SupportPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Support Ticket History */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
           <CardTitle className="text-slate-900 dark:text-white">{isOfficer ? 'Support Tickets Inbox & Oversight' : 'My Support Tickets'}</CardTitle>
@@ -503,7 +491,6 @@ export const SupportPage: React.FC = () => {
       </>
       )}
 
-      {/* Ticket Modal */}
       {showTicketModal && (
         <Modal
           isOpen={showTicketModal}

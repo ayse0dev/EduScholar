@@ -1,39 +1,10 @@
-/* Copied from govserve-ui-standard/styles/tokens.css for EduScholar.
- * Integration changes only (token VALUES unchanged): --radius-* -> --gs-radius-*, .container -> .gs-container,
- * .grid -> .gs-grid, section.block -> section.gs-block (they collide with Tailwind), and element-level rules
- * (headings, p, a, label, inputs, tables) are scoped to :where(.gs) so existing Tailwind pages are not restyled.
- * Loaded in the Tailwind "components" layer, so Tailwind utilities still win where both apply. */
-/* Design tokens — part of the QC-CIE design system.
- *  Ownership: Colour, spacing, radius, shadow and layout variables (light palette). Dark values live in theme-dark.css because that is where the original file re-declared them.
- *  Slice of the original src/index.css: lines 1–35.
- *  Cascade order matters: index.css imports these partials in order.
- *
- *  ---------------------------------------------------------------------------
- *  TOKEN CONTRACT (frozen 2026-09-27)
- *  Source: .lovable/plan/Citizen-Connect-Frontend-Design-Inconsistency-Audit-
- *  Reaudit-2026-09-27.md §32 "Recommended Canonical Token Set".
- *
- *  Rules (audit §0 / §31):
- *   1. Copy the tokens, never the hex values — consume var(--x) only.
- *   2. `--ok` / `--warn` / `--danger` / `--brand` are the ONLY semantic state
- *      colours. Chart/categorical colours live in the --chart-* ramp and must
- *      never be used for application state.
- *   3. Radii come from the --radius-* ladder, weights from the
- *      --font-weight-* ladder, motion from the --motion-* / --ease-* ladder.
- *   4. `var(--token, #literal)` fallbacks are banned when the token is defined
- *      here or in theme-dark.css — the fallback silently introduces a second
- *      palette. Enforced by `npm run design:lint`.
- *  ---------------------------------------------------------------------------
- */
-/* QC-CIE design system — LGU Civic Pride palette (navy, civic blue, gold). */
 :root {
-  /* Surfaces & ink ------------------------------------------------------- */
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-2: #f1f5f9;
   --surface-3: #e2e8f0;
   --ink: #1e293b;
-  --ink-soft: #5b6b7f; /* darkened from #64748b so muted text clears 4.5:1 on --surface-2 */
+  --ink-soft: #5b6b7f;
   --line: #e2e8f0;
   --line-soft: #eef2f7;
   --navy: #0f2c59;
@@ -52,8 +23,6 @@
   --warn: #b54708;
   --warn-soft: #fffaeb;
 
-  /* Semantic state aliases — the names new code should write. They always
-     follow the theme, so a dark-mode swap never needs a page-level override. */
   --color-success: var(--ok);
   --color-success-bg: var(--ok-soft);
   --color-warning: var(--warn);
@@ -63,8 +32,6 @@
   --color-info: var(--brand);
   --color-info-bg: var(--brand-soft);
 
-  /* Categorical / data-viz ramp — charts, series and decorative accents ONLY.
-     Never use these for success / warning / error / info UI state. */
   --chart-1: #2563eb;
   --chart-2: #0284c7;
   --chart-3: #4f46e5;
@@ -75,7 +42,6 @@
   --chart-8: #f59e0b;
   --chart-tint: 0.1;
 
-  /* Typography ----------------------------------------------------------- */
   --font-family-ui: "Inter", "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-family-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
 
@@ -88,8 +54,6 @@
   --font-size-3xl: 2rem;
   --font-size-display: 2.5rem;
 
-  /* Approved weight ladder. 450/550/650/680/750/760/900 are not part of the
-     system (audit §4.2) — use one of these five instead. */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -103,7 +67,6 @@
   --tracking-tight: -0.02em;
   --tracking-eyebrow: .09em;
 
-  /* Spacing — 4px/8px composition scale (audit §13) ---------------------- */
   --space-1: .25rem;
   --space-2: .5rem;
   --space-3: .75rem;
@@ -114,7 +77,6 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
 
-  /* Radius ladder (audit §16) -------------------------------------------- */
   --gs-radius-xs: 6px;
   --gs-radius-sm: 10px;
   --gs-radius: 14px;
@@ -123,19 +85,16 @@
   --radius-pill: 999px;
   --radius-circle: 50%;
 
-  /* Shadow --------------------------------------------------------------- */
   --shadow: 0 1px 2px rgba(15, 44, 89, 0.04), 0 10px 28px rgba(15, 44, 89, 0.06);
   --shadow-sm: 0 1px 2px rgba(15, 44, 89, 0.05);
   --shadow-lg: 0 24px 60px -24px rgba(15, 44, 89, 0.28);
 
-  /* Focus — one ring system (audit §20/§21) ------------------------------ */
   --focus-ring-color: var(--brand);
   --focus-ring-width: 3px;
   --focus-ring-offset: 0px;
   --focus-ring: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 28%, transparent);
   --focus-outline: var(--focus-ring-width) solid var(--focus-ring-color);
 
-  /* Motion — one ladder (audit §25) -------------------------------------- */
   --motion-fast: 120ms;
   --motion-standard: 180ms;
   --motion-slow: 280ms;
@@ -143,22 +102,16 @@
   --motion-loading: 800ms;
   --ease-standard: cubic-bezier(.4, 0, .2, 1);
   --ease-emphasized: cubic-bezier(.22, 1, .36, 1);
-  /* Overshoot — used by the 7 "pop" interactions (card lift, tab slide). It is
-     part of the ladder, so a new pop must not invent its own curve. */
   --ease-overshoot: cubic-bezier(.34, 1.56, .64, 1);
 
-  /* Form controls — canonical normal-control height (UI/UX consistency plan
-     Phase 1). Consumed as `min-height` so larger text settings can grow it. */
   --control-height: 48px;
 
-  /* Icon sizing (audit §22) ---------------------------------------------- */
   --icon-xs: 12px;
   --icon-sm: 16px;
   --icon-md: 20px;
   --icon-lg: 24px;
   --icon-xl: 32px;
 
-  /* Layout --------------------------------------------------------------- */
   --container: min(1180px, 100% - 2.5rem);
   --container-wide: min(1360px, 100% - 3rem);
   --header-h: 66px;

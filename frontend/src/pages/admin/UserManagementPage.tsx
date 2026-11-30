@@ -47,16 +47,13 @@ export const UserManagementPage: React.FC = () => {
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [loadingAudits, setLoadingAudits] = useState(false);
 
-  // Search & Filters
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('all');
   const [auditActionFilter, setAuditActionFilter] = useState<string>('all');
 
-  // Modal State for User creation
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedAudit, setSelectedAudit] = useState<AuditLogItem | null>(null);
 
-  // Form Fields
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('January10');
@@ -224,7 +221,6 @@ export const UserManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -265,7 +261,6 @@ export const UserManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Tabs Selection */}
       <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-2">
         <button
           onClick={() => setActiveTab('users')}
@@ -292,7 +287,6 @@ export const UserManagementPage: React.FC = () => {
         </button>
       </div>
 
-      {/* TAB 1: USERS LIST */}
       {activeTab === 'users' && (
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
@@ -419,7 +413,6 @@ export const UserManagementPage: React.FC = () => {
         </Card>
       )}
 
-      {/* TAB 2: AUDIT LOGS TRAIL */}
       {activeTab === 'audit_logs' && (
         <Card>
           <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
@@ -576,7 +569,6 @@ export const UserManagementPage: React.FC = () => {
         </Card>
       )}
 
-      {/* Audit Detail Modal */}
       {selectedAudit && (
         <Modal
           isOpen={!!selectedAudit}
@@ -623,7 +615,6 @@ export const UserManagementPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* User Create Modal */}
       {showAddModal && (
         <Modal
           isOpen={showAddModal}

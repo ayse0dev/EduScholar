@@ -1,4 +1,3 @@
-// frontend/src/api/reports.ts
 import api from './axios';
 
 export interface MonitoringReportResponse {

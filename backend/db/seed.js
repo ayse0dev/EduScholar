@@ -1,14 +1,6 @@
-// backend/db/seed.js
-// Production Seed Script: Purges all sample/fake student records and seeds ONLY official governance accounts & master catalogs.
-
 const bcrypt = require('bcryptjs');
 const { pool } = require('../config/db');
 
-/**
- * Seed the official fund pools (single source of truth for budgets).
- * Idempotent: fixed ids + ON CONFLICT DO NOTHING, so re-running never duplicates
- * and never overwrites amounts that Treasury has already changed or spent.
- */
 async function seedFundPools(targetPool = pool) {
   const funds = [
     ['FUND-QCSP-2026', 'Quezon City Scholarship Program (QCSP) Fund', 'Quezon City Local Government Unit', 'LGU Educational Appropriation', 'City General Fund - Scholarship Appropriation', 150000000, 'City Budget Office', 'scholarship'],
@@ -31,7 +23,6 @@ async function seed() {
   console.log('[seed] Starting clean master catalog seeding & applicant database reset...');
   const hashedPassword = await bcrypt.hash('January10', 10);
 
-  // 1. SEED OFFICIAL STAFF & GOVERNANCE ROLES (ADMIN & SYSTEM ADMIN UNIFIED)
   console.log('[seed] Seeding primary official system accounts...');
   const officialAccounts = [
     {
@@ -77,14 +68,11 @@ async function seed() {
     );
   }
 
-  // Remove separate sysadmin account if it exists
   await pool.query(`DELETE FROM users WHERE email = 'sysadmin.edu2026@gmail.com'`);
 
 
-  // 2. PRESERVE STUDENT & APPLICANT DATA (STRICT DB CONTINUITY)
   console.log('[seed] Verifying master catalog integrity while preserving all registered student accounts...');
 
-  // 3. SEED ACCREDITED PARTNER SCHOOLS CATALOG
   console.log('[seed] Seeding accredited partner schools master catalog (3 institutions)...');
   const partnerSchoolsSeed = [
     ['SCH-QC-001', 'Bestlink College of the Philippines (BCP)', 'BCP Novaliches', 'Private', '1071 Quirino Highway, Brgy. Kaligayahan, Novaliches, Quezon City', 'Engr. Charlie I. Cariño (Registrar / Dean)', '(02) 8417-4355', 'bcp.edu67@gmail.com', 'Accredited', 0, 2500, 'BSIT, BSCS, BSCpE, BSBA, BSHM, BSED, BEED, BSCRIM', '2024-01-01', '2028-12-31'],
@@ -117,7 +105,6 @@ async function seed() {
     );
   }
 
-  // 4. SEED OFFICIAL QCSP SCHOLARSHIP TRACKS
   console.log('[seed] Seeding QCSP scholarship programs...');
   await pool.query(
     `INSERT INTO scholarships (program_code, title, short_title, category_id, category_title, level, badge, summary, tuition_grant, stipend, total_max, amount, min_gwa_text, min_gwa_number, qualifications, deadline, status, slots, applied_count)
@@ -135,7 +122,6 @@ async function seed() {
      ON CONFLICT (program_code) DO NOTHING`
   );
 
-  // 5. SEED OFFICIAL BURSARIES CATALOG
   console.log('[seed] Seeding bursaries catalog...');
   await pool.query(
     `INSERT INTO bursaries (title, type, amount, deadline, eligibility, funds_available, description, requirement_notes, status)
@@ -145,7 +131,6 @@ async function seed() {
      ('Solo-Parent Dependent Higher Education Support', 'Sectoral Support', 10000.00, '2026-10-31', 'Children or solo parents pursuing undergraduate diplomas in Metro Manila.', 280000.00, 'Supplemental semestral assistance for solo-parent households in Quezon City.', 'QC Social Services & Development Department (SSDD) Solo Parent ID.', 'Ongoing')`
   );
 
-  // 6. SEED OFFICIAL DISCOVERY OPPORTUNITIES
   console.log('[seed] Seeding discovery opportunities...');
   await pool.query(
     `INSERT INTO opportunities (title, provider_name, provider_logo, provider_type, category, funding_type, eligibility_badge, deadline, external_url, description, amount, location, status)
@@ -155,10 +140,7 @@ async function seed() {
      ('CHED Tulong Dunong Tertiary Subsidy', 'Commission on Higher Education (CHED)', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=100&q=80', 'Government', 'Bursary', 'Need-Based', 'Undergraduate Enrollees', '2026-10-30', 'https://ched.gov.ph', 'Direct financial subsidy supporting qualified low-income tertiary learners in state and local universities.', 15000.00, 'Quezon City / NCR', 'open')`
   );
 
-  // 7. SEED TREASURY BUDGETS
   console.log('[seed] Seeding treasury budget allocations...');
-  // NOTE: the legacy treasury_budgets table is no longer seeded (it duplicated rows on every
-  // start). treasury_fund_pools is the single source of truth for budgets.
   await seedFundPools(pool);
 
   console.log('[seed] Clean database reset completed successfully! 🚀');

@@ -32,7 +32,6 @@ export const CalendarPage: React.FC = () => {
   const { subscribeToTable, isConnected } = useWebSocket();
   const isAdmin = user?.role === 'admin' || user?.role === 'system_admin' || user?.role === 'school_coordinator' || user?.role === 'treasury';
 
-  // Live Philippine Time Clock & Date Extractor
   const getManilaTimeString = () =>
     new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Manila',
@@ -56,7 +55,7 @@ export const CalendarPage: React.FC = () => {
     });
     const parts = phtFormatter.formatToParts(now);
     const year = parseInt(parts.find((p) => p.type === 'year')?.value || `${now.getFullYear()}`, 10);
-    const month = parseInt(parts.find((p) => p.type === 'month')?.value || `${now.getMonth() + 1}`, 10) - 1; // 0-indexed (0 = Jan, 8 = Sept)
+    const month = parseInt(parts.find((p) => p.type === 'month')?.value || `${now.getMonth() + 1}`, 10) - 1;
     const day = parseInt(parts.find((p) => p.type === 'day')?.value || `${now.getDate()}`, 10);
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     return { year, month, day, dateStr };
@@ -73,24 +72,19 @@ export const CalendarPage: React.FC = () => {
 
   const initialPht = getPhtDate();
 
-  // Current Calendar View State (synced to live PHT date)
   const [currentYear, setCurrentYear] = useState<number>(initialPht.year);
   const [currentMonth, setCurrentMonth] = useState<number>(initialPht.month);
 
-  // Selected Date
   const [selectedDate, setSelectedDate] = useState<string>(initialPht.dateStr);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // Events State
   const [notices, setNotices] = useState<CalendarNotice[]>([]);
 
-  // Modals
   const [showAddModal, setShowAddModal] = useState<boolean>(false);
   const [viewingNotice, setViewingNotice] = useState<CalendarNotice | null>(null);
 
-  // Form State for Admin New Notice
   const [formTitle, setFormTitle] = useState<string>('');
   const [formDate, setFormDate] = useState<string>(initialPht.dateStr);
   const [formTime, setFormTime] = useState<string>('09:00 AM');
@@ -100,7 +94,6 @@ export const CalendarPage: React.FC = () => {
   const [formPriority, setFormPriority] = useState<CalendarNotice['priority']>('High');
   const [formSendNotification, setFormSendNotification] = useState<boolean>(true);
 
-  // Load live system milestones & custom events
   const loadCalendarData = async () => {
     setIsLoading(true);
     try {
@@ -119,9 +112,6 @@ export const CalendarPage: React.FC = () => {
     loadCalendarData();
   }, []);
 
-  // =========================================================================
-  // REAL-TIME WEBSOCKET SUBSCRIPTION FOR CALENDAR EVENTS
-  // =========================================================================
   useEffect(() => {
     const unsubscribe = subscribeToTable('calendar_events', (event) => {
       if (event.action === 'INSERT' && event.record) {
@@ -147,7 +137,6 @@ export const CalendarPage: React.FC = () => {
     };
   }, [subscribeToTable]);
 
-  // Periodic poll fallback for real-time calendar synchronization (every 10 seconds)
   useEffect(() => {
     const interval = setInterval(() => {
       getCalendarEvents()
@@ -161,7 +150,6 @@ export const CalendarPage: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Calendar Date Math
   const monthNames = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'
@@ -202,7 +190,6 @@ export const CalendarPage: React.FC = () => {
     return `${year}-${mm}-${dd}`;
   };
 
-  // Role-based Category & Notice Scoping
   const availableCategories = user?.role === 'school_coordinator'
     ? ['All', 'Academic', 'Deadline', 'Announcement', 'Interview']
     : user?.role === 'treasury'
@@ -234,7 +221,6 @@ export const CalendarPage: React.FC = () => {
 
   const selectedDateNotices = getNoticesForDate(selectedDate);
 
-  // Handle Admin Add Notice Submission
   const handleCreateNotice = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formTitle.trim() || !formDate) {
@@ -268,7 +254,6 @@ export const CalendarPage: React.FC = () => {
       toast.error('Failed to create calendar event');
     }
 
-    // Reset Form & Close Modal
     setFormTitle('');
     setFormDescription('');
     setShowAddModal(false);
@@ -325,7 +310,6 @@ export const CalendarPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Real-time Status & Philippine Clock Banner */}
       <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center font-bold text-lg shrink-0">
@@ -358,7 +342,6 @@ export const CalendarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -426,11 +409,8 @@ export const CalendarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Calendar View & Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 8 Cols: Interactive Month Grid */}
         <Card className="lg:col-span-8 p-6 space-y-5">
-          {/* Calendar Controls Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
@@ -466,7 +446,6 @@ export const CalendarPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Weekday Header */}
           <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider py-1">
             <span>Sun</span>
             <span>Mon</span>
@@ -477,9 +456,7 @@ export const CalendarPage: React.FC = () => {
             <span>Sat</span>
           </div>
 
-          {/* Days Grid */}
           <div className="grid grid-cols-7 gap-2">
-            {/* Empty slots for previous month trailing days */}
             {Array.from({ length: firstDayOfMonth }).map((_, idx) => {
               const prevDayNum = daysInPrevMonth - firstDayOfMonth + idx + 1;
               return (
@@ -492,7 +469,6 @@ export const CalendarPage: React.FC = () => {
               );
             })}
 
-            {/* Current month days */}
             {Array.from({ length: daysInMonth }).map((_, idx) => {
               const dayNum = idx + 1;
               const dateStr = formatDateStr(currentYear, currentMonth, dayNum);
@@ -532,7 +508,6 @@ export const CalendarPage: React.FC = () => {
                       {dayNum}
                     </span>
 
-                    {/* Today Pill */}
                     {isToday && (
                       <span className="text-[8px] bg-emerald-600 text-white font-extrabold px-1.5 py-0.5 rounded-md uppercase tracking-wider">
                         Today
@@ -540,7 +515,6 @@ export const CalendarPage: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Date Notice Pill Badges */}
                   <div className="space-y-1 mt-1">
                     {dayNotices.slice(0, 2).map((notice) => (
                       <div
@@ -572,7 +546,6 @@ export const CalendarPage: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Bottom Dot Indicators */}
                   <div className="flex items-center gap-1 mt-auto pt-1">
                     {hasDisbursement && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />}
                     {hasDeadline && <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />}
@@ -584,9 +557,7 @@ export const CalendarPage: React.FC = () => {
           </div>
         </Card>
 
-        {/* Right 4 Cols: Selected Date Agenda & Upcoming Milestones */}
         <div className="lg:col-span-4 space-y-5">
-          {/* Selected Date Header Box */}
           <Card className="border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50/60 via-white to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900">
             <CardHeader className="p-4 border-b border-blue-100 dark:border-blue-900/50 flex flex-row items-center justify-between">
               <div>
@@ -691,7 +662,6 @@ export const CalendarPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Master Milestones Timeline Card */}
           <Card>
             <CardHeader className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
               <CardTitle className="text-sm font-bold flex items-center gap-1.5">
@@ -754,7 +724,6 @@ export const CalendarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Admin "Set Notification on Date" Modal */}
       {showAddModal && (
         <Modal
           isOpen={showAddModal}
@@ -780,7 +749,6 @@ export const CalendarPage: React.FC = () => {
           }
         >
           <form onSubmit={handleCreateNotice} className="space-y-4 text-xs">
-            {/* Title */}
             <div>
               <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Notice Title / Event Headline <span className="text-rose-500">*</span>
@@ -795,7 +763,6 @@ export const CalendarPage: React.FC = () => {
               />
             </div>
 
-            {/* Date and Time Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
@@ -824,7 +791,6 @@ export const CalendarPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Category and Priority Row */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
@@ -860,7 +826,6 @@ export const CalendarPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Target Audience */}
             <div>
               <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Target Recipients & Audience
@@ -874,7 +839,6 @@ export const CalendarPage: React.FC = () => {
               />
             </div>
 
-            {/* Detailed Description */}
             <div>
               <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
                 Detailed Information & Guidelines
@@ -888,7 +852,6 @@ export const CalendarPage: React.FC = () => {
               />
             </div>
 
-            {/* System Automated Notification Blast Checkbox */}
             <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 flex items-start gap-3">
               <input
                 type="checkbox"
@@ -910,7 +873,6 @@ export const CalendarPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Notice Inspection / Details Modal */}
       {viewingNotice && (
         <Modal
           isOpen={!!viewingNotice}

@@ -27,16 +27,11 @@ export function DashboardPage() {
   const { user } = useAuth();
   const role = user?.role || 'student';
 
-  // =========================================================================
-  // 1. TREASURY DASHBOARD VIEW
-  // =========================================================================
   if (role === 'treasury') {
     return (
       <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
-        {/* Treasury Hero Banner */}
         <DashboardHeroBanner role="treasury" userName={user?.name} />
 
-        {/* Treasury Core Actions Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <Link to="/treasury/budget" className="block group">
             <Card hoverEffect className="h-full border-blue-100 dark:border-slate-800 bg-white dark:bg-slate-900 group-hover:border-blue-300 dark:group-hover:border-blue-700 group-hover:shadow-md transition-all">
@@ -96,7 +91,6 @@ export function DashboardPage() {
           </Link>
         </div>
 
-        {/* Treasury Utilities */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link to="/calendar" className="block group">
             <Card hoverEffect className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
@@ -136,13 +130,9 @@ export function DashboardPage() {
     );
   }
 
-  // =========================================================================
-  // 2. SUPERVISOR DASHBOARD VIEW
-  // =========================================================================
   if (role === 'supervisor') {
     return (
       <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
-        {/* Supervisor Hero Banner */}
         <DashboardHeroBanner role="supervisor" userName={user?.name} />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -186,13 +176,9 @@ export function DashboardPage() {
     );
   }
 
-  // =========================================================================
-  // 3. SCHOOL COORDINATOR DASHBOARD VIEW
-  // =========================================================================
   if (role === 'school_coordinator') {
     return (
       <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
-        {/* School Coordinator Hero Banner */}
         <DashboardHeroBanner role="school_coordinator" userName={user?.name} />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -236,16 +222,11 @@ export function DashboardPage() {
     );
   }
 
-  // =========================================================================
-  // 4. ADMIN & SYSTEM ADMIN DASHBOARD VIEW
-  // =========================================================================
   if (role === 'admin' || role === 'system_admin') {
     return (
       <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
-        {/* Admin / System Admin Hero Banner */}
         <DashboardHeroBanner role={role as any} userName={user?.name} />
 
-        {/* Admin Navigation Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <Link to="/admin/scholarships" className="block group">
             <Card hoverEffect className="h-full border-blue-100 dark:border-slate-800 bg-white dark:bg-slate-900 group-hover:border-blue-300 dark:group-hover:border-blue-700 group-hover:shadow-md transition-all">
@@ -335,18 +316,12 @@ export function DashboardPage() {
     );
   }
 
-  // =========================================================================
-  // 5. STUDENT DASHBOARD VIEW
-  // =========================================================================
   return (
     <div className="mx-auto max-w-7xl space-y-6 animate-fade-in-up">
-      {/* Student Hero Banner */}
       <DashboardHeroBanner role="student" userName={user?.name} />
 
-      {/* Student Portal Exclusive: Application Progress Status Tracker */}
       <ApplicationProgressTracker />
 
-      {/* Student Utilities & Communication Services */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
           <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">

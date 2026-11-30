@@ -52,7 +52,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-colors">
-        {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/80">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center font-bold">
@@ -75,7 +74,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
           </button>
         </div>
 
-        {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
           {submitted ? (
             <div className="py-8 text-center space-y-4 animate-in zoom-in-95 duration-200">
@@ -113,7 +111,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
                 </p>
               </div>
 
-              {/* Personal & Academic Details */}
               <div className="space-y-3">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">1. Personal & Academic Info</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -171,7 +168,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
                 </div>
               </div>
 
-              {/* Employment Tracer Details */}
               <div className="space-y-3 pt-2">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">2. Current Employment Tracer</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -227,7 +223,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
                 </div>
               </div>
 
-              {/* Contact Information */}
               <div className="space-y-3 pt-2">
                 <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">3. Contact Updates & Testimonial</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -267,7 +262,6 @@ export const QCSPAlumniModal: React.FC<QCSPAlumniModalProps> = ({ isOpen, onClos
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <Button type="button" variant="outline" size="md" onClick={onClose} className="font-bold">
                   Cancel

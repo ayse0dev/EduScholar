@@ -1,4 +1,3 @@
-// backend/utils/emailValidator.js
 const dns = require('dns').promises;
 
 const DISPOSABLE_DOMAINS = new Set([
@@ -15,10 +14,6 @@ const KNOWN_VALID_DOMAINS = new Set([
   'ateneo.edu', 'feu.edu.ph', 'neu.edu.ph', 'sanbeda.edu.ph'
 ]);
 
-/**
- * Validates email format, Gmail username constraints, disposable email blocking,
- * and live domain/MX server verification.
- */
 const validateRealEmail = async (email) => {
   if (!email || typeof email !== 'string') {
     return { isValid: false, message: 'Email address is required.' };
@@ -26,7 +21,6 @@ const validateRealEmail = async (email) => {
 
   const normalized = email.trim().toLowerCase();
   
-  // Standard RFC 5322 regex format check
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   if (!emailRegex.test(normalized)) {
     return { isValid: false, message: 'Please enter a valid email address (e.g. yourname@gmail.com).' };
@@ -34,12 +28,10 @@ const validateRealEmail = async (email) => {
 
   const [username, domain] = normalized.split('@');
 
-  // Check disposable/fake temp email domains
   if (DISPOSABLE_DOMAINS.has(domain)) {
     return { isValid: false, message: 'Disposable or temporary email addresses are not permitted. Please use a permanent email address (e.g. Gmail).' };
   }
 
-  // Gmail platform specific username rules
   if (domain === 'gmail.com' || domain === 'googlemail.com') {
     if (username.length < 6 || username.length > 30) {
       return { isValid: false, message: 'Gmail address usernames must be between 6 and 30 characters long.' };
@@ -52,12 +44,10 @@ const validateRealEmail = async (email) => {
     }
   }
 
-  // Fast path for known valid domains
   if (KNOWN_VALID_DOMAINS.has(domain)) {
     return { isValid: true, normalizedEmail: normalized };
   }
 
-  // DNS MX Record lookup for custom domains
   try {
     const mxRecords = await dns.resolveMx(domain);
     if (!mxRecords || mxRecords.length === 0) {
@@ -65,7 +55,6 @@ const validateRealEmail = async (email) => {
     }
   } catch (err) {
     const code = (err && err.code) ? err.code.toUpperCase() : '';
-    // If local environment blocks outbound DNS queries (ECONNREFUSED/ETIMEDOUT), allow standard valid domain syntax
     if (code === 'ECONNREFUSED' || code === 'ETIMEDOUT' || code === 'ENOTFOUND') {
       if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain)) {
         return { isValid: true, normalizedEmail: normalized };

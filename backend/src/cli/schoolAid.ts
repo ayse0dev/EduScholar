@@ -13,7 +13,6 @@ program
   .description('Manage School Aid Distribution')
   .version('1.0.0');
 
-// Command: Populate Eligible Students
 program
   .command('populate-eligibles')
   .description('Populate eligible students from the student registry')
@@ -24,7 +23,6 @@ program
     console.log(`Populated ${eligibles.length} eligible students for program "${options.program}".`);
   });
 
-// Command: Allocate Funds
 program
   .command('allocate-funds')
   .description('Allocate funds to eligible students')
@@ -35,7 +33,6 @@ program
     console.log(`Allocated funds to ${allocations.length} students under "${options.program}".`);
   });
 
-// Command: Distribute Aid
 program
   .command('distribute')
   .description('Distribute aid to eligible students and notify them')
@@ -46,7 +43,6 @@ program
     console.log(`Distributed aid to ${distributed.length} students and notifications sent.`);
   });
 
-// Command: Generate Report
 program
   .command('report')
   .description('Generate distribution report')
@@ -57,5 +53,4 @@ program
     console.log(`Report generated for "${options.program}".`);
   });
 
-// Parse CLI arguments
 program.parse(process.argv);

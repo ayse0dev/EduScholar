@@ -1,4 +1,3 @@
-// backend/middleware/auth.js
 const jwt = require('jsonwebtoken');
 const { pool } = require('../config/db');
 
@@ -11,13 +10,12 @@ const authMiddleware = async (req, res, next) => {
     return res.status(401).json({ message: 'No token provided' });
   }
 
-  const token = authHeader.split(' ')[1]; // "Bearer <token>"
+  const token = authHeader.split(' ')[1];
   if (!token) {
     return res.status(401).json({ message: 'Invalid token format' });
   }
 
   try {
-    // Standard secure JWT verification
     const decoded = jwt.verify(token, JWT_SECRET);
     if (!decoded.name && decoded.id) {
       try {
@@ -35,7 +33,6 @@ const authMiddleware = async (req, res, next) => {
   }
 };
 
-// Role groups used across the routes.
 const ROLES = {
   ADMINS: ['admin', 'system_admin'],
   STAFF: ['admin', 'system_admin', 'school_coordinator', 'supervisor'],
@@ -43,10 +40,6 @@ const ROLES = {
   ALL_STAFF: ['admin', 'system_admin', 'school_coordinator', 'supervisor', 'treasury'],
 };
 
-/**
- * Role guard. Use AFTER authMiddleware: router.post('/x', authMiddleware, requireRole(...ROLES.ADMINS), handler)
- * 'system_admin' is always allowed wherever 'admin' is allowed.
- */
 const requireRole = (...allowed) => {
   const flat = allowed.flat().map((r) => String(r).toLowerCase());
   if (flat.includes('admin') && !flat.includes('system_admin')) flat.push('system_admin');

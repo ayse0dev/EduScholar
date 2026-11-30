@@ -136,7 +136,6 @@ export const SystemWorkflowsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -163,7 +162,6 @@ export const SystemWorkflowsPage: React.FC = () => {
         </Button>
       </div>
 
-      {/* 6-Phase Interactive Architecture Blueprint */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
           <CardTitle className="text-base flex items-center gap-2">
@@ -233,7 +231,6 @@ export const SystemWorkflowsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Rules List */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
           <CardTitle className="text-base flex items-center gap-2">

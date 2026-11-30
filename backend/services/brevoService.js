@@ -1,4 +1,3 @@
-// backend/services/brevoService.js
 const { sendViaBrevoApi, logEmailToDatabase } = require('./emailService');
 const { pool } = require('../config/db');
 
@@ -11,9 +10,6 @@ delete this message.
 --------------------------------------------------------------------------------
 `;
 
-/**
- * Stage 2: Send Student Auto-Acknowledgment Email
- */
 async function sendStudentConfirmation({ studentEmail, studentName, referenceNumber, scholarshipTitle }) {
   const subject = `[EduScholar] Application Received - ${referenceNumber}`;
   const htmlContent = `
@@ -79,9 +75,6 @@ async function sendStudentConfirmation({ studentEmail, studentName, referenceNum
   }
 }
 
-/**
- * Stage 3: Send School Verification Request Email (Includes Expiring Verification URL & Confidentiality Notice)
- */
 async function sendSchoolVerificationRequest({ schoolEmail, schoolName, studentName, studentId, course, referenceNumber, token, deadlineHours = 72 }) {
   const verifyUrl = `https://eduscholar.up.railway.app/verify-school/${token}`;
   const subject = `[URGENT] Student Enrollment Verification Required: ${studentName} (${referenceNumber})`;
@@ -160,9 +153,6 @@ ${CONFIDENTIALITY_NOTICE}
   }
 }
 
-/**
- * Stage 6: Send Final Verdict Email to Student (AWARDED / WAITLISTED / DENIED)
- */
 async function sendStudentDecision({ studentEmail, studentName, referenceNumber, scholarshipTitle, decision, reason }) {
   const isAwarded = String(decision).toUpperCase() === 'AWARD' || String(decision).toUpperCase() === 'AWARDED';
   const isWaitlist = String(decision).toUpperCase() === 'WAITLIST' || String(decision).toUpperCase() === 'WAITLISTED';

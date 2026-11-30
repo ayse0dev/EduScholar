@@ -1,4 +1,3 @@
-// frontend/src/components/public/PublicLiveChatSupportModal.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, X, Send, Clock, Bot, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -21,24 +20,20 @@ interface PublicLiveChatSupportModalProps {
 export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProps> = ({ isOpen, onClose }) => {
   const { user } = useAuth();
 
-  // Active Live Chat Session
   const [activeSession, setActiveSession] = useState<LiveChatSession | null>(null);
   const [messages, setMessages] = useState<LiveChatMessage[]>([]);
   const [inputMessage, setInputMessage] = useState('');
 
-  // Pre-Chat Form State ("sa labas ng sign in")
   const [completeName, setCompleteName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [category, setCategory] = useState('Application Status');
   const [initialConcern, setInitialConcern] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Inactivity Auto-Close Timer State (120 seconds = 2 minutes)
   const [secondsRemaining, setSecondsRemaining] = useState<number>(120);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom of chat
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -47,7 +42,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     scrollToBottom();
   }, [messages]);
 
-  // Load existing session ID from localStorage if returning
   useEffect(() => {
     const savedSessionId = localStorage.getItem('eduscholar_live_chat_session_id');
     if (savedSessionId) {
@@ -72,7 +66,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     }
   };
 
-  // Poll session update every 3 seconds while chat is active
   useEffect(() => {
     if (!isOpen || !activeSession || activeSession.status === 'Expired' || activeSession.status === 'Closed' || activeSession.status === 'Resolved') return;
 
@@ -83,7 +76,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     return () => clearInterval(interval);
   }, [isOpen, activeSession]);
 
-  // 120-second (2-minute) Inactivity Countdown Timer
   useEffect(() => {
     if (!activeSession || (activeSession.status !== 'Active' && activeSession.status !== 'Waiting')) return;
 
@@ -91,7 +83,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
       setSecondsRemaining((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          // Auto-close session locally & refresh
           fetchSession(activeSession.id);
           toast.error('Chat session auto-closed due to 2 minutes of user inactivity.');
           return 0;
@@ -103,7 +94,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     return () => clearInterval(timer);
   }, [activeSession]);
 
-  // Handle Starting a New Live Chat Session
   const handleStartChat = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!completeName.trim()) {
@@ -148,7 +138,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     }
   };
 
-  // Handle Sending Message in Active Session
   const handleSendMessage = async () => {
     if (!inputMessage.trim() || !activeSession) return;
     if (activeSession.status === 'Expired' || activeSession.status === 'Closed' || activeSession.status === 'Resolved') {
@@ -158,7 +147,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
     const textToSend = inputMessage.trim();
     setInputMessage('');
-    setSecondsRemaining(120); // Reset 2-minute inactivity timer on message send!
+    setSecondsRemaining(120);
 
     try {
       const res = await sendLiveChatMessage(activeSession.id, {
@@ -185,7 +174,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
   return (
     <div className="fixed bottom-5 right-5 z-50 w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
-      {/* Header Bar */}
       <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-4 text-white flex items-center justify-between shadow-md">
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded-2xl bg-white/20 flex items-center justify-center backdrop-blur-md">
@@ -206,9 +194,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
         </button>
       </div>
 
-      {/* Main Body */}
       {!activeSession ? (
-        /* Pre-Chat Form ("sa labas ng sign in") */
         <form onSubmit={handleStartChat} className="p-5 space-y-4 text-xs">
           <div className="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-2xl text-blue-900 dark:text-blue-200 space-y-1">
             <p className="font-bold flex items-center gap-1.5 text-xs text-blue-900 dark:text-blue-200">
@@ -286,9 +272,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
           </Button>
         </form>
       ) : (
-        /* Active Live Chat Interface */
         <div className="flex flex-col h-[450px]">
-          {/* Status & Queue Indicator Banner */}
           <div className="p-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <span
@@ -309,7 +293,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
               </span>
             </div>
 
-            {/* Inactivity Auto-Close Timer Display */}
             {(activeSession.status === 'Active' || activeSession.status === 'Waiting') && (
               <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 <Clock className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
@@ -318,7 +301,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             )}
           </div>
 
-          {/* Queue Position Alert Banner */}
           {activeSession.status === 'Waiting' && (
             <div className="p-3 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-b border-amber-200 dark:border-amber-800 text-[11px] font-medium flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
@@ -328,7 +310,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             </div>
           )}
 
-          {/* Message Stream */}
           <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-xs">
             {messages.map((m) => {
               const isUser = m.sender_type === 'student' || m.sender_type === 'guest';
@@ -365,7 +346,6 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Message Input Box */}
           <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
             <input
               type="text"

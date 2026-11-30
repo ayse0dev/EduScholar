@@ -1,8 +1,5 @@
-// backend/controllers/scholarshipController.js
 const scholarshipModel = require('../models/scholarshipModel');
 
-// @desc   Get all scholarships
-// @route  GET /api/scholarships
 const getScholarships = async (req, res) => {
   try {
     const filters = {
@@ -18,8 +15,6 @@ const getScholarships = async (req, res) => {
   }
 };
 
-// @desc   Get single scholarship
-// @route  GET /api/scholarships/:id
 const getScholarship = async (req, res) => {
   try {
     const scholarship = await scholarshipModel.findById(req.params.id);
@@ -31,8 +26,6 @@ const getScholarship = async (req, res) => {
   }
 };
 
-// @desc   Update scholarship status (Open / Closed / Upcoming / Closing Soon)
-// @route  PATCH /api/scholarships/:id/status
 const updateStatus = async (req, res) => {
   try {
     const { status } = req.body;
@@ -50,8 +43,6 @@ const updateStatus = async (req, res) => {
   }
 };
 
-// @desc   Get public landing statistics & active program counts
-// @route  GET /api/scholarships/public-stats
 const getPublicStats = async (req, res) => {
   try {
     const scholarships = await scholarshipModel.findAll();
@@ -94,8 +85,6 @@ const getPublicStats = async (req, res) => {
   }
 };
 
-// @desc   Create a scholarship (staff/admin)
-// @route  POST /api/scholarships
 const createScholarship = async (req, res) => {
   try {
     const scholarship = await scholarshipModel.create(req.body);

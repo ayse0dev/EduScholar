@@ -1,10 +1,6 @@
-// backend/controllers/ticketController.js
 const ticketModel = require('../models/ticketModel');
 const { broadcast } = require('../realtime/socketServer');
 
-// @desc   Get tickets (student gets their own, admin/staff gets all)
-// @route  GET /api/tickets
-// @access Authenticated
 const getTickets = async (req, res) => {
   try {
     const isStudent = req.user?.role === 'student';
@@ -19,9 +15,6 @@ const getTickets = async (req, res) => {
   }
 };
 
-// @desc   Get single ticket by ID or ticket code
-// @route  GET /api/tickets/:id
-// @access Authenticated
 const getTicketById = async (req, res) => {
   try {
     const ticket = await ticketModel.findById(req.params.id);
@@ -40,9 +33,6 @@ const getTicketById = async (req, res) => {
   }
 };
 
-// @desc   Create a new support ticket (applicant to admin)
-// @route  POST /api/tickets
-// @access Authenticated
 const createTicket = async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -57,7 +47,6 @@ const createTicket = async (req, res) => {
 
     const ticket = await ticketModel.create(req.body, req.user);
 
-    // Broadcast real-time ticket creation event
     try {
       broadcast({
         type: 'NEW_SUPPORT_TICKET',
@@ -65,7 +54,6 @@ const createTicket = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // ws optional
     }
 
     res.status(201).json({
@@ -79,9 +67,6 @@ const createTicket = async (req, res) => {
   }
 };
 
-// @desc   Update ticket status / close ticket (admin action)
-// @route  PATCH /api/tickets/:id/status
-// @access Admin / Staff only
 const updateStatus = async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -100,7 +85,6 @@ const updateStatus = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Ticket not found' });
     }
 
-    // Broadcast real-time ticket update
     try {
       broadcast({
         type: 'TICKET_STATUS_UPDATED',
@@ -109,7 +93,6 @@ const updateStatus = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // ws optional
     }
 
     res.json({
@@ -123,9 +106,6 @@ const updateStatus = async (req, res) => {
   }
 };
 
-// @desc   Direct action to close ticket
-// @route  POST /api/tickets/:id/close
-// @access Admin / Staff only
 const closeTicket = async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -144,7 +124,6 @@ const closeTicket = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Ticket not found' });
     }
 
-    // Broadcast real-time ticket closure
     try {
       broadcast({
         type: 'TICKET_STATUS_UPDATED',
@@ -153,7 +132,6 @@ const closeTicket = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // ws optional
     }
 
     res.json({
@@ -167,9 +145,6 @@ const closeTicket = async (req, res) => {
   }
 };
 
-// @desc   Auto-close ticket on inactivity timeout (2 minutes)
-// @route  POST /api/tickets/:id/inactivity-timeout
-// @access Authenticated
 const handleInactivityTimeout = async (req, res) => {
   try {
     const ticket = await ticketModel.updateStatus(req.params.id, {
@@ -190,7 +165,6 @@ const handleInactivityTimeout = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // ws optional
     }
 
     res.json({

@@ -1,16 +1,6 @@
-// backend/services/fundManagementService.js
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 
-/**
- * Scholarship Fund & Revenue Treasury Service
- * 
- * Manages government fund sources, donor endowments, and Funder Drawdown Pull Requests.
- * Allows administrators to request budget tranches from the City Treasury / Sponsoring Agencies
- * with official voucher issuance and audit trail. Connected to PostgreSQL.
- */
-
-// Error carrying an HTTP status so routes can return a meaningful 4xx instead of a blanket 500.
 class FundError extends Error {
   constructor(message, status = 400) {
     super(message);
@@ -18,7 +8,6 @@ class FundError extends Error {
   }
 }
 
-// Allowed forward-only workflow for a drawdown request.
 const DRAWDOWN_TRANSITIONS = {
   'Submitted to Funder Treasury': ['Pending Accountant Pre-Audit', 'Rejected'],
   'Pending Accountant Pre-Audit': ['Pending Treasury Warrant', 'Rejected'],
@@ -27,9 +16,6 @@ const DRAWDOWN_TRANSITIONS = {
 };
 
 class FundManagementService {
-  /**
-   * Get all fund pools with calculated remaining balances
-   */
   async getFundPools() {
     const res = await pool.query('SELECT * FROM treasury_fund_pools ORDER BY created_at ASC');
     return res.rows.map((pool) => {
@@ -46,7 +32,6 @@ class FundManagementService {
         disbursed_amount: disbursed,
         committed_amount: committed,
         paid_out_amount: paidOut,
-        // credited to the vault by Treasury minus what has already been paid out to students/workers
         vault_balance: Math.max(0, disbursed - paidOut),
         remaining_balance: Math.max(0, remaining),
         utilization_rate: `${utilization}%`,
@@ -54,9 +39,6 @@ class FundManagementService {
     });
   }
 
-  /**
-   * Get all funder drawdown pull requests
-   */
   async getDrawdownRequests() {
     const res = await pool.query('SELECT * FROM treasury_drawdown_requests ORDER BY requested_date DESC, created_at DESC');
     return res.rows.map((req) => ({
@@ -66,11 +48,6 @@ class FundManagementService {
     }));
   }
 
-  /**
-   * Create a new formal Funder Drawdown Pull Request.
-   * Safeguards: explicit positive amount, valid fund, amount <= remaining balance
-   * (checked under a row lock so concurrent requests cannot overspend).
-   */
   async createDrawdownRequest({ fund_id, requested_amount, tranche_name, target_programs, justification }, actor = {}) {
     const amount = Number(requested_amount);
     if (!Number.isFinite(amount) || amount <= 0) {
@@ -149,7 +126,6 @@ class FundManagementService {
       client.release();
     }
 
-    // Dispatch real-time in-app notification to City Treasury and System Admins
     try {
       const treasuryUsers = await pool.query("SELECT id FROM users WHERE role IN ('treasury', 'system_admin')");
       for (const tUser of treasuryUsers.rows) {
@@ -180,13 +156,7 @@ class FundManagementService {
     };
   }
 
-  /**
-   * Move a drawdown request through its workflow.
-   * Safeguards: forward-only transitions, the requester cannot act on their own request,
-   * crediting happens exactly once, and rejecting releases the committed amount.
-   */
   async updateDrawdownStatus(id, newStatus, approvalNotes = '', actor = {}) {
-    // Legacy alias used by older clients
     if (newStatus === 'Approved') newStatus = 'Transferred & Credited';
 
     const client = await pool.connect();
@@ -227,7 +197,6 @@ class FundManagementService {
       );
 
       if (isCredited) {
-        // Move from committed to disbursed in fund pool
         await client.query(
           `UPDATE treasury_fund_pools
            SET committed_amount = GREATEST(0, committed_amount - $1),
@@ -239,7 +208,6 @@ class FundManagementService {
           [reqAmount, approvedDate, reqRow.fund_id]
         );
       } else if (isRejected) {
-        // Release the reserved amount back to the pool
         await client.query(
           `UPDATE treasury_fund_pools
            SET committed_amount = GREATEST(0, committed_amount - $1), updated_at = NOW()
@@ -264,7 +232,6 @@ class FundManagementService {
     }
 
     if (isCredited) {
-      // Dispatch notification to Admins that funds have been credited
       try {
         const adminUsers = await pool.query("SELECT id FROM users WHERE role IN ('admin', 'system_admin')");
         for (const aUser of adminUsers.rows) {
@@ -296,9 +263,6 @@ class FundManagementService {
     };
   }
 
-  /**
-   * Create a new Fund Pool
-   */
   async createFundPool(poolData) {
     const id = `FUND-CUSTOM-${Date.now().toString().slice(-4)}`;
     const totalBudget = parseFloat(poolData.total_budget) || 5000000.00;

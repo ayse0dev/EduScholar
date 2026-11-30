@@ -71,27 +71,21 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
 
   return (
     <div className={`space-y-4 ${className}`}>
-      {/* CARD CONTAINER WITH FLIP TRANSITION */}
       <div className="relative group perspective-1000 w-full max-w-[360px] mx-auto min-h-[540px]">
         <div
           className={`relative w-full h-full transition-all duration-700 transform-style-preserve-3d ${
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT SIDE OF OFFICIAL SCHOLAR ID TEMPLATE */}
           <div className="w-full bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative backface-hidden min-h-[540px] flex flex-col justify-between select-none">
-            {/* Template Background Layer */}
             <div 
               className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
               style={{ backgroundImage: 'url("/scholar_id_front.png")' }}
             />
 
-            {/* Dynamic Content Overlay matching exact template dimensions */}
             <div className="relative z-10 flex flex-col h-full justify-between p-5 pt-6 text-slate-900">
-              {/* Header Top Clearance (Aligned with GovServe / EduScholar Logos) */}
               <div className="h-10" />
 
-              {/* ID Photo Container (Aligned with template frame) */}
               <div className="flex justify-center mt-3">
                 <div 
                   className="w-[145px] h-[178px] rounded-2xl overflow-hidden border-[3px] border-[#a07b3b] shadow-md bg-slate-200 cursor-pointer hover:scale-102 transition-transform"
@@ -109,7 +103,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                 </div>
               </div>
 
-              {/* Student Name & Scholar Label */}
               <div className="text-center mt-3 mb-1">
                 <h2 className="font-heading font-black text-lg text-[#8f6d2b] tracking-wide uppercase px-2 truncate">
                   {data.fullName || 'STUDENT NAME'}
@@ -119,9 +112,7 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                 </span>
               </div>
 
-              {/* Student Details with Icons & Underline Styling */}
               <div className="space-y-3.5 px-3 mb-6 text-xs">
-                {/* 1. Student Number */}
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 rounded-full bg-[#1b3a6b] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <User className="h-4 w-4" />
@@ -136,7 +127,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                   </div>
                 </div>
 
-                {/* 2. School */}
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 rounded-full bg-[#b82229] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <Building2 className="h-4 w-4" />
@@ -151,7 +141,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                   </div>
                 </div>
 
-                {/* 3. Scholarship Program */}
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 rounded-full bg-[#d49919] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <GraduationCap className="h-4 w-4" />
@@ -166,7 +155,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                   </div>
                 </div>
 
-                {/* 4. School Year / S.Y. */}
                 <div className="flex items-center gap-3">
                   <div className="w-7 h-7 rounded-full bg-[#1b5e8a] text-white flex items-center justify-center shrink-0 shadow-xs">
                     <BookOpen className="h-4 w-4" />
@@ -182,29 +170,23 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                 </div>
               </div>
 
-              {/* Bottom Footer Spacing (Overlaid on template ribbon) */}
               <div className="h-6" />
             </div>
           </div>
 
-          {/* BACK SIDE OF OFFICIAL SCHOLAR ID TEMPLATE (Visible when flipped) */}
           <div className="w-full bg-white text-slate-900 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative backface-hidden rotate-y-180 absolute inset-0 min-h-[540px] flex flex-col justify-between select-none">
-            {/* Template Background Layer for Back Side */}
             <div 
               className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
               style={{ backgroundImage: 'url("/scholar_id_back.png")' }}
             />
 
-            {/* Dynamic Content Overlay for Back Side */}
             <div className="relative z-10 flex flex-col h-full justify-between p-5 pt-6 text-slate-900">
-              {/* Header Clearance */}
               <div className="text-center mt-6">
                 <span className="font-heading font-black text-xs text-slate-900 tracking-wide uppercase">
                   SCAN FOR VERIFICATION & CONTACT INFO
                 </span>
               </div>
 
-              {/* Dynamic QR Code aligned with template frame */}
               <div className="flex justify-center my-2">
                 <div 
                   className="bg-white p-2.5 rounded-xl border-2 border-slate-900 shadow-md cursor-pointer hover:scale-105 transition-transform"
@@ -215,14 +197,12 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                 </div>
               </div>
 
-              {/* Emergency Contact & Address Header */}
               <div className="text-center">
                 <span className="font-heading font-black text-xs text-slate-950 tracking-wider uppercase block">
                   EMERGENCY CONTACT & ADDRESS
                 </span>
               </div>
 
-              {/* Emergency Contact Details */}
               <div className="space-y-2.5 px-3 text-xs mb-8">
                 <div className="border-b border-slate-900/60 pb-0.5 flex items-baseline justify-between gap-2">
                   <span className="text-[10px] font-black uppercase text-slate-900 shrink-0">FULL NAME:</span>
@@ -245,14 +225,12 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
                 </div>
               </div>
 
-              {/* Bottom Clearance */}
               <div className="h-10" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* CARD ACTION BUTTONS */}
       <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <Button
           variant="secondary"
@@ -298,7 +276,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
         </div>
       </div>
 
-      {/* INTERACTIVE QR CODE & VERIFICATION MODAL */}
       <Modal
         isOpen={showQRModal}
         onClose={() => setShowQRModal(false)}
@@ -306,14 +283,12 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
         maxWidth="md"
       >
         <div className="space-y-6 text-center py-2">
-          {/* Header Badge */}
           <div className="flex justify-center">
             <Badge variant="success" size="md" className="px-3 py-1 font-bold">
               <ShieldCheck className="h-4 w-4 mr-1.5" /> Official QCYDO Verified Scholar
             </Badge>
           </div>
 
-          {/* High Res QR Display */}
           <div className="flex flex-col items-center justify-center p-6 bg-gradient-to-b from-slate-50 to-blue-50/50 dark:from-slate-800 dark:to-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-inner space-y-4">
             <div className="p-4 bg-white rounded-2xl shadow-xl border-4 border-amber-400/80">
               <QRCodeSVG value={qrPayload} size={180} level="H" includeMargin={true} />
@@ -328,7 +303,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
             </div>
           </div>
 
-          {/* Student Verification Details */}
           <div className="text-left bg-slate-50 dark:bg-slate-800/80 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
             <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
               <span className="text-slate-500 dark:text-slate-400">Scholar Name:</span>
@@ -350,7 +324,6 @@ export const EduScholarDigitalIDCard: React.FC<EduScholarDigitalIDCardProps> = (
             </div>
           </div>
 
-          {/* Modal Actions */}
           <div className="flex items-center justify-end gap-2 pt-2">
             <Button variant="outline" size="sm" onClick={handlePrint} leftIcon={<Printer className="h-4 w-4" />}>
               Print Verification Badge

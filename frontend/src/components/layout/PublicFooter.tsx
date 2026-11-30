@@ -3,13 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, Building2, ChevronRight, FileCheck2, GraduationCap, Lock, MessageSquareText, Scale, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
-/**
- * Shared public footer in the GOVSERVE standard (landing/PublicFooter.tsx): fixed dark surface in both themes,
- * brand + help card, four link columns, compliance row, back-to-top and the legal quick row.
- * Every link, address and number here is the one the previous EduScholar footer already published.
- * Compliance badges state only what the system actually does (HTTPS, a published RA 10173 privacy policy,
- * verification codes at sign-in) — no unverified claims.
- */
 export const PublicFooter: React.FC = () => {
   const { isTagalog } = useLanguage();
   const year = new Date().getFullYear();

@@ -1,4 +1,3 @@
-// frontend/src/api/distributions.ts
 import api from './axios';
 
 export interface DistributionBatch {

@@ -10,7 +10,6 @@ export class AidManager {
 
   async allocateFunds(program: string, budget: number) {
     console.log(`[AidManager] Allocating $${budget} across eligible students for program: ${program}`);
-    // Dummy allocation
     this.allocations = this.eligibles.map(student => ({
       studentId: student.id,
       name: student.name,

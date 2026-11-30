@@ -32,8 +32,8 @@ export interface ScholarSubjectGrade {
   code: string;
   title: string;
   units: number;
-  grade: number; // 1.00 - 5.00 grading scale
-  attendanceRate: number; // Percentage
+  grade: number;
+  attendanceRate: number;
   status: 'Passed' | 'Passed with Distinction' | 'Incomplete' | 'Failed';
 }
 
@@ -76,12 +76,10 @@ export const EducationMonitoringReportsPage: React.FC = () => {
   const [selectedStatus, setSelectedStatus] = useState<string>('All');
   const [selectedTerm, setSelectedTerm] = useState<string>('AY 2026-2027 1st Semester');
   
-  // Interactive Modals
   const [viewingRecord, setViewingRecord] = useState<ScholarAcademicAuditRecord | null>(null);
   const [noticeRecipient, setNoticeRecipient] = useState<NoticeRecipient | null>(null);
   const [showNoticeModal, setShowNoticeModal] = useState(false);
 
-  // Sync active submitted student application from LocalStorage
   useEffect(() => {
     try {
       const activeAppRaw = localStorage.getItem('qc_active_student_application');
@@ -182,7 +180,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
     loadAuditRecordsFromDb();
   }, []);
 
-  // Filter Logic
   const filteredRecords = auditRecords.filter((record) => {
     const matchesSearch =
       record.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -197,7 +194,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
     return matchesSearch && matchesSchool && matchesStatus;
   });
 
-  // Calculate Statistics across all audited records
   const totalAudited = auditRecords.length;
   const avgGwa = (auditRecords.reduce((acc, curr) => acc + (Number(curr.currentGwa) || 0), 0) / (totalAudited || 1)).toFixed(2);
   const avgAttendance = (auditRecords.reduce((acc, curr) => acc + (Number(curr.classAttendanceRate) || 0), 0) / (totalAudited || 1)).toFixed(1);
@@ -251,7 +247,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">
@@ -292,9 +287,7 @@ export const EducationMonitoringReportsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Overview Metric Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* 1. Total Audited Scholars */}
         <Card className="border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50/60 via-white to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900">
           <CardContent className="p-4 flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-md">
@@ -314,7 +307,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* 2. City-Wide GWA Performance */}
         <Card className="border-emerald-200 dark:border-emerald-800 bg-gradient-to-br from-emerald-50/60 via-white to-slate-50 dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900">
           <CardContent className="p-4 flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
@@ -334,7 +326,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* 3. Unit Completion Rate */}
         <Card className="border-indigo-200 dark:border-indigo-800 bg-gradient-to-br from-indigo-50/60 via-white to-slate-50 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900">
           <CardContent className="p-4 flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
@@ -354,7 +345,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* 4. Attendance Compliance */}
         <Card className="border-purple-200 dark:border-purple-800 bg-gradient-to-br from-purple-50/60 via-white to-slate-50 dark:from-purple-950/40 dark:via-slate-900 dark:to-slate-900">
           <CardContent className="p-4 flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md">
@@ -374,7 +364,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* 5. Academic Retention Clearance */}
         <Card className="border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50/60 via-white to-slate-50 dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900">
           <CardContent className="p-4 flex items-center gap-3.5">
             <div className="h-11 w-11 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md">
@@ -395,11 +384,9 @@ export const EducationMonitoringReportsPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Main Audit Roster Card */}
       <Card>
         <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
           <div className="flex flex-wrap items-center gap-3">
-            {/* Search Input */}
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
@@ -411,7 +398,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               />
             </div>
 
-            {/* Partner School Filter Dropdown */}
             <div className="flex items-center gap-1.5">
               <Building2 className="h-4 w-4 text-slate-400 shrink-0" />
               <select
@@ -429,7 +415,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               </select>
             </div>
 
-            {/* Term Selector */}
             <div className="flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
               <select
@@ -444,7 +429,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Retention Status Filter Tabs */}
           <div className="flex flex-wrap gap-1">
             {[
               { id: 'All', label: 'All Scholars' },
@@ -501,7 +485,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                     key={record.id}
                     className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    {/* Scholar Name & Pass ID */}
                     <td className="p-4">
                       <div className="flex items-center gap-3">
                         {record.avatar ? (
@@ -529,7 +512,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Partner School & Course */}
                     <td className="p-4">
                       <div>
                         <span className="font-bold text-slate-800 dark:text-slate-200 block">
@@ -544,7 +526,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Scholarship Program & Aid Amount */}
                     <td className="p-4">
                       <div>
                         <span className="font-semibold text-slate-800 dark:text-slate-200 block">
@@ -556,7 +537,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Semester GWA Performance */}
                     <td className="p-4">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">
@@ -579,7 +559,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Unit Completion Rate */}
                     <td className="p-4">
                       <div className="space-y-0.5">
                         <span className="font-bold text-slate-900 dark:text-white block">
@@ -597,7 +576,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Attendance & Service */}
                     <td className="p-4">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1">
@@ -612,7 +590,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Retention Clearance Status */}
                     <td className="p-4">
                       <div>
                         {record.retentionStatus === 'Dean’s List Honors' ? (
@@ -638,7 +615,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
                       </div>
                     </td>
 
-                    {/* Actions */}
                     <td className="p-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <Button
@@ -679,7 +655,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Interactive Grade Sheet & Attendance Audit Modal */}
       {viewingRecord && (
         <Modal
           isOpen={!!viewingRecord}
@@ -726,7 +701,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
           }
         >
           <div className="space-y-5 text-xs">
-            {/* Header Scholar ID Pill */}
             <div className="p-4 bg-gradient-to-r from-blue-50 via-slate-50 to-white dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-blue-200 dark:border-blue-800 grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Scholarship Program</span>
@@ -756,7 +730,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Course Subject Grade Performance Breakdown */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <h4 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -806,7 +779,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Registrar & Auditor Certification Stamp */}
             <div className="p-3.5 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1">
               <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -820,7 +792,6 @@ export const EducationMonitoringReportsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Send Official System Notice Modal */}
       {showNoticeModal && noticeRecipient && (
         <SendScholarshipNoticeModal
           isOpen={showNoticeModal}

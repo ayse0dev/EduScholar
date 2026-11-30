@@ -1,12 +1,5 @@
-// backend/services/geminiOcrService.js
-// Multi-Modal Document Verification Engine powered by Google Gemini Vision API
-
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '';
 
-/**
- * Analyzes an uploaded student document image/PDF via Gemini Vision API or heuristic OCR model.
- * Covers Gap #30 (Enrollment), #32 (Currency), #35 (Academic/GWA), #37 (Classification), #39 (Forgery Inspection).
- */
 async function analyzeDocument(fileBuffer, mimeType = 'image/jpeg', filename = 'document.jpg') {
   try {
     if (GEMINI_API_KEY && fileBuffer) {
@@ -65,7 +58,6 @@ Return ONLY valid raw JSON with no markdown formatting.
     console.warn('[geminiOcrService] Live Gemini API call fallback to heuristic engine:', err.message);
   }
 
-  // Smart Heuristic Vision Fallback Engine (when API key is offline or in trial environment)
   const isGradeSheet = filename.toLowerCase().includes('grade') || filename.toLowerCase().includes('transcript');
   const isEnrollment = filename.toLowerCase().includes('enroll') || filename.toLowerCase().includes('reg');
   const isIndigency = filename.toLowerCase().includes('indigen') || filename.toLowerCase().includes('baro');

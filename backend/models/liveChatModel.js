@@ -1,4 +1,3 @@
-// backend/models/liveChatModel.js
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 
@@ -13,9 +12,6 @@ const ALLOWED_CATEGORIES = [
   'Other Concern',
 ];
 
-/**
- * Calculate queue position for a waiting session
- */
 const getQueuePosition = async (sessionId) => {
   try {
     const sessionRes = await pool.query('SELECT created_at, status FROM live_chat_sessions WHERE id = $1', [sessionId]);
@@ -35,12 +31,8 @@ const getQueuePosition = async (sessionId) => {
   }
 };
 
-/**
- * Create a new Live Chat session (Public guest or logged-in student)
- */
 const createSession = async ({ guest_name, guest_email, category, initial_message, user_id }) => {
   try {
-    // Enforce 3 active/waiting session limit per user or email
     const activeCheck = await pool.query(
       `SELECT COUNT(*)::integer as count 
        FROM live_chat_sessions 
@@ -69,7 +61,6 @@ const createSession = async ({ guest_name, guest_email, category, initial_messag
 
     const session = res.rows[0];
 
-    // Insert initial message into live_chat_messages
     await pool.query(
       `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
        VALUES ($1, $2, $3, $4, $5)`,
@@ -79,7 +70,6 @@ const createSession = async ({ guest_name, guest_email, category, initial_messag
     const queuePosition = await getQueuePosition(session.id);
     session.queue_position = queuePosition;
 
-    // Broadcast live event to Admin Dashboard
     broadcast({
       type: 'LIVE_CHAT_EVENT',
       action: 'NEW_SESSION',
@@ -94,9 +84,6 @@ const createSession = async ({ guest_name, guest_email, category, initial_messag
   }
 };
 
-/**
- * Get all live chat sessions with optional status filter for Admin Dashboard
- */
 const getSessions = async (filters = {}) => {
   try {
     const { status, search } = filters;
@@ -137,7 +124,6 @@ const getSessions = async (filters = {}) => {
 
     const res = await pool.query(query, params);
 
-    // Get count statistics for Admin filter tabs
     const statsRes = await pool.query(`
       SELECT 
         COUNT(CASE WHEN status = 'Active' THEN 1 END)::integer as active_count,
@@ -159,9 +145,6 @@ const getSessions = async (filters = {}) => {
   }
 };
 
-/**
- * Get a single live chat session by ID or Session Code with full message history
- */
 const getSessionById = async (idOrCode) => {
   try {
     const isNumeric = !isNaN(Number(idOrCode)) && /^\d+$/.test(String(idOrCode));
@@ -194,9 +177,6 @@ const getSessionById = async (idOrCode) => {
   }
 };
 
-/**
- * Send a message in a Live Chat session
- */
 const sendMessage = async (sessionId, { sender_type, sender_id, sender_name, message }) => {
   try {
     const sessionRes = await pool.query('SELECT * FROM live_chat_sessions WHERE id = $1', [sessionId]);
@@ -216,7 +196,6 @@ const sendMessage = async (sessionId, { sender_type, sender_id, sender_name, mes
 
     const savedMsg = msgRes.rows[0];
 
-    // Update last_message_at and last_user_activity_at (resets auto-close timer on user activity)
     await pool.query(
       `UPDATE live_chat_sessions 
        SET last_message_at = NOW(), 
@@ -241,9 +220,6 @@ const sendMessage = async (sessionId, { sender_type, sender_id, sender_name, mes
   }
 };
 
-/**
- * Admin action: Accept a Waiting Chat (Waiting -> Active)
- */
 const acceptSession = async (sessionId, adminUser) => {
   try {
     const res = await pool.query(
@@ -260,7 +236,6 @@ const acceptSession = async (sessionId, adminUser) => {
     const session = res.rows[0];
     if (!session) return null;
 
-    // Send automated system notification message in chat
     const sysMsg = `🟢 Admin Officer ${adminUser.name || 'Officer'} has joined the chat session. How can we assist you today?`;
     await pool.query(
       `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
@@ -282,9 +257,6 @@ const acceptSession = async (sessionId, adminUser) => {
   }
 };
 
-/**
- * Admin or system action: Mark chat as Resolved or Closed/Expired (Active -> Resolved -> Archived)
- */
 const updateSessionStatus = async (sessionId, status, adminUser = null, remarks = '') => {
   try {
     const validStatuses = ['Active', 'Resolved', 'Expired', 'Closed', 'Archived'];
@@ -331,12 +303,8 @@ const updateSessionStatus = async (sessionId, status, adminUser = null, remarks 
   }
 };
 
-/**
- * Auto-close chats that have had no user activity for 120 seconds (1-2 minutes)
- */
 const autoCloseInactiveSessions = async () => {
   try {
-    // Find Waiting or Active sessions where last user activity was > 2 minutes ago
     const inactiveRes = await pool.query(`
       SELECT id, session_code, guest_name 
       FROM live_chat_sessions

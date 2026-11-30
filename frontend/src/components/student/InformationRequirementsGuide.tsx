@@ -121,7 +121,6 @@ export const InformationRequirementsGuide: React.FC = () => {
 
   return (
     <Card className="border border-slate-200 shadow-sm bg-white overflow-hidden">
-      {/* Clean White Card Header */}
       <CardHeader className="border-b border-slate-100 p-5 sm:p-6 bg-white">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -160,7 +159,6 @@ export const InformationRequirementsGuide: React.FC = () => {
             <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
               {documents.map(doc => (
                 <tr key={doc.id} className="hover:bg-slate-50/60 transition-colors">
-                  {/* Requirement Name */}
                   <td className="py-4 px-5">
                     <div className="flex items-center gap-2.5">
                       <span className="h-7 w-7 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-[10px] flex items-center justify-center shrink-0 border border-blue-100">
@@ -170,12 +168,10 @@ export const InformationRequirementsGuide: React.FC = () => {
                     </div>
                   </td>
 
-                  {/* Category */}
                   <td className="py-4 px-4 text-slate-600 font-semibold">
                     {doc.category}
                   </td>
 
-                  {/* Attached File */}
                   <td className="py-4 px-4">
                     <div className="flex items-center gap-2 text-blue-700 font-bold">
                       <FileText className="h-4 w-4 text-blue-600 shrink-0" />
@@ -184,12 +180,10 @@ export const InformationRequirementsGuide: React.FC = () => {
                     </div>
                   </td>
 
-                  {/* Date Uploaded */}
                   <td className="py-4 px-4 text-slate-500 font-medium">
                     {doc.uploadDate}
                   </td>
 
-                  {/* Status Confirmation Badge */}
                   <td className="py-4 px-4 text-center">
                     {doc.status === 'verified' ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -202,7 +196,6 @@ export const InformationRequirementsGuide: React.FC = () => {
                     )}
                   </td>
 
-                  {/* Action */}
                   <td className="py-4 px-5 text-right">
                     <label className="cursor-pointer inline-block">
                       <input

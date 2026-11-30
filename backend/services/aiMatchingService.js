@@ -1,8 +1,3 @@
-// backend/services/aiMatchingService.js
-
-/**
- * AI Matching Algorithm - Matches student applications to active scholarship programs
- */
 const matchStudentToScholarships = async (studentData, programs = []) => {
   const defaultPrograms = [
     {
@@ -60,7 +55,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
     let isEligible = true;
     const criteria = program.eligibility_criteria || {};
 
-    // 1. GWA Check
     if (criteria.gwa !== undefined) {
       const requiredGWA = criteria.gwa;
       const studentGWA = Number(studentData.gwa) || 2.0;
@@ -73,7 +67,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
       }
     }
 
-    // 2. Income Check
     if (program.category === 'Economic' || criteria.income !== undefined) {
       const maxIncome = criteria.income || 250000;
       const studentIncome = Number(studentData.annualIncome) || 120000;
@@ -86,7 +79,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
       }
     }
 
-    // 3. Residency Check
     if (criteria.residency) {
       const isQC =
         studentData.city === 'Quezon City' ||
@@ -101,7 +93,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
       }
     }
 
-    // 4. Course Match
     if (criteria.courses && Array.isArray(criteria.courses)) {
       if (criteria.courses.some((c) => studentData.course && studentData.course.toLowerCase().includes(c.toLowerCase()))) {
         score += 20;
@@ -109,7 +100,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
       }
     }
 
-    // 5. Year Level Match
     if (criteria.yearLevel && Array.isArray(criteria.yearLevel)) {
       if (criteria.yearLevel.includes(studentData.yearLevel)) {
         score += 10;
@@ -117,7 +107,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
       }
     }
 
-    // 6. Special Categories (PWD, Solo Parent, 4Ps)
     if (criteria.isPWD && studentData.isPWD) {
       score += 10;
       reasons.push('You qualify as a PWD scholar');
@@ -149,7 +138,6 @@ const matchStudentToScholarships = async (studentData, programs = []) => {
     });
   }
 
-  // Sort by match score descending
   matches.sort((a, b) => b.match_score - a.match_score);
 
   return matches;

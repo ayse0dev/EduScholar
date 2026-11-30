@@ -1,12 +1,6 @@
-// backend/controllers/applicationController.js
 const applicationModel = require('../models/applicationModel');
 const { pool } = require('../config/db');
 
-// ---------------------------------------------------------------------------
-// Server-side program validation (never trust program / amount sent by client)
-// ---------------------------------------------------------------------------
-
-// Find a scholarship in the catalog by program_code or numeric id.
 const resolveScholarship = async (...keys) => {
   for (const key of keys) {
     if (key === undefined || key === null || String(key).trim() === '') continue;
@@ -19,7 +13,6 @@ const resolveScholarship = async (...keys) => {
   return null;
 };
 
-// Find a bursary in the catalog by numeric id.
 const resolveBursary = async (...keys) => {
   for (const key of keys) {
     if (!/^\d+$/.test(String(key ?? '').trim())) continue;
@@ -29,10 +22,6 @@ const resolveBursary = async (...keys) => {
   return null;
 };
 
-// Which application types block each other at APPLY time. Programs are independent: a student
-// may pick any of them, so each type only blocks a second active application of its own type.
-// Receiving both a scholarship and a bursary is handled at AWARD time instead (see
-// findDoubleDippingWarning), so a student who is unsure about one program is never locked out of another.
 const CONFLICTING_TYPES = {
   'Scholarship': ['Scholarship'],
   'Bursary': ['Bursary'],
@@ -42,8 +31,6 @@ const CONFLICTING_TYPES = {
 
 const AWARDED_STATUSES = ['approved', 'granted', 'paid', 'awarded', 'disbursed', 'released'];
 
-// When an admin awards a Scholarship or Bursary, warn if the same student already holds an awarded
-// application of the other aid type. Returns a message or null. Advisory only: the admin decides.
 const findDoubleDippingWarning = async (application) => {
   const type = String(application?.type || '');
   const other = type === 'Scholarship' ? 'Bursary' : type === 'Bursary' ? 'Scholarship' : null;
@@ -66,7 +53,6 @@ const isPastDeadline = (deadline) => {
   return new Date(deadline) < today;
 };
 
-// Find a work-study job by numeric id or job_code.
 const resolveWorkStudyJob = async (...keys) => {
   for (const key of keys) {
     if (key === undefined || key === null || String(key).trim() === '') continue;
@@ -79,11 +65,6 @@ const resolveWorkStudyJob = async (...keys) => {
   return null;
 };
 
-// Returns a human-readable rejection reason, or null when the student may apply.
-// GWA scales in the catalog are mixed: values > 5 are percentages (higher is better),
-// values <= 5 are the PH 1.0-5.0 scale (lower is better). When the student's GWA is
-// on a different scale than the program (or missing) we skip the check and leave it
-// to the human reviewer instead of wrongly rejecting.
 const checkScholarshipEligibility = async (scholarship, studentGwa) => {
   if (!['Open', 'Ongoing'].includes(scholarship.status)) {
     return `"${scholarship.title}" is not accepting applications (status: ${scholarship.status}).`;
@@ -121,22 +102,15 @@ const checkScholarshipEligibility = async (scholarship, studentGwa) => {
   return null;
 };
 
-// ---------------------------------------------------------------------------
-// Award capacity: how LGU programs really work. The budget is appropriated first and the number of
-// slots is sized to fit it. Once a program's slots or the pool budget are used up, further qualified
-// applicants are waitlisted instead of awarded.
-// ---------------------------------------------------------------------------
 const AWARD_STATUSES = ['approved', 'granted', 'awarded'];
 
-// Sum of awarded money + remaining pool budget for a purpose ('scholarship' | 'bursary').
-// Returns a rejection message, or null when there is room (or no pool is configured).
 const checkPoolBudget = async (purpose, awardedType, amount, label) => {
   const pools = await pool.query(
     `SELECT COALESCE(SUM(total_budget), 0)::numeric AS budget, COUNT(*)::int AS n
      FROM treasury_fund_pools WHERE purpose = $1 AND COALESCE(status, 'Active') = 'Active'`,
     [purpose]
   );
-  if (!pools.rows[0].n) return null; // no pool configured for this purpose: nothing to enforce
+  if (!pools.rows[0].n) return null;
   const budget = Number(pools.rows[0].budget);
   const used = await pool.query(
     `SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM applications
@@ -151,11 +125,10 @@ const checkPoolBudget = async (purpose, awardedType, amount, label) => {
   return null;
 };
 
-// Returns a rejection message when the award would exceed the program's slots or the budget.
 const checkAwardCapacity = async (id, { assignedProgramId, assignedAmount }) => {
   const existing = await applicationModel.findById(id);
-  if (!existing) return null; // the model returns the 404
-  if (AWARDED_STATUSES.includes(String(existing.status || '').toLowerCase())) return null; // already awarded: re-save
+  if (!existing) return null;
+  if (AWARDED_STATUSES.includes(String(existing.status || '').toLowerCase())) return null;
 
   const type = String(existing.type || '');
   const programId = assignedProgramId || existing.program_id;
@@ -195,8 +168,6 @@ const checkAwardCapacity = async (id, { assignedProgramId, assignedAmount }) => 
   return null;
 };
 
-// @desc   Get applications (role-aware: student gets own, admin/staff get all)
-// @route  GET /api/applications
 const getMyApplications = async (req, res) => {
   try {
     const filters = { status: req.query.status, type: req.query.type };
@@ -212,15 +183,12 @@ const getMyApplications = async (req, res) => {
   }
 };
 
-// @desc   Get single application details
-// @route  GET /api/applications/:id
 const getApplicationById = async (req, res) => {
   try {
     const application = await applicationModel.findById(req.params.id);
     if (!application) {
       return res.status(404).json({ message: 'Application not found' });
     }
-    // Only owner or admin can view
     if (req.user.role === 'student' && application.user_id !== req.user.id) {
       return res.status(403).json({ message: 'Unauthorized access to application' });
     }
@@ -231,11 +199,8 @@ const getApplicationById = async (req, res) => {
   }
 };
 
-// @desc   Submit a new scholarship/aid application
-// @route  POST /api/applications
 const createApplication = async (req, res) => {
   try {
-    // Validate portal open status for student submissions
     if (req.user?.role === 'student') {
       const portalSettingsModel = require('../models/portalSettingsModel');
       const portalSettings = await portalSettingsModel.getPortalSettings();
@@ -247,8 +212,6 @@ const createApplication = async (req, res) => {
         });
       }
 
-      // Enforce one active application per conflict group (Gap #31: Duplicate Detection).
-      // A scholar may also hold a work-study job; merit scholarship and need-based bursary exclude each other.
       const requestedType = req.body.type || 'Scholarship';
       const conflictTypes = CONFLICTING_TYPES[requestedType] || [requestedType];
       const activeExisting = await applicationModel.findActiveByUserId(req.user.id, conflictTypes);
@@ -268,7 +231,6 @@ const createApplication = async (req, res) => {
         });
       }
 
-      // Gap #34: Scholarship Conflict & Double-Dipping Prevention Check
       if (requestedType === 'Scholarship') {
         const registryCheck = await pool.query(
           `SELECT * FROM student_registry WHERE (user_id = $1 OR LOWER(email) = LOWER($2)) AND LOWER(status) LIKE '%active%'`,
@@ -295,7 +257,6 @@ const createApplication = async (req, res) => {
       formData, documentsSubmitted, remarks
     } = req.body;
 
-    // Resolve program + amount from the catalog; the client-supplied amount is never trusted.
     const appType = type || 'Scholarship';
     const isStudentRequest = req.user?.role === 'student';
     let finalProgramId = programId || 'tertiary-academic';
@@ -337,7 +298,6 @@ const createApplication = async (req, res) => {
         finalAmount = Number(bursary.amount) || 0;
       }
     } else if (appType === 'Work-Study') {
-      // Work-study pays per approved hour, so the application itself carries no fixed amount.
       const job = await resolveWorkStudyJob(jobId, programId, referenceId);
       if (!job && isStudentRequest) {
         return res.status(400).json({ success: false, message: 'Please choose a valid work-study job to apply for.' });
@@ -387,7 +347,6 @@ const createApplication = async (req, res) => {
       remarks: remarks || 'Application submitted via student portal. Verification in progress.',
     });
 
-    // 1. Synchronize user profile fields with submitted form data
     if (formData && req.user && req.user.id) {
       try {
         const studentName = formData.firstName && formData.lastName
@@ -426,7 +385,6 @@ const createApplication = async (req, res) => {
       }
     }
 
-    // 2. Insert submitted attachments into documents database table
     if (Array.isArray(documentsSubmitted) && documentsSubmitted.length > 0 && req.user && req.user.id) {
       try {
         for (const doc of documentsSubmitted) {
@@ -461,9 +419,7 @@ const createApplication = async (req, res) => {
       }
     }
 
-    // 3. Dispatch real-time notification to applicant and staff/admin users
     try {
-      // 3a. Applicant notification
       if (req.user && req.user.id) {
         await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
@@ -476,7 +432,6 @@ const createApplication = async (req, res) => {
         );
       }
 
-      // 3b. System Admin & Admin notifications (Scoped ONLY to administrators)
       const staffUsers = await pool.query("SELECT id, role FROM users WHERE role IN ('system_admin', 'admin')");
 
       for (const staff of staffUsers.rows) {
@@ -494,7 +449,6 @@ const createApplication = async (req, res) => {
         );
       }
 
-      // 3c. WebSocket broadcast
       try {
         const { broadcast } = require('../realtime/socketServer');
         broadcast({
@@ -506,18 +460,15 @@ const createApplication = async (req, res) => {
           timestamp: new Date().toISOString(),
         });
       } catch (wsErr) {
-        // ws optional
       }
     } catch (notifErr) {
       console.warn('[applicationController] Notification error:', notifErr.message);
     }
 
-    // 4. Replicate transaction immediately to Railway/Localhost via AutoSync
     try {
       const { triggerSyncNow } = require('../services/autoSyncService');
       triggerSyncNow();
     } catch (syncErr) {
-      // non-fatal
     }
 
     res.status(201).json(application);
@@ -527,13 +478,10 @@ const createApplication = async (req, res) => {
   }
 };
 
-// @desc   Update application review status (staff/admin)
-// @route  PATCH /api/applications/:id/status
 const updateStatus = async (req, res) => {
   try {
     const { status, notes, remarks, assignedProgramId, assignedProgramName, assignedAmount } = req.body;
 
-    // Block awards beyond the program's slots or the budget (waitlist instead)
     if (AWARD_STATUSES.includes(String(status || '').toLowerCase())) {
       const capacityMessage = await checkAwardCapacity(req.params.id, { assignedProgramId, assignedAmount });
       if (capacityMessage) {
@@ -548,7 +496,6 @@ const updateStatus = async (req, res) => {
     });
     if (!application) return res.status(404).json({ message: 'Application not found' });
 
-    // Broadcast status change immediately to all connected clients
     try {
       const { broadcast } = require('../realtime/socketServer');
       broadcast({
@@ -560,14 +507,12 @@ const updateStatus = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // non-fatal
     }
 
     try {
       const { triggerSyncNow } = require('../services/autoSyncService');
       triggerSyncNow();
     } catch (syncErr) {
-      // non-fatal
     }
 
     if (String(status || '').toLowerCase() === 'waitlisted' && application.user_id) {
@@ -608,8 +553,6 @@ const updateStatus = async (req, res) => {
   }
 };
 
-// @desc   Forward/Send Official Award Certificate to Student Email
-// @route  POST /api/applications/:id/send-certificate
 const sendAwardCertificate = async (req, res) => {
   try {
     const emailService = require('../services/emailService');
@@ -664,15 +607,12 @@ const sendAwardCertificate = async (req, res) => {
   }
 };
 
-// @desc   Resubmit a specific requested missing/amended document (Phase 4 amendment flow)
-// @route  POST /api/applications/:id/resubmit-document
 const resubmitDocument = async (req, res) => {
   try {
     const { pool } = require('../config/db');
     const { documentId, name, size, fileData, category } = req.body;
     const appId = req.params.id;
 
-    // Verify application belongs to user (or user is staff)
     const appRes = await pool.query('SELECT * FROM applications WHERE id = $1', [appId]);
     if (appRes.rows.length === 0) {
       return res.status(404).json({ message: 'Application not found' });
@@ -683,7 +623,6 @@ const resubmitDocument = async (req, res) => {
       return res.status(403).json({ message: 'Unauthorized' });
     }
 
-    // Determine MIME type
     let mimeType = 'application/pdf';
     const docName = name || 'Resubmitted_Document.pdf';
     if (docName.endsWith('.jfif') || docName.endsWith('.jpg') || docName.endsWith('.jpeg') || docName.endsWith('.png')) {
@@ -692,7 +631,6 @@ const resubmitDocument = async (req, res) => {
       mimeType = 'application/json';
     }
 
-    // Insert or update document record
     await pool.query(
       `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, file_data, mime_type)
        VALUES ($1, $2, $3, $4, CURRENT_DATE, 'verified', $5, $6, $7, $8)`,
@@ -708,7 +646,6 @@ const resubmitDocument = async (req, res) => {
       ]
     );
 
-    // Update application status back to 'Under Review' and update notes
     const updatedNotes = `Document [${docName}] resubmitted on ${new Date().toLocaleDateString('en-US')}. Re-queued for QCYDO Committee evaluation.`;
     await pool.query(
       `UPDATE applications
@@ -719,7 +656,6 @@ const resubmitDocument = async (req, res) => {
       [appId, updatedNotes]
     );
 
-    // Notify admins
     try {
       const adminUsers = await pool.query("SELECT id FROM users WHERE role IN ('admin', 'system_admin', 'school_coordinator')");
       for (const admin of adminUsers.rows) {
@@ -748,8 +684,6 @@ const resubmitDocument = async (req, res) => {
   }
 };
 
-// @desc   Dispatch official school verification notice and token link to partner school registrar (Stage 3)
-// @route  POST /api/applications/:id/send-school-verification
 const sendSchoolVerificationNotice = async (req, res) => {
   try {
     const applicationId = req.params.id;
@@ -777,7 +711,6 @@ const sendSchoolVerificationNotice = async (req, res) => {
     const course = application.user_major || formData.course || formData.major || formData.program || 'Undergraduate Degree';
     const referenceNumber = application.application_code || application.reference_id || `APP-QC-2026-${application.id}`;
 
-    // Determine partner school email & name
     const rawSchool = (formData.school || application.school || application.user_dept || formData.department || '').toLowerCase();
     let schoolEmail = 'bcp.edu67@gmail.com';
     let schoolName = 'Bestlink College of the Philippines (BCP)';
@@ -814,7 +747,6 @@ const sendSchoolVerificationNotice = async (req, res) => {
         [schoolEmail, applicationId]
       );
     } catch (e) {
-      // ignore
     }
 
     res.json({

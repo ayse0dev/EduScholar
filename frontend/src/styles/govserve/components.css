@@ -1,14 +1,3 @@
-/* Copied from govserve-ui-standard/styles/components.css for EduScholar.
- * Integration changes only (token VALUES unchanged): --radius-* -> --gs-radius-*, .container -> .gs-container,
- * .grid -> .gs-grid, section.block -> section.gs-block (they collide with Tailwind), and element-level rules
- * (headings, p, a, label, inputs, tables) are scoped to :where(.gs) so existing Tailwind pages are not restyled.
- * Loaded in the Tailwind "components" layer, so Tailwind utilities still win where both apply. */
-/* Components — part of the QC-CIE design system.
- *  Ownership: Public header, buttons, cards, hero, forms, portal shell, page shell, tables, charts, skeletons, steps/wizard, slot picker.
- *  Slice of the original src/index.css: lines 72–397.
- *  Cascade order matters: index.css imports these partials in order.
- */
-/* Header ------------------------------------------------------------ */
 .site-header {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
@@ -35,7 +24,6 @@ nav.main-nav a {
 nav.main-nav a.active { background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; }
 nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
 
-/* Buttons ------------------------------------------------------------ */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-align: center;
   border: 1px solid transparent; border-radius: var(--radius-pill);
@@ -48,12 +36,8 @@ nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
     box-shadow var(--motion-standard) var(--ease-standard),
     transform var(--motion-standard) var(--ease-emphasized);
 }
-/* Phase 8 — the decorative shimmer sweep was removed; hover is a quiet
-   brightness shift so the button reads as stable, not animated. */
 .btn:hover { filter: brightness(.96); }
 .btn:active { transform: translateY(0) scale(.985); }
-/* One focus system (audit §20/§21): the ring is the --focus-ring-* token set,
-   keyboard-only via :focus-visible. */
 .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .btn svg { flex: 0 0 auto; transition: transform var(--motion-standard) var(--ease-emphasized); }
 .btn:hover svg:last-child { transform: translateX(2px); }
@@ -63,16 +47,12 @@ nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
 .btn-navy:hover { background: color-mix(in srgb, var(--navy) 88%, #fff); }
 .btn-outline { background: var(--surface); color: var(--brand-dark); border-color: var(--line); }
 .btn-outline:hover { border-color: var(--accent); background: var(--brand-soft); }
-/* Phase 3: ghost keeps a surface fill and a visible border in every context, so it
-   never collapses into plain text. */
 .btn-ghost { background: var(--surface); color: var(--ink-soft); border-color: var(--line); }
 .btn-ghost:hover { background: var(--surface-2); color: var(--ink); border-color: var(--ink-soft); }
 .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 28%, transparent); }
 .btn-success { background: var(--ok); color: #fff; border-color: color-mix(in srgb, var(--ok) 80%, #000); }
 .btn-success:hover { background: color-mix(in srgb, var(--ok) 88%, #000); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; filter: none; }
-/* Size + shape variants (audit §17–§19): size is .btn-sm, shape is .btn-rect.
-   Shape must come from a variant class, never from the parent context. */
 .btn-sm { padding: .3rem .7rem; font-size: .82rem; }
 .btn-lg { padding: .75rem 1.4rem; font-size: 1rem; }
 .btn-rect { border-radius: var(--gs-radius-sm); }
@@ -81,7 +61,6 @@ nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
   .btn:hover { transform: none; filter: none; }
 }
 
-/* Cards -------------------------------------------------------------- */
 .card {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--gs-radius); padding: 1.25rem; box-shadow: var(--shadow-sm);
@@ -92,7 +71,6 @@ nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 
-/* Hero --------------------------------------------------------------- */
 .hero {
   background:
     radial-gradient(760px 320px at 10% -20%, #e6eefb 0%, transparent 62%),
@@ -146,13 +124,6 @@ nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
 
 section.gs-block { padding: 2.5rem 0; }
 
-/* Forms -------------------------------------------------------------- */
-/* Canonical geometry (UI/UX consistency plan, Phase 1): 48px min-height,
-   12px padding, 16/24 text; label 14/21 · 600 with a 4px gap to its control;
-   16px between fields; 4px above hint/error. `min-height` (not `height`) so
-   larger text settings can grow the control. Compact (.input-sm) and
-   specialised controls (checkbox, radio, range, file, colour, segmented)
-   are intentionally outside this contract. */
 :where(.gs) label { display: block; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height: var(--line-height-normal); margin-bottom: var(--space-1); }
 :where(.gs) :is(input, select, textarea) {
   width: 100%; font: inherit;
@@ -169,10 +140,6 @@ section.gs-block { padding: 2.5rem 0; }
   padding: 0.6rem 0.8rem; font-size: 0.95rem;
 }
 :where(.gs) textarea { min-height: 104px; }
-/* Select (Phase 1E): same box as every other control; the chevron is painted
-   as a centred background so it stays vertically centred whatever the label or
-   hint above it does — no per-page ::after offsets. `background-color` (never
-   the `background` shorthand) must be used by page overrides to keep it. */
 :where(.gs) select:where(:not([multiple], [size], .input-sm)) {
   appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
   padding-right: 2.75rem;
@@ -187,23 +154,15 @@ section.gs-block { padding: 2.5rem 0; }
     linear-gradient(45deg, transparent 50%, var(--accent) 50%),
     linear-gradient(135deg, var(--accent) 50%, transparent 50%); }
 :where(.gs) :is(select, input, textarea):disabled { cursor: not-allowed; }
-/* Same ring as .btn — one focus system (audit §20). Text-entry controls keep
-   :focus alongside :focus-visible so a pointer focus still shows the ring. */
 :where(.gs) :is(input, select, textarea):is(:focus, :focus-visible) {
   outline: none; border-color: var(--accent); box-shadow: var(--focus-ring);
 }
 .field + .field { margin-top: var(--space-4); }
-/* Grid/columns own their spacing through `gap`, so sibling fields must not add a top margin that would misalign columns. */
 .gs-grid > .field + .field { margin-top: 0; }
 .input-sm { padding: .32rem .55rem; font-size: .85rem; max-width: 280px; }
 .stack-sm { display: grid; gap: .45rem; }
-/* Validation state (audit §27): Label → Control → Hint → Error, with the error
-   expressed through the semantic danger token, never a local red. */
 .field-error, .field .field-error, .field-hint, .field .field-hint { display: block; margin: var(--space-1) 0 0; font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
 .field-error, .field .field-error { color: var(--color-danger); }
-/* Proactive guidance shown before submit (Phase 2). The slot keeps its height
-   when empty, so a hint turning into an error — or disappearing once the field
-   is valid — never shifts the fields below it. */
 .field-hint, .field .field-hint { color: var(--ink-soft); }
 .field-guidance, .field .field-guidance { min-height: calc(var(--font-size-xs) * var(--line-height-normal)); }
 .field.has-error input, .field.has-error select, .field.has-error textarea,
@@ -217,7 +176,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .alert-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent); }
 .alert-info { background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); }
 
-/* Portal shell ------------------------------------------------------- */
 .portal {
   display: grid;
   grid-template-columns: var(--sidebar-w, 255px) 1fr;
@@ -286,12 +244,10 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   .portal > aside nav { display: flex; flex-wrap: wrap; gap: .25rem; }
 }
 
-/* Page shell --------------------------------------------------------- */
 .page-head { margin-bottom: 1.3rem; }
 .page-head h1 { margin-bottom: .2rem; }
 .page-head p { color: var(--ink-soft); margin: 0; max-width: 70ch; }
 
-/* Tables ------------------------------------------------------------- */
 :where(.gs) table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 :where(.gs) :is(th, td) { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line-soft); }
 :where(.gs) th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 700; }
@@ -306,13 +262,10 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .badge-danger { background: var(--danger-soft); color: var(--danger); }
 .badge-muted { background: var(--surface-2); color: var(--ink-soft); }
 
-/* The public footer is styled once in pages-public.css (fixed dark surface). */
-
 
 .skip-link { position: absolute; left: -9999px; background: #fff; padding: 0.5rem 1rem; }
 .skip-link:focus { left: 1rem; top: 0.5rem; z-index: 50; }
 
-/* Charts ------------------------------------------------------------- */
 .chart { margin-top: .6rem; }
 .chart-bars { display: flex; align-items: flex-end; gap: .5rem; border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
 .chart-bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .25rem; }
@@ -325,7 +278,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .share-fill { display: block; height: 100%; background: var(--brand); }
 .shortcut-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 
-/* Skeletons & loading ------------------------------------------------ */
 @keyframes sk-shimmer {
   0% { background-position: -600px 0; }
   100% { background-position: 600px 0; }
@@ -349,12 +301,10 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   background-size: 1200px 100%;
 }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
-/* Screen-reader-only text (skeleton regions announce "Loading…" without showing it). */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-/* Skeleton compositions. The form variant mirrors the canonical form geometry. */
 .skeleton-list { display: grid; gap: var(--space-1); }
 .skeleton-list-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
 .skeleton-list-text { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--space-2); }
@@ -365,8 +315,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .fade-in { animation: fade-up .28s ease-out both; }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* One loading primitive (audit §23/§24) — size variants only, no per-feature
-   re-implementations. Sizes come from the icon ladder, duration from motion. */
 .spinner {
   width: var(--icon-sm); height: var(--icon-sm); border-radius: var(--radius-circle);
   border: 2px solid currentColor; border-right-color: transparent;
@@ -381,7 +329,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .empty-state { text-align: center; padding: 2.2rem 1rem; color: var(--ink-soft); }
 .empty-state h3 { color: var(--ink); }
 
-/* Steps / wizard ------------------------------------------------------ */
 .steps { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
 .step {
   display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600;
@@ -396,7 +343,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .step.active .step-no { background: var(--brand); color: #fff; }
 .step.done .step-no { background: var(--ok); color: #fff; }
 
-/* Slot picker --------------------------------------------------------- */
 .slots { display: flex; flex-wrap: wrap; gap: .5rem; }
 .slot {
   border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-pill);
@@ -416,9 +362,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .toast.err { background: var(--danger); }
 
 
-/* ------------------------------------------------------------ cookie notice */
-/* Notice + preference dialog (implementation plan §5.3). Non-blocking: it never
-   covers a sign-in or registration control, and every optional category starts off. */
 .cookie-notice {
   position: fixed;
   inset-inline: 0;
@@ -503,8 +446,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   color: var(--ink-soft);
 }
 
-/* Refund record — a parallel, clearly-labelled panel beside the payment card,
-   so a refund never reads as a change to the payment state itself. */
 .refund-panel {
   border-left: 3px solid var(--brand);
 }
@@ -515,7 +456,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
   border-left-color: var(--ok);
 }
 
-/* Language switch on the sign-in / registration pane (plan §8.4). */
 .auth-pane-actions {
   display: flex;
   justify-content: flex-end;

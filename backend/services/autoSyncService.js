@@ -1,16 +1,3 @@
-/**
- * backend/services/autoSyncService.js
- * 
- * Continuous Bidirectional Auto-Sync Engine between Railway Cloud PostgreSQL and Localhost PostgreSQL.
- * 
- * Features:
- * - Automatically pulls new records from Railway into Localhost.
- * - Automatically pushes new records from Localhost into Railway.
- * - Handles JSONB serialization properly.
- * - Non-blocking background worker with automatic error recovery and network drop tolerance.
- * - Exposes triggerSyncNow() for immediate event-driven replication after user/application creation.
- */
-
 const { Pool } = require('pg');
 
 const localUrl = process.env.LOCAL_DATABASE_URL || 'postgresql://postgres:January10@localhost:5432/eduscholar';
@@ -63,18 +50,13 @@ function getPools() {
   return { localPool, railwayPool };
 }
 
-/**
- * Replicate a single table in a given direction (source -> target)
- */
 async function syncTableDirection(sourcePool, targetPool, table, direction) {
   try {
-    // Verify existence on both
     const checkSource = await sourcePool.query(`SELECT to_regclass('${table}')`);
     if (!checkSource.rows[0]?.to_regclass) return 0;
     const checkTarget = await targetPool.query(`SELECT to_regclass('${table}')`);
     if (!checkTarget.rows[0]?.to_regclass) return 0;
 
-    // Pull rows from source
     const { rows } = await sourcePool.query(`SELECT * FROM ${table} ORDER BY id ASC`);
     if (!rows || rows.length === 0) return 0;
 
@@ -117,14 +99,12 @@ async function syncTableDirection(sourcePool, targetPool, table, direction) {
       syncedCount++;
     }
 
-    // Refresh sequence if numeric id
     if (rows.length > 0 && rows[0].id !== undefined) {
       try {
         await targetPool.query(
           `SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE((SELECT MAX(id) + 1 FROM ${table}), 1), false);`
         );
       } catch (e) {
-        // non-fatal
       }
     }
 
@@ -135,11 +115,6 @@ async function syncTableDirection(sourcePool, targetPool, table, direction) {
   }
 }
 
-/**
- * Executes a full synchronization cycle:
- * 1. Railway -> Localhost (Pull latest cloud updates)
- * 2. Localhost -> Railway (Push any local/offline changes)
- */
 async function executeSyncCycle() {
   if (isSyncRunning) return;
   const pools = getPools();
@@ -149,19 +124,16 @@ async function executeSyncCycle() {
   syncStats.lastStatus = 'syncing';
 
   try {
-    // 1. Health check connections
     await pools.localPool.query('SELECT 1');
     await pools.railwayPool.query('SELECT 1');
 
     let pulledCount = 0;
     let pushedCount = 0;
 
-    // Step 1: Railway -> Localhost
     for (const table of TABLES_TO_SYNC) {
       pulledCount += await syncTableDirection(pools.railwayPool, pools.localPool, table, 'pull');
     }
 
-    // Step 2: Localhost -> Railway
     for (const table of TABLES_TO_SYNC) {
       pushedCount += await syncTableDirection(pools.localPool, pools.railwayPool, table, 'push');
     }
@@ -174,7 +146,6 @@ async function executeSyncCycle() {
   } catch (err) {
     syncStats.consecutiveFailures++;
     syncStats.lastStatus = `network_unreachable: ${err.message}`;
-    // Quiet warning on network drop - will retry on next cycle
     if (syncStats.consecutiveFailures <= 2) {
       console.warn('[AutoSync] Cloud connection paused (network disconnected or unreachable). Will auto-resume on reconnection.');
     }
@@ -183,9 +154,6 @@ async function executeSyncCycle() {
   }
 }
 
-/**
- * Start the background continuous synchronization daemon
- */
 function startAutoSync(intervalSeconds = 12) {
   if (!railwayUrl) {
     console.log(LOCAL_ONLY ? '[AutoSync] LOCAL_ONLY=true. Auto-sync daemon idle.' : '[AutoSync] RAILWAY_DATABASE_URL not detected in .env. Auto-sync daemon idle.');
@@ -198,23 +166,17 @@ function startAutoSync(intervalSeconds = 12) {
 
   console.log(`[AutoSync] 🚀 Auto-sync background daemon started (polling every ${intervalSeconds}s)...`);
   
-  // Initial sync on startup
   setTimeout(() => {
     executeSyncCycle().catch(() => {});
   }, 2000);
 
-  // Periodic replication loop
   syncInterval = setInterval(() => {
     executeSyncCycle().catch(() => {});
   }, intervalSeconds * 1000);
 }
 
-/**
- * Trigger an immediate replication cycle (e.g. after user signs up or applies)
- */
 async function triggerSyncNow() {
   if (!railwayUrl) return;
-  // Trigger asynchronously without blocking the request response
   setImmediate(() => {
     executeSyncCycle().catch((err) => {
       console.warn('[AutoSync] Triggered sync notice:', err.message);
@@ -222,9 +184,6 @@ async function triggerSyncNow() {
   });
 }
 
-/**
- * Return live sync health metrics
- */
 function getSyncStatus() {
   return {
     daemonActive: Boolean(syncInterval),

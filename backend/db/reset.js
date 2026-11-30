@@ -1,5 +1,3 @@
-// backend/db/reset.js
-// Standalone script to completely reset and reseed the PostgreSQL database.
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');

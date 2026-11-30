@@ -1,4 +1,3 @@
-// backend/routes/qcid.js
 const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/auth');
@@ -7,7 +6,6 @@ const { requireRole, ROLES } = authMiddleware;
 router.use(authMiddleware);
 const qcIdService = require('../services/qcIdService');
 
-// GET /api/qcid/directory - Search or list registered QC citizens
 router.get('/directory', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   try {
     const { query } = req.query;
@@ -23,7 +21,6 @@ router.get('/directory', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   }
 });
 
-// GET /api/qcid/lookup/:idNumber - Lookup citizen details by ID
 router.get('/lookup/:idNumber', async (req, res) => {
   try {
     const resident = await qcIdService.lookupById(req.params.idNumber);
@@ -37,7 +34,6 @@ router.get('/lookup/:idNumber', async (req, res) => {
   }
 });
 
-// POST /api/qcid/verify - Verify applicant residency, voter status, and scholarship eligibility
 router.post('/verify', async (req, res) => {
   try {
     const result = await qcIdService.verifyApplicant(req.body);

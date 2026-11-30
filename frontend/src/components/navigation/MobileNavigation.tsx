@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Menu } from 'lucide-react';
 import { badgeLabel, badgeValue, type NavItem } from './types';
 
-/** Phone bottom bar: the first four destinations plus the "More" trigger. Tapping a destination closes More. */
 export default function MobileNavigation({
   primary,
   moreOpen,

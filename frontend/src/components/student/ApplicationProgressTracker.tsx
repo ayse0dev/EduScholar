@@ -15,14 +15,13 @@ export interface StudentApplicationItem {
   category: string;
   yearLevel: string;
   semester: string;
-  statusStage: number; // 1 to 6
+  statusStage: number;
   statusLabel: string;
   statusType: 'in_progress' | 'approved' | 'rejected';
   validationRemark: string;
   progressPercent: number;
 }
 
-// 6 Official Scholarship Milestones
 const MILESTONES = [
   { step: 1, name: 'Application', desc: 'Form Filed & Encoded' },
   { step: 2, name: 'Document Review', desc: 'Vault OCR Verification' },
@@ -32,10 +31,6 @@ const MILESTONES = [
   { step: 6, name: 'Confirmation', desc: 'Stipend Remittance' },
 ];
 
-/**
- * Maps live database status & progress to the 6 official scholarship stages
- * confirming transitions across Student, Coordinator, Supervisor, Admin, and Treasury.
- */
 function resolveApplicationStage(app: any): {
   stage: number;
   label: string;
@@ -46,7 +41,6 @@ function resolveApplicationStage(app: any): {
   const status = String(app.status || '').toLowerCase().trim();
   const remarks = app.remarks || app.notes || '';
 
-  // 1. Stage 6: Paid / Disbursed / Remitted (Confirmed by City Treasury)
   if (
     status === 'paid' ||
     status === 'disbursed' ||
@@ -64,7 +58,6 @@ function resolveApplicationStage(app: any): {
     };
   }
 
-  // 2. Stage 6 (In-progress remittance): Approved / Granted (Passed Stage 5 Board Approval, advanced to Treasury Remittance)
   if (status === 'approved' || status === 'granted') {
     return {
       stage: 6,
@@ -85,7 +78,6 @@ function resolveApplicationStage(app: any): {
     };
   }
 
-  // 3. Stage 4: Assessment / Supervisor Evaluation / Board Scoring
   if (
     status === 'interview scheduled' ||
     status === 'assessment' ||
@@ -106,7 +98,6 @@ function resolveApplicationStage(app: any): {
     };
   }
 
-  // 4. Stage 3: Eligibility & School Endorsement (Confirmed by School Coordinator)
   if (
     status === 'eligibility' ||
     status === 'eligible' ||
@@ -124,7 +115,6 @@ function resolveApplicationStage(app: any): {
     };
   }
 
-  // 5. Stage 2: Document Review / Under Review / Pending Screening
   if (
     status === 'under review' ||
     status === 'pending' ||
@@ -141,7 +131,6 @@ function resolveApplicationStage(app: any): {
     };
   }
 
-  // 6. Stage 1: Application Form Encoded / Submitted
   return {
     stage: 1,
     label: 'Application Encoded',
@@ -162,7 +151,6 @@ export const ApplicationProgressTracker: React.FC = () => {
   const fetchApplicationData = useCallback(async (showLoading = false) => {
     if (showLoading) setIsLoading(true);
     try {
-      // 1. Fetch live data directly from PostgreSQL Backend API
       const res = await getMyApplications();
       const apps = Array.isArray(res?.data) ? res.data : [];
 
@@ -186,14 +174,10 @@ export const ApplicationProgressTracker: React.FC = () => {
         return;
       }
 
-      // 2. Server returned 0 applications: Database is verified empty!
-      // Purge any stale client-side cache so fake/static data is NEVER shown
       clearActiveStudentApplication(user?.email);
       setAppData(null);
     } catch (err) {
       console.warn('[ApplicationProgressTracker] Real-time fetch error:', err);
-      // In case of network error, do NOT resurrect stale local storage records
-      // Ground truth resides on the server
       clearActiveStudentApplication(user?.email);
       setAppData(null);
     } finally {
@@ -202,12 +186,10 @@ export const ApplicationProgressTracker: React.FC = () => {
     }
   }, [user]);
 
-  // Initial load
   useEffect(() => {
     fetchApplicationData(true);
   }, [fetchApplicationData]);
 
-  // 1. Instant WebSocket Real-time Push (0ms delay across all devices)
   useEffect(() => {
     const unsubscribe = subscribeToTable('applications', (event) => {
       console.log('[ApplicationProgressTracker] ⚡ Instant WebSocket application event:', event.action);
@@ -216,7 +198,6 @@ export const ApplicationProgressTracker: React.FC = () => {
     return () => unsubscribe();
   }, [subscribeToTable, fetchApplicationData]);
 
-  // 2. Instant Cross-Tab BroadcastChannel (0ms delay between open tabs)
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') {
       const channel = new BroadcastChannel('eduscholar_app_sync');
@@ -230,7 +211,6 @@ export const ApplicationProgressTracker: React.FC = () => {
     }
   }, [fetchApplicationData]);
 
-  // 3. Instant Window/Tab Focus & Visibility Event (0ms delay on tab switch)
   useEffect(() => {
     const onFocus = () => {
       fetchApplicationData(false);
@@ -248,7 +228,6 @@ export const ApplicationProgressTracker: React.FC = () => {
     };
   }, [fetchApplicationData]);
 
-  // 4. Background Polling Fallback (every 4 seconds)
   useEffect(() => {
     const interval = setInterval(() => {
       fetchApplicationData(false);
@@ -272,7 +251,6 @@ export const ApplicationProgressTracker: React.FC = () => {
     );
   }
 
-  // If no application has been submitted yet by this student
   if (!appData) {
     return (
       <Card className="border border-dashed border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs rounded-3xl">
@@ -306,9 +284,7 @@ export const ApplicationProgressTracker: React.FC = () => {
 
   return (
     <div id="application-milestones" className="space-y-6 scroll-mt-6">
-      {/* 6 Progress Milestones Card */}
       <Card className="border border-slate-200 dark:border-slate-800 shadow-md bg-white dark:bg-slate-900 overflow-hidden rounded-3xl">
-        {/* Header */}
         <CardHeader className="bg-slate-900 text-white p-5 sm:p-6 border-b border-slate-800">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -328,7 +304,6 @@ export const ApplicationProgressTracker: React.FC = () => {
               </CardDescription>
             </div>
 
-            {/* Real-time Status Badge & Live Sync (Replaces Set Stage) */}
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-2 bg-slate-800/90 px-3.5 py-2 rounded-2xl border border-slate-700/80 shadow-xs">
                 <span className="relative flex h-2.5 w-2.5">
@@ -360,7 +335,6 @@ export const ApplicationProgressTracker: React.FC = () => {
             </div>
           </div>
 
-          {/* Progress Bar Track */}
           <div className="mt-5 space-y-2 pt-3 border-t border-slate-800">
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-slate-300 flex items-center gap-2">
@@ -381,7 +355,6 @@ export const ApplicationProgressTracker: React.FC = () => {
           </div>
         </CardHeader>
 
-        {/* 6 Milestones Grid */}
         <CardContent className="p-5 sm:p-6 bg-slate-50/50 dark:bg-slate-900/50">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {MILESTONES.map(m => {
@@ -430,7 +403,6 @@ export const ApplicationProgressTracker: React.FC = () => {
             })}
           </div>
 
-          {/* Validation & Officer Remarks Box */}
           <div className="mt-4 p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 flex items-start gap-3 shadow-xs">
             <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
               <ShieldCheck className="h-5 w-5" />
@@ -448,7 +420,6 @@ export const ApplicationProgressTracker: React.FC = () => {
                 {appData.validationRemark}
               </p>
 
-              {/* Dynamic Status / Expected Timeline Banner */}
               {currentStage >= 6 ? (
                 <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-slate-100 dark:border-slate-700">
                   <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">

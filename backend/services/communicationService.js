@@ -1,11 +1,6 @@
-// backend/services/communicationService.js
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 
-/**
- * Helper to compute operating hours in Philippine Standard Time (PHT, UTC+8)
- * Desk Operating Hours: 8:00 AM to 5:00 PM PHT (08:00 to 17:00 PHT)
- */
 function getPhilippineTimeInfo() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat('en-US', {
@@ -19,7 +14,7 @@ function getPhilippineTimeInfo() {
   const hour = parseInt(parts.find((p) => p.type === 'hour')?.value || '0', 10);
   const minute = parseInt(parts.find((p) => p.type === 'minute')?.value || '0', 10);
   const second = parseInt(parts.find((p) => p.type === 'second')?.value || '0', 10);
-  const isOpen = hour >= 8 && hour < 17; // 8:00 AM (08:00) to 4:59:59 PM (<17:00). Closes automatically at 5:00 PM PHT!
+  const isOpen = hour >= 8 && hour < 17;
 
   return {
     isOpen,
@@ -33,16 +28,10 @@ function getPhilippineTimeInfo() {
 }
 
 class CommunicationService {
-  /**
-   * Return current operating hours status in PHT
-   */
   getOperatingHoursStatus() {
     return getPhilippineTimeInfo();
   }
 
-  /**
-   * Fetch all active announcements
-   */
   async getAnnouncements(filters = {}) {
     try {
       const { targetGroup, search } = filters;
@@ -73,9 +62,6 @@ class CommunicationService {
     }
   }
 
-  /**
-   * Create a bulk announcement and notify targeted scholars
-   */
   async createAnnouncement(data, creatorUser) {
     try {
       const code = `ANC-${Math.floor(100 + Math.random() * 900)}`;
@@ -95,7 +81,6 @@ class CommunicationService {
 
       const createdAnnouncement = res.rows[0];
 
-      // Dispatch in-app notifications to targeted students
       try {
         let studentQuery = `SELECT id FROM users WHERE role = 'student'`;
         const studentRes = await pool.query(studentQuery);
@@ -123,21 +108,10 @@ class CommunicationService {
     }
   }
 
-  /**
-   * Get list of conversations for current user
-   * - Student: STRICTLY their official Financial Aid Desk thread only (prevent access to Treasury & Admissions Evaluators)
-   * - Treasury: Inter-agency desks (Scholarship Admin, COA Audit, University Bursars)
-   * - Supervisor: Inter-agency desks (Scholarship Admin, School Coordinators, Evaluation Unit)
-   * - School Coordinator: Inter-agency desks (Scholarship Admin, City Treasury) + School student inquiries
-   * - Admin/System Admin: All student live chat inquiries + Inter-departmental desks
-   */
   async getConversations(currentUser) {
     try {
       const userRole = currentUser.role || 'student';
 
-      // =========================================================================
-      // 1. STUDENT VIEW: Strictly Financial Aid Review Desk only
-      // =========================================================================
       if (userRole === 'student') {
         const convId = `conv-student-${currentUser.id}`;
         const msgRes = await pool.query(
@@ -173,9 +147,6 @@ class CommunicationService {
         return threads;
       }
 
-      // =========================================================================
-      // 2. TREASURY OFFICER VIEW
-      // =========================================================================
       if (userRole === 'treasury') {
         const treasuryThreads = [
           {
@@ -216,7 +187,6 @@ class CommunicationService {
           },
         ];
 
-        // Fetch latest messages and unread counts for each treasury channel
         for (const thread of treasuryThreads) {
           const latestRes = await pool.query(
             `SELECT message, created_at, sender_name, sender_role, is_read 
@@ -244,9 +214,6 @@ class CommunicationService {
         return treasuryThreads;
       }
 
-      // =========================================================================
-      // 3. SUPERVISOR VIEW
-      // =========================================================================
       if (userRole === 'supervisor') {
         const supervisorThreads = [
           {
@@ -314,9 +281,6 @@ class CommunicationService {
         return supervisorThreads;
       }
 
-      // =========================================================================
-      // 4. SCHOOL COORDINATOR VIEW
-      // =========================================================================
       if (userRole === 'school_coordinator') {
         const coordinatorThreads = [
           {
@@ -372,12 +336,8 @@ class CommunicationService {
         return coordinatorThreads;
       }
 
-      // =========================================================================
-      // 5. ADMIN & SYSTEM ADMIN VIEW
-      // =========================================================================
       const threads = [];
 
-      // A. Inter-Departmental Official Desks
       const interDeptThreads = [
         {
           conversation_id: 'conv-treasury-admin',
@@ -442,7 +402,6 @@ class CommunicationService {
         threads.push(thread);
       }
 
-      // B. Fetch standard student live chat conversations
       const studentsRes = await pool.query(
         `SELECT 
            u.id, 
@@ -488,7 +447,6 @@ class CommunicationService {
         const lastMsg = latestMsgRes.rows[0];
         const unreadCount = parseInt(unreadRes.rows[0]?.count || 0);
 
-        // Derive accurate scholarship/application status
         let academicStatus = 'Registered Applicant';
         let statusBadgeVariant = 'outline';
 
@@ -544,19 +502,14 @@ class CommunicationService {
     }
   }
 
-  /**
-   * Fetch full chat message history for a conversation
-   */
   async getMessages(conversationId, currentUser) {
     try {
-      // 1. Strict student access control: students can ONLY access their own Financial Aid desk thread
       if (currentUser?.role === 'student' && conversationId !== `conv-student-${currentUser.id}`) {
         const err = new Error('Access denied. Students are restricted to the official Financial Aid Review Desk only.');
         err.statusCode = 403;
         throw err;
       }
 
-      // 2. Strict treasury/evaluator access control: cannot directly access student chat threads
       if (
         (currentUser?.role === 'treasury' || currentUser?.role === 'supervisor') &&
         conversationId.startsWith('conv-student-')
@@ -576,7 +529,6 @@ class CommunicationService {
 
       let messages = res.rows;
 
-      // If this is an inter-agency or support ticket conversation and no messages exist yet, auto-populate welcome context
       if (messages.length === 0) {
         let initialText = null;
         let senderName = 'System Desk';
@@ -636,7 +588,6 @@ class CommunicationService {
         }
       }
 
-      // Auto mark messages as read for recipient
       if (currentUser && messages.length > 0) {
         await pool.query(
           `UPDATE chat_messages SET is_read = TRUE 
@@ -652,12 +603,8 @@ class CommunicationService {
     }
   }
 
-  /**
-   * Send a new chat message
-   */
   async sendMessage(data, currentUser) {
     try {
-      // 1. Operating Hours Enforcement for Students (8:00 AM to 5:00 PM Philippine Standard Time)
       if (currentUser.role === 'student') {
         const timeInfo = getPhilippineTimeInfo();
         if (!timeInfo.isOpen) {
@@ -669,13 +616,11 @@ class CommunicationService {
         }
       }
 
-      // 2. Strict conversation destination routing
       let conversationId = data.conversation_id || data.conversationId;
       if (currentUser.role === 'student') {
         conversationId = `conv-student-${currentUser.id}`;
       }
 
-      // 3. Prevent Treasury & Supervisor from directly chatting with students
       if (
         (currentUser.role === 'treasury' || currentUser.role === 'supervisor') &&
         conversationId.startsWith('conv-student-')
@@ -732,7 +677,6 @@ class CommunicationService {
 
       const savedMessage = res.rows[0];
 
-      // Broadcast new message immediately via WebSocket to all connected clients
       try {
         broadcast({
           type: 'DB_EVENT',
@@ -745,7 +689,6 @@ class CommunicationService {
         console.warn('[CommunicationService.sendMessage] WebSocket broadcast note:', wsErr.message);
       }
 
-      // Create in-app notification for the recipient(s)
       try {
         if (conversationId === 'conv-treasury-admin') {
           const targetRole = senderRole === 'treasury' ? 'admin' : 'treasury';
@@ -776,7 +719,6 @@ class CommunicationService {
             );
           }
         } else if (currentUser.role === 'student') {
-          // Notify admins
           const adminUsers = await pool.query("SELECT id FROM users WHERE role IN ('admin', 'system_admin')");
           for (const admin of adminUsers.rows) {
             await pool.query(
@@ -790,7 +732,6 @@ class CommunicationService {
             );
           }
         } else {
-          // Admin replying to student
           let targetStudentId = null;
           const studentIdMatch = conversationId.match(/conv-student-(\d+)/);
           if (studentIdMatch && studentIdMatch[1]) {

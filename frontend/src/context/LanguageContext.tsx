@@ -13,7 +13,6 @@ interface LanguageContextType {
 
 export const DICTIONARY: Record<Language, Record<string, string>> = {
   en: {
-    // Navigation
     'nav.home': 'HOME',
     'nav.eservices': 'eSERVICES',
     'nav.charter': "CITIZEN'S CHARTER",
@@ -33,12 +32,10 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'nav.eduScholarTitle': 'Education and Scholarship',
     'nav.eduScholarDesc': 'QC Campus Aid Hub & Student Grants',
 
-    // Language Toggle
     'lang.name': 'English',
     'lang.switchPrompt': 'Palitan sa Tagalog (Filipino)',
     'lang.switchedToast': 'Switched system language to English',
 
-    // Home Page (QCeServicesHomePage)
     'home.heroTitle': 'Welcome to QC eServices',
     'home.heroSubtitle': '"Empowering QCitizens with seamless, intelligent, and accessible city services."',
     'home.aboutTag': 'About the Platform',
@@ -51,7 +48,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'home.qcService': 'QC eService',
     'home.viewServices': 'View Active Portal',
 
-    // Service Cards
     'service.citizen.title': 'Citizen Information & Engagement',
     'service.citizen.desc': 'Public announcements, community consultations, citizen feedback & city hall engagement portal.',
     'service.permits.title': 'Permits & Licensing Management',
@@ -73,7 +69,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'service.assets.title': 'Public Assets & Facilities Management',
     'service.assets.desc': 'City hall venue reservations, public parks, municipal hall facility bookings & asset tracking.',
 
-    // EduScholar Landing Page
     'landing.heroTitle': 'Quezon City Scholarship Program (QCSP)',
     'landing.heroSubtitle': 'Empowering Quezon City youth through accessible tertiary and vocational education grants, automated disbursements, and merit recognitions.',
     'landing.step1Title': '1. Create & Verify Account',
@@ -94,7 +89,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'landing.stayUpdated': 'Stay Updated',
     'landing.stayUpdatedSubtitle': 'Subscribe to official announcements, deadlines, and intake schedules directly from QC Youth Development Office.',
 
-    // E-Scholar Page
     'escholar.heroTag': 'QC CAMPUS AID HUB',
     'escholar.heroTitle': 'QC E-SCHOLAR SERVICES HUB',
     'escholar.heroSubtitle': 'Unified digital services portal for Quezon City scholars, applicants, and educational partners. Access self-service tools, check eligibility, apply for aid, and manage scholarship renewals.',
@@ -102,7 +96,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'escholar.sec1Title': 'Available E-Scholar Services',
     'escholar.sec1Subtitle': 'Choose an interactive service module below to start your scholarship application or manage your profile.',
 
-    // E-Guide Page
     'eguide.heroTitle': 'Scholarship E-Guide & Policy Handbook',
     'eguide.heroSubtitle': 'Official guidelines on the QCSP Grant Matrix, 10-Step New Applicant procedure, Semestral Renewal requirements, retention rules, and Scholarship Screening Committee (SSC) governance.',
     'eguide.breadcrumb': 'Scholarship E-Guide & Policy Handbook',
@@ -111,14 +104,12 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'eguide.tabGovernance': 'SSC Committee Governance',
     'eguide.tabPolicies': 'General Policies & Retention',
 
-    // Available Programs Page
     'prog.breadcrumb': 'QC Scholars’ Guide & Available Programs',
     'prog.heroTitle': 'QC Scholars’ Guide & Available Programs',
     'prog.heroSubtitle': 'The Quezon City Scholarship Program (QCSP) aims to provide financial assistance in the form of tuition fee grants and living stipends to deserving and underprivileged students across Senior High School, Tertiary, Postgraduate, and Vocational levels.',
     'prog.accordionTitle': 'Scholarship Categories & Track Details',
     'prog.accordionSubtitle': 'Click each category drawer to view specific sub-tracks, grant values, eligibility requirements, and documentary attachments.',
 
-    // Footer
     'footer.rights': 'All rights reserved. Quezon City Government.',
     'footer.disclaimer': 'Official eServices platform of Quezon City Local Government Unit.',
     'footer.privacy': 'Data Privacy Policy',
@@ -127,7 +118,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
   },
 
   tl: {
-    // Navigation
     'nav.home': 'TAHANAN',
     'nav.eservices': 'MGA eSERBISYO',
     'nav.charter': 'KARTA NG MAMAMAYAN',
@@ -147,12 +137,10 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'nav.eduScholarTitle': 'Edukasyon at Iskolarship',
     'nav.eduScholarDesc': 'QC Campus Aid Hub at Tulong-Pinansyal',
 
-    // Language Toggle
     'lang.name': 'Tagalog',
     'lang.switchPrompt': 'Switch to English',
     'lang.switchedToast': 'Inilipat ang wika ng sistema sa Tagalog (Filipino)',
 
-    // Home Page (QCeServicesHomePage)
     'home.heroTitle': 'Maligayang Pagdating sa QC eServices',
     'home.heroSubtitle': '"Pinapalakas ang mga QCitizen sa pamamagitan ng maayos, matalino, at madaling ma-access na mga serbisyo ng lungsod."',
     'home.aboutTag': 'Tungkol sa Plataporma',
@@ -165,7 +153,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'home.qcService': 'Serbisyo ng QC',
     'home.viewServices': 'Tingnan ang Aktibong Portal',
 
-    // Service Cards
     'service.citizen.title': 'Impormasyon at Pakikipag-ugnayan ng Mamamayan',
     'service.citizen.desc': 'Mga pampublikong anunsyo, konsultasyon sa komunidad, feedback ng mamamayan at portal ng pakikipag-ugnayan sa city hall.',
     'service.permits.title': 'Pamamahala ng mga Permit at Lisensya',
@@ -187,7 +174,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'service.assets.title': 'Pamamahala ng mga Ari-arian at Pasilidad ng Bayan',
     'service.assets.desc': 'Reserbasyon sa city hall venue, mga pampublikong parke, pagpapareserba ng pasilidad sa munisipyo at pagsubaybay sa ari-arian.',
 
-    // EduScholar Landing Page
     'landing.heroTitle': 'Programa sa Iskolarship ng Lungsod Quezon (QCSP)',
     'landing.heroSubtitle': 'Pagpapalakas sa kabataang Lungsod Quezon sa pamamagitan ng abot-kamay na tulong-pinansyal sa kolehiyo at bokasyonal na edukasyon, automated na disbursement, at pagkilala sa kahusayan.',
     'landing.step1Title': '1. Gumawa at I-verify ang Account',
@@ -208,7 +194,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'landing.stayUpdated': 'Manatiling Maalam at Updated',
     'landing.stayUpdatedSubtitle': 'Mag-subscribe sa mga opisyal na anunsyo, takdang petsa, at iskedyul ng intake direkta mula sa QC Youth Development Office.',
 
-    // E-Scholar Page
     'escholar.heroTag': 'QC CAMPUS AID HUB',
     'escholar.heroTitle': 'HUB NG MGA SERBISYO SA E-SCHOLAR NG QC',
     'escholar.heroSubtitle': 'Pinag-isang portal ng mga digital na serbisyo para sa mga iskolar, aplikante, at katuwang na institusyon ng Lungsod Quezon. Gamitin ang self-service tools, alamin ang kwalipikasyon, mag-apply para sa tulong, at pamahalaan ang renewal.',
@@ -216,7 +201,6 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'escholar.sec1Title': 'Magagamit na Serbisyo ng E-Scholar',
     'escholar.sec1Subtitle': 'Pumili ng interactive service module sa ibaba upang simulan ang iyong aplikasyon o pamahalaan ang iyong profile.',
 
-    // E-Guide Page
     'eguide.heroTitle': 'E-Gabay sa Iskolarship at Hanbuk ng Patakaran',
     'eguide.heroSubtitle': 'Opisyal na mga patakaran sa QCSP Grant Matrix, 10-Hakbang na pamamaraan para sa Bagong Aplikante, mga kinakailangan sa Semestral Renewal, patakaran sa pagpapanatili, at pamamahala ng Scholarship Screening Committee (SSC).',
     'eguide.breadcrumb': 'E-Gabay sa Iskolarship at Handbook ng Patakaran',
@@ -225,14 +209,12 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'eguide.tabGovernance': 'Pamamahala ng Komite ng SSC',
     'eguide.tabPolicies': 'Pangkalahatang Patakaran at Pagpapanatili',
 
-    // Available Programs Page
     'prog.breadcrumb': 'Gabay sa mga Iskolar ng QC at mga Bukas na Programa',
     'prog.heroTitle': 'Gabay sa mga Iskolar ng QC at mga Bukas na Programa',
     'prog.heroSubtitle': 'Ang Quezon City Scholarship Program (QCSP) ay naglalayong magkaloob ng tulong-pinansyal sa anyo ng tulong sa matrikula at living stipend sa mga karapat-dapat at kapus-palad na mag-aaral sa Senior High School, Kolehiyo, Postgraduate, at Vocational na antas.',
     'prog.accordionTitle': 'Mga Kategorya ng Iskolarship at Detalye ng Track',
     'prog.accordionSubtitle': 'I-click ang bawat drawer upang makita ang mga tiyak na sub-track, halaga ng grant, mga kwalipikasyon, at kinakailangang dokumento.',
 
-    // Footer
     'footer.rights': 'Lahat ng karapatan ay nakalaan. Pamahalaang Lungsod Quezon.',
     'footer.disclaimer': 'Opisyal na platapormang eServices ng Pamahalaang Lungsod Quezon.',
     'footer.privacy': 'Patakaran sa Privacy ng Data',

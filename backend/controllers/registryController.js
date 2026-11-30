@@ -1,8 +1,5 @@
-// backend/controllers/registryController.js
 const { pool } = require('../config/db');
 
-// @desc   Get scholars from student registry (100% database-driven)
-// @route  GET /api/registry
 const getScholars = async (req, res) => {
   try {
     const { status, school, search } = req.query;
@@ -56,7 +53,6 @@ const getScholars = async (req, res) => {
       } catch (_) {}
     }
 
-    // Secondary fallback: query real registered students from users table
     try {
       const userStudentsRes = await pool.query(
         `SELECT u.id AS user_id, u.student_id, u.name AS full_name, u.email, 
@@ -87,8 +83,6 @@ const getScholars = async (req, res) => {
   }
 };
 
-// @desc   Add a scholar to registry
-// @route  POST /api/registry
 const addScholar = async (req, res) => {
   try {
     const {
@@ -126,15 +120,11 @@ const addScholar = async (req, res) => {
   }
 };
 
-// @desc   Update scholar status
-// @route  PATCH /api/registry/:id/status
 const updateScholarStatus = async (req, res) => {
   try {
     const { status, disbursementStatus, gwa } = req.body;
     const targetId = req.params.id;
 
-    // Money-moving changes go through the payout ledger first (two-person rule, vault balance, one payout per term).
-    // If the ledger refuses, the registry is left untouched.
     if (disbursementStatus) {
       const payoutService = require('../services/disbursementService');
       const moneyStatuses = ['Approved for Payout', 'Authorized', 'Disbursed', 'On-Hold', 'Reconciled', 'Scheduled', 'Pending'];
@@ -162,7 +152,6 @@ const updateScholarStatus = async (req, res) => {
     if (!result.rows[0]) return res.status(404).json({ message: 'Scholar record not found' });
     const scholar = result.rows[0];
 
-    // If disbursement is confirmed by Treasury, update student's application to Stage 6 (Disbursed - 100%)
     if (disbursementStatus === 'Disbursed') {
       try {
         await pool.query(
@@ -191,7 +180,6 @@ const updateScholarStatus = async (req, res) => {
         console.warn('[registryController] Application sync warning:', appSyncErr.message);
       }
     } else if (disbursementStatus === 'Scheduled' || disbursementStatus === 'Pending') {
-      // Revert application status for testing
       try {
         await pool.query(
           `UPDATE applications 
@@ -215,15 +203,12 @@ const updateScholarStatus = async (req, res) => {
   }
 };
 
-// @desc   Get authenticated user's scholar record
-// @desc   Get authenticated user's scholar record (100% Database-Driven)
 const getMyScholarRecord = async (req, res) => {
   try {
     const userId = req.user.id;
     const userEmail = req.user.email;
     const studentId = req.user.student_id || req.user.studentId;
 
-    // 1. Check official student_registry table
     const result = await pool.query(
       `SELECT sr.*, 
               u.name as user_full_name, u.email as user_email, u.phone, u.address, u.barangay, u.district, u.school as user_school, u.course as user_course, u.year_level as user_year_level, u.avatar
@@ -260,7 +245,6 @@ const getMyScholarRecord = async (req, res) => {
       });
     }
 
-    // 2. Check applications table for user's submitted application
     const appRes = await pool.query(
       `SELECT * FROM applications WHERE user_id = $1 ORDER BY id DESC LIMIT 1`,
       [userId]
@@ -301,7 +285,6 @@ const getMyScholarRecord = async (req, res) => {
       });
     }
 
-    // 3. User has no registry record and no application: Real Unregistered Profile
     return res.json({
       id: u.id,
       is_verified_scholar: false,

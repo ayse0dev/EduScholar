@@ -1,4 +1,3 @@
-// frontend/src/pages/admin/FundPoolsManagementPage.tsx
 import React, { useState, useEffect } from 'react';
 import {
   Plus,
@@ -32,12 +31,10 @@ export const FundPoolsManagementPage: React.FC = () => {
   const [funds, setFunds] = useState<FundPoolItem[]>([]);
   const [drawdowns, setDrawdowns] = useState<DrawdownRequestItem[]>([]);
 
-  // Modals
   const [showDrawdownModal, setShowDrawdownModal] = useState(false);
   const [showCreatePoolModal, setShowCreatePoolModal] = useState(false);
   const [selectedDrawdown, setSelectedDrawdown] = useState<DrawdownRequestItem | null>(null);
 
-  // Form State: Drawdown Request
   const [selectedFundId, setSelectedFundId] = useState('');
   const [drawdownAmount, setDrawdownAmount] = useState('5000000');
   const [trancheName, setTrancheName] = useState('Tranche 2: 1st Semester AY 2026-2027 Expansion');
@@ -46,7 +43,6 @@ export const FundPoolsManagementPage: React.FC = () => {
     'Disbursement tranche request for qualified tertiary and SHS scholars enrolled in partner institutions.'
   );
 
-  // Form State: Create Fund Pool
   const [newPoolName, setNewPoolName] = useState('');
   const [newFunderAgency, setNewFunderAgency] = useState('');
   const [newRevenueSource, setNewRevenueSource] = useState('');
@@ -78,13 +74,11 @@ export const FundPoolsManagementPage: React.FC = () => {
     intervalMs: 5000,
   });
 
-  // Aggregate Metrics
   const totalAllocatedBudget = funds.reduce((sum, f) => sum + (Number(f.total_budget) || 0), 0);
   const totalDisbursedAmount = funds.reduce((sum, f) => sum + (Number(f.disbursed_amount) || 0), 0);
   const totalCommittedAmount = funds.reduce((sum, f) => sum + (Number(f.committed_amount) || 0), 0);
   const totalRemainingBalance = funds.reduce((sum, f) => sum + (Number(f.remaining_balance) || 0), 0);
 
-  // Submit Drawdown Pull Request Handler
   const handleCreateDrawdown = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFundId || !drawdownAmount) {
@@ -111,7 +105,6 @@ export const FundPoolsManagementPage: React.FC = () => {
     }
   };
 
-  // Submit Create Fund Pool Handler
   const handleCreateFundPool = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPoolName || !newBudget) {
@@ -143,7 +136,6 @@ export const FundPoolsManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -184,7 +176,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Top Aggregate Financial Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="border-blue-100 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-950/30">
           <CardContent className="p-4 flex items-center justify-between">
@@ -253,7 +244,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Segmented Navigation Tabs */}
       <div className="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl flex gap-1 border border-slate-200 dark:border-slate-700 max-w-md">
         <button
           onClick={() => setActiveTab('pools')}
@@ -280,9 +270,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </button>
       </div>
 
-      {/* ========================================================================= */}
-      {/* TAB 1: REVENUE FUND POOLS                                                 */}
-      {/* ========================================================================= */}
       {activeTab === 'pools' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {funds.map((f) => {
@@ -313,7 +300,6 @@ export const FundPoolsManagementPage: React.FC = () => {
                   </CardHeader>
 
                   <CardContent className="pt-4 space-y-3.5 text-xs">
-                    {/* Revenue Source Pill */}
                     <div className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700">
                       <span className="text-[10px] uppercase font-bold text-slate-400 block">Revenue Source</span>
                       <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">
@@ -321,7 +307,6 @@ export const FundPoolsManagementPage: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* Financial Figures */}
                     <div className="grid grid-cols-2 gap-2">
                       <div className="p-2.5 bg-blue-50/50 dark:bg-blue-950/20 rounded-xl border border-blue-100 dark:border-blue-900">
                         <span className="text-blue-700 dark:text-blue-300 block text-[10px] font-bold uppercase">
@@ -342,7 +327,6 @@ export const FundPoolsManagementPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Progress Bar */}
                     <div className="space-y-1">
                       <div className="flex justify-between text-[11px] font-bold">
                         <span className="text-slate-500">Utilization Rate</span>
@@ -362,7 +346,6 @@ export const FundPoolsManagementPage: React.FC = () => {
                   </CardContent>
                 </div>
 
-                {/* Card Action Footer */}
                 <div className="p-4 pt-0">
                   <Button
                     variant="outline"
@@ -383,9 +366,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 2: FUNDER DRAWDOWN PULL REQUESTS DESK                                 */}
-      {/* ========================================================================= */}
       {activeTab === 'drawdowns' && (
         <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -488,9 +468,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </Card>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: CREATE FUNDER DRAWDOWN PULL REQUEST                                */}
-      {/* ========================================================================= */}
       {showDrawdownModal && (
         <Modal
           isOpen={showDrawdownModal}
@@ -594,9 +571,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: CREATE FUND POOL                                                   */}
-      {/* ========================================================================= */}
       {showCreatePoolModal && (
         <Modal
           isOpen={showCreatePoolModal}
@@ -660,9 +634,6 @@ export const FundPoolsManagementPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: VIEW DRAWDOWN VOUCHER DETAILS                                      */}
-      {/* ========================================================================= */}
       {selectedDrawdown && (
         <Modal
           isOpen={!!selectedDrawdown}

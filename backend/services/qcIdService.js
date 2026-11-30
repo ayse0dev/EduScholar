@@ -1,12 +1,3 @@
-// backend/services/qcIdService.js
-/**
- * Quezon City Citizen Identity & Residency Verification Service
- * 
- * Modular Adapter for QCitizen / QC Local Government Unit Citizen Database.
- * Allows instant verification of applicant identity, barangay residency tenure,
- * registered voter standing, and indigency/low-income thresholds.
- */
-
 const QC_CITIZEN_REGISTRY = [
   {
     qcitizen_id: 'QC-2024-884920',
@@ -155,9 +146,6 @@ const QC_CITIZEN_REGISTRY = [
 ];
 
 class QcIdService {
-  /**
-   * Search citizen registry by keyword (ID, Name, or Barangay)
-   */
   async searchResidents(query = '') {
     const q = String(query).toLowerCase().trim();
     if (!q) return QC_CITIZEN_REGISTRY;

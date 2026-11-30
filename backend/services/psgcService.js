@@ -1,6 +1,3 @@
-// backend/services/psgcService.js
-// Philippine Standard Geographic Code (PSGC) API Integration for Address & Residency Verification
-
 const QC_BARANGAYS_CATALOG = [
   'Alicia', 'Amihan', 'Apolonio Samson', 'Baesa', 'Bagong Pag-asa', 'Bagong Silangan',
   'Bagumbayan', 'Bahay Toro', 'Balingasa', 'Balong Bato', 'Batasan Hills', 'Bayanihan',
@@ -25,10 +22,6 @@ const QC_BARANGAYS_CATALOG = [
   'Villa Maria Clara', 'West Kamias', 'West Triangle', 'White Plains font'
 ];
 
-/**
- * Validates whether a student address belongs to Quezon City and resolves its official barangay.
- * Gap #33 (QC Residency Verification).
- */
 async function verifyAddressAndResidency(address = '', declaredBarangay = '') {
   try {
     const cleanAddr = (address + ' ' + declaredBarangay).toLowerCase();

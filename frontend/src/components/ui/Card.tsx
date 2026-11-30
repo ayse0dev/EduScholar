@@ -5,10 +5,6 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverEffect?: boolean;
 }
 
-/**
- * GOVSERVE `.card`: surface, 1px line border, 14px radius, flat (no resting shadow).
- * With `hoverEffect` it behaves like `.card-link`: lifts 3px with the kit's soft navy shadow.
- */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, hoverEffect = false, children, ...props }, ref) => {
   return (
     <div

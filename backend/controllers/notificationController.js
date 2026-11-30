@@ -1,8 +1,5 @@
-// backend/controllers/notificationController.js
 const notificationModel = require('../models/notificationModel');
 
-// @desc   Get current user's notifications
-// @route  GET /api/notifications
 const getMyNotifications = async (req, res) => {
   try {
     const notifications = await notificationModel.findByUser(req.user.id);
@@ -14,8 +11,6 @@ const getMyNotifications = async (req, res) => {
   }
 };
 
-// @desc   Mark a notification as read
-// @route  PATCH /api/notifications/:id/read
 const markRead = async (req, res) => {
   try {
     const notification = await notificationModel.markRead(req.params.id, req.user.id);
@@ -27,8 +22,6 @@ const markRead = async (req, res) => {
   }
 };
 
-// @desc   Mark all notifications as read
-// @route  PATCH /api/notifications/read-all
 const markAllRead = async (req, res) => {
   try {
     const count = await notificationModel.markAllRead(req.user.id);

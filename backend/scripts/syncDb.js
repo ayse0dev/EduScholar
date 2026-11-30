@@ -1,13 +1,3 @@
-/**
- * backend/scripts/syncDb.js
- * 
- * Synchronizes data between Railway cloud PostgreSQL and Localhost PostgreSQL.
- * 
- * Usage:
- *   node scripts/syncDb.js --pull    (Fetch latest records from Railway -> Localhost)
- *   node scripts/syncDb.js --push    (Send local records from Localhost -> Railway)
- */
-
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
 
@@ -60,14 +50,12 @@ async function syncDatabases() {
     for (const table of TABLES_TO_SYNC) {
       try {
         console.log(`\n⏳ Syncing table: "${table}"...`);
-        // Check if table exists in source
         const checkSource = await sourcePool.query(`SELECT to_regclass('${table}')`);
         if (!checkSource.rows[0]?.to_regclass) {
           console.log(`   ⏩ Table "${table}" does not exist in ${sourceName}, skipping.`);
           continue;
         }
 
-        // Check if table exists in target
         const checkTarget = await targetPool.query(`SELECT to_regclass('${table}')`);
         if (!checkTarget.rows[0]?.to_regclass) {
           console.log(`   ⏩ Table "${table}" does not exist in ${targetName}, skipping.`);
@@ -85,7 +73,6 @@ async function syncDatabases() {
           const columns = keys.join(', ');
           const placeholders = keys.map((_, i) => `$${i + 1}`).join(', ');
 
-          // Properly serialize objects / arrays for PostgreSQL JSONB
           const values = keys.map((k) => {
             const val = row[k];
             if (val !== null && typeof val === 'object' && !(val instanceof Date) && !Buffer.isBuffer(val)) {
@@ -94,7 +81,6 @@ async function syncDatabases() {
             return val;
           });
 
-          // Determine conflict target
           let conflictCol = 'id';
           if (table === 'users' && keys.includes('email')) {
             conflictCol = 'email';
@@ -124,12 +110,10 @@ async function syncDatabases() {
 
         console.log(`   ✅ Synced ${insertedOrUpdated} row(s) to ${targetName}`);
 
-        // Update serial sequence
         if (rows.length > 0 && rows[0].id !== undefined) {
           try {
             await targetPool.query(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE((SELECT MAX(id) + 1 FROM ${table}), 1), false);`);
           } catch (seqErr) {
-            // non-fatal
           }
         }
       } catch (tableErr) {

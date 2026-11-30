@@ -21,7 +21,6 @@ import { toast } from 'sonner';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
 import { ExamSchedulePermitModal } from '../components/common/ExamSchedulePermitModal';
 
-// Real-time 5-Day Countdown Timer Component (Phase 4 Sub-Flow)
 const CountdownTimer: React.FC<{ submissionDate?: string }> = ({ submissionDate }) => {
   const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number; expired: boolean }>({
     days: 4,
@@ -34,7 +33,6 @@ const CountdownTimer: React.FC<{ submissionDate?: string }> = ({ submissionDate 
   useEffect(() => {
     const calculateTime = () => {
       const baseDate = submissionDate ? new Date(submissionDate) : new Date();
-      // 5-day grace period
       const deadline = new Date(baseDate.getTime() + 5 * 24 * 60 * 60 * 1000);
       const diff = deadline.getTime() - new Date().getTime();
 
@@ -93,7 +91,6 @@ export const ApplicationsPage: React.FC = () => {
   const [certificateApp, setCertificateApp] = useState<any | null>(null);
   const [examPermitApp, setExamPermitApp] = useState<any | null>(null);
 
-  // 5-Day Targeted Amendment Resubmission Modal State (Phase 4)
   const [resubmitModalApp, setResubmitModalApp] = useState<any | null>(null);
   const [resubmitFile, setResubmitFile] = useState<File | null>(null);
   const [resubmitCategory, setResubmitCategory] = useState('Proof of Income / Indigency');
@@ -214,7 +211,6 @@ export const ApplicationsPage: React.FC = () => {
   const isStaffOrCoordinator = user?.role === 'school_coordinator' || user?.role === 'admin' || user?.role === 'system_admin' || user?.role === 'supervisor';
   const partnerSchoolRoute = user?.role === 'school_coordinator' ? '/school/partner-schools' : '/admin/partner-schools';
 
-  // When user clicks View Certificate OR is on /applications/certificate:
   if (certificateApp || isCertificateRoute) {
     const activeCert =
       certificateApp ||
@@ -250,7 +246,6 @@ export const ApplicationsPage: React.FC = () => {
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800">
         <div>
-          {/* Breadcrumb Navigation Matching Exact Design */}
           {isStaffOrCoordinator && (
             <div className="flex items-center gap-2 mb-1.5">
               <Link
@@ -352,8 +347,6 @@ export const ApplicationsPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Status-specific Alerts and Action Banners */}
-                {/* Phase 4: Dedicated 5-Day Amendment Banner */}
                 {app.status === 'action_required' && (
                   <div className="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-start gap-3">
@@ -388,7 +381,6 @@ export const ApplicationsPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Phase 5: State Locking & Award Conferred Banner */}
                 {app.status === 'approved' && (
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-start gap-3">
@@ -414,7 +406,6 @@ export const ApplicationsPage: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      {/* Examination Permit for Merit Programs */}
                       {String(app.scholarshipTitle).toLowerCase().includes('merit') || String(app.scholarshipTitle).toLowerCase().includes('academic') ? (
                         <Button
                           variant="outline"
@@ -427,7 +418,6 @@ export const ApplicationsPage: React.FC = () => {
                         </Button>
                       ) : null}
 
-                      {/* Official Certificate */}
                       <Button
                         variant="primary"
                         size="sm"
@@ -444,7 +434,6 @@ export const ApplicationsPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Rejected Banner */}
                 {app.status === 'rejected' && (
                   <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                     <div className="flex items-center gap-3">
@@ -516,7 +505,6 @@ export const ApplicationsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Phase 4: Dedicated 5-Day Document Amendment Upload Modal */}
       {resubmitModalApp && (
         <Modal
           isOpen={!!resubmitModalApp}
@@ -582,7 +570,6 @@ export const ApplicationsPage: React.FC = () => {
       )}
 
 
-      {/* Official Examination Schedule & Testing Permit Modal (Phase 5) */}
       {examPermitApp && (
         <ExamSchedulePermitModal
           isOpen={!!examPermitApp}

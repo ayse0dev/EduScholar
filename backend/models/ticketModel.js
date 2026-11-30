@@ -1,4 +1,3 @@
-// backend/models/ticketModel.js
 const { pool } = require('../config/db');
 
 const findAll = async (filters = {}) => {
@@ -131,7 +130,6 @@ const create = async (data, user) => {
 
     const ticket = res.rows[0];
 
-    // Create / insert initial chat message in chat_messages
     try {
       await pool.query(
         `INSERT INTO chat_messages (conversation_id, sender_id, sender_name, sender_role, message, is_read, created_at)
@@ -148,7 +146,6 @@ const create = async (data, user) => {
       console.warn('[ticketModel.create] Chat insert note:', chatErr.message);
     }
 
-    // Insert in-app notifications for admins
     try {
       const adminUsers = await pool.query("SELECT id FROM users WHERE role IN ('admin', 'system_admin', 'school_coordinator')");
       for (const admin of adminUsers.rows) {
@@ -223,7 +220,6 @@ const updateStatus = async (id, { status, adminNotes, resolutionRemarks, adminUs
     const ticket = res.rows[0];
     if (!ticket) return null;
 
-    // Send in-app notification to the applicant
     try {
       await pool.query(
         `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
@@ -241,7 +237,6 @@ const updateStatus = async (id, { status, adminNotes, resolutionRemarks, adminUs
       console.warn('[ticketModel.updateStatus] Student notification note:', notifErr.message);
     }
 
-    // Insert system message in chat conversation
     if (ticket.conversation_id) {
       try {
         const sysMsg = isClosed

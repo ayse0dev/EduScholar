@@ -63,7 +63,6 @@ const isSafeClientUrl = (urlStr) => {
     const parsed = new URL(urlStr);
     if (!['http:', 'https:'].includes(parsed.protocol)) return false;
     const host = parsed.hostname.toLowerCase();
-    // Block AWS/GCP metadata & private RFC1918 subnets (SSRF protection)
     if (
       host === '169.254.169.254' ||
       host === 'metadata.google.internal' ||
@@ -81,35 +80,29 @@ const isSafeClientUrl = (urlStr) => {
 };
 
 const resolveClientUrl = (req) => {
-  // 1. Explicitly supplied by client body (with SSRF verification)
   if (req?.body?.clientUrl && typeof req.body.clientUrl === 'string' && isSafeClientUrl(req.body.clientUrl)) {
     const rawUrl = req.body.clientUrl.replace(/\/$/, '');
     if (!rawUrl.includes('localhost') || process.env.NODE_ENV !== 'production') {
       return rawUrl;
     }
   }
-  // 2. Proxied Host from reverse proxy (Railway, Vercel, Nginx, iOS devices)
   if (req?.headers && req.headers['x-forwarded-host']) {
     const proto = req.headers['x-forwarded-proto'] || 'https';
     return `${proto}://${req.headers['x-forwarded-host']}`.replace(/\/$/, '');
   }
-  // 3. Origin header from browser request (e.g. https://eduscholar-production.up.railway.app)
   if (req?.headers?.origin && req.headers.origin !== 'null' && req.headers.origin.startsWith('http')) {
     return req.headers.origin.replace(/\/$/, '');
   }
-  // 4. Referer header from browser request
   if (req?.headers?.referer) {
     try {
       const u = new URL(req.headers.referer);
       return u.origin.replace(/\/$/, '');
     } catch (_) {}
   }
-  // 5. Direct Host header (e.g. from mobile / safari requests)
   if (req?.headers?.host && !req.headers.host.includes('localhost:5000')) {
     const proto = req.secure || (req.headers && req.headers['x-forwarded-proto'] === 'https') ? 'https' : 'https';
     return `${proto}://${req.headers.host}`.replace(/\/$/, '');
   }
-  // 6. Environment variables
   if (process.env.CLIENT_URL) {
     return process.env.CLIENT_URL.replace(/\/$/, '');
   }
@@ -277,8 +270,6 @@ const resendVerification = async (req, res) => {
     const clientUrl = resolveClientUrl(req);
     const verifyUrl = `${clientUrl}/verify-email?token=${tokenRecord.otp_code}&email=${encodeURIComponent(user.email)}`;
 
-    // Await the send: on Vercel the function is frozen as soon as the response
-    // goes out, so a fire-and-forget send never reaches the mail provider.
     try {
       await emailService.sendVerificationLinkEmail({
         to: user.email,
@@ -300,10 +291,9 @@ const resendVerification = async (req, res) => {
   }
 };
 
-// Lockout Policy: 3 failed attempts = 2-minute lockout (120,000 ms)
 const MAX_LOGIN_ATTEMPTS = 3;
-const LOCKOUT_DURATION_MS = 2 * 60 * 1000; // 2 minutes (120 seconds)
-const loginAttempts = new Map(); // key: normalizedEmail -> { count: number, lockedUntil: number | null }
+const LOCKOUT_DURATION_MS = 2 * 60 * 1000;
+const loginAttempts = new Map();
 
 const checkAccountLockout = (email) => {
   const normalized = (email || '').toLowerCase().trim();
@@ -314,7 +304,6 @@ const checkAccountLockout = (email) => {
       const remainingSecs = Math.ceil((record.lockedUntil - now) / 1000);
       return { isLocked: true, remainingSecs, lockedUntil: record.lockedUntil };
     } else {
-      // Lockout expired: reset
       loginAttempts.delete(normalized);
     }
   }
@@ -339,8 +328,6 @@ const clearFailedAttempts = (email) => {
   loginAttempts.delete(normalized);
 };
 
-// @desc   Initiate Login (Validates credentials, checks email verification, generates & dispatches OTP)
-// @route  POST /api/auth/login
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -351,7 +338,6 @@ const login = async (req, res) => {
 
     const normalizedEmail = (email || '').toLowerCase().trim();
 
-    // Check account lockout policy (3 attempts = 2 minutes lock)
     const lockStatus = checkAccountLockout(normalizedEmail);
     if (lockStatus.isLocked) {
       return res.status(423).json({
@@ -366,8 +352,6 @@ const login = async (req, res) => {
     try {
       user = await userModel.findByEmail(normalizedEmail);
     } catch (err) {
-      // A database failure must never be read as "no such account", and there are no built-in
-      // fallback logins: if the database cannot be reached, sign-in is unavailable.
       console.error('[authController] login lookup failed:', err.message);
       return res.status(503).json({
         message: 'Sign-in is temporarily unavailable. Please try again in a moment.',
@@ -380,7 +364,6 @@ const login = async (req, res) => {
       });
     }
 
-    // Compare bcrypt hash or direct password
     const isMatch = await bcrypt.compare(password, user.password).catch(() => false);
     const isPlainMatch = !isMatch && user.password === password;
     
@@ -400,15 +383,12 @@ const login = async (req, res) => {
       });
     }
 
-    // Auto-activate verified status if user is a designated role or active
     if (!user.is_email_verified && user.status !== 'blocked') {
       await userModel.verifyEmail(user.email);
       user.is_email_verified = true;
       user.status = 'active';
     }
 
-    // DEV/TESTING ONLY: set DISABLE_OTP=true in backend/.env to skip the email OTP step.
-    // Remove the flag (or set it to false) to restore 2FA.
     if (String(process.env.DISABLE_OTP).toLowerCase() === 'true') {
       clearFailedAttempts(user.email);
       return res.json({
@@ -421,14 +401,12 @@ const login = async (req, res) => {
       });
     }
 
-    // Generate fresh OTP code in database for 2FA / Login Verification (Applies to all roles)
     const otpRecord = await otpModel.createOtp({
       email: user.email,
       purpose: 'login',
       expiresInMinutes: 1,
     });
 
-    // Await email dispatch to Brevo API to guarantee transmission before response returns
     try {
       await emailService.sendOtpEmail({
         to: user.email,
@@ -454,8 +432,6 @@ const login = async (req, res) => {
   }
 };
 
-// @desc   Verify OTP and complete authentication
-// @route  POST /api/auth/verify-otp
 const verifyOtp = async (req, res) => {
   try {
     const { email, otp } = req.body;
@@ -466,7 +442,6 @@ const verifyOtp = async (req, res) => {
 
     const normalizedEmail = (email || '').toLowerCase().trim();
 
-    // Check account lockout policy
     const lockStatus = checkAccountLockout(normalizedEmail);
     if (lockStatus.isLocked) {
       return res.status(423).json({
@@ -482,7 +457,6 @@ const verifyOtp = async (req, res) => {
       return res.status(404).json({ message: 'User account not found' });
     }
 
-    // Verify OTP against database
     const verification = await otpModel.verifyOtp({
       email: user.email,
       otpCode: otp,
@@ -505,10 +479,8 @@ const verifyOtp = async (req, res) => {
       });
     }
 
-    // Successful OTP verification: reset any failed attempts
     clearFailedAttempts(user.email);
 
-    // Record immutable audit log for authentication
     try {
       const auditLogModel = require('../models/auditLogModel');
       await auditLogModel.recordAuditLog({
@@ -526,7 +498,6 @@ const verifyOtp = async (req, res) => {
       console.warn('[authController] Login audit log record note:', auditErr.message);
     }
 
-    // Issue JWT token and return user profile
     const token = generateToken(user);
     res.json({
       message: 'Authentication successful',
@@ -539,8 +510,6 @@ const verifyOtp = async (req, res) => {
   }
 };
 
-// @desc   Resend a fresh OTP code to user's email
-// @route  POST /api/auth/resend-otp
 const resendOtp = async (req, res) => {
   try {
     const { email, purpose = 'login' } = req.body;
@@ -551,7 +520,6 @@ const resendOtp = async (req, res) => {
 
     const normalizedEmail = (email || '').toLowerCase().trim();
 
-    // Check account lockout policy
     const lockStatus = checkAccountLockout(normalizedEmail);
     if (lockStatus.isLocked) {
       return res.status(423).json({
@@ -567,14 +535,12 @@ const resendOtp = async (req, res) => {
       return res.status(404).json({ message: 'No account associated with this email address' });
     }
 
-    // Generate fresh OTP code
     const otp = await otpModel.createOtp({
       email: user.email,
       purpose,
       expiresInMinutes: 1,
     });
 
-    // Await email dispatch to Brevo API to ensure transmission
     try {
       await emailService.sendOtpEmail({
         to: user.email,
@@ -597,8 +563,6 @@ const resendOtp = async (req, res) => {
   }
 };
 
-// @desc   Get current user
-// @route  GET /api/auth/me
 const me = async (req, res) => {
   try {
     const user = await userModel.findById(req.user.id);
@@ -612,8 +576,6 @@ const me = async (req, res) => {
   }
 };
 
-// @desc   Update user profile
-// @route  PUT /api/auth/profile
 const updateProfile = async (req, res) => {
   try {
     const updated = await userModel.updateProfile(req.user.id, req.body);
@@ -627,8 +589,6 @@ const updateProfile = async (req, res) => {
   }
 };
 
-// @desc   Request password reset link & notify email for identity verification
-// @route  POST /api/auth/forgot-password
 const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -638,14 +598,12 @@ const forgotPassword = async (req, res) => {
 
     const user = await userModel.findByEmail(email);
     if (!user) {
-      // Return uniform success message to protect privacy
       return res.json({
         success: true,
         message: 'If an account exists with this email address, a password reset verification link has been sent.',
       });
     }
 
-    // Generate secure password reset token (30 minutes expiry)
     const tokenRecord = await otpModel.createPasswordResetToken({
       email: user.email,
       expiresInMinutes: 30,
@@ -654,9 +612,6 @@ const forgotPassword = async (req, res) => {
     const clientUrl = resolveClientUrl(req);
     const resetUrl = `${clientUrl}/login?view=reset-password&token=${tokenRecord.otp_code}&email=${encodeURIComponent(user.email)}`;
 
-    // Dispatch verification link email
-    // Await the send (see resendVerification): a fire-and-forget send is
-    // dropped when Vercel freezes the function after the response.
     try {
       await emailService.sendPasswordResetEmail({
         to: user.email,
@@ -678,8 +633,6 @@ const forgotPassword = async (req, res) => {
   }
 };
 
-// @desc   Verify reset token and update password
-// @route  POST /api/auth/reset-password
 const resetPassword = async (req, res) => {
   try {
     const { token, email, newPassword } = req.body;
@@ -693,7 +646,6 @@ const resetPassword = async (req, res) => {
       return res.status(400).json({ message: pwdValidation.message });
     }
 
-    // Validate token against database
     const verification = await otpModel.verifyPasswordResetToken({
       email,
       token,
@@ -709,11 +661,9 @@ const resetPassword = async (req, res) => {
       return res.status(404).json({ message: 'User account not found' });
     }
 
-    // Hash new password and update in PostgreSQL
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     await userModel.updatePassword(targetEmail, hashedPassword);
 
-    // Issue JWT token and return user profile
     const authToken = generateToken(user);
 
     res.json({
@@ -728,8 +678,6 @@ const resetPassword = async (req, res) => {
   }
 };
 
-// @desc   Update legacy password and establish authenticated session
-// @route  POST /api/auth/update-legacy-password
 const updateLegacyPassword = async (req, res) => {
   try {
     const { email, currentPassword, newPassword } = req.body;
@@ -748,17 +696,14 @@ const updateLegacyPassword = async (req, res) => {
       return res.status(401).json({ message: 'Current password verification failed.' });
     }
 
-    // Validate new password against standard security policy
     const pwdValidation = validateStandardPassword(newPassword, { name: user.name, email: user.email });
     if (!pwdValidation.isValid) {
       return res.status(400).json({ message: pwdValidation.message });
     }
 
-    // Hash and store new password in PostgreSQL
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     await userModel.updatePassword(user.email, hashedPassword);
 
-    // Issue JWT token and complete session establishment
     const token = generateToken(user);
     res.json({
       success: true,

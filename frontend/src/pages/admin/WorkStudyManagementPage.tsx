@@ -29,7 +29,7 @@ interface FormState {
   supervisor_name: string;
   supervisor_email: string;
   description: string;
-  requirements: string; // one per line
+  requirements: string;
   status: 'Open' | 'Closed' | 'Filled';
 }
 

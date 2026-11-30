@@ -1,6 +1,3 @@
-// backend/config/db.js
-// Dual-Pool PostgreSQL connection manager with automatic Cloud <-> Localhost failover.
-
 const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +27,6 @@ const getCloudDatabaseUrl = () => {
   );
 };
 
-// 1. Create Localhost Pool (always active)
 const localPool = new Pool({
   host: DB_HOST,
   port: DB_PORT,
@@ -45,8 +41,6 @@ localPool.on('error', (err) => {
   console.warn('[db] Localhost pool notice:', err.message);
 });
 
-// 2. Create Cloud Pool (if URL exists)
-// LOCAL_ONLY=true: never connect to any online database (Neon/Railway/etc.), whatever URLs other env files hold.
 const LOCAL_ONLY = String(process.env.LOCAL_ONLY || '').toLowerCase() === 'true';
 const cloudUrl = LOCAL_ONLY ? null : getCloudDatabaseUrl();
 if (LOCAL_ONLY) console.log('[db] LOCAL_ONLY=true: using the local PostgreSQL database only (no cloud connection).');
@@ -65,7 +59,6 @@ if (cloudUrl) {
   });
 }
 
-// 3. Admin Pool (used for database creation check on Localhost)
 const adminPool = new Pool({
   host: DB_HOST,
   port: DB_PORT,
@@ -79,7 +72,6 @@ adminPool.on('error', (err) => {
   console.warn('[db] Admin pool notice:', err.message);
 });
 
-// Track cloud database health & recovery
 let isCloudHealthy = Boolean(cloudPool);
 let lastCloudAttempt = 0;
 const CLOUD_RETRY_INTERVAL_MS = 15000;
@@ -95,9 +87,9 @@ function isNetworkOrConnectionError(err) {
     code === 'ETIMEDOUT' ||
     code === 'ECONNRESET' ||
     code === 'EPIPE' ||
-    code === '57P01' || // admin_shutdown
-    code === '57P02' || // crash_shutdown
-    code === '57P03' || // cannot_connect_now
+    code === '57P01' ||
+    code === '57P02' ||
+    code === '57P03' ||
     msg.includes('connection timeout') ||
     msg.includes('timeout exceeded') ||
     msg.includes('connection terminated') ||
@@ -109,13 +101,9 @@ function isNetworkOrConnectionError(err) {
   );
 }
 
-/**
- * Execute query against cloud DB, auto-failing over to localhost DB if cloud DB is unreachable or network drops.
- */
 async function queryWithFailover(text, params) {
   const now = Date.now();
 
-  // Try cloud pool first if available
   if (cloudPool) {
     if (!isCloudHealthy && now - lastCloudAttempt > CLOUD_RETRY_INTERVAL_MS) {
       try {
@@ -137,7 +125,6 @@ async function queryWithFailover(text, params) {
           isCloudHealthy = false;
           lastCloudAttempt = now;
           console.warn(`[db] ⚠️ Cloud DB network drop/timeout (${err.code || err.message}). Auto-failing over query to Localhost PostgreSQL (localhost:5432)...`);
-          // Fallback execution on localPool below!
         } else {
           throw err;
         }
@@ -145,11 +132,9 @@ async function queryWithFailover(text, params) {
     }
   }
 
-  // Fallback / Primary execution on Localhost Pool
   return await localPool.query(text, params);
 }
 
-// Resilient pool proxy object matching node-pg Pool interface
 const pool = {
   query: (text, params, callback) => {
     if (typeof params === 'function') {
@@ -190,9 +175,6 @@ const pool = {
   cloudPool,
 };
 
-/**
- * Ensure local PostgreSQL database "eduscholar" exists.
- */
 async function ensureDatabaseExists() {
   try {
     const check = await adminPool.query(
@@ -210,17 +192,12 @@ async function ensureDatabaseExists() {
   }
 }
 
-/**
- * Upgrade a legacy work_study_jobs table (spots_available / supervisor / no job_code) to the
- * current shape. Additive only: nothing is dropped, and slot counts are only backfilled the
- * first time the new column is added (so later edits are never overwritten).
- */
 async function migrateWorkStudyJobs(targetPool) {
   const cols = await targetPool.query(
     `SELECT column_name FROM information_schema.columns WHERE table_name = 'work_study_jobs'`
   );
   const has = new Set(cols.rows.map((r) => r.column_name));
-  if (has.size === 0) return; // table not created yet
+  if (has.size === 0) return;
 
   if (!has.has('slots_available')) {
     await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN slots_available INTEGER DEFAULT 5');
@@ -243,14 +220,6 @@ async function migrateWorkStudyJobs(targetPool) {
   await targetPool.query('CREATE UNIQUE INDEX IF NOT EXISTS idx_work_study_jobs_job_code ON work_study_jobs(job_code)');
 }
 
-/**
- * Budget realism (idempotent, never overwrites admin edits):
- *  1. fund pools get a `purpose` so awards are checked against the right budget
- *     (scholarship vs bursary); the calamity fund is the bursary pool.
- *  2. scholarship slots seeded at the old oversized values (full cohort = PHP 520.5M against a
- *     PHP 235M budget) are resized to fit the budget with a ~7% reserve. A row is only changed
- *     while it still holds its original seeded slot count.
- */
 async function migrateBudgetRealism(targetPool) {
   const cols = await targetPool.query(
     `SELECT column_name FROM information_schema.columns WHERE table_name = 'treasury_fund_pools'`
@@ -278,14 +247,6 @@ async function migrateBudgetRealism(targetPool) {
   }
 }
 
-/**
- * Payout ledger support (idempotent, additive):
- *  - disbursements table (+ new columns)
- *  - treasury_fund_pools.paid_out_amount: money already paid out of the vault
- *    (vault balance = disbursed/credited amount - paid_out_amount)
- *  - applications.awarded_by_user_id: who awarded it (the "initiator" in the two-person rule)
- *  - work_study_logs.disbursement_id: which payroll run paid a time log (prevents double payment)
- */
 async function migratePayouts(targetPool) {
   await require('../models/disbursementModel').ensureDisbursementTable(targetPool);
   await targetPool.query('ALTER TABLE treasury_fund_pools ADD COLUMN IF NOT EXISTS paid_out_amount NUMERIC(14,2) DEFAULT 0');
@@ -296,9 +257,6 @@ async function migratePayouts(targetPool) {
   }
 }
 
-/**
- * Ensure table schema and seed data are populated for a target pool
- */
 async function ensureTablesForPool(targetPool, label) {
   try {
     const check = await targetPool.query(
@@ -314,14 +272,12 @@ async function ensureTablesForPool(targetPool, label) {
       const { seed } = require('../db/seed');
       await seed();
     } else {
-      // Ensure student_registry is populated if empty
       const regCheck = await targetPool.query(`SELECT COUNT(*)::int as count FROM student_registry`);
       if (regCheck.rows[0].count === 0) {
         console.log(`[db] student_registry is empty on ${label}, running master seed()...`);
         const { seed } = require('../db/seed');
         await seed();
       }
-      // Ensure user_otps table and updated schema migrations exist
       await targetPool.query(`
         CREATE TABLE IF NOT EXISTS user_otps (
           id SERIAL PRIMARY KEY,
@@ -529,12 +485,10 @@ async function ensureTablesForPool(targetPool, label) {
       await migrateBudgetRealism(targetPool);
       await migratePayouts(targetPool);
 
-      // Ensure the official fund pools exist (idempotent; never overwrites existing pools)
       await require('../db/seed').seedFundPools(targetPool);
 
       await migrateWorkStudyJobs(targetPool);
 
-      // Seed initial Work-Study jobs catalog if empty
       const wsCheck = await targetPool.query(`SELECT COUNT(*)::int as count FROM work_study_jobs`);
       if (wsCheck.rows[0].count === 0) {
         const initialJobs = [
@@ -660,11 +614,6 @@ async function initDb() {
 
 const getDb = () => pool;
 
-/**
- * Real database check, used by /api/health.
- * Reports which database actually answered. If the cloud database failed it reports only the error
- * code (for example ECONNREFUSED or 28P01), never the connection string, host or password.
- */
 async function checkDatabase(timeoutMs = 6000) {
   const started = Date.now();
   const cloudConfigured = Boolean(cloudPool);

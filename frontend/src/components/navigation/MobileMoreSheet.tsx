@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, LogOut } from 'lucide-react';
 import type { NavItem } from './types';
 
-/** Phone "More" sheet: every destination after the first four, plus sign out. */
 export default function MobileMoreSheet({
   items,
   onClose,

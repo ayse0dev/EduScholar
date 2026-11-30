@@ -197,7 +197,6 @@ export const ConditionalOffersPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -221,7 +220,6 @@ export const ConditionalOffersPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Offers & Renewal Compliance Table */}
       <Card className="bg-white border border-slate-200 shadow-soft overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
@@ -254,7 +252,6 @@ export const ConditionalOffersPage: React.FC = () => {
                     </td>
                     <td className="p-3.5 max-w-sm text-slate-600 leading-relaxed">
                       <div className="space-y-2">
-                        {/* Compliance Audit Summary Banner */}
                         <div
                           className={`p-2.5 rounded-xl border text-[11px] font-medium space-y-1.5 ${
                             off.status === 'Accepted & Confirmed'
@@ -269,7 +266,6 @@ export const ConditionalOffersPage: React.FC = () => {
                             <span>{off.aiAuditSummary}</span>
                           </div>
 
-                          {/* Compliance Items Breakdown */}
                           <div className="space-y-1 pt-1 border-t border-slate-200/60">
                             {off.complianceItems.map((item, idx) => (
                               <div key={idx} className="flex items-center justify-between text-[11px] gap-2">
@@ -295,7 +291,6 @@ export const ConditionalOffersPage: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Termination Note if Terminated */}
                         {off.endReason && (
                           <div className="text-[11px] text-red-700 font-semibold p-2 bg-red-100/70 rounded-lg border border-red-200 flex items-start gap-1.5">
                             <AlertTriangle className="h-3.5 w-3.5 text-red-600 shrink-0 mt-0.5" />
@@ -362,7 +357,6 @@ export const ConditionalOffersPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Modal: End Transaction (Non-Compliance) */}
       {selectedOfferForEnd && (
         <Modal
           isOpen={!!selectedOfferForEnd}

@@ -16,7 +16,6 @@ export const DatabaseManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Database Backup & Optimization</h1>
@@ -35,7 +34,6 @@ export const DatabaseManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* DB Health Status */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">

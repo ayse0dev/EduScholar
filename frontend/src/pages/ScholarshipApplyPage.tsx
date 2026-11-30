@@ -90,7 +90,6 @@ export const ScholarshipApplyPage: React.FC = () => {
   const [isCheckingPortal, setIsCheckingPortal] = useState(true);
 
   React.useEffect(() => {
-    // 1. Fetch active application from server for logged-in students
     if (user && user.role === 'student') {
       getMyApplications()
         .then((res) => {
@@ -132,7 +131,6 @@ export const ScholarshipApplyPage: React.FC = () => {
       });
   }, [user]);
 
-  // Require applicants to pick a scholarship program first from scholar-prog-available
   React.useEffect(() => {
     const existing = getActiveStudentApplication();
     if (!existing && !activeApp && !submittedSuccess) {
@@ -194,7 +192,6 @@ export const ScholarshipApplyPage: React.FC = () => {
     });
   };
 
-  // Expected timeline: 7 to 10 working days
   const now = new Date();
   const expectedStart = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', {
     month: 'short',
@@ -214,7 +211,6 @@ export const ScholarshipApplyPage: React.FC = () => {
       return;
     }
 
-    // Validate that all mandatory documents are uploaded
     const errors: Record<string, string> = {};
     MANDATORY_DOCS.forEach((doc) => {
       if (doc.isRequired && !uploadedFiles[doc.id]) {
@@ -382,7 +378,6 @@ export const ScholarshipApplyPage: React.FC = () => {
     );
   }
 
-  // If student already has an active application on file
   if (activeApp && !submittedSuccess && user?.role === 'student') {
     return (
       <div className="mx-auto max-w-2xl space-y-6 animate-in fade-in duration-300 py-8">
@@ -488,7 +483,6 @@ export const ScholarshipApplyPage: React.FC = () => {
         </div>
       </div>
 
-      {/* AI Linked Profile Notice Card */}
       <Card className="border-blue-200 dark:border-blue-800 bg-gradient-to-r from-blue-50/80 via-indigo-50/50 to-white dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900 shadow-soft">
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center justify-between">
@@ -536,7 +530,6 @@ export const ScholarshipApplyPage: React.FC = () => {
       </Card>
 
       <form onSubmit={submit} className="space-y-5">
-        {/* Program Specific Questions */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -576,7 +569,6 @@ export const ScholarshipApplyPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Required Mandatory Documentary Attachments */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <div className="flex items-center justify-between flex-wrap gap-2">
@@ -717,7 +709,6 @@ export const ScholarshipApplyPage: React.FC = () => {
         </Card>
       </form>
 
-      {/* SUBMISSION CONFIRMATION MODAL WITH EXPECTED TIMELINE (7-10 WORKING DAYS) */}
       {submittedSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
           <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200">
@@ -737,7 +728,6 @@ export const ScholarshipApplyPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Expected Verification Timeline Banner (7-10 Days) */}
             <div className="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-2 text-xs">
               <div className="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-extrabold">
                 <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />

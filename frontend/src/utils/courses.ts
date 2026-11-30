@@ -1,5 +1,3 @@
-// frontend/src/utils/courses.ts
-
 export interface CourseCategoryGroup {
   category: string;
   courses: string[];
@@ -162,7 +160,6 @@ export const getYearLevelsForCourse = (courseName?: string, programCategory?: st
         { value: '2nd Year', label: '2nd Year / Level 2 (Vocational / Tech-Voc)' },
       ];
     }
-    // Default / All
     return [
       { value: 'Grade 11', label: 'Grade 11 (SHS)' },
       { value: 'Grade 12', label: 'Grade 12 (SHS)' },
@@ -175,7 +172,6 @@ export const getYearLevelsForCourse = (courseName?: string, programCategory?: st
     ];
   }
 
-  // 1. Senior High School (SHS) Strands
   const shsGroup = ACADEMIC_COURSES_BY_CATEGORY.find((g) => g.category.includes('Senior High School'));
   const isShsCourse =
     shsGroup?.courses.includes(courseName) ||
@@ -195,7 +191,6 @@ export const getYearLevelsForCourse = (courseName?: string, programCategory?: st
     ];
   }
 
-  // 2. Vocational / Technical Skills
   if (courseName.includes('Vocational') || courseName.includes('Technical Skills')) {
     return [
       { value: '1st Year', label: '1st Year / Level 1 (Vocational / Tech-Voc)' },
@@ -203,7 +198,6 @@ export const getYearLevelsForCourse = (courseName?: string, programCategory?: st
     ];
   }
 
-  // 3. Postgraduate / Master's / Law
   const isPostgradOrLaw =
     courseName.includes('Juris Doctor') ||
     courseName.includes('Bachelor of Laws') ||
@@ -220,7 +214,6 @@ export const getYearLevelsForCourse = (courseName?: string, programCategory?: st
     ];
   }
 
-  // 4. Undergraduate College Degree Courses (e.g. BSIT, BSCS, Engineering, Business, Nursing, etc.)
   return [
     { value: '1st Year', label: '1st Year College' },
     { value: '2nd Year', label: '2nd Year College' },

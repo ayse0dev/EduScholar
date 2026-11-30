@@ -1,14 +1,11 @@
-// backend/routes/funds.js
 const express = require('express');
 const router = express.Router();
 const fundManagementService = require('../services/fundManagementService');
 const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
-// All fund routes require a logged-in finance/admin user
 router.use(authMiddleware, requireRole(ROLES.FINANCE));
 
-// GET /api/funds - List all fund pools
 router.get('/', async (req, res) => {
   try {
     const pools = await fundManagementService.getFundPools();
@@ -19,7 +16,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /api/funds - Create a new fund pool
 router.post('/', async (req, res) => {
   try {
     const newPool = await fundManagementService.createFundPool(req.body);
@@ -30,7 +26,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// GET /api/funds/drawdowns - List all funder drawdown pull requests
 router.get('/drawdowns', async (req, res) => {
   try {
     const drawdowns = await fundManagementService.getDrawdownRequests();
@@ -41,7 +36,6 @@ router.get('/drawdowns', async (req, res) => {
   }
 });
 
-// POST /api/funds/drawdown - Submit a new formal Funder Drawdown Pull Request
 router.post('/drawdown', async (req, res) => {
   try {
     const result = await fundManagementService.createDrawdownRequest(req.body, req.user);
@@ -52,7 +46,6 @@ router.post('/drawdown', async (req, res) => {
   }
 });
 
-// PATCH /api/funds/drawdown/:id/status - Update status of funder pull request
 router.patch('/drawdown/:id/status', requireRole('treasury', 'system_admin'), async (req, res) => {
   try {
     const { status, notes } = req.body;

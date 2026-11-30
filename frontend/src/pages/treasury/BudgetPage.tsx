@@ -23,7 +23,6 @@ export const BudgetPage: React.FC = () => {
   const [drawdowns, setDrawdowns] = useState<DrawdownRequestItem[]>([]);
   const [selectedDrawdown, setSelectedDrawdown] = useState<DrawdownRequestItem | null>(null);
 
-  // Create Allocation Pool Modal
   const [showModal, setShowModal] = useState(false);
   const [progName, setProgName] = useState('');
   const [funderAgency, setFunderAgency] = useState('Quezon City Local School Board & City Treasury');
@@ -55,7 +54,6 @@ export const BudgetPage: React.FC = () => {
     intervalMs: 5000,
   });
 
-  // Aggregates
   const totalAllocated = funds.reduce((acc, curr) => acc + (Number(curr.total_budget) || 0), 0);
   const totalDisbursed = funds.reduce((acc, curr) => acc + (Number(curr.disbursed_amount) || 0), 0);
   const totalCommitted = funds.reduce((acc, curr) => acc + (Number(curr.committed_amount) || 0), 0);
@@ -133,7 +131,6 @@ export const BudgetPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -168,7 +165,6 @@ export const BudgetPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-soft">
           <CardContent className="p-5 flex items-center justify-between">
@@ -235,9 +231,6 @@ export const BudgetPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* ========================================================================= */}
-      {/* SECTION: INCOMING ADMIN GRANT & DRAWDOWN PULL REQUESTS                    */}
-      {/* ========================================================================= */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-blue-50/50 via-white to-transparent dark:from-blue-950/20 dark:via-slate-900">
           <div className="flex items-center gap-2.5">
@@ -381,9 +374,6 @@ export const BudgetPage: React.FC = () => {
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* SECTION: BUDGET ALLOCATION POOLS MASTERLIST                               */}
-      {/* ========================================================================= */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div>
@@ -456,7 +446,6 @@ export const BudgetPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Creation Modal */}
       {showModal && (
         <Modal
           isOpen={showModal}
@@ -512,9 +501,6 @@ export const BudgetPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* ========================================================================= */}
-      {/* MODAL: VIEW / PRINT OFFICIAL VOUCHER                                      */}
-      {/* ========================================================================= */}
       {selectedDrawdown && (
         <Modal
           isOpen={!!selectedDrawdown}
@@ -523,7 +509,6 @@ export const BudgetPage: React.FC = () => {
           maxWidth="2xl"
         >
           <div className="space-y-6 text-xs">
-            {/* Printable Area - We simulate a nice document look here */}
             <div id="printable-voucher" className="bg-white p-8 border border-slate-300 rounded-xl shadow-sm space-y-6 print:shadow-none print:border-none print:p-0">
               
               <div className="text-center border-b-2 border-slate-900 pb-4">

@@ -3,11 +3,6 @@ import gsap from 'gsap';
 
 const SEAL_URL = '/logo-system.webp';
 
-/**
- * The navy identity panel of the split-screen auth shell (GOVSERVE layouts/AuthShell.tsx: `.auth-aside`).
- * Shared by sign-in, registration and email verification. The seal sits as a watermark, the headline and
- * lead enter with a short GSAP rise (skipped when the user prefers reduced motion).
- */
 export function AuthBrandPanel() {
   const ref = useRef<HTMLElement>(null);
 

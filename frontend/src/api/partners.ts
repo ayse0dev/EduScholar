@@ -1,4 +1,3 @@
-// frontend/src/api/partners.ts
 import api from './axios';
 
 export interface PartnerSchool {

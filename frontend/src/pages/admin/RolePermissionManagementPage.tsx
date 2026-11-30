@@ -115,7 +115,6 @@ export const RolePermissionManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Role & Permission Matrix</h1>
@@ -135,9 +134,7 @@ export const RolePermissionManagementPage: React.FC = () => {
         </Button>
       </div>
 
-      {/* Role Selection & Permission Matrix Editor Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Role List */}
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -167,7 +164,6 @@ export const RolePermissionManagementPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Permission Matrix */}
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-4">
             <div>
@@ -240,7 +236,6 @@ export const RolePermissionManagementPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Create Custom Role Modal */}
       {showCreateModal && (
         <Modal
           isOpen={showCreateModal}

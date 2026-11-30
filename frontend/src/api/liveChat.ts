@@ -1,4 +1,3 @@
-// frontend/src/api/liveChat.ts
 import api from './axios';
 
 export interface LiveChatMessage {

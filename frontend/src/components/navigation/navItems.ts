@@ -38,21 +38,15 @@ const ALL: Role[] = ['student', 'admin', 'supervisor', 'school_coordinator', 'tr
 
 type RoleItem = NavItem & { roles: Role[] };
 
-/**
- * Every rail destination and who sees it. Same routes and role rules as the previous sidebar; grouped and
- * ordered GOVSERVE-style. Order matters: on a phone the first four visible items form the bottom bar.
- */
 const ITEMS: RoleItem[] = [
   { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, roles: ALL },
 
-  // Student: campus aid
   { to: '/scholarships', label: 'Scholarship programs', short: 'Scholarships', icon: GraduationCap, group: 'Campus aid', roles: ['student'] },
   { to: '/applications', label: 'My applications', short: 'Applications', icon: CheckSquare, group: 'Campus aid', roles: ['student'] },
   { to: '/bursaries', label: 'Bursary & need-based aid', short: 'Bursaries', icon: HandCoins, group: 'Campus aid', roles: ['student'] },
   { to: '/work-study', label: 'Work-study opportunities', short: 'Work-study', icon: Clock, group: 'Campus aid', roles: ['student'] },
   { to: '/documents', label: 'Document vault', short: 'Documents', icon: FileText, group: 'Campus aid', roles: ['student'] },
 
-  // Admin (QCYDO)
   { to: '/admin/scholarships', label: 'Scholarship programs', short: 'Programs', icon: GraduationCap, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/bursaries', label: 'Bursary management', short: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/work-study', label: 'Work-study management', short: 'Work-study', icon: Briefcase, group: 'Programs', roles: ['admin', 'system_admin'] },
@@ -61,24 +55,20 @@ const ITEMS: RoleItem[] = [
   { to: '/admin/partner-schools', label: 'Partner schools', short: 'Schools', icon: Building2, group: 'Records', roles: ['admin', 'system_admin'] },
   { to: '/admin/education-reports', label: 'Education monitoring reports', short: 'Reports', icon: BarChart3, group: 'Records', roles: ['admin', 'system_admin'] },
 
-  // Supervisor
   { to: '/supervisor/evaluations', label: 'Evaluations', icon: Star, group: 'Supervision', roles: ['supervisor'] },
   { to: '/supervisor/enrollment-verification', label: 'Enrollment verification', short: 'Enrollment', icon: UserCheck, group: 'Supervision', roles: ['supervisor'] },
   { to: '/supervisor/assigned-students', label: 'My assigned students', short: 'Students', icon: Users, group: 'Supervision', roles: ['supervisor'] },
 
-  // School coordinator
   { to: '/school/endorsements', label: 'Review endorsements', short: 'Endorse', icon: UserCheck, group: 'School portal', roles: ['school_coordinator'] },
   { to: '/school/batch-verification', label: 'Batch verification', short: 'Verify', icon: CheckSquare, group: 'School portal', roles: ['school_coordinator'] },
   { to: '/school/academic-monitoring', label: 'Academic monitoring', short: 'Academic', icon: BookOpen, group: 'School portal', roles: ['school_coordinator'] },
   { to: '/admin/partner-schools', label: 'Partner schools', short: 'Schools', icon: Building2, group: 'School portal', roles: ['school_coordinator'] },
 
-  // Treasury
   { to: '/treasury/payouts', label: 'Payout ledger', short: 'Payouts', icon: Wallet, group: 'Treasury', roles: ['treasury'] },
   { to: '/treasury/payroll', label: 'Payroll authorization', short: 'Payroll', icon: CheckSquare, group: 'Treasury', roles: ['treasury'] },
   { to: '/treasury/budget', label: 'Budget management', short: 'Budget', icon: Scale, group: 'Treasury', roles: ['treasury'] },
   { to: '/treasury/reconciliation', label: 'Reconciliation', short: 'Reconcile', icon: ReceiptText, group: 'Treasury', roles: ['treasury'] },
 
-  // System administration
   { to: '/admin/users', label: 'User management', short: 'Users', icon: Users, group: 'Administration', roles: ['admin', 'system_admin'] },
   { to: '/admin/super-admin', label: 'Super admin settings', icon: ShieldCheck, group: 'Administration', roles: ['system_admin'] },
   { to: '/admin/roles-permissions', label: 'Roles & permissions', icon: KeyRound, group: 'Administration', roles: ['system_admin'] },
@@ -93,7 +83,6 @@ const ITEMS: RoleItem[] = [
   { to: '/admin/maintenance', label: 'Maintenance mode', icon: AlertTriangle, group: 'Administration', roles: ['system_admin'] },
   { to: '/admin/security', label: 'Security management', icon: ShieldAlert, group: 'Administration', roles: ['system_admin'] },
 
-  // Everyone
   { to: '/messages', label: 'Messages & live support', short: 'Messages', icon: MessagesSquare, group: 'Account', roles: ALL },
   { to: '/calendar', label: 'Calendar', icon: CalendarDays, group: 'Account', roles: ALL },
   { to: '/profile-management', label: 'My profile & account', short: 'Profile', icon: UserRound, group: 'Account', roles: ALL },
@@ -124,7 +113,6 @@ const PORTAL_TITLES: Record<Role, string> = {
   treasury: 'EduScholar · Treasury',
 };
 
-/** Rail items for a role, de-duplicated by route, optionally in Filipino. */
 export function navItemsFor(role: string | undefined, tagalog = false): NavItem[] {
   const r = (role ?? 'student') as Role;
   const seen = new Set<string>();

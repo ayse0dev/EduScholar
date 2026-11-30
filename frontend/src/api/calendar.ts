@@ -1,10 +1,9 @@
-// frontend/src/api/calendar.ts
 import api from './axios';
 
 export interface CalendarEventItem {
   id: string;
   title: string;
-  date: string; // YYYY-MM-DD
+  date: string;
   time?: string;
   category: 'Disbursement' | 'Deadline' | 'Announcement' | 'Academic' | 'Interview' | 'Compliance';
   targetAudience: string;

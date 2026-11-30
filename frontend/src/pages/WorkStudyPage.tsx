@@ -29,14 +29,11 @@ export const WorkStudyPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDept, setSelectedDept] = useState('All');
 
-  // Job Detail & Application Modal
   const [selectedJob, setSelectedJob] = useState<WorkStudyJob | null>(null);
-  // Student's own work-study applications, keyed by job id -> application status
   const [myJobApps, setMyJobApps] = useState<Record<string, string>>({});
   const [applyStatement, setApplyStatement] = useState('');
   const [applying, setApplying] = useState(false);
   
-  // New Time Log Modal
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
   const [logForm, setLogForm] = useState({
     job_id: '',
@@ -49,7 +46,6 @@ export const WorkStudyPage: React.FC = () => {
   const [submittingLog, setSubmittingLog] = useState(false);
   const [logSuccessMessage, setLogSuccessMessage] = useState('');
 
-  // Supervisor Action Modal
   const [selectedLog, setSelectedLog] = useState<WorkStudyLog | null>(null);
   const [supervisorRemarks, setSupervisorRemarks] = useState('');
   const [updatingLog, setUpdatingLog] = useState(false);
@@ -111,7 +107,6 @@ export const WorkStudyPage: React.FC = () => {
     }
   };
 
-  // Compute calculated hours automatically when clock_in or clock_out changes
   const handleTimeChange = (field: 'clock_in' | 'clock_out', value: string) => {
     const updated = { ...logForm, [field]: value };
     if (updated.clock_in && updated.clock_out) {
@@ -195,7 +190,6 @@ export const WorkStudyPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header & Stats Banner */}
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-2xl p-6 text-white shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -217,7 +211,6 @@ export const WorkStudyPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Stats Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/10">
           <div className="bg-white/5 backdrop-blur-sm rounded-xl p-3.5 border border-white/10">
             <div className="text-xs text-blue-200 font-medium">Available Positions</div>
@@ -245,7 +238,6 @@ export const WorkStudyPage: React.FC = () => {
         </div>
       )}
 
-      {/* Tabs */}
       <div className="flex border-b border-gray-200 bg-white rounded-xl p-1 shadow-sm">
         <button
           onClick={() => setActiveTab('jobs')}
@@ -269,10 +261,8 @@ export const WorkStudyPage: React.FC = () => {
         </button>
       </div>
 
-      {/* TAB 1: AVAILABLE JOBS */}
       {activeTab === 'jobs' && (
         <div className="space-y-6">
-          {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-gray-100">
             <div className="relative w-full sm:w-80">
               <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
@@ -300,7 +290,6 @@ export const WorkStudyPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Job Grid */}
           {loading ? (
             <div className="p-12 text-center text-gray-500">Loading available positions...</div>
           ) : filteredJobs.length === 0 ? (
@@ -387,7 +376,6 @@ export const WorkStudyPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 2: TIME LOGS & PAYROLL VERIFICATION */}
       {activeTab === 'logs' && (
         <Card className="shadow-sm border-gray-200">
           <CardHeader>
@@ -491,7 +479,6 @@ export const WorkStudyPage: React.FC = () => {
         </Card>
       )}
 
-      {/* MODAL 1: SUBMIT TIME LOG */}
       {isLogModalOpen && (
         <Modal isOpen={isLogModalOpen} onClose={() => setIsLogModalOpen(false)} title="Log Work-Study Hours">
           <form onSubmit={handleLogSubmit} className="space-y-4">
@@ -574,7 +561,6 @@ export const WorkStudyPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* MODAL 2: JOB DETAILS */}
       {selectedJob && (
         <Modal isOpen={Boolean(selectedJob)} onClose={() => setSelectedJob(null)} title={selectedJob.title}>
           <div className="space-y-4 text-xs text-gray-700">
@@ -649,7 +635,6 @@ export const WorkStudyPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* MODAL 3: SUPERVISOR APPROVAL */}
       {selectedLog && (
         <Modal isOpen={Boolean(selectedLog)} onClose={() => setSelectedLog(null)} title="Supervisor Time Log Verification">
           <div className="space-y-4 text-xs">

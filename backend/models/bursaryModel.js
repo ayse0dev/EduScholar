@@ -1,4 +1,3 @@
-// backend/models/bursaryModel.js
 const { pool } = require('../config/db');
 
 const FALLBACK_BURSARIES = [
@@ -98,7 +97,6 @@ const create = async (data) => {
 
 const UPDATABLE = ['title', 'type', 'amount', 'deadline', 'eligibility', 'funds_available', 'description', 'requirement_notes', 'status'];
 
-// Partial update: only the fields present in `data` are changed. Throws on DB errors (no silent mock).
 const update = async (id, data) => {
   const sets = [];
   const values = [];

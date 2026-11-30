@@ -46,14 +46,12 @@ export const InterviewSlotManagementPage: React.FC = () => {
   const [showScorecardModal, setShowScorecardModal] = useState(false);
   const [selectedSlotForScorecard, setSelectedSlotForScorecard] = useState<SlotItem | null>(null);
 
-  // Form states
   const [program, setProgram] = useState('QC Excel Academic Scholarship');
   const [date, setDate] = useState('2026-08-27');
   const [time, setTime] = useState('09:00 AM - 11:00 AM');
   const [interviewer, setInterviewer] = useState('Dr. Marcus Vance');
   const [maxStudents, setMaxStudents] = useState('5');
 
-  // Scorecard state
   const [commScore, setCommScore] = useState('4.5');
   const [knowledgeScore, setKnowledgeScore] = useState('4.8');
   const [attitudeScore, setAttitudeScore] = useState('5.0');
@@ -84,7 +82,6 @@ export const InterviewSlotManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -102,7 +99,6 @@ export const InterviewSlotManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Slots Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {slots.map((s) => (
           <Card key={s.id} hoverEffect className="bg-white border-slate-200">
@@ -147,7 +143,6 @@ export const InterviewSlotManagementPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Add Slot Modal */}
       {showAddModal && (
         <Modal
           isOpen={showAddModal}
@@ -227,7 +222,6 @@ export const InterviewSlotManagementPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Scorecard Modal */}
       {showScorecardModal && selectedSlotForScorecard && (
         <Modal
           isOpen={showScorecardModal}

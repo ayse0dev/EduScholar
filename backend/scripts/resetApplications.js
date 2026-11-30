@@ -1,11 +1,3 @@
-/**
- * backend/scripts/resetApplications.js
- * 
- * Clears all submitted applications, attached documents, evaluations,
- * and review queue records across both Railway Cloud and Localhost databases,
- * while preserving all user accounts across all roles.
- */
-
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
 
@@ -31,13 +23,11 @@ async function resetDatabaseTarget(url, name) {
     await pool.query('SELECT 1');
     console.log(`✅ Connected to ${name}`);
 
-    // Count before reset
     const beforeAppCount = await pool.query('SELECT count(*) FROM applications');
     const userCount = await pool.query('SELECT count(*) FROM users');
     console.log(`   Current users (will be preserved): ${userCount.rows[0].count}`);
     console.log(`   Applications to clear: ${beforeAppCount.rows[0].count}`);
 
-    // Tables to reset
     const tablesToClear = [
       'applications',
       'documents',
@@ -61,13 +51,11 @@ async function resetDatabaseTarget(url, name) {
       }
     }
 
-    // Also clear application-related notifications so dashboards are fresh
     try {
       await pool.query("DELETE FROM notifications WHERE category IN ('application_status', 'review')");
       console.log('   ✅ Cleared application status notifications');
     } catch (_) {}
 
-    // Verify after reset
     const afterAppCount = await pool.query('SELECT count(*) FROM applications');
     const afterUserCount = await pool.query('SELECT count(*) FROM users');
     console.log(`\n🎉 ${name} Reset complete!`);
@@ -81,10 +69,8 @@ async function resetDatabaseTarget(url, name) {
 }
 
 async function run() {
-  // 1. Reset Localhost
   await resetDatabaseTarget(localUrl, 'Localhost PostgreSQL');
 
-  // 2. Reset Railway Cloud
   await resetDatabaseTarget(railwayUrl, 'Railway Cloud PostgreSQL');
 
   console.log('\n====================================================');

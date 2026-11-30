@@ -1,4 +1,3 @@
-// frontend/src/api/communication.ts
 import api from './axios';
 
 export interface AnnouncementItem {
@@ -64,7 +63,6 @@ export interface SendMessagePayload {
   recipient_id?: number;
 }
 
-// Announcements API
 export const getAnnouncements = (params?: { targetGroup?: string; search?: string }) => {
   return api.get<{ success: boolean; data: AnnouncementItem[] }>('/communication/announcements', { params });
 };
@@ -73,7 +71,6 @@ export const createAnnouncement = (payload: CreateAnnouncementPayload) => {
   return api.post<{ success: boolean; message: string; data: AnnouncementItem }>('/communication/announcements', payload);
 };
 
-// Messaging Desk API
 export const getConversations = () => {
   return api.get<{ success: boolean; data: ConversationThread[] }>('/communication/conversations');
 };

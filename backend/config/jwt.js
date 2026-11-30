@@ -1,8 +1,3 @@
-// backend/config/jwt.js
-// Single source for the JWT signing secret.
-// In production (NODE_ENV=production, or running on Vercel) JWT_SECRET must be provided by the environment:
-// a secret that is written in the source code is public, and anyone could forge login tokens with it.
-// For local development only, a throwaway fallback is used so the app still starts without a .env file.
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
 
 let secret = process.env.JWT_SECRET;

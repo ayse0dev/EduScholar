@@ -54,7 +54,6 @@ export const AcademicMonitoringPage: React.FC = () => {
   const [remarks, setRemarks] = useState('');
   const [hasAlert, setHasAlert] = useState(false);
 
-  // Load real applications from backend
   useEffect(() => {
     let isMounted = true;
     const fetchApplications = async () => {
@@ -116,7 +115,6 @@ export const AcademicMonitoringPage: React.FC = () => {
     return () => { isMounted = false; };
   }, []);
 
-  // Statistics
   const totalScholars = scholars.length;
   const deansListCount = scholars.filter(s => s.status === 'Dean\'s List').length;
   const regularCount = scholars.filter(s => s.status === 'Regular').length;
@@ -192,7 +190,6 @@ export const AcademicMonitoringPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
@@ -223,7 +220,6 @@ export const AcademicMonitoringPage: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Statistic Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-soft space-y-1">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
@@ -262,7 +258,6 @@ export const AcademicMonitoringPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -305,7 +300,6 @@ export const AcademicMonitoringPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Scholars Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredScholars.map((s) => (
           <Card key={s.id} className="bg-white border border-slate-200 shadow-soft hover:border-blue-300 transition-all flex flex-col justify-between">
@@ -396,7 +390,6 @@ export const AcademicMonitoringPage: React.FC = () => {
         </div>
       )}
 
-      {/* DOCUMENT INSPECTION MODAL (COR & TOR VIEWER) */}
       {inspectScholar && (
         <Modal
           isOpen={!!inspectScholar}
@@ -440,7 +433,6 @@ export const AcademicMonitoringPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            {/* Document Switcher Tabs */}
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
                 <button
@@ -474,7 +466,6 @@ export const AcademicMonitoringPage: React.FC = () => {
               </span>
             </div>
 
-            {/* AI / System Cross-Validation Comparison Box */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl">
               <div className="space-y-0.5">
                 <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">GWA Comparison</span>
@@ -509,7 +500,6 @@ export const AcademicMonitoringPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Document Digital Copy Preview Frame */}
             <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-inner">
               <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -622,7 +612,6 @@ export const AcademicMonitoringPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Grade Report Modal */}
       {selectedScholar && (
         <Modal
           isOpen={!!selectedScholar}

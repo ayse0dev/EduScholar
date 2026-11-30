@@ -23,7 +23,6 @@ export const ReportsModulePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Reports & Financial Analytics Hub</h1>
@@ -45,7 +44,6 @@ export const ReportsModulePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Metrics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardContent className="p-5 flex items-center justify-between">
@@ -100,9 +98,7 @@ export const ReportsModulePage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Report Breakdown Grids */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Program Breakdown */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
@@ -131,7 +127,6 @@ export const ReportsModulePage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Scholar Demographics */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">

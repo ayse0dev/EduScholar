@@ -1,11 +1,9 @@
-// backend/controllers/bursaryController.js
 const bursaryModel = require('../models/bursaryModel');
 const { pool } = require('../config/db');
 
 const STATUSES = ['Ongoing', 'Upcoming', 'Closed'];
 const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
 
-// Returns an error message, or null when the payload is valid. `partial` skips required checks.
 const validateBursary = (b, partial = false) => {
   if (!partial || b.title !== undefined) {
     if (!String(b.title || '').trim()) return 'Title is required.';
@@ -21,8 +19,6 @@ const validateBursary = (b, partial = false) => {
   return null;
 };
 
-// @desc   Get all bursaries
-// @route  GET /api/bursaries
 const getBursaries = async (req, res) => {
   try {
     const filters = {
@@ -38,8 +34,6 @@ const getBursaries = async (req, res) => {
   }
 };
 
-// @desc   Get single bursary
-// @route  GET /api/bursaries/:id
 const getBursary = async (req, res) => {
   try {
     const bursary = await bursaryModel.findById(req.params.id);
@@ -51,8 +45,6 @@ const getBursary = async (req, res) => {
   }
 };
 
-// @desc   Create a bursary
-// @route  POST /api/bursaries
 const createBursary = async (req, res) => {
   try {
     const problem = validateBursary(req.body);
@@ -65,8 +57,6 @@ const createBursary = async (req, res) => {
   }
 };
 
-// @desc   Update a bursary (status 'Closed' stops new applications; nothing is deleted)
-// @route  PUT /api/bursaries/:id
 const updateBursary = async (req, res) => {
   try {
     if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Bursary not found' });
@@ -81,8 +71,6 @@ const updateBursary = async (req, res) => {
   }
 };
 
-// @desc   Admin overview: every bursary with applicant / awarded counts, plus the bursary fund pools
-// @route  GET /api/bursaries/admin/overview
 const getOverview = async (req, res) => {
   try {
     const list = await pool.query(

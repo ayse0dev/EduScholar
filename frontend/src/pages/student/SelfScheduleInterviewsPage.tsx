@@ -44,7 +44,6 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -57,7 +56,6 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Booked Confirmation Card */}
       {bookedSlot && (
         <Card className="bg-emerald-50/60 border border-emerald-200 shadow-soft">
           <CardHeader className="pb-3">
@@ -95,7 +93,6 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
         </Card>
       )}
 
-      {/* Available Slots Grid */}
       <Card className="bg-white border border-slate-200 shadow-soft">
         <CardHeader>
           <CardTitle className="text-base font-bold text-slate-900">Available Interview Time Slots</CardTitle>
@@ -153,7 +150,6 @@ export const SelfScheduleInterviewsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Confirmation Modal */}
       {showConfirmModal && selectedSlot && (
         <Modal
           isOpen={showConfirmModal}

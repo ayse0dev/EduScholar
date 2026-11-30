@@ -55,7 +55,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
   const [selectedSchool, setSelectedSchool] = useState('All');
   const [expandedStudentId, setExpandedStudentId] = useState<string | null>(null);
 
-  // Send System Scholarship Notice State
   const [noticeRecipient, setNoticeRecipient] = useState<NoticeRecipient | null>(null);
   const [selectedCertStudent, setSelectedCertStudent] = useState<StudentProfile | null>(null);
   const [showNoticeModal, setShowNoticeModal] = useState(false);
@@ -168,7 +167,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
 
   const uniqueSchools = Array.from(new Set(students.map((s) => s.school)));
 
-  // When user clicks View Certificate, change the whole page content to the certificate
   if (selectedCertStudent) {
     return (
       <ScholarshipAwardCertificateModal
@@ -189,7 +187,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-slate-900 dark:text-white">Student Registry</h1>
@@ -214,7 +211,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Search & Filters */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex flex-col lg:flex-row items-center gap-3 w-full">
@@ -371,12 +367,10 @@ export const StudentProfilesSearchPage: React.FC = () => {
                         </td>
                       </tr>
 
-                      {/* Dropdown Accordion Content: Student Registry Verified Profile Data */}
                       {isExpanded && (
                         <tr className="bg-slate-50/90 dark:bg-slate-900/90 animate-in fade-in slide-in-from-top-1 duration-200">
                           <td colSpan={7} className="p-4 md:p-6 border-y-2 border-blue-300 dark:border-blue-700 bg-gradient-to-b from-blue-50/50 via-slate-50 to-white dark:from-blue-950/30 dark:via-slate-900 dark:to-slate-900">
                             <div className="space-y-5">
-                              {/* Section Header */}
                               <div className="flex items-center justify-between border-b border-blue-200 dark:border-blue-800 pb-3">
                                 <div className="flex items-center gap-2">
                                   <Badge variant="primary" className="bg-blue-600 text-white font-bold">
@@ -391,9 +385,7 @@ export const StudentProfilesSearchPage: React.FC = () => {
                                 </span>
                               </div>
 
-                              {/* Top Row: Digital Scholar Pass Card & Verified Profile Details */}
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {/* Digital Scholar Pass (EduScholar Digital ID Card) */}
                                 <div className="md:col-span-1">
                                   <EduScholarDigitalIDCard
                                     data={{
@@ -415,7 +407,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
                                   />
                                 </div>
 
-                                {/* Verified Details Grid */}
                                 <div className="md:col-span-2 space-y-4">
                                   <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs space-y-3">
                                     <h4 className="font-bold text-slate-900 dark:text-white text-xs flex items-center gap-2 uppercase tracking-wider border-b border-slate-100 dark:border-slate-700 pb-2">
@@ -456,7 +447,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
                                 </div>
                               </div>
 
-                              {/* Second Row: Specific Scholarship Status & Tenure Grid (NEW CONTENT.md) */}
                               <div className="bg-white dark:bg-slate-800/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs space-y-3">
                                 <h4 className="font-bold text-slate-900 dark:text-white text-xs flex items-center gap-2 uppercase tracking-wider border-b border-slate-100 dark:border-slate-700 pb-2">
                                   <Award className="h-4 w-4 text-blue-600" /> Official Scholarship Enrolment, Tenure & Standing
@@ -515,7 +505,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
                                 </div>
                               </div>
 
-                              {/* Admin Action Footer */}
                               <div className="p-3.5 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 font-medium">
                                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -573,7 +562,6 @@ export const StudentProfilesSearchPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Send Official System Notice Modal */}
       {showNoticeModal && noticeRecipient && (
         <SendScholarshipNoticeModal
           isOpen={showNoticeModal}

@@ -8,14 +8,6 @@ const REDUCED = '(prefers-reduced-motion: reduce)';
 
 const matches = (q: string) => typeof window !== 'undefined' && window.matchMedia(q).matches;
 
-/**
- * Portal rail chrome (GOVSERVE UI standard, hooks/useSidebarChrome.ts):
- *  - desktop: the toggle collapses the rail to an icon-only strip (remembered between visits), animated with GSAP;
- *  - phone (<= 820px): the same toggle slides the rail in as an off-canvas drawer;
- *  - route changes and Escape close the drawer.
- * EduScholar additions: `narrow` is tracked live (so a desktop "collapsed" preference never hides labels in the
- * phone drawer), and the GSAP transition is skipped when the user prefers reduced motion.
- */
 export function useSidebarChrome() {
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -37,11 +29,9 @@ export function useSidebarChrome() {
     try {
       window.localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
     } catch {
-      /* storage unavailable: the preference just isn't remembered */
     }
   }, [collapsed]);
 
-  // Track the phone breakpoint live.
   useEffect(() => {
     const mq = window.matchMedia(NARROW);
     const onChange = () => {
@@ -53,7 +43,6 @@ export function useSidebarChrome() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // GSAP expand/collapse (desktop only), unchanged from the kit apart from the reduced-motion guard.
   useEffect(() => {
     const aside = asideRef.current;
     const portal = portalRef.current;
@@ -93,13 +82,11 @@ export function useSidebarChrome() {
     }
   }, [collapsed]);
 
-  // Route changes always close the drawer and the More sheet.
   useEffect(() => {
     setDrawerOpen(false);
     setMoreOpen(false);
   }, [pathname]);
 
-  // Escape closes whichever overlay is open; the page behind the drawer/sheet does not scroll.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;

@@ -37,7 +37,6 @@ export const CitizensCharterModal: React.FC<CitizensCharterModalProps> = ({ isOp
       }
     >
       <div className="space-y-5 text-xs">
-        {/* PDF Callout Banner */}
         <div className="p-4 bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl shadow-md flex items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
@@ -59,7 +58,6 @@ export const CitizensCharterModal: React.FC<CitizensCharterModalProps> = ({ isOp
           </Button>
         </div>
 
-        {/* Core Guarantees Grid */}
         <div className="space-y-3">
           <h4 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
             <ShieldCheck className="h-4 w-4 text-blue-600" /> QCYDO Service Guarantees & Turnaround Times
@@ -96,7 +94,6 @@ export const CitizensCharterModal: React.FC<CitizensCharterModalProps> = ({ isOp
           </div>
         </div>
 
-        {/* PDF Link Notice */}
         <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-xl flex items-center justify-between text-[11px] text-blue-950 font-semibold">
           <span>📄 Complete Official Document: QCLG-Citizens-Charter.pdf</span>
           <button

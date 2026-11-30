@@ -33,7 +33,6 @@ export const ReconciliationPage: React.FC = () => {
       const res = await getScholars();
       const scholars = Array.isArray(res.data) ? res.data : [];
 
-      // Check localStorage for any live approved student applications
       let localApp: any = null;
       try {
         const raw = localStorage.getItem('qc_active_student_application');
@@ -160,7 +159,6 @@ export const ReconciliationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -205,7 +203,6 @@ export const ReconciliationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Stats Widgets */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-5 rounded-2xl flex flex-col justify-center shadow-soft">
           <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300 tracking-wider">
@@ -242,7 +239,6 @@ export const ReconciliationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="relative w-full sm:w-80">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
@@ -272,7 +268,6 @@ export const ReconciliationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Ledger Table */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">

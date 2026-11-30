@@ -87,7 +87,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     const root = document.documentElement;
-    // Apply Light/Dark
     if (theme === 'dark') {
       root.classList.add('dark');
       root.setAttribute('data-theme', 'dark');
@@ -97,7 +96,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     localStorage.setItem('theme', theme);
 
-    // Apply Accent Color
     root.setAttribute('data-accent', accentColor);
     if (accentColor === 'custom' && customHex) {
       root.style.setProperty('--primary', customHex);
@@ -113,10 +111,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
 
-    // Apply Font Size
     root.setAttribute('data-font-size', fontSize);
 
-    // Save to LocalStorage
     localStorage.setItem('eduscholar_ui_preferences', JSON.stringify(preferences));
   }, [preferences, theme, accentColor, customHex, fontSize]);
 

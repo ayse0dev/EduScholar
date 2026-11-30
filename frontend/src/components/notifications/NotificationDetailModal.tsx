@@ -87,7 +87,6 @@ export const NotificationDetailModal: React.FC<NotificationDetailModalProps> = (
       }
     >
       <div className="space-y-4 pt-1">
-        {/* Header Ribbon */}
         <div className="flex items-start gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5">
           <div className="h-11 w-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/60 flex items-center justify-center shrink-0 shadow-xs">
             {getStatusIcon()}
@@ -120,7 +119,6 @@ export const NotificationDetailModal: React.FC<NotificationDetailModalProps> = (
           </div>
         </div>
 
-        {/* Message Content Container */}
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2">
           <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
             Notice Message Details:
@@ -130,7 +128,6 @@ export const NotificationDetailModal: React.FC<NotificationDetailModalProps> = (
           </p>
         </div>
 
-        {/* Destination Routing Card */}
         <div className="p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">

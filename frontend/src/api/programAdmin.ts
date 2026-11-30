@@ -1,4 +1,3 @@
-// frontend/src/api/programAdmin.ts — admin management of bursary programs and work-study jobs
 import api from './axios';
 
 export interface FundPoolSummary {

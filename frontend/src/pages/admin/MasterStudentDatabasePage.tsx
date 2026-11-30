@@ -73,10 +73,8 @@ export const MasterStudentDatabasePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
-          {/* Breadcrumb Navigation Matching Exact Design */}
           <div className="flex items-center gap-2 mb-1.5">
             <Link
               to={partnerSchoolRoute}
@@ -112,7 +110,6 @@ export const MasterStudentDatabasePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Roster Table */}
       <Card>
         <CardHeader className="border-b border-border pb-4">
           <div className="relative w-full sm:w-72">

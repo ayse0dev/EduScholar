@@ -20,16 +20,13 @@ export const DocumentVaultPage: React.FC = () => {
   const [newCategory, setNewCategory] = useState<VaultDocument['category']>('Proof of Income / Indigency' as any);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   
-  // Search & Filter
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
   
-  // Preview & Delete Confirmation
   const [previewDoc, setPreviewDoc] = useState<VaultDocument | null>(null);
   const [showAwardCertModal, setShowAwardCertModal] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
-  // Upload Progress Simulation
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
 
@@ -44,7 +41,6 @@ export const DocumentVaultPage: React.FC = () => {
 
         const apiData = docsRes.status === 'fulfilled' && docsRes.value?.data ? docsRes.value.data : [];
 
-        // Extract submitted application attachments passed during application
         const appDocs: VaultDocument[] = [];
         if (appsRes.status === 'fulfilled' && Array.isArray(appsRes.value?.data)) {
           appsRes.value.data.forEach((app: any) => {
@@ -80,7 +76,6 @@ export const DocumentVaultPage: React.FC = () => {
 
         let combined = [...apiMapped, ...appDocs];
 
-        // Deduplicate by filename
         const seenNames = new Set<string>();
         combined = combined.filter((doc) => {
           const lower = doc.name.toLowerCase();
@@ -160,7 +155,6 @@ export const DocumentVaultPage: React.FC = () => {
       try {
         await createDocument({ name: tempDoc.name, category: tempDoc.category });
       } catch {
-        // offline fallback
       }
 
       setDocuments([tempDoc, ...documents]);
@@ -180,7 +174,6 @@ export const DocumentVaultPage: React.FC = () => {
     try {
       await deleteDocument(deleteTargetId);
     } catch {
-      // offline
     }
     toast.success(`Deleted ${target?.name ?? 'document'}`);
     setDeleteTargetId(null);
@@ -190,7 +183,6 @@ export const DocumentVaultPage: React.FC = () => {
     toast.info(`Downloading ${doc.name}...`);
   };
 
-  // Filtered docs
   const filteredDocs = documents.filter((doc) => {
     const matchesSearch = doc.name.toLowerCase().includes(searchQuery.toLowerCase()) || doc.category.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategoryFilter === 'all' || doc.category.toLowerCase() === selectedCategoryFilter.toLowerCase();
@@ -220,7 +212,6 @@ export const DocumentVaultPage: React.FC = () => {
   const totalMB = 50.0;
   const usedPercent = Math.min(100, Math.round((usedMB / totalMB) * 100));
 
-  // When user clicks View Certificate, change the whole page content to the certificate
   if (showAwardCertModal) {
     return (
       <ScholarshipAwardCertificateModal
@@ -241,7 +232,6 @@ export const DocumentVaultPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-border shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Document Vault &amp; File Repository</h1>
@@ -260,7 +250,6 @@ export const DocumentVaultPage: React.FC = () => {
         </Button>
       </div>
 
-      {/* Storage Indicator & Category Quick Filter Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white shadow-soft">
           <CardContent className="p-5 space-y-3">
@@ -309,7 +298,6 @@ export const DocumentVaultPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Main Document Table & Filter Controls */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
@@ -318,7 +306,6 @@ export const DocumentVaultPage: React.FC = () => {
           </div>
           
           <div className="flex flex-col sm:flex-row items-center gap-3">
-            {/* Search Input */}
             <div className="relative w-full sm:w-60">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <input
@@ -330,7 +317,6 @@ export const DocumentVaultPage: React.FC = () => {
               />
             </div>
 
-            {/* Category Dropdown */}
             <select
               value={selectedCategoryFilter}
               onChange={(e) => setSelectedCategoryFilter(e.target.value)}
@@ -427,7 +413,6 @@ export const DocumentVaultPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Upload Modal */}
       {showUploadModal && (
         <Modal
           isOpen={showUploadModal}
@@ -474,7 +459,6 @@ export const DocumentVaultPage: React.FC = () => {
               />
             </div>
 
-            {/* Drag and Drop Zone */}
             <div
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
@@ -490,7 +474,6 @@ export const DocumentVaultPage: React.FC = () => {
               </label>
             </div>
 
-            {/* Upload Progress Bar */}
             {isUploading && (
               <div className="space-y-1 pt-2">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600">
@@ -506,7 +489,6 @@ export const DocumentVaultPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Preview Modal */}
       {previewDoc && (
         <Modal
           isOpen={!!previewDoc}
@@ -535,7 +517,6 @@ export const DocumentVaultPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Delete Confirmation Modal */}
       {deleteTargetId && (
         <Modal
           isOpen={!!deleteTargetId}

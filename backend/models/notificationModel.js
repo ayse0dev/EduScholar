@@ -1,4 +1,3 @@
-// backend/models/notificationModel.js
 const { pool } = require('../config/db');
 
 const findByUser = async (userId) => {

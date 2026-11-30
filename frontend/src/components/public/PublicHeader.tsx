@@ -5,11 +5,6 @@ import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 
-/**
- * Public site header in the GOVSERVE standard (layouts/PublicLayout.tsx): brand on the left, nav pills in the
- * middle (they wrap or scroll for longer Filipino labels), language, theme and Sign in on the right.
- * A signed-in visitor sees "Open portal" instead of "Sign in".
- */
 export function PublicHeader() {
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();

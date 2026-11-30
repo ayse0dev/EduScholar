@@ -4,10 +4,6 @@ import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import NotificationBell from './NotificationBell';
 import UserMenu from './UserMenu';
 
-/**
- * Portal top bar (GOVSERVE TopBar): rail toggle, current page title, account controls and sign out.
- * The toggle collapses the rail on desktop and opens the drawer on a phone (useSidebarChrome decides).
- */
 export default function TopBar({
   title,
   collapsed,

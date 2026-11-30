@@ -1,4 +1,3 @@
-// backend/routes/distributions.js
 const express = require('express');
 const router = express.Router();
 const distributionController = require('../controllers/distributionController');

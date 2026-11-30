@@ -28,7 +28,6 @@ export const MaintenanceModePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -53,7 +52,6 @@ export const MaintenanceModePage: React.FC = () => {
         </Button>
       </div>
 
-      {/* Announcement Broadcast Form */}
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">

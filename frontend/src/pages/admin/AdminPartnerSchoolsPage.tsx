@@ -144,12 +144,10 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
   const [scholarSearchQuery, setScholarSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'students' | 'directory'>(isCoordinator ? 'students' : 'directory');
 
-  // Modals for admin management
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingSchool, setEditingSchool] = useState<AdminPartnerSchool | null>(null);
   const [deletingSchool, setDeletingSchool] = useState<AdminPartnerSchool | null>(null);
 
-  // Form State
   const defaultFormState: AdminPartnerSchool = {
     schoolId: '',
     schoolName: '',
@@ -362,10 +360,8 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
 
   return (
     <div className="space-y-5 animate-in fade-in duration-300">
-      {/* Top Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="space-y-1">
-          {/* Back button when inspecting specific school student list */}
           {viewMode === 'students' && !isCoordinator && (
             <div className="flex items-center gap-2 mb-1">
               <button
@@ -398,9 +394,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
           )}
         </div>
 
-        {/* Institution Switcher & Top Actions */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* School Selector Dropdown */}
           <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
             <Building2 className="h-4 w-4 text-slate-400" />
             <select
@@ -462,9 +456,7 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
       </div>
 
       {viewMode === 'students' ? (
-        /* MAIN FULL-PAGE STUDENTS & APPLICANTS VIEW */
         <div className="space-y-4">
-          {/* Institution Info Card / Banner */}
           <div className="p-4 bg-blue-50/70 dark:bg-slate-900/80 rounded-3xl border border-blue-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
             <div>
               <span className="font-heading font-extrabold text-blue-950 dark:text-blue-200 text-base block">
@@ -500,7 +492,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* DUAL TABS */}
           <div className="flex border-b border-slate-200 dark:border-slate-800 gap-2 pt-1">
             <button
               type="button"
@@ -547,7 +538,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Search Bar */}
           <div className="relative">
             <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <input
@@ -563,14 +553,12 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             />
           </div>
 
-          {/* Data Table */}
           {loading ? (
             <div className="p-12 text-center text-slate-400 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
               <Clock className="h-8 w-8 animate-spin mx-auto mb-2 text-blue-600" />
               <p className="font-bold text-sm">Loading institution database & records...</p>
             </div>
           ) : activeRosterTab === 'enrolled' ? (
-            /* TAB 1: ENROLLED SCHOLARS TABLE */
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -637,7 +625,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
               </div>
             </div>
           ) : (
-            /* TAB 2: SCHOLARSHIP APPLICANTS TABLE */
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -757,7 +744,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
             </div>
           )}
 
-          {/* Page Footer Summary Bar */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400 shadow-soft">
             <div className="flex items-center gap-3">
               <span>Enrolled Scholars: <strong className="text-slate-900 dark:text-white font-extrabold">{currentSchoolScholars.length}</strong></span>
@@ -779,7 +765,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* ALL INSTITUTIONS DIRECTORY OVERVIEW (FOR ADMINS) */
         <div className="space-y-4">
           <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -936,7 +921,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Add School Modal */}
       {showAddModal && (
         <Modal
           isOpen={showAddModal}
@@ -1031,7 +1015,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Edit School Modal */}
       {editingSchool && (
         <Modal
           isOpen={!!editingSchool}
@@ -1086,7 +1069,6 @@ export const AdminPartnerSchoolsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Delete Confirmation Modal */}
       {deletingSchool && (
         <Modal
           isOpen={!!deletingSchool}

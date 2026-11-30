@@ -28,7 +28,6 @@ export const PublicInquiryChat: React.FC = () => {
     setMessages(newMsgs);
     if (!textToSend) setInput('');
 
-    // Rule-based automated bot responses
     setTimeout(() => {
       let botResponse =
         "Thank you for your inquiry. For specific eligibility evaluations, please use our Eligibility Pre-Checker tool or book an appointment with our Financial Aid Officers.";
@@ -72,7 +71,6 @@ export const PublicInquiryChat: React.FC = () => {
       </CardHeader>
 
       <CardContent className="space-y-4">
-        {/* Chat Messages */}
         <div className="h-[280px] p-4 bg-slate-50 border border-slate-200 rounded-2xl overflow-y-auto space-y-3 text-xs">
           {messages.map((m, idx) => (
             <div
@@ -88,7 +86,6 @@ export const PublicInquiryChat: React.FC = () => {
           ))}
         </div>
 
-        {/* Quick Suggestion Pills */}
         <div className="flex flex-wrap gap-1.5">
           {QUICK_QUESTIONS.map((q, idx) => (
             <button
@@ -101,7 +98,6 @@ export const PublicInquiryChat: React.FC = () => {
           ))}
         </div>
 
-        {/* Input Bar */}
         <div className="flex gap-2">
           <input
             type="text"

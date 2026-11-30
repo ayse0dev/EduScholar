@@ -30,7 +30,6 @@ async function inspectLocalPostgres() {
     console.error('Local PG Error:', err.message);
   }
 
-  // Also check DBeaver workspace directory for connection files or scripts
   console.log('\n=== CHECKING DBEAVER WORKSPACE FILES ===');
   const dbeaverDir = path.join(process.env.APPDATA || 'C:\\Users\\piama\\AppData\\Roaming', 'DBeaverData', 'workspace6');
   if (fs.existsSync(dbeaverDir)) {

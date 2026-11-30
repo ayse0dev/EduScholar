@@ -10,11 +10,6 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   rightIcon?: React.ReactNode;
 }
 
-/**
- * GOVSERVE `.btn`: pill shape, semibold label, quiet brightness hover (no lift), focus ring from --focus-ring,
- * a 2px nudge on the trailing icon. Primary follows --primary so the accent-colour setting still works
- * (its default is the kit's civic blue). Classes passed by a page still win.
- */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     { className, children, variant = 'primary', size = 'md', isLoading = false, disabled, leftIcon, rightIcon, type = 'button', ...props },

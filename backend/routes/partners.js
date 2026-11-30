@@ -1,9 +1,7 @@
-// backend/routes/partners.js
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../config/db');
 
-// GET /api/partners - Retrieve list of accredited partner schools with real dynamic active scholar counts
 router.get('/', async (req, res) => {
   try {
     const result = await pool.query(`
@@ -40,7 +38,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/partners/:id - Get specific partner school detail
 router.get('/:id', async (req, res) => {
   try {
     const isNum = !isNaN(Number(req.params.id));

@@ -1,14 +1,3 @@
-/* Copied from govserve-ui-standard/styles/chrome.css for EduScholar.
- * Integration changes only (token VALUES unchanged): --radius-* -> --gs-radius-*, .container -> .gs-container,
- * .grid -> .gs-grid, section.block -> section.gs-block (they collide with Tailwind), and element-level rules
- * (headings, p, a, label, inputs, tables) are scoped to :where(.gs) so existing Tailwind pages are not restyled.
- * Loaded in the Tailwind "components" layer, so Tailwind utilities still win where both apply. */
-/* Portal chrome — part of the QC-CIE design system.
- *  Ownership: Dark rail / white top bar, auth refinements, header and sidebar fixes, calendar, date picker, audit trail, system map.
- *  Slice of the original src/index.css: lines 1512–1930.
- *  Cascade order matters: index.css imports these partials in order.
- */
-/* ===================== Portal shell: dark rail + white top bar ===================== */
 :root {
   --rail: #17233b;
   --rail-2: #1c2e50;
@@ -59,9 +48,6 @@
 .portal.collapsed .side-brand img { width: 36px !important; height: 36px !important; margin: 0 auto !important; }
 
 .portal > aside .side-top .side-title { color: var(--rail-ink-soft); }
-/* ONE definition for the rail subtitle (audit §29). It used to be redeclared in
-   pages-dashboards.css, pages-citizen.css and pages-staff.css, where the staff
-   copy silently won for every portal — the other two were dead code. */
 .portal > aside .side-subtitle {
   display: block; max-width: 182px; margin-top: .16rem; overflow: hidden;
   color: var(--rail-ink-soft); font-size: .64rem; font-weight: var(--font-weight-medium);
@@ -142,7 +128,6 @@
   backdrop-filter: blur(14px) saturate(1.15);
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   border-bottom: 1px solid var(--line);
-  /* Allow dropdown children like .bell-panel to project over subsequent siblings */
 }
 .topbar-menu {
   background: none; border: none; cursor: pointer; color: var(--ink-soft);
@@ -171,7 +156,6 @@
   .topbar-user-id { display: none; }
 }
 
-/* ===================== Auth split refinements ===================== */
 .auth-aside { position: relative; overflow: hidden; }
 .auth-seal {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -205,7 +189,6 @@
 .reg-actions .btn { border-radius: var(--radius-pill); min-height: 44px; font-weight: 600; }
 
 
-/* ============ Auth shell: exact reference replication ============ */
 .auth-split { --line: #e4e8ed; background: #f8f9fb; }
 .auth-aside,
 :root[data-theme="dark"] .auth-aside {
@@ -261,13 +244,8 @@
 :root[data-theme="dark"] .auth-pane-wide .reg-card { background: #fff; border-color: #e4e8ed; }
 :root[data-theme="dark"] .auth-pane-wide .reg-head h1 { color: #0f2c58; }
 
-/* ===================== Fixes: header centering, sidebar, dark mode ===================== */
-
-/* Landing / public header: brand left, nav centred, actions right. */
 .header-bar { position: relative; }
 .header-actions { display: flex; align-items: center; gap: .5rem; }
-/* Flexible header: labels lengthen in Filipino, so brand and actions never
-   shrink and the nav takes the remaining space (wrapping below when needed). */
 .header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; }
 .header-bar .brand, .header-bar .header-actions { flex: 0 0 auto; }
 .header-bar .header-actions { flex-wrap: nowrap; }
@@ -287,7 +265,6 @@
 }
 :root:not([data-theme="dark"]) .site-header .language-switch-option.is-active { color: #fff; }
 
-/* Sidebar: never let the nav push the account card off-screen. */
 .portal > aside { overflow: hidden; }
 .portal > aside nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: .15rem; }
 .portal > aside nav { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; }
@@ -304,18 +281,15 @@
 }
 .side-brand, .side-top { flex: 0 0 auto; }
 
-/* Avatars that carry an uploaded picture. */
 .avatar img, img.avatar { width: 100%; height: 100%; border-radius: var(--radius-pill); object-fit: cover; display: block; }
 .avatar { overflow: hidden; padding: 0; }
 .avatar-xl { width: 96px; height: 96px; font-size: 2rem; }
 
-/* Dark mode: portal surfaces follow the tokens instead of fixed light greys. */
 .portal main { background: transparent; }
 :root[data-theme="dark"] .portal-topbar { background: color-mix(in srgb, var(--surface) 78%, transparent); border-bottom-color: var(--line); }
 :root[data-theme="dark"] .portal main { background: transparent; }
 :root[data-theme="dark"] .reg-progress { background: var(--surface-2); }
 
-/* Dark mode: auth screens use the dark palette instead of forced white. */
 :root[data-theme="dark"] .auth-split,
 :root[data-theme="dark"] .auth-pane { background: var(--bg); }
 :root[data-theme="dark"] .auth-card {
@@ -338,11 +312,9 @@
 :root[data-theme="dark"] .reg-head h1 { color: var(--heading); }
 :root[data-theme="dark"] .reg-shell .reg-head p { color: var(--ink-soft); }
 
-/* Dark mode: tables, cards and generic surfaces inside the portal. */
 :root[data-theme="dark"] :where(.gs) table th { color: var(--ink-soft); }
 :root[data-theme="dark"] :where(.gs) :is(table td, table th) { border-color: var(--line); }
 
-/* ---------------------------------------------------------------- calendar */
 .cal { border: 1px solid var(--line); border-radius: var(--gs-radius-sm); padding: .6rem; background: var(--surface); }
 .cal-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
 .cal-title { font-weight: 600; }
@@ -371,9 +343,7 @@
 .cal-legend .dot.tone-danger { background: var(--danger); }
 .cal-legend .dot.tone-none { background: var(--surface-2); border: 1px solid var(--line); }
 
-/* ------------------------------------------------------------- date picker */
 .dp { position: relative; }
-/* Trigger follows the normal-control contract (Phase 1F): 48px min-height, 12px padding, 16/24 text. */
 .dp-trigger { display: inline-flex; align-items: center; gap: var(--space-2); width: 100%; text-align: left;
   min-height: var(--control-height); padding: var(--space-3); font-size: var(--font-size-md); line-height: var(--line-height-normal);
   border-radius: var(--gs-radius-sm); border: 1px solid var(--line); background: var(--surface);
@@ -394,7 +364,6 @@
 .dp-years { margin-bottom: .4rem; }
 .dp-years select { width: 100%; }
 .dp-picker { display: grid; grid-template-columns: 1fr 88px; gap: .4rem; margin-bottom: .45rem; }
-/* Popover selects are compact by design. */
 .dp-month { width: 100%; min-height: 2.25rem; padding-top: .35rem; padding-bottom: .35rem; padding-left: var(--space-2); font-size: var(--font-size-sm); }
 .dp-wheel { max-height: 132px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--gs-radius-sm);
   background: var(--surface-2); scroll-behavior: smooth; scrollbar-width: thin; }
@@ -405,7 +374,6 @@
 .dp-foot { display: flex; justify-content: space-between; margin-top: .4rem; }
 
 
-/* ------------------------------------------------------------- audit trail */
 .badge-info { background: var(--brand-soft); color: var(--brand-dark); }
 .audit-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .75rem; }
 @media (max-width: 800px) { .audit-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -436,7 +404,6 @@
 .audit-empty { text-align: center; padding: 2rem 1rem; color: var(--ink-soft); }
 .audit-loadmore { display: flex; justify-content: center; margin-top: 1rem; }
 
-/* ------------------------------------------------------------- system map */
 .sysmap-wrap { display: flex; flex-direction: column; gap: .5rem; }
 .sysmap-svg { width: 100%; height: auto; overflow: visible; }
 .sysmap-line { stroke: var(--line); stroke-width: 1.5; }
@@ -453,9 +420,6 @@
 .sysmap-badge text { fill: #fff; font-size: 9px; font-weight: 700; }
 
 
-/* ------------------------------------------------------- language switch */
-/* Language is a device preference; the control appears in the public header,
-   the portal topbar and the profile. Radii/colours come from the token ladder. */
 .language-switch {
   align-items: center;
   gap: .3rem;

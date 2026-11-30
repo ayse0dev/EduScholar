@@ -38,10 +38,8 @@ export const PayrollAuthorizationPage: React.FC = () => {
   const [schoolFilter, setSchoolFilter] = useState<string>('All');
   const [selectedIds, setSelectedIds] = useState<(string | number)[]>([]);
 
-  // Audit Drawer state
   const [auditScholar, setAuditScholar] = useState<ScholarRegistryRecord | null>(null);
 
-  // Bulk Authorization Modal
   const [showBulkModal, setShowBulkModal] = useState(false);
   const [batchNote, setBatchNote] = useState('Authorized for Landbank & GCash Payout Batch Release by City Treasury Disbursing Officer.');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -149,7 +147,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
     link.click();
   };
 
-  // Filtering
   const filteredScholars = scholars.filter((s) => {
     const q = searchQuery.toLowerCase();
     const matchesSearch =
@@ -184,7 +181,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
     return true;
   });
 
-  // Aggregates
   const totalPendingCount = scholars.filter((s) =>
     ['Scheduled', 'Pending Treasury Review', 'Pending'].includes(s.disbursement_status || 'Scheduled')
   ).length;
@@ -213,7 +209,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -259,9 +254,7 @@ export const PayrollAuthorizationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Pending Treasury Review */}
         <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-5 rounded-2xl flex items-center justify-between shadow-soft">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
@@ -279,7 +272,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Authorized for Payout */}
         <div className="bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 p-5 rounded-2xl flex items-center justify-between shadow-soft">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">
@@ -297,7 +289,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
           </div>
         </div>
 
-        {/* On Hold / Flagged */}
         <div className="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 p-5 rounded-2xl flex items-center justify-between shadow-soft">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-rose-800 dark:text-rose-300">
@@ -315,7 +306,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Selected Batch Counter */}
         <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-5 rounded-2xl flex items-center justify-between shadow-soft">
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
@@ -334,10 +324,8 @@ export const PayrollAuthorizationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter and Search Controls */}
       <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-3">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
-          {/* Search */}
           <div className="relative w-full md:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
             <input
@@ -349,9 +337,7 @@ export const PayrollAuthorizationPage: React.FC = () => {
             />
           </div>
 
-          {/* Filters */}
           <div className="flex items-center gap-2 flex-wrap w-full md:w-auto">
-            {/* Status Pills */}
             <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
               {['All', 'Pending', 'Approved', 'Disbursed', 'On-Hold'].map((st) => (
                 <button
@@ -368,7 +354,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
               ))}
             </div>
 
-            {/* School Filter */}
             {uniqueSchools.length > 0 && (
               <select
                 value={schoolFilter}
@@ -387,7 +372,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Roster Matrix Table */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -462,7 +446,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                         />
                       </td>
 
-                      {/* Scholar Info */}
                       <td className="p-4">
                         <div>
                           <span className="font-bold text-slate-900 dark:text-white block">
@@ -474,12 +457,10 @@ export const PayrollAuthorizationPage: React.FC = () => {
                         </div>
                       </td>
 
-                      {/* School */}
                       <td className="p-4 font-medium text-slate-700 dark:text-slate-300">
                         {s.school}
                       </td>
 
-                      {/* Program & Term */}
                       <td className="p-4">
                         <div>
                           <span className="font-semibold text-slate-800 dark:text-slate-200 block">
@@ -491,12 +472,10 @@ export const PayrollAuthorizationPage: React.FC = () => {
                         </div>
                       </td>
 
-                      {/* Grant Amount */}
                       <td className="p-4 text-right font-black text-slate-950 dark:text-emerald-400">
                         {formatCurrency(s.grant_amount || 15000)}
                       </td>
 
-                      {/* Payout Channel */}
                       <td className="p-4">
                         <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
                           <span
@@ -508,7 +487,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                         </span>
                       </td>
 
-                      {/* Status */}
                       <td className="p-4 text-center">
                         <Badge
                           variant={
@@ -537,10 +515,8 @@ export const PayrollAuthorizationPage: React.FC = () => {
                         </Badge>
                       </td>
 
-                      {/* Actions */}
                       <td className="p-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
-                          {/* Audit & Verify Button */}
                           <button
                             onClick={() => setAuditScholar(s)}
                             title="Audit Scholar Verification File"
@@ -579,7 +555,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Slide-over Audit Verification Drawer */}
       {auditScholar && (
         <div
           className="fixed inset-0 z-50 overflow-hidden bg-slate-950/60 backdrop-blur-xs flex justify-end animate-fade-in-backdrop"
@@ -589,7 +564,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
             className="w-full max-w-2xl bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-slate-800 animate-slide-in-right"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Drawer Header */}
             <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850 flex items-start justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -627,9 +601,7 @@ export const PayrollAuthorizationPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Drawer Scrollable Content */}
             <div className="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
-              {/* 1. Target Account & Payout Details */}
               <div className="bg-emerald-50/80 dark:bg-emerald-950/40 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -670,7 +642,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 2. Secretariat Approval Audit Trail */}
               <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-blue-600" />
@@ -687,7 +658,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 3. Academic & Residency Profile */}
               <div className="space-y-3">
                 <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
                   <GraduationCap className="h-4 w-4 text-indigo-600" /> Academic & Resident Profile
@@ -732,7 +702,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Priority Badges */}
                 <div className="flex gap-2 flex-wrap pt-1">
                   {auditScholar.is_pwd && <Badge variant="warning" size="sm">PWD Beneficiary</Badge>}
                   {auditScholar.is_solo_parent && <Badge variant="primary" size="sm">Solo Parent Dependent</Badge>}
@@ -744,7 +713,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 4. Verified Documents Vault */}
               <div className="space-y-3">
                 <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
                   <FileText className="h-4 w-4 text-emerald-600" /> Authenticated Supporting Documents
@@ -805,7 +773,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Drawer Footer Action Bar */}
             <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3">
               <Button
                 variant="outline"
@@ -848,7 +815,6 @@ export const PayrollAuthorizationPage: React.FC = () => {
         </div>
       )}
 
-      {/* Bulk Authorization Modal */}
       {showBulkModal && (
         <Modal
           isOpen={showBulkModal}

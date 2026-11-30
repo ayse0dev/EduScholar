@@ -1,4 +1,3 @@
-// backend/models/portalSettingsModel.js
 const { pool } = require('../config/db');
 
 const DEFAULT_PORTAL_SETTINGS = {

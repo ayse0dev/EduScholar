@@ -1,4 +1,3 @@
-// frontend/src/api/disbursements.ts
 import api from './axios';
 
 export type DisbursementStatus =

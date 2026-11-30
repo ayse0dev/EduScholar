@@ -54,21 +54,18 @@ import {
   getDistrictByBarangay,
 } from '../../utils/qcDistricts';
 
-// List of accredited partner institutions (Restricted strictly to the 3 target partner schools)
 export const QC_SCHOOLS = [
   'Bestlink College of the Philippines (BCP)',
   'Quezon City University (QCU)',
   'St. Claire College of Caloocan',
 ];
 
-// Official designated verification contact emails for partner schools
 export const SCHOOL_EMAIL_MAP: Record<string, string> = {
   'Bestlink College of the Philippines (BCP)': 'bcp.edu67@gmail.com',
   'Quezon City University (QCU)': 'qcu.edu67@gmail.com',
   'St. Claire College of Caloocan': 'stclaire.edu67@gmail.com',
 };
 
-// Helper to resolve official institution classification from school name
 export const getInstitutionTypeBySchool = (schoolName: string): 'Public' | 'SUC' | 'LUC' | 'Private' | '' => {
   if (!schoolName) return '';
   if (schoolName.includes('Quezon City University') || schoolName.includes('QCU')) {
@@ -80,9 +77,7 @@ export const getInstitutionTypeBySchool = (schoolName: string): 'Public' | 'SUC'
   return 'Private';
 };
 
-// Dynamic Validation Schema
 const applicationSchema = z.object({
-  // Step 1: Basic Information
   firstName: z.string().min(1, 'First name is required'),
   middleName: z.string().optional(),
   lastName: z.string().min(1, 'Last name is required'),
@@ -107,7 +102,6 @@ const applicationSchema = z.object({
   province: z.string().optional().default('Metro Manila'),
   zipCode: z.string().optional().default('1100'),
 
-  // Step 2: Academic Information
   studentId: z.string().min(1, 'Student ID or LRN is required'),
   school: z.string().min(1, 'Please select your school or university'),
   unlistedSchoolName: z.string().optional(),
@@ -132,7 +126,6 @@ const applicationSchema = z.object({
       .max(100.0, 'Enter a valid GWA or grade percentage')
   ),
 
-  // Step 3: Financial Information
   annualIncome: z.preprocess(
     (val) => (val === '' || val === undefined || Number.isNaN(Number(val)) ? NaN : Number(val)),
     z.number({ message: 'Gross annual household income is required' }).min(0, 'Income must be 0 or greater')
@@ -167,7 +160,6 @@ const applicationSchema = z.object({
   isSoloParent: z.boolean().optional(),
   isKasambahayOrToda: z.boolean().optional(),
 
-  // Step 4: Terms Consent
   termsAccepted: z.boolean().refine((val) => val === true, 'You must certify and accept the terms'),
 });
 
@@ -189,17 +181,14 @@ export const ApplicationForm: React.FC = () => {
 
   const isDark = theme === 'dark';
 
-  // Determine chosen scholarship program from URL or default to SHS Academic
   const selectedProgramId = searchParams.get('program') || searchParams.get('programId') || 'shs-academic';
   const selectedProgram: ScholarshipProgramSpec = getProgramById(selectedProgramId);
 
-  // Active Application state check (Single Application Constraint)
   const [activeApp, setActiveApp] = useState<any | null>(null);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [portalSettings, setPortalSettings] = useState<PortalSettingsData | null>(null);
   const [isCheckingPortal, setIsCheckingPortal] = useState(true);
 
-  // Require applicants to pick a scholarship program first from scholar-prog-available
   useEffect(() => {
     const hasProgramParam = searchParams.get('program') || searchParams.get('programId');
     if (!hasProgramParam) {
@@ -209,13 +198,11 @@ export const ApplicationForm: React.FC = () => {
   }, [searchParams, navigate]);
 
   useEffect(() => {
-    // 1. Check local storage cache
     const existing = getActiveStudentApplication();
     if (existing) {
       setActiveApp(existing);
     }
 
-    // 2. Query backend for real-time active application status
     api.get('/applications')
       .then((res) => {
         const apps = Array.isArray(res.data) ? res.data : [];
@@ -261,24 +248,18 @@ export const ApplicationForm: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Dynamic Uploads Dictionary per Document Spec ID
   const [uploadedDocs, setUploadedDocs] = useState<Record<string, UploadedDocMeta | null>>({});
 
-  // Video Presentation state for vocational / applicable tracks
   const [videoMode, setVideoMode] = useState<'link' | 'file'>('link');
   const [videoUrl, setVideoUrl] = useState<string>('');
 
-  // Requirement Validation Errors
   const [uploadErrors, setUploadErrors] = useState<Record<string, string>>({});
 
-  // Submission Celebration State
   const [submittedApp, setSubmittedApp] = useState<any | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
-  // Hidden File Input Refs stored by document ID
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  // Offline Resilience & Auto-Draft Persistence State
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -334,7 +315,6 @@ export const ApplicationForm: React.FC = () => {
     },
   });
 
-  // 1. Connectivity Event Listeners (Online / Offline detection)
   useEffect(() => {
     const handleOnline = () => {
       setIsOnline(true);
@@ -361,7 +341,6 @@ export const ApplicationForm: React.FC = () => {
     };
   }, []);
 
-  // 2. Check for saved draft on initial component mount (prompts user rather than auto-deciding)
   useEffect(() => {
     try {
       const savedRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -415,7 +394,6 @@ export const ApplicationForm: React.FC = () => {
     }
   };
 
-  // 3. Continuously auto-save filled form data, step, and attachments
   const formValues = watch();
 
   useEffect(() => {
@@ -432,7 +410,6 @@ export const ApplicationForm: React.FC = () => {
         localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftPayload));
         setDraftSavedAt(draftPayload.savedAt);
       } catch (err) {
-        // Local storage write failsafe
       }
     }, 300);
 
@@ -495,7 +472,6 @@ export const ApplicationForm: React.FC = () => {
   const selectedBarangay = watch('barangay');
   const availableBarangays = getBarangaysByDistrict(selectedDistrict);
 
-  // When district changes, if the current barangay is not part of the selected district, reset it
   useEffect(() => {
     if (selectedDistrict && selectedBarangay) {
       const valid = getBarangaysByDistrict(selectedDistrict);
@@ -510,7 +486,6 @@ export const ApplicationForm: React.FC = () => {
   const selectedSchool = watch('school');
   const isUnlistedSchool = selectedSchool?.includes('Other / School Not Listed');
 
-  // Synchronize institution type automatically when a pre-accredited school is chosen
   useEffect(() => {
     if (selectedSchool) {
       if (!isUnlistedSchool) {
@@ -526,7 +501,6 @@ export const ApplicationForm: React.FC = () => {
   const selectedCourse = watch('course');
   const availableYearLevels = getYearLevelsForCourse(selectedCourse, selectedProgram?.categoryId);
 
-  // Automatically validate and reset yearLevel if the chosen course does not support the current yearLevel
   useEffect(() => {
     if (selectedCourse) {
       const allowed = getYearLevelsForCourse(selectedCourse, selectedProgram?.categoryId);
@@ -564,14 +538,12 @@ export const ApplicationForm: React.FC = () => {
     { id: 4, title: 'Uploading Requirements', description: 'Program-Specific Documents', icon: UploadCloud },
   ];
 
-  // Helper to format file size
   const formatFileSize = (bytes: number): string => {
     if (bytes < 1024) return bytes + ' B';
     else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
     else return (bytes / 1048576).toFixed(1) + ' MB';
   };
 
-  // Helper to process uploaded file for a specific doc ID
   const handleFileUpload = (
     docId: string,
     file: File | undefined,
@@ -616,7 +588,6 @@ export const ApplicationForm: React.FC = () => {
     });
   };
 
-  // Step Validation Fields (only fields rendered in the active form step)
   const stepFields: Record<number, (keyof ApplicationFormData)[]> = {
     1: [
       'firstName',
@@ -656,7 +627,6 @@ export const ApplicationForm: React.FC = () => {
   };
 
   const onSubmit = async (data: ApplicationFormData) => {
-    // Validate Step 4: Check if all mandatory documents for this program are uploaded
     const errorsMap: Record<string, string> = {};
     activeRequiredDocs.forEach((doc) => {
       if (doc.isRequired) {
@@ -686,7 +656,6 @@ export const ApplicationForm: React.FC = () => {
 
       const calculatedTermGrant = selectedProgram.termGrantAmount || getProgramTermGrant(selectedProgram.id);
 
-      // Save to PostgreSQL Backend API
       try {
         await api.post('/applications', {
           type: 'Scholarship',
@@ -731,14 +700,12 @@ export const ApplicationForm: React.FC = () => {
         console.warn('Backend server connection note:', backendError);
       }
 
-      // Success AI Processing Simulation
       try {
         processAiApplicationMatch(data);
       } catch (aiError) {
         console.error('AI Processing failed:', aiError);
       }
 
-      // 1. Build unified Application Record
       const newApplicationRecord = {
         id: generatedRefId,
         applicantName: `${data.firstName} ${data.lastName}`,
@@ -777,11 +744,9 @@ export const ApplicationForm: React.FC = () => {
       data.course = resolvedCourse;
       data.city = 'Quezon City';
 
-      // 2. Save active application into LocalStorage (Locking duplicate applications)
       saveActiveStudentApplication(newApplicationRecord);
       setActiveApp(newApplicationRecord);
 
-      // 3. Sync into Document Vault in LocalStorage
       try {
         const currentVaultDocs = JSON.parse(localStorage.getItem('vault_uploaded_documents') || '[]');
         const newVaultItems = Object.entries(uploadedDocs).map(([docId, docMeta]) => ({
@@ -797,11 +762,9 @@ export const ApplicationForm: React.FC = () => {
         console.error('Vault LocalStorage error:', e);
       }
 
-      // 4. Record scoped in-app notifications (Applicant + System Admin ONLY)
       try {
         const applicantFullName = `${data.firstName} ${data.lastName}`.trim();
 
-        // 4a. Notification for the Applicant ONLY (Photo 2)
         sendSystemScholarshipNotice({
           recipientUserId: user?.id,
           recipientRole: 'student',
@@ -814,7 +777,6 @@ export const ApplicationForm: React.FC = () => {
           category: 'Document Compliance',
         });
 
-        // 4b. Notification for the System Admin ONLY
         sendSystemScholarshipNotice({
           recipientRole: 'system_admin',
           recipientStudentName: 'System Administrator',
@@ -827,7 +789,6 @@ export const ApplicationForm: React.FC = () => {
         console.warn('System notification record note:', notifErr);
       }
 
-      // Clear saved draft from local storage upon successful completion
       try {
         localStorage.removeItem(DRAFT_STORAGE_KEY);
         setDraftSavedAt(null);
@@ -843,13 +804,9 @@ export const ApplicationForm: React.FC = () => {
     }
   };
 
-  // =========================================================================
-  // VIEW: SINGLE ACTIVE SCHOLARSHIP ENFORCEMENT NOTICE
-  // =========================================================================
   if (activeApp && !showSuccessModal) {
     return (
       <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-        {/* Header */}
         <header className={`w-full shadow-md border-b relative z-30 transition-colors ${isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3">
@@ -868,7 +825,6 @@ export const ApplicationForm: React.FC = () => {
           </div>
         </header>
 
-        {/* Locked Active Application Content */}
         <main className="max-w-3xl mx-auto w-full px-4 py-12 space-y-6 animate-in fade-in duration-300">
           <Card className={`p-8 rounded-3xl border shadow-xl space-y-6 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
             <div className="flex items-center gap-4">
@@ -889,7 +845,6 @@ export const ApplicationForm: React.FC = () => {
               In accordance with the <strong>Quezon City Scholarship Program (QCSP) Committee Governance & Ordinances</strong>, an applicant may only apply to and hold <strong>one (1) active scholarship program</strong> at a time.
             </p>
 
-            {/* Active Application Record Card */}
             <div className={`p-5 rounded-2xl border space-y-3 ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
               <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
                 <span className="text-xs text-slate-500 font-semibold">Active Program</span>
@@ -946,7 +901,6 @@ export const ApplicationForm: React.FC = () => {
     );
   }
 
-  // If application portal intake is closed by Administrator
   if (!isCheckingPortal && portalSettings?.isOpen === false && user?.role === 'student') {
     return (
       <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
@@ -1027,12 +981,8 @@ export const ApplicationForm: React.FC = () => {
     );
   }
 
-  // =========================================================================
-  // VIEW: MAIN DYNAMIC MULTI-STEP APPLICATION WIZARD
-  // =========================================================================
   return (
     <div className={`min-h-screen font-sans selection:bg-primary/20 flex flex-col justify-between transition-colors duration-200 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-      {/* Top Header Navbar */}
       <header className={`w-full shadow-md border-b relative z-30 transition-colors ${isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -1125,7 +1075,6 @@ export const ApplicationForm: React.FC = () => {
         </div>
       </header>
 
-      {/* Hero Banner Section with Program Breadcrumb */}
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white py-8 px-4 sm:px-6 lg:px-8 shadow-md">
         <div className="max-w-7xl mx-auto space-y-2">
           <div className="flex items-center gap-2 flex-wrap">
@@ -1154,9 +1103,7 @@ export const ApplicationForm: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Container */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* NETWORK & OFFLINE PERSISTENCE STATUS BAR */}
         {!isOnline && (
           <div className="p-4 rounded-2xl bg-amber-500/15 border-2 border-amber-500 text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md animate-pulse">
             <div className="flex items-center gap-3">
@@ -1192,7 +1139,6 @@ export const ApplicationForm: React.FC = () => {
           </div>
         )}
 
-        {/* MILESTONE PROGRESS TRACKER */}
         <div className={`p-4 sm:p-6 rounded-2xl border shadow-sm space-y-4 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
           <div className="flex items-center justify-between text-xs font-bold pb-2 border-b border-slate-100 dark:border-slate-800">
             <span className="text-blue-600 dark:text-blue-400 font-extrabold uppercase tracking-wider text-[11px]">
@@ -1251,7 +1197,6 @@ export const ApplicationForm: React.FC = () => {
         </div>
 
 
-        {/* DRAFT PROMPT BANNER (Allows student to choose rather than system deciding) */}
         {pendingDraft && (
           <div className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in ${isDark ? 'bg-blue-950/40 border-blue-800 text-blue-200' : 'bg-blue-50/90 border-blue-200 text-blue-900'}`}>
             <div className="flex items-start gap-3">
@@ -1286,9 +1231,7 @@ export const ApplicationForm: React.FC = () => {
           </div>
         )}
 
-        {/* FORM CONTAINER */}
         <form onSubmit={handleSubmit(onSubmit as any)} className="space-y-6">
-          {/* STEP 1: BASIC INFORMATION */}
           {currentStep === 1 && (
             <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
               <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -1303,7 +1246,6 @@ export const ApplicationForm: React.FC = () => {
                 </p>
               </div>
 
-              {/* Personal Details */}
               <div className="space-y-4">
                 <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">1. Personal Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1397,7 +1339,6 @@ export const ApplicationForm: React.FC = () => {
                 </div>
               </div>
 
-              {/* Contact & Address Details */}
               <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                   2. Contact & QC Residency Address
@@ -1528,7 +1469,6 @@ export const ApplicationForm: React.FC = () => {
             </div>
           )}
 
-          {/* STEP 2: ACADEMIC INFORMATION */}
           {currentStep === 2 && (
             <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
               <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -1543,7 +1483,6 @@ export const ApplicationForm: React.FC = () => {
                 </p>
               </div>
 
-              {/* Requirement Alert Notice */}
               <div className="p-3.5 bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-2xl flex items-center gap-3 text-xs text-blue-900 dark:text-blue-300">
                 <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>
@@ -1597,7 +1536,6 @@ export const ApplicationForm: React.FC = () => {
                   )}
                 </div>
 
-                {/* Phase 1: School Validation Exception Flow Callout */}
                 {watch('school')?.includes('Other') && (
                   <div className="md:col-span-3 p-4 bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 rounded-2xl space-y-3 animate-in fade-in">
                     <div className="flex items-center gap-2 text-xs font-extrabold text-amber-900 dark:text-amber-200">
@@ -1717,7 +1655,6 @@ export const ApplicationForm: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Unlisted Course Exception Field */}
                   {watch('course')?.includes('Other') && (
                     <div className="p-3.5 bg-amber-50/90 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 rounded-2xl space-y-1.5 animate-in fade-in">
                       <label className="block text-xs font-bold text-amber-900 dark:text-amber-200">
@@ -1783,7 +1720,6 @@ export const ApplicationForm: React.FC = () => {
             </div>
           )}
 
-          {/* STEP 3: FINANCIAL INFORMATION */}
           {currentStep === 3 && (
             <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
               <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -1798,7 +1734,6 @@ export const ApplicationForm: React.FC = () => {
                 </p>
               </div>
 
-              {/* Household Financial Status */}
               <div className="space-y-4">
                 <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                   1. Household Financial Profile
@@ -1859,7 +1794,6 @@ export const ApplicationForm: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Sectoral checkmarks for Need-Based & Special Grant Priorities */}
                 <div className="p-4 rounded-2xl border space-y-2 text-xs bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700">
                   <span className="font-extrabold text-slate-700 dark:text-slate-300 block mb-1">
                     Special Sector Inclusions (Check if applicable):
@@ -1889,7 +1823,6 @@ export const ApplicationForm: React.FC = () => {
                 </div>
               </div>
 
-              {/* Disbursement Channel */}
               <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
                 <h3 className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
                   2. Stipend Disbursal Account
@@ -1970,7 +1903,6 @@ export const ApplicationForm: React.FC = () => {
             </div>
           )}
 
-          {/* STEP 4: PROGRAM-SPECIFIC UPLOADING REQUIREMENTS */}
           {currentStep === 4 && (
             <div className={`p-6 sm:p-8 rounded-3xl border shadow-sm space-y-6 animate-in fade-in duration-300 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'}`}>
               <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -1992,14 +1924,12 @@ export const ApplicationForm: React.FC = () => {
                 </p>
               </div>
 
-              {/* Dynamic Program-Specific Upload Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {activeRequiredDocs.map((docSpec) => {
                   const isUploaded = Boolean(uploadedDocs[docSpec.id]);
                   const uploadedMeta = uploadedDocs[docSpec.id];
                   const hasError = Boolean(uploadErrors[docSpec.id]);
 
-                  // Special Case: Video Presentation Document
                   if (docSpec.id === 'voc_video_doc') {
                     const isVideoAttached = videoMode === 'link' ? Boolean(videoUrl.trim()) : Boolean(uploadedMeta);
                     return (
@@ -2125,7 +2055,6 @@ export const ApplicationForm: React.FC = () => {
                     );
                   }
 
-                  // Default Standard Document Upload Card
                   return (
                     <div
                       key={docSpec.id}
@@ -2225,7 +2154,6 @@ export const ApplicationForm: React.FC = () => {
                 })}
               </div>
 
-              {/* Consent Checkbox */}
               <div className={`p-4 rounded-2xl border space-y-2 ${isDark ? 'bg-slate-850 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
@@ -2244,7 +2172,6 @@ export const ApplicationForm: React.FC = () => {
             </div>
           )}
 
-          {/* STEP NAVIGATION BUTTONS */}
           <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
             {currentStep > 1 ? (
               <Button
@@ -2297,11 +2224,9 @@ export const ApplicationForm: React.FC = () => {
         </form>
       </main>
 
-      {/* SUBMISSION CELEBRATION MODAL */}
       {showSuccessModal && submittedApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
           <div className={`rounded-3xl border max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in zoom-in-95 duration-200 ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
-            {/* Modal Header */}
             <div className="text-center space-y-2">
               <div className="h-16 w-16 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-3xl flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20 ring-8 ring-emerald-50 dark:ring-emerald-900/40">
                 <CheckCircle2 className="h-9 w-9 stroke-[2.5]" />
@@ -2317,7 +2242,6 @@ export const ApplicationForm: React.FC = () => {
               </p>
             </div>
 
-            {/* Application Summary Card */}
             <div className={`p-4 rounded-2xl border space-y-3 text-xs ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200/80'}`}>
               <div className="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
                 <span className="text-slate-500 font-semibold">Reference ID</span>
@@ -2347,7 +2271,6 @@ export const ApplicationForm: React.FC = () => {
               </div>
             </div>
 
-            {/* Expected Verification Timeline (7-10 Business Days) */}
             <div className={`p-4 rounded-2xl border space-y-2 text-xs ${isDark ? 'bg-blue-950/40 border-blue-900' : 'bg-blue-50/80 border-blue-200'}`}>
               <div className="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-extrabold">
                 <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
@@ -2364,7 +2287,6 @@ export const ApplicationForm: React.FC = () => {
               </p>
             </div>
 
-            {/* Modal Action Buttons */}
             <div className="space-y-2 pt-2">
               <Button
                 type="button"
@@ -2403,7 +2325,6 @@ export const ApplicationForm: React.FC = () => {
         </div>
       )}
 
-      {/* Footer */}
       <footer className={`w-full text-xs py-8 border-t mt-auto ${isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-slate-900 text-slate-400 border-slate-800'}`}>
         <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">

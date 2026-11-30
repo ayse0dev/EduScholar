@@ -88,7 +88,6 @@ export const BatchVerificationPage: React.FC = () => {
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [sendingNoticeId, setSendingNoticeId] = useState<string | null>(null);
 
-  // Load real applications from backend
   useEffect(() => {
     let isMounted = true;
     const fetchApplications = async () => {
@@ -101,7 +100,6 @@ export const BatchVerificationPage: React.FC = () => {
             const unitsEnrolled = Number(formData.unitsEnrolled || 21);
             const statusStr = String(app.status || '').toLowerCase();
             
-            // Dynamic status from database: strictly driven by coordinator action
             const isEndorsed = statusStr === 'school endorsed' || statusStr === 'endorsed';
             const isOnHold = statusStr.includes('hold') || statusStr.includes('flagged') || (app.remarks && app.remarks.toLowerCase().includes('academic hold'));
             
@@ -256,7 +254,6 @@ export const BatchVerificationPage: React.FC = () => {
     }, 800);
   };
 
-  // Open modal with prefilled coordinator remarks and active decision
   const handleOpenReviewModal = (row: BatchRow, forcedDecision?: 'endorse' | 'hold') => {
     setInspectRow(row);
     setActiveDocTab('cor');
@@ -278,7 +275,6 @@ export const BatchVerificationPage: React.FC = () => {
     }
   };
 
-  // Submit coordinator decision: either Endorse to Admin or Keep on Academic Hold
   const handleSaveDecision = async () => {
     if (!inspectRow) return;
     setIsUpdatingStatus(true);
@@ -360,7 +356,6 @@ export const BatchVerificationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-3">
@@ -410,7 +405,6 @@ export const BatchVerificationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-1">
           <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
@@ -453,7 +447,6 @@ export const BatchVerificationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
       <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -480,7 +473,6 @@ export const BatchVerificationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Applications Table */}
       <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft overflow-hidden rounded-2xl">
         <CardHeader className="flex flex-row items-center justify-between py-4 border-b border-slate-100 dark:border-slate-800">
           <div>
@@ -630,7 +622,6 @@ export const BatchVerificationPage: React.FC = () => {
         </div>
       </Card>
 
-      {/* COMPREHENSIVE STUDENT CREDENTIAL REVIEW & ENDORSEMENT MODAL */}
       {inspectRow && (
         <Modal
           isOpen={!!inspectRow}
@@ -688,7 +679,6 @@ export const BatchVerificationPage: React.FC = () => {
           }
         >
           <div className="space-y-4 text-xs">
-            {/* Student Profile & Contact Summary */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
               <div className="space-y-0.5">
                 <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1">
@@ -723,7 +713,6 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Stage 3 Direct Institutional Confirmation & Brevo Notice Dispatch */}
             <div className="p-3.5 bg-gradient-to-r from-blue-50 via-slate-50 to-indigo-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-indigo-950/30 border border-blue-200 dark:border-blue-800/80 rounded-2xl space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
@@ -781,7 +770,6 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Document Switcher Tabs */}
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <button
@@ -815,7 +803,6 @@ export const BatchVerificationPage: React.FC = () => {
               </span>
             </div>
 
-            {/* AI / System Cross-Validation Comparison Box */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl">
               <div className="space-y-0.5">
                 <span className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">GWA Retention Compliance</span>
@@ -850,9 +837,7 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Document Digital Copy Preview Frame */}
             <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-inner">
-              {/* Document Header Representation */}
               <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <Building2 className="h-6 w-6 text-blue-400" />
@@ -868,9 +853,7 @@ export const BatchVerificationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Document Content Details */}
               <div className="p-4 space-y-4">
-                {/* Subject and Grade Matrix */}
                 <div className="space-y-1.5">
                   <h5 className="font-extrabold text-xs text-slate-800 dark:text-slate-200 flex items-center justify-between">
                     <span>{activeDocTab === 'cor' ? 'Officially Enrolled Subject Matrix' : 'Official Semestral Grade Breakdown'}</span>
@@ -927,7 +910,6 @@ export const BatchVerificationPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Digital Registrar Stamp Signature */}
                 <div className="flex flex-col sm:flex-row items-center justify-between p-3 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/80 rounded-xl gap-2">
                   <div className="flex items-center gap-2">
                     <div className="h-8 w-8 rounded-lg bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-xs shrink-0">
@@ -945,7 +927,6 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Coordinator Evaluation Decision Selection Bar */}
             <div className="p-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl space-y-2">
               <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 block">
                 Coordinator Evaluation Decision
@@ -999,7 +980,6 @@ export const BatchVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Coordinator Endorsement / Hold Statement Box */}
             <div className={`p-3.5 rounded-2xl border space-y-2 transition-colors ${
               decisionType === 'endorse'
                 ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800'

@@ -1,4 +1,3 @@
-// backend/routes/registry.js
 const express = require('express');
 const router = express.Router();
 const registryController = require('../controllers/registryController');

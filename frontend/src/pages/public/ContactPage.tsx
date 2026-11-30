@@ -52,7 +52,6 @@ export const ContactPage: React.FC = () => {
 
   const isStaff = !!user?.role && user.role !== 'student';
 
-  // Active Desk Tabs: 'new-ticket' | 'my-tickets' | 'ticket-chat'
   const [activeDeskTab, setActiveDeskTab] = useState<'new-ticket' | 'my-tickets' | 'ticket-chat'>(
     isStaff ? 'my-tickets' : 'new-ticket'
   );
@@ -63,14 +62,12 @@ export const ContactPage: React.FC = () => {
     }
   }, [isStaff, activeDeskTab]);
 
-  // Form State
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [subject, setSubject] = useState('Scholarship Inquiry');
   const [message, setMessage] = useState('');
   const [createdTicketCode, setCreatedTicketCode] = useState<string | null>(null);
 
-  // Active Ticket Live Session State
   const [myTickets, setMyTickets] = useState<any[]>([]);
   const [selectedTicket, setSelectedTicket] = useState<any | null>(null);
   const [ticketMessages, setTicketMessages] = useState<any[]>([]);
@@ -89,7 +86,6 @@ export const ContactPage: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleClick);
   }, [eservicesOpen]);
 
-  // Fetch user tickets if logged in
   const loadUserTickets = async () => {
     if (!user) return;
     try {
@@ -98,7 +94,6 @@ export const ContactPage: React.FC = () => {
         setMyTickets(res.data.data);
       }
     } catch {
-      // ignore
     }
   };
 
@@ -106,7 +101,6 @@ export const ContactPage: React.FC = () => {
     loadUserTickets();
   }, [user]);
 
-  // 2-Minute Inactivity Auto-Close Timer for Active Ticket Session
   useEffect(() => {
     if (!selectedTicket || selectedTicket.status === 'Closed' || selectedTicket.status === 'Resolved') {
       return;
@@ -139,7 +133,6 @@ export const ContactPage: React.FC = () => {
         loadTicketChat(selectedTicket.conversation_id);
       }
     } catch {
-      // fallback
     }
   };
 
@@ -151,13 +144,12 @@ export const ContactPage: React.FC = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
       }, 100);
     } catch {
-      // ignore
     }
   };
 
   const handleSelectTicketToChat = (tkt: any) => {
     setSelectedTicket(tkt);
-    setSecondsLeft(120); // reset 2-minute timer
+    setSecondsLeft(120);
     setActiveDeskTab('ticket-chat');
     const convId = tkt.conversation_id || `conv_ticket_${tkt.ticket_code.toLowerCase()}`;
     loadTicketChat(convId);
@@ -182,7 +174,7 @@ export const ContactPage: React.FC = () => {
         message: chatInput.trim(),
       });
       setChatInput('');
-      setSecondsLeft(120); // Reset 2-min inactivity timer on message send
+      setSecondsLeft(120);
       await loadTicketChat(convId);
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Failed to send message.');
@@ -309,7 +301,6 @@ export const ContactPage: React.FC = () => {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
-        {/* Top Breadcrumb Navigation */}
         <div className="flex items-center gap-2">
           <Link
             to={backNav.path}
@@ -323,7 +314,6 @@ export const ContactPage: React.FC = () => {
           </span>
         </div>
 
-        {/* Help Desk & Ticketing Notice */}
         <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-soft flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 border border-blue-200 dark:border-blue-800 flex items-center justify-center font-bold text-lg shrink-0">
@@ -429,7 +419,6 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Queuer & Ticket Identification Banner */}
                 <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm shadow-xs shrink-0">

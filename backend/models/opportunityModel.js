@@ -1,4 +1,3 @@
-// backend/models/opportunityModel.js
 const { pool } = require('../config/db');
 
 const FALLBACK_OPPORTUNITIES = [

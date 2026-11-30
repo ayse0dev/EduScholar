@@ -1,4 +1,3 @@
-// backend/routes/reports.js
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../config/db');
@@ -6,7 +5,6 @@ const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
 
-// GET /api/reports/monitoring - Education monitoring reports dataset
 router.get('/monitoring', authMiddleware, async (req, res) => {
   try {
     const auditsResult = await pool.query('SELECT * FROM education_monitoring_reports ORDER BY id ASC');
@@ -44,7 +42,6 @@ router.get('/monitoring', authMiddleware, async (req, res) => {
   }
 });
 
-// PATCH /api/reports/monitoring/:id/status - Update retention status
 router.patch('/monitoring/:id/status', authMiddleware, requireRole(ROLES.STAFF), async (req, res) => {
   const { id } = req.params;
   const { retentionStatus } = req.body;
@@ -60,7 +57,6 @@ router.patch('/monitoring/:id/status', authMiddleware, requireRole(ROLES.STAFF),
       [retentionStatus, record.id]
     );
 
-    // Also update matching registry record if exists!
     await pool.query(
       `UPDATE student_registry SET status = $1 WHERE student_id = $2`,
       [retentionStatus === 'Retention Cleared' || retentionStatus === 'Dean’s List Honors' ? 'Active Good Standing' : 'Academic Warning', record.student_id]

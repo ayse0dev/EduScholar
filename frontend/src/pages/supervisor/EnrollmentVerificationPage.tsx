@@ -30,7 +30,6 @@ export const EnrollmentVerificationPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'Pending Verification' | 'Verified' | 'Rejected'>('all');
 
-  // Modal State
   const [targetRecord, setTargetRecord] = useState<EnrollmentRecord | null>(null);
   const [selectedDocRecord, setSelectedDocRecord] = useState<EnrollmentRecord | null>(null);
   const [actionType, setActionType] = useState<'confirm' | 'reject'>('confirm');
@@ -161,7 +160,6 @@ export const EnrollmentVerificationPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Enrollment Verification Portal</h1>
@@ -175,7 +173,6 @@ export const EnrollmentVerificationPage: React.FC = () => {
         </Badge>
       </div>
 
-      {/* Roster Table */}
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex items-center gap-2">
@@ -306,7 +303,6 @@ export const EnrollmentVerificationPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Confirmation Modal */}
       {targetRecord && (
         <Modal
           isOpen={!!targetRecord}
@@ -357,7 +353,6 @@ export const EnrollmentVerificationPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Interactive Document Attachment Viewer Modal */}
       {selectedDocRecord && (
         <DocumentAttachmentViewerModal
           isOpen={!!selectedDocRecord}

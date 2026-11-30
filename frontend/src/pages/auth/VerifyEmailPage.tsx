@@ -78,7 +78,6 @@ export function VerifyEmailPage() {
 
         <div className="auth-card w-full max-w-[400px] space-y-6">
           
-          {/* VERIFYING STATE */}
           {status === 'verifying' && (
             <div className="text-center py-8 space-y-4">
               <div className="mx-auto w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
@@ -93,7 +92,6 @@ export function VerifyEmailPage() {
             </div>
           )}
 
-          {/* SUCCESS STATE */}
           {status === 'success' && (
             <div className="text-center py-4 space-y-5">
               <div className="mx-auto w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-inner">
@@ -122,7 +120,6 @@ export function VerifyEmailPage() {
             </div>
           )}
 
-          {/* ERROR STATE */}
           {status === 'error' && (
             <div className="space-y-5">
               <div className="text-center space-y-2">
@@ -166,7 +163,6 @@ export function VerifyEmailPage() {
             </div>
           )}
 
-          {/* IDLE / DEFAULT STATE (e.g. redirected from register without clicking link yet) */}
           {status === 'idle' && (
             <div className="text-center py-4 space-y-5">
               <div className="mx-auto w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shadow-inner">

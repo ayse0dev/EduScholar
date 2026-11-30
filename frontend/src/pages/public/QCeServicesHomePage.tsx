@@ -67,7 +67,7 @@ export const QCeServicesHomePage: React.FC = () => {
       description: t('service.edu.desc'),
       path: '/education-scholarship',
       active: true,
-      featured: true, // Signature EduScholar card with ScholarHat image
+      featured: true,
       bgImage: '/ScholarHat.webp',
       fallbackImage: '/ScholarHat.png',
       kicker: 'Quezon City Campus Aid',
@@ -79,7 +79,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.drrm.title'),
       description: t('service.drrm.desc'),
       active: true,
-      featured: true, // Signature DRRM card with DRRM background image
+      featured: true,
       externalUrl: 'https://govservedrrm.up.railway.app/',
       bgImage: '/DRRM.png',
       fallbackImage: '/DRRM.jpg',
@@ -92,7 +92,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.citizen.title'),
       description: t('service.citizen.desc'),
       active: true,
-      featured: true, // Signature Citizen Engagement card with official signing artwork
+      featured: true,
       externalUrl: 'https://govservecitizen.eprovider.site/',
       bgImage: '/Citizen.png',
       fallbackImage: '/Citizen.jpg',
@@ -105,7 +105,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.permits.title'),
       description: t('service.permits.desc'),
       active: true,
-      featured: true, // Signature Permits & Licensing card with official stamping artwork
+      featured: true,
       externalUrl: 'https://govserve.up.railway.app/',
       bgImage: '/Permits.png',
       fallbackImage: '/Permits.jpg',
@@ -118,7 +118,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.social.title'),
       description: t('service.social.desc'),
       active: false,
-      featured: true, // Signature Social Services & Welfare card
+      featured: true,
       bgImage: '/Social.png',
       fallbackImage: '/Social.jpg',
       kicker: 'Quezon City Social Welfare',
@@ -130,7 +130,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.health.title'),
       description: t('service.health.desc'),
       active: false,
-      featured: true, // Signature Health & Sanitation Management card
+      featured: true,
       bgImage: '/Health.png',
       fallbackImage: '/Health.jpg',
       kicker: 'Quezon City Health & Sanitation',
@@ -142,7 +142,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.urban.title'),
       description: t('service.urban.desc'),
       active: false,
-      featured: true, // Signature Urban Planning, Zoning & Housing card
+      featured: true,
       bgImage: '/Urban.png',
       fallbackImage: '/Urban.jpg',
       kicker: 'Quezon City Urban Planning & Housing',
@@ -154,7 +154,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.treasury.title'),
       description: t('service.treasury.desc'),
       active: false,
-      featured: true, // Signature Revenue Collection & Treasury Services card
+      featured: true,
       bgImage: '/Treasury.png',
       fallbackImage: '/Treasury.jpg',
       kicker: 'Quezon City Treasury & Revenue',
@@ -166,7 +166,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.transport.title'),
       description: t('service.transport.desc'),
       active: false,
-      featured: true, // Signature Transport & Mobility Management card
+      featured: true,
       bgImage: '/Transport.png',
       fallbackImage: '/Transport.jpg',
       kicker: 'Quezon City Transport & Mobility',
@@ -178,7 +178,7 @@ export const QCeServicesHomePage: React.FC = () => {
       title: t('service.assets.title'),
       description: t('service.assets.desc'),
       active: false,
-      featured: true, // Signature Public Assets & Facilities Management card
+      featured: true,
       bgImage: '/Assets.png',
       fallbackImage: '/Assets.jpg',
       kicker: 'Quezon City Public Assets & Facilities',
@@ -190,11 +190,9 @@ export const QCeServicesHomePage: React.FC = () => {
 
   return (
     <div className={`min-h-screen font-sans selection:bg-primary/20 transition-colors duration-300 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-white text-slate-900'}`}>
-      {/* Top Navbar with Elevation Shadow */}
       <header className={`w-full shadow-lg relative z-30 transition-colors duration-300 ${isDark ? 'bg-slate-900' : 'bg-white'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
-            {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
@@ -211,7 +209,6 @@ export const QCeServicesHomePage: React.FC = () => {
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
@@ -220,7 +217,6 @@ export const QCeServicesHomePage: React.FC = () => {
                 <span>{t('nav.home')}</span>
               </Link>
 
-              {/* eSERVICES Dropdown - Only show when NOT logged in */}
               {!user && (
                 <div className="relative home-eservices-dropdown">
                   <button
@@ -274,7 +270,6 @@ export const QCeServicesHomePage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
             <LanguageSwitcher />
 
             <button
@@ -361,7 +356,6 @@ export const QCeServicesHomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3 animate-in slide-in-from-top-2 duration-150 shadow-xl">
             <div className="flex flex-col space-y-1">
@@ -418,7 +412,6 @@ export const QCeServicesHomePage: React.FC = () => {
         )}
       </header>
 
-      {/* Hero Section: umaga.webp in Light Mode, gabi.webp in Dark Mode */}
       <section
         className="w-full relative overflow-hidden bg-center bg-cover bg-no-repeat shadow-2xl py-16 sm:py-24 text-center transition-all duration-500 animate-fade-in-up"
         style={{
@@ -436,7 +429,6 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* About the Platform Section: PURE WHITE in Light Mode, Slate-900 in Dark Mode */}
       <section className={`w-full py-12 px-4 sm:px-6 relative z-10 shadow-xl transition-colors duration-300 ${isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'}`}>
         <div className="max-w-7xl mx-auto space-y-4">
           <div className={`font-extrabold text-xs uppercase tracking-widest ${isDark ? 'text-blue-400' : 'text-blue-600'}`}>
@@ -451,7 +443,6 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 10 eServices Cards Grid: PURE WHITE in Light Mode, Slate-950 in Dark Mode */}
       <section className={`py-16 px-4 sm:px-6 max-w-7xl mx-auto space-y-8 transition-colors duration-300 ${isDark ? 'bg-slate-950' : 'bg-white'}`}>
         <div className="text-center space-y-2">
           <Badge variant="primary" size="sm" className={`font-bold shadow-md ${isDark ? 'bg-blue-950 text-amber-300' : 'bg-slate-900 text-amber-300'}`}>{t('home.dirTag')}</Badge>
@@ -459,14 +450,12 @@ export const QCeServicesHomePage: React.FC = () => {
           <p className={`text-xs sm:text-sm max-w-2xl mx-auto ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t('home.dirSubtitle')}</p>
         </div>
 
-        {/* 10 eServices Directory Grid: EduScholar Signature Card + Other QC Services */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {serviceCards.map((card, idx) => {
             const IconComponent = (card as any).icon;
             const isExternal = !!(card as any).externalUrl;
             const isFeatured = (card as any).featured;
 
-            // Featured Cards with custom background artwork (Education & Scholarship, DRRM, Citizen Engagement, Permits & Licensing, Health & Sanitation, Social Services, Urban Planning, Transport, Public Assets)
             if (isFeatured) {
               const theme = (card as any).themeColor || 'blue';
               const isAmber = theme === 'amber';
@@ -537,7 +526,6 @@ export const QCeServicesHomePage: React.FC = () => {
                     isDark ? 'bg-slate-900 text-white' : 'bg-white text-slate-900'
                   } hover:shadow-2xl hover:scale-[1.02] min-h-[230px]`}
                 >
-                  {/* Full card background cover with artwork clearly visible across entire card */}
                   <div className="absolute inset-0 pointer-events-none overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-950">
                     <img
                       src={(card as any).bgImage}
@@ -553,7 +541,6 @@ export const QCeServicesHomePage: React.FC = () => {
                       }}
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    {/* Frosted gradient overlay ensuring crystal clear text readability while showcasing the artwork vibrantly */}
                     <div
                       className={`absolute inset-0 transition-all duration-300 ${
                         isDark
@@ -563,7 +550,6 @@ export const QCeServicesHomePage: React.FC = () => {
                     />
                   </div>
 
-                  {/* Top content area with subtle category kicker and clear typography */}
                   <div className="space-y-2 relative z-10">
                     <div className="flex items-center gap-2">
                       <span
@@ -596,7 +582,6 @@ export const QCeServicesHomePage: React.FC = () => {
               );
             }
 
-            // Other 9 Standard eServices Cards
             return (
               <div
                 key={idx}
@@ -651,7 +636,6 @@ export const QCeServicesHomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stay Connected Banner */}
       <section className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-slate-900 text-white py-16 sm:py-20 shadow-2xl relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-3xl">

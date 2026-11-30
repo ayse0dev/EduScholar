@@ -1,5 +1,3 @@
-// frontend/src/utils/passwordValidation.ts
-
 export interface PasswordRuleResult {
   hasMinLength: boolean;
   hasRecommendedLength: boolean;
@@ -10,7 +8,7 @@ export interface PasswordRuleResult {
   isNotCommonPhrase: boolean;
   doesNotContainUserInfo: boolean;
   isValid: boolean;
-  score: number; // 0 to 4
+  score: number;
   strengthLabel: 'Too Weak' | 'Weak' | 'Fair' | 'Strong' | 'Very Strong';
 }
 
@@ -49,12 +47,10 @@ export function validateStandardPassword(
   const hasNumber = /[0-9]/.test(trimmed);
   const hasSpecialChar = /[!@#$%^&*()_+\-=[\]{}|;:,.<>?/~`]/.test(trimmed);
 
-  // Check common phrases
   const lower = trimmed.toLowerCase();
   const isCommon = COMMON_DICTIONARY_PHRASES.some((phrase) => lower.includes(phrase));
   const isNotCommonPhrase = !isCommon;
 
-  // Check user info containment
   let doesNotContainUserInfo = true;
   if (userContext) {
     if (userContext.name && userContext.name.length >= 3) {
@@ -74,7 +70,6 @@ export function validateStandardPassword(
     }
   }
 
-  // Calculate score (0 to 4)
   let score = 0;
   if (hasMinLength) score++;
   if (hasUppercase && hasLowercase) score++;

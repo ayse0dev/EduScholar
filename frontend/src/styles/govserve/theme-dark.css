@@ -1,14 +1,3 @@
-/* Copied from govserve-ui-standard/styles/theme-dark.css for EduScholar.
- * Integration changes only (token VALUES unchanged): --radius-* -> --gs-radius-*, .container -> .gs-container,
- * .grid -> .gs-grid, section.block -> section.gs-block (they collide with Tailwind), and element-level rules
- * (headings, p, a, label, inputs, tables) are scoped to :where(.gs) so existing Tailwind pages are not restyled.
- * Loaded in the Tailwind "components" layer, so Tailwind utilities still win where both apply. */
-/* Dark theme — part of the QC-CIE design system.
- *  Ownership: Midnight-slate palette and the dark overrides of every surface, plus the public pill navigation.
- *  Slice of the original src/index.css: lines 1279–1511.
- *  Cascade order matters: index.css imports these partials in order.
- */
-/* Dark mode — soft, eye-friendly midnight slate palette ---------------- */
 :root[data-theme="dark"] {
   --bg: #0d1117;
   --surface: #161b22;
@@ -37,8 +26,6 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
   --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
 
-  /* Categorical ramp — lifted one step so series stay legible on midnight
-     slate. Charts only; semantic state colours are the tokens above. */
   --chart-1: #58a6ff;
   --chart-2: #39c5cf;
   --chart-3: #a5a3ff;
@@ -49,7 +36,6 @@
   --chart-8: #e3b341;
   --chart-tint: 0.16;
 
-  /* Focus ring follows the dark brand automatically through --brand. */
   --focus-ring-color: var(--brand);
   color-scheme: dark;
 }
@@ -106,7 +92,6 @@ body,
   border-color: var(--brand);
 }
 :root[data-theme="dark"] .btn-danger { border-color: #6e2023; }
-/* White on the lifted dark-theme green fails contrast; use the page ink colour. */
 :root[data-theme="dark"] .btn-success { color: var(--bg); border-color: var(--ok); }
 :root[data-theme="dark"] .btn-success:hover { background: color-mix(in srgb, var(--ok) 86%, #fff); }
 :root[data-theme="dark"] .ai-launcher {
@@ -118,11 +103,6 @@ body,
 :root[data-theme="dark"] .ai-msg-me { background: var(--brand-soft); color: var(--ink); }
 :root[data-theme="dark"] .tooltip { background: var(--surface-2); color: var(--ink); }
 
-/* Theme toggle — ONE canonical definition (audit §12).
-   This rule used to be declared twice in this file (a 50%-radius version with
-   an `all .25s` transition, then a 999px-radius version with a .15s transition),
-   so the rendered button was the union of both with per-property later-wins.
-   That resolved value is now written once, on the motion ladder. */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -160,13 +140,11 @@ body,
   box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
-/* Skeletons in dark */
 :root[data-theme="dark"] .skeleton {
   background: linear-gradient(90deg, #1c2128 25%, #2d333b 50%, #1c2128 75%);
   background-size: 840px 100%;
 }
 
-/* Surfaces & accents */
 :root[data-theme="dark"] .hero {
   background:
     radial-gradient(760px 320px at 10% -20%, #15264a 0%, transparent 62%),
@@ -221,7 +199,6 @@ body,
 .public-nav-link.active { color: var(--brand); border-bottom-color: var(--brand); }
 @media (max-width: 900px) { .public-nav { gap: 0.7rem; order: 3; width: 100%; } }
 
-/* Public portal (tabbed) + landing extras */
 .portal-tabs { width: 100%; }
 .portal-tabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
 .portal-tab-icon {
@@ -240,7 +217,6 @@ body,
   .portal-search select, .portal-search input { flex: 1 1 100%; }
 }
 
-/* Public pill navigation --------------------------------------------- */
 .nav-pills { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
 .nav-pill {
   font-size: 0.9rem;

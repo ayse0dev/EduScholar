@@ -1,4 +1,3 @@
-// frontend/src/api/integrations.ts
 import api from './axios';
 
 export interface QcCitizenRecord {
@@ -127,7 +126,6 @@ export const submitGrantRemittance = (payload: {
   return api.post('/schools-sync/remit', payload);
 };
 
-// --- QC Government Subsystems Interoperability (EIS Gateway) ---
 export interface GovernmentSubsystem {
   code: string;
   name: string;

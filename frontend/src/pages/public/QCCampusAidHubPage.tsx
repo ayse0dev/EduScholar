@@ -12,11 +12,9 @@ export const QCCampusAidHubPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
-      {/* Top Header Navigation (No Sidebar) */}
       <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
               <div className="h-11 w-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 p-2 shadow-md group-hover:scale-105 transition-transform flex items-center justify-center">
                 <img src="/logo-system.webp" alt="QC Logo" className="h-7 w-7 object-contain rounded-full brightness-200" />
@@ -31,7 +29,6 @@ export const QCCampusAidHubPage: React.FC = () => {
               </div>
             </Link>
 
-            {/* Main Navigation Links */}
             <nav className="hidden lg:flex items-center gap-1">
               <Link
                 to="/"
@@ -40,7 +37,6 @@ export const QCCampusAidHubPage: React.FC = () => {
                 HOME
               </Link>
 
-              {/* eSERVICES Dropdown */}
               <div className="relative">
                 <button
                   type="button"
@@ -83,7 +79,6 @@ export const QCCampusAidHubPage: React.FC = () => {
                 )}
               </div>
 
-              {/* CITIZEN'S CHARTER Link */}
               <a
                 href="/citizens_charter.pdf"
                 target="_blank"
@@ -93,7 +88,6 @@ export const QCCampusAidHubPage: React.FC = () => {
                 CITIZEN'S CHARTER
               </a>
 
-              {/* CONTACT US Link */}
               <Link
                 to="/contact"
                 className="px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
@@ -112,7 +106,6 @@ export const QCCampusAidHubPage: React.FC = () => {
               {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-600" />}
             </button>
 
-            {/* Direct Link to E-Scholar Page */}
             <Link to="/e-scholar">
               <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />} className="font-extrabold text-xs shadow-md shadow-blue-600/20">
                 Go to E-SCHOLAR Portal
@@ -122,9 +115,7 @@ export const QCCampusAidHubPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content Area */}
       <main className="flex-1 pb-16">
-        {/* Hero Section */}
         <div className="bg-gradient-to-r from-blue-950 via-indigo-900 to-slate-900 text-white py-14 px-4 sm:px-6 shadow-xl relative overflow-hidden">
           <div className="max-w-5xl mx-auto space-y-4 relative z-10">
             <div className="flex flex-wrap items-center gap-2">
@@ -159,9 +150,7 @@ export const QCCampusAidHubPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Content Container */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 space-y-8">
-          {/* Section 1: About the Program */}
           <Card className="border border-slate-200 dark:border-slate-800 shadow-soft bg-white dark:bg-slate-900">
             <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
               <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -184,7 +173,6 @@ export const QCCampusAidHubPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 4 Feature Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                 <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2 hover:border-blue-300 dark:hover:border-blue-700 transition-all">
                   <div className="h-10 w-10 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xl shrink-0">
@@ -229,7 +217,6 @@ export const QCCampusAidHubPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Section 2: Requirements for New Applicants */}
           <Card className="border border-slate-200 dark:border-slate-800 shadow-soft bg-white dark:bg-slate-900">
             <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
               <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -292,7 +279,6 @@ export const QCCampusAidHubPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Section 3: Requirements for Renewal */}
           <Card className="border border-slate-200 dark:border-slate-800 shadow-soft bg-white dark:bg-slate-900">
             <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
               <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -339,7 +325,6 @@ export const QCCampusAidHubPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Section 4: Stay Connected */}
           <Card className="border border-slate-200 dark:border-slate-800 shadow-soft bg-white dark:bg-slate-900">
             <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-4">
               <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">

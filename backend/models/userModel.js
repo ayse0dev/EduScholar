@@ -1,4 +1,3 @@
-// backend/models/userModel.js
 const { pool } = require('../config/db');
 
 const findByEmail = async (email) => {
@@ -92,7 +91,7 @@ const saveFcmToken = async (userId, token) => {
   try {
     await pool.query(`UPDATE users SET fcm_token = $1, updated_at = NOW() WHERE id = $2`, [token, userId]);
   } catch (err) {
-    if (err.code === '42703') { // Column does not exist
+    if (err.code === '42703') {
       await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS fcm_token TEXT`);
       await pool.query(`UPDATE users SET fcm_token = $1, updated_at = NOW() WHERE id = $2`, [token, userId]);
     } else {

@@ -1,4 +1,3 @@
-// backend/models/documentModel.js
 const { pool } = require('../config/db');
 
 const findAll = async (filters = {}) => {

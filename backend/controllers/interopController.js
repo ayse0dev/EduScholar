@@ -1,8 +1,5 @@
-// backend/controllers/interopController.js
 const interopService = require('../services/interopService');
 
-// @desc   Get QC Government Subsystems Interoperability Catalog
-// @route  GET /api/interop/catalog
 const getCatalog = async (req, res) => {
   try {
     const catalog = await interopService.getIntegrationCatalog();
@@ -13,8 +10,6 @@ const getCatalog = async (req, res) => {
   }
 };
 
-// @desc   Get recent interoperability transaction logs
-// @route  GET /api/interop/logs
 const getLogs = async (req, res) => {
   try {
     const limit = parseInt(req.query.limit, 10) || 25;
@@ -26,8 +21,6 @@ const getLogs = async (req, res) => {
   }
 };
 
-// @desc   Verify resident with Subsystem 1 (Citizen Information & Engagement)
-// @route  GET /api/interop/citizen/:qcitizenId or POST /api/interop/citizen/verify
 const verifyCitizenRecord = async (req, res) => {
   try {
     const qcitizenId = req.params.qcitizenId || req.body.qcitizenId;
@@ -45,8 +38,6 @@ const verifyCitizenRecord = async (req, res) => {
   }
 };
 
-// @desc   Cross-check with Subsystem 3 (Social Services Management - AICS / PWD / Solo Parent)
-// @route  POST /api/interop/social-welfare/check
 const checkSocialWelfare = async (req, res) => {
   try {
     const { qcitizenId, studentName, requestedAidType } = req.body;
@@ -61,8 +52,6 @@ const checkSocialWelfare = async (req, res) => {
   }
 };
 
-// @desc   Reconcile Payout with Subsystem 8 (Revenue Collection & Treasury Services)
-// @route  POST /api/interop/treasury/reconcile
 const reconcileTreasury = async (req, res) => {
   try {
     const { batchId, settlementHash, bankReference, approvedByOfficer } = req.body;
@@ -85,8 +74,6 @@ const reconcileTreasury = async (req, res) => {
   }
 };
 
-// @desc   Ingest Calamity / Emergency Alert from Subsystem 6 (DRRM)
-// @route  POST /api/interop/drrm/calamity-alert
 const ingestDrrmAlert = async (req, res) => {
   try {
     const { disasterType, affectedBarangays, alertLevel, notes } = req.body;
@@ -109,8 +96,6 @@ const ingestDrrmAlert = async (req, res) => {
   }
 };
 
-// @desc   Generic Inter-System Webhook Handler
-// @route  POST /api/interop/webhook
 const receiveWebhook = async (req, res) => {
   try {
     const { sourceSystem, eventType, data } = req.body;
@@ -127,8 +112,6 @@ const receiveWebhook = async (req, res) => {
   }
 };
 
-// @desc   Simulate Live Inter-System Integration Handshake
-// @route  POST /api/interop/simulate
 const simulateIntegration = async (req, res) => {
   try {
     const { systemCode } = req.body;

@@ -130,7 +130,6 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
       }
     >
       <div className="space-y-4 text-xs">
-        {/* Permit Header Badge */}
         <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -149,7 +148,6 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
           </div>
         </div>
 
-        {/* Schedule & Venue Card */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
             <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 dark:text-slate-400 block">
@@ -182,7 +180,6 @@ export const ExamSchedulePermitModal: React.FC<ExamSchedulePermitModalProps> = (
           </div>
         </div>
 
-        {/* Instructions Checklist */}
         <div className="p-3.5 bg-blue-50/70 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800/80 space-y-2 text-blue-950 dark:text-blue-200">
           <span className="font-extrabold text-xs flex items-center gap-1.5">
             <FileCheck className="h-4 w-4 text-blue-600 dark:text-blue-400" />

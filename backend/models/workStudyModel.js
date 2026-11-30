@@ -1,4 +1,3 @@
-// backend/models/workStudyModel.js
 const { pool } = require('../config/db');
 
 const FALLBACK_JOBS = [
@@ -141,7 +140,6 @@ const createJob = async (jobData) => {
 const JOB_FIELDS = ['title', 'department', 'location', 'hourly_rate', 'max_hours_per_week', 'slots_available',
   'supervisor_name', 'supervisor_email', 'description', 'status'];
 
-// Partial update: only fields present in `data` change. Throws on DB errors.
 const updateJob = async (id, data) => {
   const sets = [];
   const values = [];

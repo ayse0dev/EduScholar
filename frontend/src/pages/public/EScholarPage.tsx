@@ -40,13 +40,11 @@ export const EScholarPage: React.FC = () => {
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [blockedModalOpen, setBlockedModalOpen] = useState(false);
-  // Auto pop-up announcement modal state
   const [showPopup, setShowPopup] = useState(true);
 
   const [activeApp, setActiveApp] = useState<any | null>(null);
   const [isCheckingApp, setIsCheckingApp] = useState(false);
 
-  // Ground-truth database sync for active application record
   const syncApplicationFromDb = React.useCallback(async () => {
     if (!user) {
       setActiveApp(null);
@@ -71,7 +69,6 @@ export const EScholarPage: React.FC = () => {
         saveActiveStudentApplication(unified);
         setActiveApp(unified);
       } else {
-        // No record of applicant in database -> purge stale browser cache
         clearActiveStudentApplication(user.email);
         setActiveApp(null);
       }
@@ -84,7 +81,6 @@ export const EScholarPage: React.FC = () => {
     syncApplicationFromDb();
   }, [syncApplicationFromDb]);
 
-  // Real-time listener for database updates & resets (WebSocket & Cross-Tab Broadcast)
   useEffect(() => {
     const unsub = subscribeToTable('applications', () => {
       syncApplicationFromDb();
@@ -133,7 +129,6 @@ export const EScholarPage: React.FC = () => {
         return;
       }
 
-      // No record in database -> Link them directly to scholar-prog-available so they choose their scholarship track first
       clearActiveStudentApplication(user.email);
       setActiveApp(null);
       navigate('/scholar-prog-available');
@@ -187,7 +182,6 @@ export const EScholarPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary/20 transition-colors duration-200">
-      {/* Top Header Navbar - Edge to Edge like Home */}
       <header className="w-full bg-white dark:bg-slate-900 shadow-md shadow-slate-200/80 dark:shadow-slate-950/50 border-b border-slate-200 dark:border-slate-800 relative z-30 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -199,7 +193,6 @@ export const EScholarPage: React.FC = () => {
               </div>
             </Link>
 
-            {/* Header Navigation: HOME, eSERVICES, CITIZEN'S CHARTER, CONTACT US */}
             <nav className="flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
@@ -208,7 +201,6 @@ export const EScholarPage: React.FC = () => {
                 <span>{t('nav.home')}</span>
               </Link>
 
-              {/* eSERVICES Dropdown */}
               <div className="relative escholar-eservices-dropdown">
                 <button
                   onClick={() => setEservicesOpen(!eservicesOpen)}
@@ -224,7 +216,6 @@ export const EScholarPage: React.FC = () => {
                       <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">{t('nav.available')}</p>
                     </div>
 
-                    {/* FIRST OPTION: Education and Scholarship */}
                     <Link
                       to="/education-scholarship"
                       onClick={() => setEservicesOpen(false)}
@@ -251,7 +242,6 @@ export const EScholarPage: React.FC = () => {
                 )}
               </div>
 
-              {/* CITIZEN'S CHARTER Link */}
               <a
                 href="/citizens_charter.pdf"
                 target="_blank"
@@ -262,7 +252,6 @@ export const EScholarPage: React.FC = () => {
                 <span className="md:hidden">{isTagalog ? 'KARTA' : 'CHARTER'}</span>
               </a>
 
-              {/* CONTACT US Link */}
               <Link
                 to="/contact"
                 className="flex items-center px-3 py-2 rounded-xl text-xs font-extrabold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
@@ -274,7 +263,6 @@ export const EScholarPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
             <LanguageSwitcher />
 
             <button
@@ -350,7 +338,6 @@ export const EScholarPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Full-Width Hero Banner Section */}
       <div
         className="w-full relative overflow-hidden bg-center bg-no-repeat shadow-lg border-b border-slate-700/40 text-white py-12 sm:py-16 lg:py-20 transition-all duration-300"
         style={{
@@ -358,11 +345,9 @@ export const EScholarPage: React.FC = () => {
           backgroundSize: '100% 100%'
         }}
       >
-        {/* Subtle overlay for optimal text contrast across theme modes */}
         <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'bg-slate-950/40' : 'bg-slate-950/20'}`} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          {/* Breadcrumb Navigation */}
           <div className="flex items-center gap-2">
             <Link
               to="/education-scholarship"
@@ -386,9 +371,7 @@ export const EScholarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Page Container */}
       <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16">
-        {/* Main E-Services Action Grid (6 Modules from TODO) */}
         <section className="space-y-6 pt-4">
           <div>
             <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white flex items-center gap-3">
@@ -400,7 +383,6 @@ export const EScholarPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Card 1: Scholar Dashboard */}
             <Card hoverEffect className="bg-gradient-to-br from-blue-50/90 via-slate-50 to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/40 border border-blue-200 dark:border-blue-900/60 shadow-soft flex flex-col justify-between p-2 rounded-3xl">
               <CardHeader className="space-y-3 p-6">
                 <div className="flex items-center justify-between gap-3">
@@ -428,7 +410,6 @@ export const EScholarPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            {/* Card 2: New Application (Only visible if student has NEVER applied before) */}
             {!activeApp && (
               <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft flex flex-col justify-between p-2 rounded-3xl">
                 <CardHeader className="space-y-3 p-6">
@@ -467,7 +448,6 @@ export const EScholarPage: React.FC = () => {
               </Card>
             )}
 
-            {/* Card 3: Renewal Application (Visible for active scholars during semestral renewal window) */}
             {isRenewalWindowOpen && (
               <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft flex flex-col justify-between p-2 rounded-3xl">
                 <CardHeader className="space-y-3 p-6">
@@ -492,7 +472,6 @@ export const EScholarPage: React.FC = () => {
               </Card>
             )}
 
-            {/* Card 4: QCSP Alumni Information Sheet (Visible for confirmed graduates) */}
             {isConfirmedGraduate && (
               <Card hoverEffect className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft flex flex-col justify-between p-2 rounded-3xl">
                 <CardHeader className="space-y-3 p-6">
@@ -524,7 +503,6 @@ export const EScholarPage: React.FC = () => {
         </section>
       </main>
 
-      {/* Auto Pop-up Announcement Modal (Frameless Animated Overlay) */}
       {showPopup && (
         <div
           onClick={() => setShowPopup(false)}
@@ -534,7 +512,6 @@ export const EScholarPage: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl max-h-[92vh] flex items-center justify-center cursor-default animate-popup-slide-in transform transition-all"
           >
-            {/* Floating Animated Close Button */}
             <button
               onClick={() => setShowPopup(false)}
               className="absolute -top-4 -right-4 z-20 p-3 rounded-full bg-slate-900/90 text-white hover:bg-rose-600 border-2 border-white shadow-2xl transition-all duration-300 cursor-pointer transform hover:scale-115 hover:rotate-90 animate-scale-in"
@@ -543,7 +520,6 @@ export const EScholarPage: React.FC = () => {
               <X className="h-5 w-5" />
             </button>
 
-            {/* Pop-out Animated Announcement Image */}
             <img
               src="/pop-up.webp"
               alt="QCSP Scholarship Announcement"
@@ -553,13 +529,11 @@ export const EScholarPage: React.FC = () => {
         </div>
       )}
 
-      {/* QCSP Alumni Tracer Modal Component */}
       <QCSPAlumniModal
         isOpen={isAlumniModalOpen}
         onClose={() => setIsAlumniModalOpen(false)}
       />
 
-      {/* Active Application Warning Modal */}
       {blockedModalOpen && activeApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-lg animate-in fade-in duration-150">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">

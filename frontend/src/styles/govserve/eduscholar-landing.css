@@ -1,12 +1,6 @@
-/* EduScholar landing in the GOVSERVE standard (landing/HomePage.tsx).
- * The kit's HomePage markup uses `landing-*` classes whose stylesheet was not part of the kit snapshot; these
- * rules recreate that layout from kit tokens only (palette, radius ladder, motion ladder). The hero, CTA band,
- * nav pills, tab icon and step cards reuse the kit's own classes. */
-
 .landing-root { position: relative; overflow-x: clip; background: var(--bg); color: var(--ink); }
 .landing-brand-name { display: block; font-weight: var(--font-weight-extrabold); letter-spacing: .04em; color: var(--heading); line-height: 1.1; }
 
-/* Hero ------------------------------------------------------------------------------------------- */
 .landing-hero {
   position: relative; overflow: hidden; padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
   background:
@@ -46,7 +40,6 @@
 }
 .landing-trust-separator { width: 1px; height: 16px; background: var(--line); }
 
-/* Hero visual: preview card with floating cards and soft orbs */
 .landing-hero-visual { position: relative; min-height: 380px; display: grid; place-items: center; }
 .landing-orb { position: absolute; border-radius: var(--radius-circle); filter: blur(40px); opacity: .55; pointer-events: none; }
 .landing-orb-one { width: 260px; height: 260px; top: -10px; right: 6%; background: color-mix(in srgb, var(--brand) 35%, transparent); animation: landing-float 9s var(--ease-standard) infinite; }
@@ -101,7 +94,6 @@
 }
 .landing-float-icon.is-gold { background: var(--gold-soft); color: var(--warn); }
 
-/* Stats strip */
 .landing-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .9rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .landing-stat {
   position: relative; display: grid; gap: .15rem; padding: 1rem 1.1rem; background: color-mix(in srgb, var(--surface) 80%, transparent);
@@ -113,7 +105,6 @@
 .landing-stat strong { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -.02em; color: var(--heading); line-height: 1.15; }
 .landing-stat > span:last-child { font-size: .8rem; color: var(--ink-soft); }
 
-/* Sections ---------------------------------------------------------------------------------------- */
 .landing-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .landing-section-alt { background: var(--surface); border-block: 1px solid var(--line); }
 .landing-section-heading { max-width: 62ch; margin: 0 0 1.75rem; }
@@ -153,13 +144,11 @@ a.landing-feature-card:hover .landing-feature-more svg { transform: translateX(3
 }
 a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-interactive:hover .landing-feature-line { transform: scaleX(1); }
 
-/* How it works: kit step cards in a row */
 .landing-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; counter-reset: step; }
 .landing-steps .card { background: var(--surface); }
 .landing-steps .step-card h3 { margin: 0 0 .35rem; font-size: 1.02rem; color: var(--heading); }
 .landing-steps .step-card p { margin: 0; color: var(--ink-soft); font-size: var(--font-size-sm); line-height: var(--line-height-normal); }
 
-/* CTA band (kit .cta-band) with left-aligned copy and actions */
 .landing-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; text-align: left; }
 .landing-cta h2 { margin: .35rem 0 .4rem; font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.1rem); letter-spacing: -.025em; }
 .landing-cta p { margin: 0; }
@@ -167,7 +156,6 @@ a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-int
 .landing-cta .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
 .landing-cta .btn-ghost:hover { background: rgba(255, 255, 255, .1); color: #fff; border-color: #fff; }
 
-/* Entrance state for scroll-revealed blocks (GSAP removes it; without JS nothing stays hidden) */
 .landing-root.js-reveal .landing-section-gsap { opacity: 0; }
 
 @keyframes landing-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }

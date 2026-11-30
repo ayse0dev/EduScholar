@@ -1,19 +1,12 @@
-// frontend/src/hooks/useAutoRefresh.ts
 import { useEffect, useRef } from 'react';
 import { useWebSocket } from '../context/WebSocketContext';
 
 interface AutoRefreshOptions {
   tableNames?: string[];
-  intervalMs?: number; // Background polling fallback interval (default: 8000ms)
+  intervalMs?: number;
   enableWindowFocus?: boolean;
 }
 
-/**
- * Custom hook to automatically refresh page data whenever:
- * 1. A real-time WebSocket DB event occurs on specified table(s)
- * 2. Background interval timer fires (polling fallback for local/online)
- * 3. User switches tabs back to the application
- */
 export function useAutoRefresh(
   refreshFn: () => void | Promise<void>,
   options: AutoRefreshOptions = {}
@@ -26,7 +19,6 @@ export function useAutoRefresh(
     refreshRef.current = refreshFn;
   }, [refreshFn]);
 
-  // 1. Subscribe to WebSocket real-time table events
   useEffect(() => {
     if (!tableNames.length) return;
 
@@ -41,7 +33,6 @@ export function useAutoRefresh(
     };
   }, [tableNames, subscribeToTable]);
 
-  // 2. Fallback periodic polling interval
   useEffect(() => {
     if (intervalMs <= 0) return;
 
@@ -52,7 +43,6 @@ export function useAutoRefresh(
     return () => clearInterval(interval);
   }, [intervalMs]);
 
-  // 3. Tab visibility / window focus auto-refresh
   useEffect(() => {
     if (!enableWindowFocus) return;
 

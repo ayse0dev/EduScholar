@@ -1,9 +1,5 @@
--- backend/db/schema.sql
--- Complete PostgreSQL schema for EduScholar / Quezon City Campus Aid Hub
-
 BEGIN;
 
--- Drop existing tables with CASCADE if resetting
 DROP TABLE IF EXISTS system_logs CASCADE;
 DROP TABLE IF EXISTS treasury_budgets CASCADE;
 DROP TABLE IF EXISTS payment_history CASCADE;
@@ -22,9 +18,6 @@ DROP TABLE IF EXISTS email_logs CASCADE;
 DROP TABLE IF EXISTS user_otps CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 
--- ============================================================
--- 1. USERS & PROFILES
--- ============================================================
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
   name VARCHAR(150) NOT NULL,
@@ -55,9 +48,6 @@ CREATE TABLE users (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 1.1 AUTHENTICATION OTPS
--- ============================================================
 CREATE TABLE user_otps (
   id SERIAL PRIMARY KEY,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -72,26 +62,20 @@ CREATE TABLE user_otps (
 
 CREATE INDEX idx_user_otps_email ON user_otps(email, otp_purpose, consumed_at);
 
--- ============================================================
--- 1.2 EMAIL AUDIT LOGS (Dispatched Messages & Notifications)
--- ============================================================
 CREATE TABLE email_logs (
   id SERIAL PRIMARY KEY,
   recipient_email VARCHAR(200) NOT NULL,
   recipient_name VARCHAR(150),
-  email_type VARCHAR(50) NOT NULL,                           -- verification_link | login_otp | password_reset | announcement
+  email_type VARCHAR(50) NOT NULL,
   subject VARCHAR(255) NOT NULL,
   code_or_url TEXT,
-  dispatch_method VARCHAR(50) DEFAULT 'simulation',          -- brevo_api | smtp | simulation
+  dispatch_method VARCHAR(50) DEFAULT 'simulation',
   status VARCHAR(50) DEFAULT 'sent',
   sent_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 CREATE INDEX idx_email_logs_recipient ON email_logs(recipient_email, sent_at);
 
--- ============================================================
--- 2. PARTNER SCHOOLS
--- ============================================================
 CREATE TABLE partner_schools (
   id SERIAL PRIMARY KEY,
   school_id VARCHAR(50) UNIQUE NOT NULL,
@@ -111,15 +95,12 @@ CREATE TABLE partner_schools (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 3. SCHOLARSHIPS (QCSP Programs)
--- ============================================================
 CREATE TABLE scholarships (
   id SERIAL PRIMARY KEY,
   program_code VARCHAR(50) UNIQUE NOT NULL,
   title VARCHAR(255) NOT NULL,
   short_title VARCHAR(100) NOT NULL,
-  category_id VARCHAR(50) NOT NULL,                           -- shs | tertiary | postgrad | continuing-vocational | creative-writing
+  category_id VARCHAR(50) NOT NULL,
   category_title VARCHAR(150) NOT NULL,
   level VARCHAR(100) NOT NULL,
   badge VARCHAR(100),
@@ -139,9 +120,6 @@ CREATE TABLE scholarships (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 4. BURSARIES (Need-Based Aid)
--- ============================================================
 CREATE TABLE bursaries (
   id SERIAL PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
@@ -155,16 +133,13 @@ CREATE TABLE bursaries (
   status VARCHAR(20) DEFAULT 'Ongoing' CHECK (status IN ('Ongoing', 'Upcoming', 'Closed'))
 );
 
--- ============================================================
--- 5. OPPORTUNITIES (External / Directory)
--- ============================================================
 CREATE TABLE opportunities (
   id SERIAL PRIMARY KEY,
   title VARCHAR(255) NOT NULL,
   provider_name VARCHAR(200) NOT NULL,
   provider_logo TEXT,
   provider_type VARCHAR(100) DEFAULT 'Government',
-  category VARCHAR(100) NOT NULL,                             -- Scholarship | Bursary | Work-Study | Grant
+  category VARCHAR(100) NOT NULL,
   funding_type VARCHAR(100) DEFAULT 'Merit-Based',
   eligibility_badge VARCHAR(150),
   deadline DATE,
@@ -176,14 +151,11 @@ CREATE TABLE opportunities (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 6. APPLICATIONS
--- ============================================================
 CREATE TABLE applications (
   id SERIAL PRIMARY KEY,
   application_code VARCHAR(60) UNIQUE,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-  type VARCHAR(50) NOT NULL DEFAULT 'Scholarship',             -- Scholarship | Work-Study | Bursary | Renewal
+  type VARCHAR(50) NOT NULL DEFAULT 'Scholarship',
   program_id VARCHAR(50),
   program_name VARCHAR(255) NOT NULL,
   reference_id VARCHAR(100),
@@ -191,7 +163,7 @@ CREATE TABLE applications (
   district VARCHAR(100),
   barangay VARCHAR(100),
   amount NUMERIC(12,2) DEFAULT 0,
-  status VARCHAR(50) NOT NULL DEFAULT 'Under Review',   -- free-form workflow status (Waitlisted, School Endorsed, Needs Revision, ...)
+  status VARCHAR(50) NOT NULL DEFAULT 'Under Review',
   submission_date DATE DEFAULT CURRENT_DATE,
   disbursement_date DATE,
   progress INTEGER DEFAULT 40,
@@ -207,15 +179,12 @@ CREATE TABLE applications (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 7. DOCUMENTS (Vault)
--- ============================================================
 CREATE TABLE documents (
   id SERIAL PRIMARY KEY,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   application_id INTEGER REFERENCES applications(id) ON DELETE SET NULL,
   name VARCHAR(255) NOT NULL,
-  category VARCHAR(100) NOT NULL,                             -- academic | identity | financial | endorsement | portfolio | employment
+  category VARCHAR(100) NOT NULL,
   upload_date DATE DEFAULT CURRENT_DATE,
   status VARCHAR(30) DEFAULT 'verified' CHECK (status IN ('verified', 'pending', 'rejected')),
   size VARCHAR(30) DEFAULT '1.2 MB',
@@ -225,9 +194,6 @@ CREATE TABLE documents (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 8. NOTIFICATIONS
--- ============================================================
 CREATE TABLE notifications (
   id SERIAL PRIMARY KEY,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -240,9 +206,6 @@ CREATE TABLE notifications (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 9. STUDENT REGISTRY (Scholars Roster)
--- ============================================================
 CREATE TABLE student_registry (
   id SERIAL PRIMARY KEY,
   student_id VARCHAR(50) UNIQUE NOT NULL,
@@ -263,9 +226,6 @@ CREATE TABLE student_registry (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 10. SCHOOL AID DISTRIBUTIONS (Payout Batches)
--- ============================================================
 CREATE TABLE school_aid_distributions (
   id SERIAL PRIMARY KEY,
   batch_code VARCHAR(60) UNIQUE NOT NULL,
@@ -281,9 +241,6 @@ CREATE TABLE school_aid_distributions (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 11. EDUCATION MONITORING & ACADEMIC AUDITS
--- ============================================================
 CREATE TABLE education_monitoring_reports (
   id SERIAL PRIMARY KEY,
   audit_code VARCHAR(50) UNIQUE NOT NULL,
@@ -310,9 +267,6 @@ CREATE TABLE education_monitoring_reports (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 12. STUDENT EVALUATIONS (Supervisor Performance)
--- ============================================================
 CREATE TABLE student_evaluations (
   id SERIAL PRIMARY KEY,
   student_id VARCHAR(50) NOT NULL,
@@ -327,9 +281,6 @@ CREATE TABLE student_evaluations (
   submitted_date DATE DEFAULT CURRENT_DATE
 );
 
--- ============================================================
--- 13. PAYMENT HISTORY & DISBURSEMENTS
--- ============================================================
 CREATE TABLE payment_history (
   id SERIAL PRIMARY KEY,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -339,9 +290,6 @@ CREATE TABLE payment_history (
   period VARCHAR(100)
 );
 
--- ============================================================
--- 14. TREASURY BUDGETS & SYSTEM LOGS
--- ============================================================
 CREATE TABLE treasury_budgets (
   id SERIAL PRIMARY KEY,
   fund_name VARCHAR(200) NOT NULL,
@@ -361,9 +309,6 @@ CREATE TABLE system_logs (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 15. SUPPORT TICKETS
--- ============================================================
 CREATE TABLE IF NOT EXISTS support_tickets (
   id SERIAL PRIMARY KEY,
   ticket_code VARCHAR(50) UNIQUE NOT NULL,
@@ -386,9 +331,6 @@ CREATE TABLE IF NOT EXISTS support_tickets (
 CREATE INDEX IF NOT EXISTS idx_support_tickets_user ON support_tickets(user_id, status);
 CREATE INDEX IF NOT EXISTS idx_support_tickets_code ON support_tickets(ticket_code);
 
--- ============================================================
--- 16. CHAT MESSAGES & ANNOUNCEMENTS
--- ============================================================
 CREATE TABLE IF NOT EXISTS chat_messages (
   id SERIAL PRIMARY KEY,
   conversation_id VARCHAR(100) NOT NULL,
@@ -417,9 +359,6 @@ CREATE TABLE IF NOT EXISTS announcements (
 );
 CREATE INDEX IF NOT EXISTS idx_announcements_status ON announcements(status, created_at);
 
--- ============================================================
--- 17. PORTAL SETTINGS & TREASURY FUND MANAGEMENT
--- ============================================================
 CREATE TABLE IF NOT EXISTS portal_settings (
   id SERIAL PRIMARY KEY,
   setting_key VARCHAR(100) UNIQUE NOT NULL,
@@ -440,8 +379,8 @@ CREATE TABLE IF NOT EXISTS treasury_fund_pools (
   status VARCHAR(50) DEFAULT 'Active',
   contact_person VARCHAR(150),
   tranches_released INTEGER DEFAULT 0,
-  paid_out_amount NUMERIC(14,2) DEFAULT 0,       -- already paid out of the vault (vault = disbursed - paid_out)
-  purpose VARCHAR(30) DEFAULT 'scholarship',   -- scholarship | bursary | work_study
+  paid_out_amount NUMERIC(14,2) DEFAULT 0,
+  purpose VARCHAR(30) DEFAULT 'scholarship',
   last_drawdown_date DATE,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -469,11 +408,6 @@ CREATE TABLE IF NOT EXISTS treasury_drawdown_requests (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- ============================================================
--- 18. REAL-TIME EVENT STREAMING (PostgreSQL NOTIFY TRIGGERS)
--- ============================================================
--- 15. REAL-TIME EVENT STREAMING (PostgreSQL NOTIFY TRIGGERS)
--- ============================================================
 CREATE OR REPLACE FUNCTION notify_eduscholar_events()
 RETURNS trigger AS $$
 DECLARE

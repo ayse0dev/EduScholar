@@ -30,7 +30,6 @@ async function setTargetToPending(url, name) {
       console.log(`   - ${r.full_name} (${r.student_id}): ${r.disbursement_status}`);
     });
 
-    // Update applications to 'Approved'
     const appRes = await pool.query(
       `UPDATE applications SET status = 'Approved', progress = 80 WHERE LOWER(status) IN ('approved', 'disbursed', 'paid') RETURNING id, program_name, status`
     );

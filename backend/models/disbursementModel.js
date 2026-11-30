@@ -1,13 +1,7 @@
-// backend/models/disbursementModel.js
-// Schema for the payout ledger (Model A tracking). Business rules live in services/disbursementService.js.
 const { pool } = require('../config/db');
 
 let ensured = false;
 
-/**
- * Creates / upgrades the disbursements table. Additive and idempotent.
- * Pass a pool to target a specific database (used by startup migrations).
- */
 async function ensureDisbursementTable(targetPool = pool) {
   if (targetPool === pool && ensured) return;
   await targetPool.query(`

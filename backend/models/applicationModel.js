@@ -1,4 +1,3 @@
-// backend/models/applicationModel.js
 const { pool } = require('../config/db');
 const emailService = require('../services/emailService');
 
@@ -60,8 +59,6 @@ const findByUser = async (userId, filters = {}) => {
   }
 };
 
-// Returns the student's newest non-rejected application. When `types` is given, only
-// applications of those types count (so a scholar can still hold e.g. a work-study job).
 const findActiveByUserId = async (userId, types = null) => {
   try {
     const typeFilter = Array.isArray(types) && types.length > 0;
@@ -239,7 +236,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
 
     const updatedApp = result.rows[0];
 
-    // If endorsed by school coordinator, dispatch notification to QCYDO Admin
     if (updatedApp && statusLower.includes('endorse')) {
       try {
         const adminUsers = await pool.query("SELECT id FROM users WHERE role IN ('admin', 'system_admin')");
@@ -259,7 +255,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       }
     }
 
-    // Automatically enroll scholar into registry, generate award certificate, and dispatch email upon Approval
     if (updatedApp && (statusLower === 'approved' || statusLower === 'granted')) {
       try {
         const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [updatedApp.user_id]);
@@ -276,7 +271,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
           const certNumber = `QCSP-AWARD-2026-${String(updatedApp.id).padStart(5, '0')}`;
           const issueDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
-          // 1. Insert into student registry
           await pool.query(
             `INSERT INTO student_registry (student_id, user_id, full_name, email, school, program_id, program_name, current_term, scholarship_age, gwa, units_enrolled, status, grant_amount, disbursement_status)
              VALUES ($1, $2, $3, $4, $5, $6, $7, '1st Sem AY 2026-2027', 'Year 1 (1st Sem)', $8, 18, 'Active Good Standing', $9, 'Scheduled')
@@ -287,7 +281,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             [studentId, user.id, user.name, user.email, school, programId, programName, gwa, grantAmount]
           );
 
-          // 2. Insert into education monitoring reports
           await pool.query(
             `INSERT INTO education_monitoring_reports (audit_code, student_id, name, email, avatar, barangay, school, program, semester_aid_amount, current_term, current_gwa, units_enrolled, units_passed, incomplete_units, class_attendance_rate, community_service_hours, required_service_hours, retention_status, registrar_verified, remarks)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, '1st Sem AY 2026-2027', $10, 18, 18, 0, 98.5, 30, 30, 'Retention Cleared', true, 'Application approved and authenticated by QCYDO Secretariat.')
@@ -295,7 +288,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             [`AUDIT-${studentId}`, studentId, user.name, user.email, user.avatar || null, formData.barangay || user.barangay || 'Barangay Central', school, programName, grantAmount, gwa]
           );
 
-          // 3. Save official generated Certificate of Scholarship Award into documents table (Student Vault)
           await pool.query(
             `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, mime_type)
              VALUES ($1, $2, $3, 'award_certificate', CURRENT_DATE, 'verified', '124.5 KB', $4, 'application/pdf')
@@ -308,7 +300,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             ]
           );
 
-          // 4. Send official Award Certificate email with certificate attachment
           try {
             await emailService.sendScholarshipAwardCertificateEmail({
               to: user.email,
@@ -325,7 +316,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             console.warn('[applicationModel] Email dispatch note:', emailErr.message);
           }
 
-          // 5. Create in-app notification for the student
           try {
             await pool.query(
               `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
@@ -345,7 +335,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       }
     }
 
-    // Automatically notify applicant in system and email if Rejected / Disapproved
     if (updatedApp && (statusLower === 'rejected' || statusLower === 'disapproved' || statusLower === 'denied')) {
       try {
         const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [updatedApp.user_id]);
@@ -355,7 +344,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
           const appCode = updatedApp.application_code || updatedApp.reference_id || `APP-QC-${updatedApp.id}`;
           const reasonText = remarks || notes || 'Documentary requirements, residency verification, or academic threshold criteria were not met.';
 
-          // 1. Create in-app notification for the student
           await pool.query(
             `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
              VALUES ($1, $2, $3, 'error', false, 'application_status', '/applications')`,
@@ -366,7 +354,6 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             ]
           );
 
-          // 2. Dispatch rejection email
           try {
             await emailService.sendScholarshipRejectionEmail({
               to: user.email,

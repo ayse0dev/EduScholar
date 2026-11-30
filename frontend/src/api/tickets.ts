@@ -1,4 +1,3 @@
-// frontend/src/api/tickets.ts
 import api from './axios';
 
 export interface SupportTicketItem {

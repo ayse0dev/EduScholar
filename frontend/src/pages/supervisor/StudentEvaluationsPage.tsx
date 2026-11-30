@@ -23,10 +23,8 @@ export const StudentEvaluationsPage: React.FC = () => {
   const [students, setStudents] = useState<StudentEvaluation[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Evaluation Form Modal State
   const [evalTarget, setEvalTarget] = useState<StudentEvaluation | null>(null);
 
-  // 5-Star Ratings
   const [professionalism, setProfessionalism] = useState(5);
   const [punctuality, setPunctuality] = useState(5);
   const [qualityOfWork, setQualityOfWork] = useState(4);
@@ -137,7 +135,6 @@ export const StudentEvaluationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Scholar Academic & Service Evaluations</h1>
@@ -150,7 +147,6 @@ export const StudentEvaluationsPage: React.FC = () => {
         </Badge>
       </div>
 
-      {/* Roster & Evaluation Table */}
       <Card>
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex items-center gap-2">
@@ -237,7 +233,6 @@ export const StudentEvaluationsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* 5-Star Rubric Evaluation Form Modal */}
       {evalTarget && (
         <Modal
           isOpen={!!evalTarget}
@@ -256,7 +251,6 @@ export const StudentEvaluationsPage: React.FC = () => {
           }
         >
           <form onSubmit={handleSubmitEvaluation} className="space-y-4 text-xs">
-            {/* 5 Rating Criteria */}
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <div>

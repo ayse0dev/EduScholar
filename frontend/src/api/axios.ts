@@ -1,4 +1,3 @@
-// axios configuration with seamless bi-directional Railway <-> Localhost automatic failover
 import axios from 'axios';
 
 const RAILWAY_BACKEND_URL = 'https://eduscholar.up.railway.app/api';
@@ -12,7 +11,6 @@ const api = axios.create({
   timeout: 15000,
 });
 
-// Interceptor: attach token to every request
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem('token') || localStorage.getItem('token');
   if (token) {
@@ -21,7 +19,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor: Bi-directional Automatic Failover between Railway & Localhost
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -32,15 +29,12 @@ api.interceptors.response.use(
       error.code === 'ECONNABORTED' ||
       [502, 503, 504].includes(error.response?.status);
 
-    // Failover only makes sense while developing on this machine. On a deployed site (e.g. Vercel) the
-    // same-origin /api is the only backend, and retrying elsewhere would send the login token to another host.
     const isLocalDev =
       typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
     if (isLocalDev && isNetworkOrServerError && originalRequest && !originalRequest._retryFailover) {
       originalRequest._retryFailover = true;
 
-      // Reroute between Localhost and Railway
       const currentUrl = originalRequest.baseURL || apiBaseUrl;
       const isCurrentlyLocal = currentUrl.includes('localhost') || currentUrl === '/api';
       const fallbackUrl = isCurrentlyLocal ? RAILWAY_BACKEND_URL : LOCALHOST_BACKEND_URL;
@@ -57,7 +51,6 @@ api.interceptors.response.use(
   }
 );
 
-// Reconnection Listener: Auto-sync trigger when internet connection is restored
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => {
     console.log('[Connection] Internet connection restored. Triggering auto-sync...');

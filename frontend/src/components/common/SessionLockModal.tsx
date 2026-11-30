@@ -13,7 +13,6 @@ export const SessionLockModal: React.FC = () => {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // If not locked, or on public auth routes, do not render lock modal
   if (!isSessionLocked) return null;
 
   const publicAuthPaths = ['/login', '/register', '/forgot-password', '/verify-email'];
@@ -21,7 +20,6 @@ export const SessionLockModal: React.FC = () => {
     return null;
   }
 
-  // Resilient display name even during hydration / reload
   const cachedUser = user || (() => {
     try {
       return JSON.parse(localStorage.getItem('user_profile') || '{}');
@@ -64,7 +62,6 @@ export const SessionLockModal: React.FC = () => {
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-300 select-none">
       <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-6 animate-in zoom-in-95 duration-300">
-        {/* Lock Icon Header */}
         <div className="mx-auto h-16 w-16 rounded-3xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center shadow-inner">
           <Lock className="h-8 w-8 animate-pulse" />
         </div>

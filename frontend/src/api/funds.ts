@@ -1,4 +1,3 @@
-// frontend/src/api/funds.ts
 import api from './axios';
 
 export interface FundPoolItem {

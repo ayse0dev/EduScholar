@@ -1,4 +1,3 @@
-// frontend/src/api/portalSettings.ts
 import api from './axios';
 
 export interface PortalSettingsData {

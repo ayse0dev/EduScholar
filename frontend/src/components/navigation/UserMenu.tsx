@@ -12,7 +12,6 @@ function initials(name?: string): string {
 
 type MaybeCodes = { application_code?: string; reference_id?: string; applicationId?: string; application_id?: string };
 
-/** Second line under the name: a student's application code, otherwise the role. */
 function subtitleFor(user: ReturnType<typeof useAuth>['user']): string {
   if (!user) return '';
   if (user.role === 'student') {
@@ -22,10 +21,6 @@ function subtitleFor(user: ReturnType<typeof useAuth>['user']): string {
   return user.role ? user.role.replace('_', ' ') : '';
 }
 
-/**
- * The signed-in identity chip in the top bar (GOVSERVE UserMenu) with the account menu that the previous
- * header offered: profile, theme, security, notifications, Citizen's Charter, home and sign out.
- */
 export default function UserMenu() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);

@@ -1,9 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-/* GOVSERVE UI standard (govserve-ui-standard). Kit load order: tokens -> globals -> components ->
-   public-and-auth -> theme-dark -> chrome -> pages-public, then the EduScholar bridge. All in the
-   Tailwind "components" layer, so Tailwind utilities on a page still win where both apply. */
 @import "./styles/govserve/tokens.css" layer(components);
 @import "./styles/govserve/globals.css" layer(components);
 @import "./styles/govserve/components.css" layer(components);
@@ -109,7 +106,6 @@
     color-scheme: dark;
   }
 
-  /* Font Scaling Options */
   [data-font-size="sm"] {
     font-size: 93.75%;
   }
@@ -120,14 +116,13 @@
     font-size: 106.25%;
   }
 
-  /* Dynamic Accent Colors */
   [data-accent="emerald"] { --primary: #10b981; --ring: #10b981; }
   [data-accent="indigo"] { --primary: #6366f1; --ring: #6366f1; }
   [data-accent="rose"] { --primary: #f43f5e; --ring: #f43f5e; }
   [data-accent="amber"] { --primary: #d97706; --ring: #d97706; }
   [data-accent="purple"] { --primary: #a855f7; --ring: #a855f7; }
   [data-accent="cyan"] { --primary: #06b6d4; --ring: #06b6d4; }
-  [data-accent="blue"] { --primary: #1870d5; --ring: #1870d5; } /* GOVSERVE civic blue (kit --brand) */
+  [data-accent="blue"] { --primary: #1870d5; --ring: #1870d5; }
 
   .dark[data-accent="emerald"] { --primary: #34d399; --ring: #34d399; }
   .dark[data-accent="indigo"] { --primary: #818cf8; --ring: #818cf8; }
@@ -135,7 +130,7 @@
   .dark[data-accent="amber"] { --primary: #fbbf24; --ring: #fbbf24; }
   .dark[data-accent="purple"] { --primary: #c084fc; --ring: #c084fc; }
   .dark[data-accent="cyan"] { --primary: #22d3ee; --ring: #22d3ee; }
-  .dark[data-accent="blue"] { --primary: #1f6feb; --ring: #1f6feb; } /* kit dark .btn-primary */
+  .dark[data-accent="blue"] { --primary: #1f6feb; --ring: #1f6feb; }
 
   html {
     background-color: var(--background);
@@ -173,7 +168,6 @@
   }
 }
 
-/* Custom utility for group labels */
 .group-label {
   font-size: 11px;
   text-transform: uppercase;
@@ -181,7 +175,6 @@
   letter-spacing: 0.1em;
 }
 
-/* Prevent auto-zoom on iOS/Android input focus (<16px causes viewport zoom shift) */
 @media (max-width: 768px) {
   input,
   select,
@@ -190,7 +183,6 @@
   }
 }
 
-/* Scrollbar styles */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -206,7 +198,6 @@
   background: rgba(107, 114, 128, 0.5);
 }
 
-/* Custom Drawer Animations */
 @keyframes slideInRight {
   from {
     transform: translateX(100%);
@@ -235,11 +226,6 @@
   animation: fadeInBackdrop 0.25s ease-out forwards;
 }
 
-/* ==========================================================================
-   FLUID ANIMATIONS & DYNAMIC MICRO-INTERACTIONS
-   ========================================================================== */
-
-/* Fade In Up Entrance */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -255,7 +241,6 @@
   animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Scale Pop Entrance */
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -271,7 +256,6 @@
   animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Floating Slow Oscillation */
 @keyframes floatSlow {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -285,7 +269,6 @@
   animation: floatSlow 5s ease-in-out infinite;
 }
 
-/* Radiant Pulse Glow */
 @keyframes pulseGlow {
   0%, 100% {
     box-shadow: 0 0 15px rgba(37, 99, 235, 0.2), 0 0 30px rgba(37, 99, 235, 0.1);
@@ -299,7 +282,6 @@
   animation: pulseGlow 3s ease-in-out infinite;
 }
 
-/* Shimmer Progress / Skeleton Loader */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -315,7 +297,6 @@
   animation: shimmer 2.5s infinite;
 }
 
-/* Dynamic Border Glow */
 @keyframes borderGlow {
   0%, 100% {
     border-color: rgba(59, 130, 246, 0.3);
@@ -329,14 +310,12 @@
   animation: borderGlow 3s ease-in-out infinite;
 }
 
-/* Stagger Delays for Grid Cards */
 .stagger-1 { animation-delay: 0.08s; }
 .stagger-2 { animation-delay: 0.16s; }
 .stagger-3 { animation-delay: 0.24s; }
 .stagger-4 { animation-delay: 0.32s; }
 .stagger-5 { animation-delay: 0.40s; }
 
-/* Interactive Hover Lift & Smooth Transitions */
 .hover-lift {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -345,7 +324,6 @@
   box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
 }
 
-/* Announcement Popup Smooth Slide & Pop Entrance */
 @keyframes popupSlideUpIn {
   0% {
     opacity: 0;

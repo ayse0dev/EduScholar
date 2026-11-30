@@ -1,9 +1,3 @@
-/**
- * backend/scripts/removeSampleData.js
- * 
- * Removes the newly added sample student accounts while keeping all real data intact.
- */
-
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const { Pool } = require('pg');
 

@@ -19,7 +19,6 @@ export const SchoolVerificationPage: React.FC = () => {
   const [submittedVerdict, setSubmittedVerdict] = useState<string | null>(null);
 
   useEffect(() => {
-    // Validate verification token and retrieve applicant summary
     setIsLoading(true);
     setTimeout(() => {
       if (!token || token.length < 5) {
@@ -92,7 +91,6 @@ export const SchoolVerificationPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans flex flex-col justify-between selection:bg-blue-600/30">
-      {/* Top Header */}
       <header className="w-full border-b border-slate-800 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
@@ -109,9 +107,7 @@ export const SchoolVerificationPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Form Content */}
       <main className="max-w-3xl mx-auto w-full px-4 py-8 space-y-6">
-        {/* Confidentiality Alert Box */}
         <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/80 text-amber-200 text-xs leading-relaxed space-y-2">
           <div className="flex items-center gap-2 font-bold text-amber-300">
             <Lock className="h-4 w-4" />
@@ -123,7 +119,6 @@ export const SchoolVerificationPage: React.FC = () => {
         </div>
 
         {submittedVerdict ? (
-          /* Success Screen */
           <Card className="p-8 bg-slate-900 border-slate-800 text-center space-y-6 rounded-3xl shadow-xl">
             <div className="h-16 w-16 rounded-3xl bg-emerald-950 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-800">
               <CheckCircle2 className="h-8 w-8" />
@@ -143,7 +138,6 @@ export const SchoolVerificationPage: React.FC = () => {
             </div>
           </Card>
         ) : (
-          /* Verification Form */
           <Card className="p-6 sm:p-8 bg-slate-900 border-slate-800 text-white rounded-3xl shadow-xl space-y-6">
             <div className="space-y-1 pb-4 border-b border-slate-800">
               <div className="flex items-center justify-between">
@@ -160,7 +154,6 @@ export const SchoolVerificationPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Applicant Details Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-slate-950 border border-slate-800 text-xs">
               <div>
                 <span className="text-slate-500 block font-semibold">Student Name</span>
@@ -180,7 +173,6 @@ export const SchoolVerificationPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Verdict Selection Buttons */}
             <form onSubmit={handleSubmitVerification} className="space-y-6">
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-300 block">
@@ -237,7 +229,6 @@ export const SchoolVerificationPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Rationale / Remarks */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-300 block">
                   Coordinator Remarks & Rationale <span className="text-slate-500 font-normal">(Optional)</span>

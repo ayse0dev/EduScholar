@@ -24,12 +24,10 @@ const getStoredUserProfile = (): User | null => {
   return null;
 };
 
-// Purge any corrupted or inappropriate test notices from storage
 const sanitizeNoticeList = (list: any[]): AppNotification[] => {
   return list.filter((n) => {
     if (!n || typeof n !== 'object') return false;
     const combinedText = `${n.title || ''} ${n.message || ''}`.toLowerCase();
-    // Exclude vulgarity / dirty test data
     if (combinedText.includes('burat')) return false;
     return true;
   });
@@ -71,16 +69,11 @@ export const getSystemNotifications = (targetUser?: User | null): AppNotificatio
     const notifRecipientStudentId = n.recipientStudentId ? String(n.recipientStudentId).trim() : '';
     const notifRecipientUserId = n.recipientUserId ? String(n.recipientUserId) : '';
 
-    // =========================================================================
-    // 1. STUDENT ROLE: Strictly private notifications for THIS student only
-    // =========================================================================
     if (userRole === 'student') {
-      // Must NOT see admin-targeted notices
       if (notifRecipientRole === 'system_admin' || notifRecipientRole === 'admin') {
         return false;
       }
 
-      // Check if this notice explicitly targets another student
       if (notifRecipientName && userNameLower && notifRecipientName !== userNameLower) {
         return false;
       }
@@ -94,14 +87,12 @@ export const getSystemNotifications = (targetUser?: User | null): AppNotificatio
         return false;
       }
 
-      // If text mentions another student's name in "Dear [Name]"
       if (n.message && n.message.includes('Dear ') && !n.message.toLowerCase().includes(`dear ${userNameLower}`)) {
         if (n.message.includes('Dear Ar-jay') && !userNameLower.includes('ar-jay')) {
           return false;
         }
       }
 
-      // Match criteria for current student
       const matchesUserId = Boolean(notifRecipientUserId && notifRecipientUserId === userIdStr);
       const matchesEmail = Boolean(notifRecipientEmail && notifRecipientEmail === userEmailLower);
       const matchesStudentId = Boolean(notifRecipientStudentId && notifRecipientStudentId === userStudentId);
@@ -110,20 +101,14 @@ export const getSystemNotifications = (targetUser?: User | null): AppNotificatio
       return matchesUserId || matchesEmail || matchesStudentId || matchesName;
     }
 
-    // =========================================================================
-    // 2. SYSTEM ADMIN / ADMIN ROLE: Receives application filings and admin alerts
-    // =========================================================================
     if (userRole === 'system_admin' || userRole === 'admin') {
-      // Personal notices addressed specifically to individual students are hidden from admin bell
       if (notifRecipientRole === 'student') {
         return false;
       }
       if (n.title?.startsWith('Application Submitted:')) {
-        // "Application Submitted: ..." is the student-facing confirmation
         return false;
       }
 
-      // Admin receives "New Application Submitted:" and notices tagged for system_admin/admin
       if (notifRecipientRole === 'system_admin' || notifRecipientRole === 'admin') {
         return true;
       }
@@ -134,9 +119,6 @@ export const getSystemNotifications = (targetUser?: User | null): AppNotificatio
       return false;
     }
 
-    // =========================================================================
-    // 3. OTHER ROLES (Supervisor, Coordinator)
-    // =========================================================================
     if (notifRecipientRole && notifRecipientRole === userRole) {
       return true;
     }
@@ -165,7 +147,6 @@ export const sendSystemScholarshipNotice = (payload: ScholarshipNoticePayload): 
     type: payload.priority === 'urgent' ? 'warning' : 'info',
   };
 
-  // Add metadata for recipient scoping & security
   (newNotif as any).sender = 'GovServe Education Automated System';
   (newNotif as any).office = 'Quezon City Youth Development Office (QCYDO)';
   (newNotif as any).recipientUserId = payload.recipientUserId;
@@ -202,12 +183,10 @@ export const mergeNotifications = (
 
   const map = new Map<string, AppNotification>();
 
-  // Add remote first
   for (const n of normalizedRemote) {
     map.set(n.id, n);
   }
 
-  // Add local (if not duplicate by id or title+date)
   for (const n of localNotifs) {
     const existing = map.get(n.id);
     if (!existing) {
@@ -239,7 +218,6 @@ export const getNotificationDestination = (
 
   const userRole = (role || 'student').toLowerCase();
 
-  // Explicit link on notification record
   if (notif.link && notif.link.startsWith('/')) {
     let actionLabel = 'Go to Associated Page →';
     if (notif.link.includes('/applications')) actionLabel = 'Open Application Tracker →';
@@ -254,7 +232,6 @@ export const getNotificationDestination = (
   const title = (notif.title || '').toLowerCase();
   const msg = (notif.message || '').toLowerCase();
 
-  // 1. Support Tickets (e.g. "Support Ticket Update: TKT-2026-3910")
   if (title.includes('ticket') || title.includes('tkt-') || msg.includes('ticket') || title.includes('support')) {
     if (userRole === 'admin' || userRole === 'system_admin') {
       return {
@@ -270,7 +247,6 @@ export const getNotificationDestination = (
     };
   }
 
-  // 2. Direct Messages / Desk Inquiries (e.g. "New Message from Financial Aid Desk")
   if (title.includes('message') || msg.includes('message') || title.includes('chat') || title.includes('desk')) {
     if (userRole === 'admin' || userRole === 'system_admin') {
       return {
@@ -286,7 +262,6 @@ export const getNotificationDestination = (
     };
   }
 
-  // 3. Applications / Scholarship Submission / Review
   if (
     title.includes('application') ||
     title.includes('scholarship') ||
@@ -322,7 +297,6 @@ export const getNotificationDestination = (
     };
   }
 
-  // 4. Disbursements & Financial Aid
   if (
     title.includes('disbursement') ||
     title.includes('fund release') ||
@@ -343,7 +317,6 @@ export const getNotificationDestination = (
     };
   }
 
-  // 5. Document Vault & Requirements
   if (title.includes('document') || msg.includes('document') || title.includes('vault')) {
     return {
       link: '/documents',
@@ -352,7 +325,6 @@ export const getNotificationDestination = (
     };
   }
 
-  // Default fallback according to role
   if (userRole === 'student') {
     return {
       link: '/dashboard',

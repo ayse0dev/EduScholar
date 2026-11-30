@@ -37,21 +37,18 @@ import { getPartners, type PartnerSchool } from '../../api/partners';
 export const ApiIntegrationsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'qcid' | 'schools' | 'adapters' | 'qc-mesh'>('qc-mesh');
 
-  // --- 1. QC ID Verification State ---
   const [qcIdQuery, setQcIdQuery] = useState('QC-2024-884920');
   const [citizenDirectory, setCitizenDirectory] = useState<QcCitizenRecord[]>([]);
   const [activeVerification, setActiveVerification] = useState<QcVerificationResponse | null>(null);
   const [isVerifyingQcId, setIsVerifyingQcId] = useState(false);
   const [dirSearch, setDirSearch] = useState('');
 
-  // --- 2. School Registrar Sync State ---
   const [partnerSchools, setPartnerSchools] = useState<PartnerSchool[]>([]);
   const [selectedSchoolCode, setSelectedSchoolCode] = useState('SCH-QC-007');
   const [studentIdQuery, setStudentIdQuery] = useState('23010366');
   const [schoolSyncResult, setSchoolSyncResult] = useState<SchoolSyncStudentResponse | null>(null);
   const [isSyncingSchool, setIsSyncingSchool] = useState(false);
 
-  // --- 3. QC Government Service Management Mesh (10 Systems) ---
   const [qcSubsystems, setQcSubsystems] = useState<GovernmentSubsystem[]>([]);
   const [isLoadingMesh, setIsLoadingMesh] = useState(false);
   const [simulatingCode, setSimulatingCode] = useState<string | null>(null);
@@ -87,7 +84,6 @@ export const ApiIntegrationsPage: React.FC = () => {
       if (res.data?.success) {
         setSimulationResult(res.data.simulated_result);
         toast.success(`Handshake succeeded with ${name}!`);
-        // Refresh logs
         getInteropLogs(15).then(r => r.data?.data && setInteropLogs(r.data.data));
       }
     } catch (err: any) {
@@ -97,7 +93,6 @@ export const ApiIntegrationsPage: React.FC = () => {
     }
   };
 
-  // Load initial citizen directory, partner schools & mesh
   useEffect(() => {
     fetchMeshCatalog();
     getQcCitizenDirectory()
@@ -120,12 +115,10 @@ export const ApiIntegrationsPage: React.FC = () => {
       .catch((err) => console.error('Failed to load partners:', err));
   }, []);
 
-  // Run initial QC ID verification for demo
   useEffect(() => {
     handleRunQcIdVerification('QC-2024-884920');
   }, []);
 
-  // --- QC ID Handlers ---
   const handleRunQcIdVerification = async (idToVerify?: string) => {
     const targetId = idToVerify || qcIdQuery;
     if (!targetId) {
@@ -149,7 +142,6 @@ export const ApiIntegrationsPage: React.FC = () => {
     }
   };
 
-  // --- School Registrar Handlers ---
   const handleRunSchoolSync = async () => {
     if (!studentIdQuery) {
       toast.error('Please enter a Student ID Number');
@@ -179,7 +171,6 @@ export const ApiIntegrationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -212,7 +203,6 @@ export const ApiIntegrationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Segmented Navigation Tabs */}
       <div className="bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl flex flex-wrap gap-1 border border-slate-200 dark:border-slate-700 max-w-4xl">
         <button
           onClick={() => setActiveTab('qc-mesh')}
@@ -263,12 +253,8 @@ export const ApiIntegrationsPage: React.FC = () => {
         </button>
       </div>
 
-      {/* ========================================================================= */}
-      {/* TAB 0: QC GOVERNMENT SERVICE MANAGEMENT MESH (10 SYSTEMS)                */}
-      {/* ========================================================================= */}
       {activeTab === 'qc-mesh' && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          {/* Executive Overview Banner */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 p-6 text-white border border-purple-800/40 shadow-xl">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-2">
@@ -303,7 +289,6 @@ export const ApiIntegrationsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Mesh Stat Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-purple-800/50">
               <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
                 <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Subsystems</span>
@@ -324,7 +309,6 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Interactive Live Inspection Console */}
           {simulationResult && (
             <Card className="border border-purple-300 dark:border-purple-800/80 bg-purple-50/50 dark:bg-purple-950/20 shadow-md">
               <CardHeader className="pb-2">
@@ -353,7 +337,6 @@ export const ApiIntegrationsPage: React.FC = () => {
             </Card>
           )}
 
-          {/* 10 QC Government Subsystems Cards */}
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -452,7 +435,6 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Audit Logs Table for Interoperability Events */}
           <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center justify-between">
@@ -513,12 +495,8 @@ export const ApiIntegrationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 1: QC IDENTIFICATION VERIFICATION HUB                                 */}
-      {/* ========================================================================= */}
       {activeTab === 'qcid' && (
         <div className="space-y-6">
-          {/* Query Bar */}
           <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
@@ -556,10 +534,8 @@ export const ApiIntegrationsPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Verification Scorecard Result */}
           {activeVerification && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Left Column: Citizen Identity Card */}
               <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                 <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center">
@@ -637,7 +613,6 @@ export const ApiIntegrationsPage: React.FC = () => {
                 </CardContent>
               </Card>
 
-              {/* Middle & Right Column: Official Rules Evaluation & Security Audit */}
               <Card className="lg:col-span-2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                 <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center">
@@ -686,7 +661,6 @@ export const ApiIntegrationsPage: React.FC = () => {
                     ))}
                   </div>
 
-                  {/* Cryptographic Security Stamp */}
                   <div className="p-3 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900 rounded-xl flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <Lock className="h-4 w-4 text-blue-600" />
@@ -711,7 +685,6 @@ export const ApiIntegrationsPage: React.FC = () => {
             </div>
           )}
 
-          {/* Citizen Registry Sample Browser */}
           <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -797,12 +770,8 @@ export const ApiIntegrationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 2: PARTNER SCHOOL REGISTRAR SYNC HUB                                  */}
-      {/* ========================================================================= */}
       {activeTab === 'schools' && (
         <div className="space-y-6">
-          {/* Query Bar */}
           <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2 text-slate-900 dark:text-white">
@@ -862,10 +831,8 @@ export const ApiIntegrationsPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* School Sync Live Results */}
           {schoolSyncResult && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Student Academic Card */}
               <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                 <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex justify-between items-center">
@@ -932,7 +899,6 @@ export const ApiIntegrationsPage: React.FC = () => {
                 </CardContent>
               </Card>
 
-              {/* Statement of Account & Enrolled Subjects */}
               <Card className="lg:col-span-2 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                 <CardHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
                   <div>
@@ -949,7 +915,6 @@ export const ApiIntegrationsPage: React.FC = () => {
                 </CardHeader>
 
                 <CardContent className="pt-4 space-y-4">
-                  {/* Financial Breakdown Table */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700">
                       <span className="text-slate-400 block text-[10px] uppercase font-bold">Tuition Fee</span>
@@ -982,7 +947,6 @@ export const ApiIntegrationsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Course Load Table */}
                   <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden text-xs">
                     <div className="bg-slate-50 dark:bg-slate-800 px-3.5 py-2 font-bold text-slate-700 dark:text-slate-300 text-[11px] border-b border-slate-200 dark:border-slate-700">
                       Enrolled Subject Load ({schoolSyncResult.student_record.enrolled_courses.length} Courses)
@@ -1019,9 +983,6 @@ export const ApiIntegrationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* ========================================================================= */}
-      {/* TAB 3: SYSTEM ADAPTERS & EXTERNAL APIS                                    */}
-      {/* ========================================================================= */}
       {activeTab === 'adapters' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card hoverEffect className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">

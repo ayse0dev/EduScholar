@@ -195,16 +195,13 @@ export const SchoolAidDistributionPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'Pending' | 'Completed' | 'Failed'>('all');
   const [courseFilter, setCourseFilter] = useState<string>('all');
   
-  // Modals
   const [showBatchModal, setShowBatchModal] = useState(false);
   const [batchDate, setBatchDate] = useState(new Date().toISOString().split('T')[0]);
   const [viewingStudent, setViewingStudent] = useState<StudentAidRecord | null>(null);
 
-  // Send System Scholarship Notice State
   const [noticeRecipient, setNoticeRecipient] = useState<NoticeRecipient | null>(null);
   const [showNoticeModal, setShowNoticeModal] = useState(false);
 
-  // Sync active submitted student application from LocalStorage ONLY IF OFFICIALLY APPROVED
   useEffect(() => {
     try {
       const activeAppRaw = localStorage.getItem('qc_active_student_application');
@@ -331,9 +328,7 @@ export const SchoolAidDistributionPage: React.FC = () => {
 
   const selectedSchoolInfo = PARTNER_SCHOOLS_LIST.find((s) => s.schoolId === selectedSchoolId);
 
-  // Filtered dataset
   const filteredDisbursements = disbursements.filter((item) => {
-    // School Filter
     if (selectedSchoolId && item.schoolId !== selectedSchoolId) {
       return false;
     }
@@ -352,7 +347,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
     return matchesSearch && matchesStatus && matchesCourse;
   });
 
-  // Calculate statistics
   const currentScopeDisbursements = selectedSchoolId
     ? disbursements.filter((d) => d.schoolId === selectedSchoolId)
     : disbursements;
@@ -460,12 +454,10 @@ export const SchoolAidDistributionPage: React.FC = () => {
     window.print();
   };
 
-  // Unique courses for filter
   const availableCourses = Array.from(new Set(currentScopeDisbursements.map((d) => d.course)));
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           {selectedSchoolInfo ? (
@@ -532,7 +524,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Partner School Database Selector Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-200 dark:border-blue-800">
@@ -588,7 +579,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Selected School Banner Details */}
       {selectedSchoolInfo && (
         <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs animate-in fade-in">
           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
@@ -606,7 +596,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </div>
       )}
 
-      {/* Overview Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card hoverEffect className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardContent className="p-4 flex items-center justify-between">
@@ -677,7 +666,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Table & Filtering Section */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2 flex-1 max-w-md">
@@ -696,7 +684,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Degree Program Filter */}
             {availableCourses.length > 1 && (
               <select
                 value={courseFilter}
@@ -710,7 +697,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
               </select>
             )}
 
-            {/* Status Tabs */}
             <div className="flex flex-wrap gap-1">
               {[
                 { id: 'all', label: 'All Records' },
@@ -919,7 +905,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Batch Execution Modal */}
       {showBatchModal && (
         <Modal
           isOpen={showBatchModal}
@@ -982,7 +967,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Viewing Student Profile Details Modal */}
       {viewingStudent && (
         <Modal
           isOpen={!!viewingStudent}
@@ -1074,7 +1058,6 @@ export const SchoolAidDistributionPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Send Official System Notice Modal */}
       {showNoticeModal && noticeRecipient && (
         <SendScholarshipNoticeModal
           isOpen={showNoticeModal}

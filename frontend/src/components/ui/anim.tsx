@@ -4,10 +4,6 @@ import gsap from 'gsap';
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Magnetic wrapper (GOVSERVE components/ui/anim `Magnetic`): the child leans a few pixels toward the pointer
- * and springs back on leave. Pointer devices only; off for reduced motion.
- */
 export function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -40,10 +36,6 @@ export function Magnetic({ children, strength = 0.25 }: { children: React.ReactN
   );
 }
 
-/**
- * Rotating headline word (GOVSERVE `.rotating-text`): the word slides up and out, the next slides in.
- * With reduced motion the first word simply stays.
- */
 export function RotatingText({ words, interval = 2400 }: { words: string[]; interval?: number }) {
   const [index, setIndex] = useState(0);
   const innerRef = useRef<HTMLSpanElement>(null);
@@ -76,10 +68,6 @@ export function RotatingText({ words, interval = 2400 }: { words: string[]; inte
   );
 }
 
-/**
- * Count-up for a stat such as "50,000+" or "₱160,000": the number climbs from zero the first time it scrolls
- * into view; prefix and suffix are kept. Non-numeric values (and reduced motion) render as-is.
- */
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const match = /^([^\d]*)([\d,]+)(.*)$/.exec(value);

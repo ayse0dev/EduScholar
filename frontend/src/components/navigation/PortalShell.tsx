@@ -8,15 +8,6 @@ import MobileMoreSheet from './MobileMoreSheet';
 import { AIChatWidget } from '../layout/AIChatWidget';
 import type { NavItem } from './types';
 
-/**
- * Shared portal shell behind every signed-in page (GOVSERVE UI standard, layouts/PortalShell.tsx):
- *
- *   rail (255px, 68px collapsed) | top bar (60px): toggle · page title · language · theme · bell · account · sign out
- *                                | <main id="main"> page content (fades in on every route change)
- *   phone: the rail becomes a drawer, the first four destinations form a bottom bar, the rest live in "More".
- *
- * The shell owns the chrome only; which destinations appear is decided by the caller (AppLayout, per role).
- */
 export default function PortalShell({ title, items }: { title: string; items: NavItem[] }) {
   const { logout } = useAuth();
   const { pathname } = useLocation();
@@ -25,7 +16,6 @@ export default function PortalShell({ title, items }: { title: string; items: Na
   const primary = items.slice(0, 4);
   const secondary = items.slice(4);
 
-  // The longest matching route wins, so /admin/work-study beats /admin.
   const active = [...items]
     .sort((a, b) => b.to.length - a.to.length)
     .find((i) => (i.end ? pathname === i.to : pathname === i.to || pathname.startsWith(i.to + '/')));

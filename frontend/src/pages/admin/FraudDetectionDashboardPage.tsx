@@ -118,7 +118,6 @@ export const FraudDetectionDashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -131,7 +130,6 @@ export const FraudDetectionDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Stats Widget */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="p-4 bg-red-50/70 border border-red-200 rounded-2xl">
           <span className="text-[10px] font-bold text-red-800 uppercase tracking-wider block">Critical Flags</span>
@@ -159,7 +157,6 @@ export const FraudDetectionDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
         <div className="relative flex-1 w-full sm:w-auto">
           <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -189,7 +186,6 @@ export const FraudDetectionDashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Alerts Table */}
       <Card className="bg-white border border-slate-200 shadow-soft overflow-hidden">
         <CardContent className="p-0">
           <div className="overflow-x-auto">

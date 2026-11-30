@@ -24,7 +24,6 @@ import { PublicFooter } from '../../components/layout/PublicFooter';
 import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
 import api from '../../services/api';
 
-/** Published figures used until the live endpoint answers (same fallbacks as before). */
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
 
 const GATEWAYS = [
@@ -111,7 +110,6 @@ export const LandingPage: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState(FALLBACK_STATS);
 
-  // Live figures from the database (published fallbacks until it answers).
   useEffect(() => {
     let alive = true;
     api
@@ -132,12 +130,10 @@ export const LandingPage: React.FC = () => {
     };
   }, []);
 
-  // Staff go straight to their dashboard (unchanged behaviour).
   useEffect(() => {
     if (user && user.role !== 'student') navigate('/dashboard', { replace: true });
   }, [user, navigate]);
 
-  // GSAP entrance + scroll reveals (GOVSERVE HomePage). Nothing is hidden unless JS runs and motion is allowed.
   useEffect(() => {
     const root = rootRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -175,7 +171,6 @@ export const LandingPage: React.FC = () => {
       <PublicHeader />
 
       <main id="main">
-        {/* Hero */}
         <section className="landing-hero">
           <div className="gs-container landing-hero-grid">
             <div className="landing-hero-copy landing-hero-gsap">
@@ -291,7 +286,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Gateways */}
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
@@ -320,7 +314,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Features */}
         <section className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
@@ -346,7 +339,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* How it works */}
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
@@ -369,7 +361,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Stay updated */}
         <section className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
@@ -414,7 +405,6 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* CTA */}
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="cta-band landing-cta">

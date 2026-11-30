@@ -1,16 +1,11 @@
-// backend/services/calendarService.js
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 
 class CalendarService {
-  /**
-   * Aggregate all live system milestones and custom calendar events
-   */
   async getAllCalendarEvents(filters = {}) {
     try {
       const events = [];
 
-      // 1. Fetch Scholarship Application Deadlines from PostgreSQL
       const scholarshipRes = await pool.query(
         `SELECT id, program_code, title, deadline, level, category_title, slots, amount 
          FROM scholarships 
@@ -35,7 +30,6 @@ class CalendarService {
         });
       }
 
-      // 2. Fetch Partner School Accreditation & MOU Validity Milestones
       const partnerRes = await pool.query(
         `SELECT school_id, name, short_name, school_type, partnership_start, partnership_end, partnership_status 
          FROM partner_schools 
@@ -60,7 +54,6 @@ class CalendarService {
         });
       }
 
-      // 3. Fetch System Announcements
       const annRes = await pool.query(
         `SELECT id, announcement_code, title, target_group, message, priority, created_at 
          FROM announcements 
@@ -85,7 +78,6 @@ class CalendarService {
         });
       }
 
-      // 4. Fetch Custom Admin Created Calendar Events
       const customRes = await pool.query(
         `SELECT id, event_code, title, event_date, event_time, category, target_audience, description, priority, send_notification, is_official_lgu, created_at 
          FROM calendar_events 
@@ -110,10 +102,8 @@ class CalendarService {
         });
       }
 
-      // Sort all events by date ascending
       events.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
-      // Filter by category or search if provided
       let filtered = events;
       if (filters.category && filters.category !== 'all') {
         filtered = filtered.filter((e) => e.category.toLowerCase() === filters.category.toLowerCase());
@@ -135,9 +125,6 @@ class CalendarService {
     }
   }
 
-  /**
-   * Create a new custom calendar milestone
-   */
   async createCalendarEvent(data, creatorUser) {
     try {
       const code = `CAL-${Date.now().toString().slice(-6)}`;
@@ -162,7 +149,6 @@ class CalendarService {
 
       const saved = res.rows[0];
 
-      // If sendNotification is true, dispatch to students in notifications table
       if (sendNotification) {
         try {
           const students = await pool.query(`SELECT id FROM users WHERE role = 'student'`);
@@ -198,7 +184,6 @@ class CalendarService {
         createdAt: new Date(saved.created_at).toISOString().split('T')[0],
       };
 
-      // Broadcast new calendar event in real-time
       try {
         broadcast({
           type: 'DB_EVENT',
@@ -218,9 +203,6 @@ class CalendarService {
     }
   }
 
-  /**
-   * Delete custom calendar event
-   */
   async deleteCalendarEvent(idOrCode) {
     try {
       await pool.query(
@@ -228,7 +210,6 @@ class CalendarService {
         [idOrCode]
       );
 
-      // Broadcast delete calendar event in real-time
       try {
         broadcast({
           type: 'DB_EVENT',

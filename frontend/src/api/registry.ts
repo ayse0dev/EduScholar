@@ -1,4 +1,3 @@
-// frontend/src/api/registry.ts
 import api from './axios';
 
 export interface ScholarRegistryRecord {
@@ -18,7 +17,6 @@ export interface ScholarRegistryRecord {
   grant_amount: number;
   disbursement_status: string;
   
-  // Extended verification fields for Treasury Audit
   phone?: string;
   address?: string;
   barangay?: string;

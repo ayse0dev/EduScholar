@@ -1,15 +1,3 @@
-// backend/services/schoolSyncService.js
-/**
- * Partner School Registrar & SIS Cross-Verification Service
- * 
- * Modular Adapter for connecting to the 16 accredited partner HEIs and SUCs.
- * Enables automatic retrieval of:
- * 1. Current Enrollment & Unit Load Verification
- * 2. Academic Standing & Cumulative GWA
- * 3. Statement of Account (SOA) & Tuition Fee Ledger
- * 4. Good Moral & Disciplinary Clearance
- */
-
 const { pool } = require('../config/db');
 
 const MOCK_SIS_RECORDS = {
@@ -61,7 +49,7 @@ const MOCK_SIS_RECORDS = {
     good_moral_cleared: true,
     registrar_officer: 'Dr. Aris Ramos',
     statement_of_account: {
-      tuition_fee: 0.00, // LGU free higher education
+      tuition_fee: 0.00,
       misc_fee: 1500.00,
       laboratory_fee: 1200.00,
       total_assessment: 2700.00,
@@ -106,15 +94,11 @@ const MOCK_SIS_RECORDS = {
 };
 
 class SchoolSyncService {
-  /**
-   * Verify Student Enrollment & Academic Standing directly with Partner Registrar SIS
-   */
   async verifyStudentEnrollment(schoolCodeOrName, studentId) {
     const cleanId = String(studentId || '').trim();
     let record = MOCK_SIS_RECORDS[cleanId];
 
     if (!record) {
-      // Generate dynamic authenticated response for any student ID in partner institutions
       record = {
         student_id: cleanId || '2026-REG-9912',
         school_name: schoolCodeOrName || 'Accredited Partner University',
@@ -161,9 +145,6 @@ class SchoolSyncService {
     };
   }
 
-  /**
-   * Pull Real-Time Statement of Account (SOA) from University Finance Desk
-   */
   async getStatementOfAccount(schoolCodeOrName, studentId) {
     const data = await this.verifyStudentEnrollment(schoolCodeOrName, studentId);
     return {
@@ -177,9 +158,6 @@ class SchoolSyncService {
     };
   }
 
-  /**
-   * Submit Grant Remittance / Tuition Subsidy Voucher to School Finance Desk
-   */
   async submitRemittanceVoucher({ student_id, student_name, school_code, amount, voucher_id, program_name }) {
     const voucherRef = voucher_id || `QC-REMIT-${Date.now()}`;
     return {

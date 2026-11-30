@@ -1,10 +1,8 @@
-// backend/routes/tickets.js
 const express = require('express');
 const router = express.Router();
 const ticketController = require('../controllers/ticketController');
 const authMiddleware = require('../middleware/auth');
 
-// All ticket routes require authentication
 router.use(authMiddleware);
 
 router.get('/', ticketController.getTickets);

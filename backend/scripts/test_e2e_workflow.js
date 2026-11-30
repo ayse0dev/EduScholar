@@ -1,4 +1,3 @@
-// scripts/test_e2e_workflow.js
 const bcrypt = require('bcryptjs');
 const { pool } = require('../config/db');
 const applicationModel = require('../models/applicationModel');
@@ -12,9 +11,6 @@ async function runE2ETest() {
   const testName = 'Juan Protacio Rizal';
 
   try {
-    // ----------------------------------------------------
-    // STEP 1: Student Account Registration & Authentication
-    // ----------------------------------------------------
     console.log('[Step 1] Registering fresh student user account...');
     const hashedPassword = await bcrypt.hash('January10', 10);
     const userInsert = await pool.query(
@@ -29,13 +25,9 @@ async function runE2ETest() {
     console.log('  -> Student ID:', studentUser.student_id);
     console.log('  -> Email:', studentUser.email);
 
-    // Verify Initial Student Registry status before application
     const initialRegCheck = await pool.query('SELECT * FROM student_registry WHERE user_id = $1 OR email = $2', [studentUser.id, studentUser.email]);
     console.log('  -> Initial student_registry records count:', initialRegCheck.rows.length, '(Expected: 0)');
 
-    // ----------------------------------------------------
-    // STEP 2: Student Scholarship Application Submission
-    // ----------------------------------------------------
     console.log('\n[Step 2] Submitting scholarship application with documents...');
     const createdApp = await applicationModel.create({
       user_id: studentUser.id,
@@ -82,9 +74,6 @@ async function runE2ETest() {
     console.log('  -> Status:', createdApp.status);
     console.log('  -> Progress:', createdApp.progress + '%');
 
-    // ----------------------------------------------------
-    // STEP 3: School Coordinator Registrar Batch Endorsement
-    // ----------------------------------------------------
     console.log('\n[Step 3] School Coordinator verifies grades and endorses application...');
     const endorsedApp = await applicationModel.updateStatus(
       createdApp.id,
@@ -96,9 +85,6 @@ async function runE2ETest() {
     console.log('  -> Progress:', endorsedApp.progress + '%');
     console.log('  -> Remarks:', endorsedApp.remarks);
 
-    // ----------------------------------------------------
-    // STEP 4: QCYDO System Admin Approval & Scholar Enrollment
-    // ----------------------------------------------------
     console.log('\n[Step 4] QCYDO Admin reviews endorsement and approves scholarship grant...');
     const approvedApp = await applicationModel.updateStatus(
       createdApp.id,
@@ -109,7 +95,6 @@ async function runE2ETest() {
     console.log('  -> Approved Status:', approvedApp.status);
     console.log('  -> Progress:', approvedApp.progress + '%');
 
-    // Check if auto-promoted into student_registry table
     const postApprovalRegistry = await pool.query('SELECT * FROM student_registry WHERE student_id = $1', [testStudentId]);
     console.log('  -> student_registry Records Count:', postApprovalRegistry.rows.length, '(Expected: 1)');
     if (postApprovalRegistry.rows.length > 0) {
@@ -122,14 +107,10 @@ async function runE2ETest() {
       console.log('     * Disbursement Status:', reg.disbursement_status);
     }
 
-    // Check generated documents (Award Certificate in Document Vault)
     const docsCheck = await pool.query('SELECT name, category, status FROM documents WHERE user_id = $1', [studentUser.id]);
     console.log('  -> Documents in Vault:', docsCheck.rows.length);
     docsCheck.rows.forEach(d => console.log('     *', d.name, '| Category:', d.category, '| Status:', d.status));
 
-    // ----------------------------------------------------
-    // STEP 5: City Treasury Office Disbursement & Payout Release
-    // ----------------------------------------------------
     console.log('\n[Step 5] City Treasury Disbursing Officer authorizes payout settlement...');
     const treasuryReq = {
       params: { id: testStudentId },
@@ -144,7 +125,6 @@ async function runE2ETest() {
 
     console.log('  -> Treasury Update Result:', treasuryResponseData ? 'SUCCESS' : 'FAILED');
 
-    // Verify Final Application Status
     const finalAppCheck = await pool.query('SELECT id, status, progress, remarks, disbursement_date FROM applications WHERE id = $1', [createdApp.id]);
     console.log('\n[Final Verification] Application Record in Database:');
     console.log('  -> Status:', finalAppCheck.rows[0].status, '(Expected: Disbursed)');
@@ -152,7 +132,6 @@ async function runE2ETest() {
     console.log('  -> Disbursement Date:', finalAppCheck.rows[0].disbursement_date);
     console.log('  -> Remarks:', finalAppCheck.rows[0].remarks);
 
-    // Clean up test records
     console.log('\n[Teardown] Cleaning up test artifacts from database...');
     await pool.query('DELETE FROM notifications WHERE user_id = $1', [studentUser.id]);
     await pool.query('DELETE FROM documents WHERE user_id = $1', [studentUser.id]);

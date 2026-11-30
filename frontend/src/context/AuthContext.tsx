@@ -59,7 +59,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (typeof window === 'undefined') return null;
     const isTabActive = sessionStorage.getItem('eduscholar_session_active') === 'true';
     if (!isTabActive) {
-      // Clear persistent storage if tab was closed
       localStorage.removeItem('token');
       localStorage.removeItem('user_profile');
       localStorage.removeItem('user_role');
@@ -90,7 +89,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [apiError, setApiError] = useState<string | null>(null);
 
-  const INACTIVITY_TIMEOUT_MS = 5 * 60 * 1000; // 5 Minutes (300,000 ms)
+  const INACTIVITY_TIMEOUT_MS = 5 * 60 * 1000;
 
   const [isSessionLocked, setIsSessionLocked] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -216,7 +215,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setApiError(null);
       }
     } catch {
-      // Offline fallback: keep existing profile from localStorage if already logged in
     }
   }, [token]);
 
@@ -316,7 +314,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const res = await authApi.login(email, password);
 
-      // Only initialize session directly if requireOtp is false
       if (!res.data?.requireOtp && res.data?.token && res.data?.user) {
         const respUser = res.data.user;
         const fullUser: User = {
@@ -392,7 +389,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         'sv.edu2026@gmail.com': { id: '4', name: 'Scholarship Program Supervisor', role: 'supervisor', email: 'sv.edu2026@gmail.com' },
       };
 
-      // ONLY allow master OTP "123456" for official governance accounts if network/API is unavailable
       const fallbackUser = officialGovernanceEmails[emailLower];
       if (fallbackUser && otp === '123456') {
         const fullUser: User = {
@@ -538,7 +534,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password: string, targetRole: UserRole = 'student'): Promise<boolean> => {
     setApiError(null);
     try {
-      // Attempt real backend authentication first
       try {
         const res = await authApi.login(email, password);
         if (res.data?.token && res.data?.user) {
@@ -561,7 +556,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         console.warn('⚡ Real backend authentication call failed. Checking for network fallback...', apiErr);
       }
 
-      // Offline / Demo fallback when network connection is down
       const emailLower = email.toLowerCase().trim();
       let determinedRole: UserRole = targetRole;
 

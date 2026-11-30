@@ -32,7 +32,6 @@ export const MyAssignedStudentsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">My Assigned Scholars</h1>
@@ -46,7 +45,6 @@ export const MyAssignedStudentsPage: React.FC = () => {
         </Badge>
       </div>
 
-      {/* Roster Cards Grid */}
       <Card>
         <CardHeader className="border-b border-border pb-4">
           <div className="relative w-full sm:w-72">

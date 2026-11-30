@@ -1,9 +1,5 @@
-// backend/models/auditLogModel.js
 const { pool } = require('../config/db');
 
-/**
- * Creates audit_logs table if it does not exist
- */
 async function ensureAuditLogTable() {
   try {
     await pool.query(`
@@ -47,9 +43,6 @@ async function ensureAuditLogTable() {
   }
 }
 
-/**
- * Record an immutable audit log entry
- */
 async function recordAuditLog({
   actorId = 'system',
   actorRole = 'system',
@@ -77,9 +70,6 @@ async function recordAuditLog({
   }
 }
 
-/**
- * Fetch audit logs for a specific entity
- */
 async function getAuditLogsByEntity(entityType, entityId) {
   await ensureAuditLogTable();
   try {
@@ -96,9 +86,6 @@ async function getAuditLogsByEntity(entityType, entityId) {
   }
 }
 
-/**
- * Fetch all audit logs across all users and activities with optional filters
- */
 async function getAllAuditLogs({ entityType, actorId, limit = 100, offset = 0 } = {}) {
   await ensureAuditLogTable();
   try {

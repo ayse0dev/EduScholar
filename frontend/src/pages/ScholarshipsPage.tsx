@@ -49,7 +49,7 @@ const INITIAL_PROGRAMS: FeedItem[] = ALL_SCHOLARSHIP_PROGRAMS.map((prog) => {
   let slots = 500;
 
   if (prog.id.includes('economic')) {
-    amount = 10000; // 5k tuition + 5k stipend per sem
+    amount = 10000;
     slots = 3500;
   } else if (prog.id.includes('excel')) {
     amount = 80000;
@@ -129,7 +129,6 @@ export const ScholarshipsPage: React.FC = () => {
   const [dbApplications, setDbApplications] = useState<Application[]>([]);
   const [expandedGroups, setExpandedGroups] = useState<{ [key: string]: boolean }>({});
 
-  // Sync real-time scholarship programs & portal intake settings
   useEffect(() => {
     getPortalSettings()
       .then((res: any) => {
@@ -200,7 +199,6 @@ export const ScholarshipsPage: React.FC = () => {
           }).length;
           setPendingReviewsCount(activePending);
         } else {
-          // Student role: find if student already has active application
           const active = dbApps.find((a: any) => {
             const s = String(a.status || '').toLowerCase();
             return s !== 'rejected' && s !== 'cancelled';
@@ -254,7 +252,6 @@ export const ScholarshipsPage: React.FC = () => {
     return match.length;
   };
 
-  // Admin Program Creation Modal state
   const [showAdminCreateModal, setShowAdminCreateModal] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newDesc, setNewDesc] = useState('');
@@ -401,7 +398,6 @@ export const ScholarshipsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Admin Operations Segmented Navigation */}
       {isAdminOrStaff && (
         <div className="bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl flex gap-1 border border-slate-200/80 dark:border-slate-700/80 max-w-xl">
           {[
@@ -429,7 +425,6 @@ export const ScholarshipsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Header Banner - Only shown on Programs & Catalog for Admin, or for Students */}
       {(!isAdminOrStaff || adminActiveTab === 'programs') && (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
           <div>
@@ -452,7 +447,6 @@ export const ScholarshipsPage: React.FC = () => {
           <div className="flex items-center gap-3">
             {isAdminOrStaff ? (
               <>
-                {/* Clean Portal Toggle */}
                 <button
                   type="button"
                   onClick={handlePortalToggle}
@@ -486,7 +480,6 @@ export const ScholarshipsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Admin KPI Stats - Only shown on Programs & Catalog */}
       {isAdminOrStaff && adminActiveTab === 'programs' && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
           <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-soft">
@@ -514,7 +507,6 @@ export const ScholarshipsPage: React.FC = () => {
 
       {(!isAdminOrStaff || adminActiveTab === 'programs') && (
         <>
-          {/* Student AI Pre-fill Info Callout */}
           {!isPortalOpen && !isAdminOrStaff && (
             <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-start gap-3 text-xs text-amber-950 dark:text-amber-200 shadow-sm">
               <div className="h-8 w-8 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold shrink-0">
@@ -552,7 +544,6 @@ export const ScholarshipsPage: React.FC = () => {
             </div>
           )}
 
-          {/* Unified Compact Search & Filters Toolbar */}
           <div className="flex flex-col sm:flex-row items-center gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
             <div className="relative flex-1 w-full">
               <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
@@ -566,7 +557,6 @@ export const ScholarshipsPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
-              {/* Category Select Dropdown */}
               <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
                 <Filter className="h-3.5 w-3.5 text-slate-400 shrink-0" />
                 <select
@@ -583,7 +573,6 @@ export const ScholarshipsPage: React.FC = () => {
                 </select>
               </div>
 
-              {/* Status Select Dropdown */}
               <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
                 <span className="text-slate-400 font-medium">Status:</span>
                 <select
@@ -601,7 +590,6 @@ export const ScholarshipsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Grouped Program List by Educational Level */}
           <div className="space-y-8">
             {(() => {
               const groups: { [key: string]: FeedItem[] } = {};
@@ -792,7 +780,6 @@ export const ScholarshipsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Admin Creation Modal */}
       {showAdminCreateModal && (
         <Modal
           isOpen={showAdminCreateModal}
@@ -889,7 +876,6 @@ export const ScholarshipsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Modal for Program Details (Student View) */}
       {activeModalScholarship && (
         <Modal
           isOpen={!!activeModalScholarship}

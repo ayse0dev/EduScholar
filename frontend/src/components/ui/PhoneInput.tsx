@@ -21,7 +21,6 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
       }
     };
 
-    // Calculate how many digits entered out of 10
     const digitsCount = extractPHMobileDigits(value).length;
 
     return (
@@ -47,7 +46,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             value={value}
             onChange={handleInputChange}
             placeholder="+63 917 123 4567"
-            maxLength={17} // "+63 9XX XXX XXXX" is exactly 16-17 chars
+            maxLength={17}
             className={`w-full pl-10 pr-14 py-2.5 rounded-xl text-xs font-medium outline-none transition-all border ${
               error
                 ? 'border-red-500 focus:ring-2 focus:ring-red-500/20 bg-red-50/20'

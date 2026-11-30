@@ -91,7 +91,6 @@ export const ApplicationStatusSearch: React.FC = () => {
                 </Badge>
               </div>
 
-              {/* Progress Tracker Steps */}
               <div className="grid grid-cols-4 gap-2 text-center text-[11px]">
                 {['Submitted', 'Under Review', 'Approved', 'Disbursed'].map((stepName, idx) => {
                   const stepNum = idx + 1;

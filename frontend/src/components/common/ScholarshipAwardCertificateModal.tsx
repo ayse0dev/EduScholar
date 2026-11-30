@@ -45,7 +45,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
   const [zoomLevel, setZoomLevel] = useState(100);
   const [rotation, setRotation] = useState(0);
 
-  // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -85,7 +84,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
 
   return (
     <div className="w-full space-y-6 animate-in fade-in duration-200">
-      {/* Print-Specific Styles */}
       <style>{`
         @media print {
           body * {
@@ -112,9 +110,7 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
         }
       `}</style>
 
-      {/* Top Header / Control Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800">
-        {/* Left: Back button & Title */}
         <div className="flex items-center gap-3 min-w-0">
           <Button
             variant="outline"
@@ -144,7 +140,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
           </div>
         </div>
 
-        {/* Right: Zoom controls */}
         <div className="flex items-center gap-2 flex-wrap shrink-0">
           <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
             <button
@@ -175,7 +170,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
         </div>
       </div>
 
-      {/* Main Document Area */}
       <div className="bg-white dark:bg-slate-900 p-6 sm:p-12 lg:p-16 rounded-3xl shadow-soft border border-slate-200 dark:border-slate-800 overflow-x-auto">
         <div
           id="official-scholar-certificate-canvas"
@@ -186,12 +180,10 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
           }}
           className="w-full max-w-4xl mx-auto space-y-8 font-serif relative text-slate-900 dark:text-slate-100"
         >
-          {/* Authentic Watermark */}
           <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] dark:opacity-[0.05] pointer-events-none text-7xl sm:text-9xl font-black rotate-[-25deg] uppercase select-none text-slate-900 dark:text-white">
             QC SCHOLAR
           </div>
 
-          {/* Official Republic & City Seals Header */}
           <div className="text-center space-y-2 border-b border-slate-200 dark:border-slate-800 pb-6">
             <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2">
               <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-blue-700 text-white flex items-center justify-center font-black text-sm sm:text-base shadow-sm font-sans">
@@ -213,7 +205,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             </p>
           </div>
 
-          {/* Certificate Title */}
           <div className="text-center space-y-1.5">
             <h2 className="text-lg sm:text-2xl lg:text-3xl font-sans font-black uppercase tracking-widest text-amber-900 dark:text-amber-400">
               CERTIFICATE OF SCHOLARSHIP AWARD & QUALIFICATION
@@ -223,7 +214,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             </p>
           </div>
 
-          {/* Conferred Citation */}
           <div className="text-center space-y-3 pt-2">
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-sans uppercase font-bold tracking-widest">
               THIS IS TO OFFICIALLY CERTIFY THAT
@@ -236,12 +226,10 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             </p>
           </div>
 
-          {/* Body Narrative */}
           <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-800 dark:text-slate-200 text-justify font-serif max-w-3xl mx-auto px-2">
             having satisfactorily fulfilled all documentary prerequisites, biometric verification, academic evaluation, and background clearance pursuant to the Quezon City Scholarship Code, is hereby officially conferred the title of <strong className="font-sans font-black text-slate-900 dark:text-white">OFFICIAL GOVERNMENT SCHOLAR</strong> of the City Government of Quezon City for the <strong>Academic Year 2026–2027</strong> in Active Good Standing.
           </p>
 
-          {/* Program Details - Clean Open Flow (No boxed card/container) */}
           <div className="py-6 border-y border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs sm:text-sm font-sans">
             <div>
               <span className="text-[10px] sm:text-xs uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">Scholarship Track</span>
@@ -273,7 +261,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             </div>
           </div>
 
-          {/* Official Signatures Section */}
           <div className="pt-8 sm:pt-12 grid grid-cols-2 gap-8 items-end text-center font-sans text-xs sm:text-sm">
             <div className="space-y-2">
               <div className="h-12 border-b border-slate-400 dark:border-slate-600 w-4/5 mx-auto flex items-end justify-center pb-1">
@@ -304,7 +291,6 @@ export const ScholarshipAwardCertificateModal: React.FC<ScholarshipAwardCertific
             </div>
           </div>
 
-          {/* Security Strip & Validation Barcode */}
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs font-sans text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
             <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
               <BadgeCheck className="h-4 w-4" />

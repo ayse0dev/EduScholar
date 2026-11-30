@@ -78,7 +78,6 @@ export const BasicFormPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-6 animate-in fade-in duration-300">
-      {/* Banner */}
       <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
           <Sparkles className="w-64 h-64" />
@@ -102,7 +101,6 @@ export const BasicFormPage: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Section 1: Personal & Identification */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -151,7 +149,6 @@ export const BasicFormPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Section 2: Academic Record */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -247,7 +244,6 @@ export const BasicFormPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Section 3: Socioeconomic & Emergency */}
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">

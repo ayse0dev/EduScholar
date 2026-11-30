@@ -1,11 +1,7 @@
-// backend/realtime/socketServer.js
 const { WebSocketServer, WebSocket } = require('ws');
 
 let wss = null;
 
-/**
- * Initialize WebSocket Server attached to existing HTTP server
- */
 function initSocketServer(server) {
   wss = new WebSocketServer({ server, path: '/ws' });
 
@@ -15,7 +11,6 @@ function initSocketServer(server) {
 
     console.log(`[WebSocket] Client connected from ${req.socket.remoteAddress}`);
 
-    // Send initial welcome message
     ws.send(JSON.stringify({
       type: 'CONNECTED',
       message: 'EduScholar Real-time Event Stream Connected',
@@ -29,7 +24,6 @@ function initSocketServer(server) {
           ws.send(JSON.stringify({ type: 'PONG', timestamp: Date.now() }));
         }
       } catch (err) {
-        // ignore non-json messages
       }
     });
 
@@ -42,7 +36,6 @@ function initSocketServer(server) {
     });
   });
 
-  // Heartbeat ping interval every 30 seconds to keep connections alive
   const interval = setInterval(() => {
     if (!wss) return;
     wss.clients.forEach((ws) => {
@@ -60,9 +53,6 @@ function initSocketServer(server) {
   return wss;
 }
 
-/**
- * Broadcast an event payload to all connected clients
- */
 function broadcast(eventPayload) {
   if (!wss) return;
   const data = typeof eventPayload === 'string' ? eventPayload : JSON.stringify(eventPayload);

@@ -1,5 +1,3 @@
-// frontend/src/utils/scholarshipPrograms.ts
-
 export interface ProgramDocumentSpec {
   id: string;
   label: string;
@@ -21,17 +19,16 @@ export interface ScholarshipProgramSpec {
   tuitionGrant: string;
   stipend: string;
   totalMax: string;
-  termGrantAmount: number; // Official single-term / semester grant value
+  termGrantAmount: number;
   tuitionPerTerm: number;
   stipendPerTerm: number;
   minGwaText: string;
-  minGwaNumber?: number; // for validation
+  minGwaNumber?: number;
   qualifications: string[];
   requiredDocuments: ProgramDocumentSpec[];
 }
 
 export const ALL_SCHOLARSHIP_PROGRAMS: ScholarshipProgramSpec[] = [
-  // ===================== SENIOR HIGH SCHOOL (SHS) =====================
   {
     id: 'shs-academic',
     categoryId: 'shs',
@@ -254,7 +251,6 @@ export const ALL_SCHOLARSHIP_PROGRAMS: ScholarshipProgramSpec[] = [
     ],
   },
 
-  // ===================== TERTIARY (COLLEGE) =====================
   {
     id: 'tertiary-excel',
     categoryId: 'tertiary',
@@ -633,7 +629,6 @@ export const ALL_SCHOLARSHIP_PROGRAMS: ScholarshipProgramSpec[] = [
     ],
   },
 
-  // ===================== POSTGRADUATE =====================
   {
     id: 'postgrad-thesis',
     categoryId: 'postgrad',
@@ -700,7 +695,6 @@ export const ALL_SCHOLARSHIP_PROGRAMS: ScholarshipProgramSpec[] = [
     ],
   },
 
-  // ===================== CONTINUING EDUCATION & VOCATIONAL =====================
   {
     id: 'continuing-vocational',
     categoryId: 'continuing-vocational',
@@ -758,7 +752,6 @@ export const ALL_SCHOLARSHIP_PROGRAMS: ScholarshipProgramSpec[] = [
     ],
   },
 
-  // ===================== FILIPINO LANGUAGE & CREATIVE WRITING =====================
   {
     id: 'creative-writing',
     categoryId: 'creative-writing',
@@ -838,20 +831,15 @@ export function getProgramById(id?: string | null): ScholarshipProgramSpec {
   return SCHOLARSHIP_PROGRAMS_MAP[id] || ALL_SCHOLARSHIP_PROGRAMS.find(p => p.categoryId === id) || ALL_SCHOLARSHIP_PROGRAMS[0];
 }
 
-/**
- * Returns the official single-term (per semester) grant package for any program ID or title.
- */
 export function getProgramTermGrant(programIdOrTitle?: string | null): number {
   if (!programIdOrTitle) return 10000;
   const p = programIdOrTitle.toLowerCase().trim();
 
-  // 1. Direct ID lookup in map
   const byId = SCHOLARSHIP_PROGRAMS_MAP[programIdOrTitle];
   if (byId && typeof byId.termGrantAmount === 'number') {
     return byId.termGrantAmount;
   }
 
-  // 2. Search by title / shortTitle in list
   const found = ALL_SCHOLARSHIP_PROGRAMS.find(
     (item) =>
       item.id.toLowerCase() === p ||
@@ -864,7 +852,6 @@ export function getProgramTermGrant(programIdOrTitle?: string | null): number {
     return found.termGrantAmount;
   }
 
-  // 3. Track keyword matching
   if (p.includes('economic') || p.includes('need-based')) return 10000;
   if (p.includes('excel')) return 80000;
   if (p.includes('academic') && (p.includes('tertiary') || p.includes('college'))) return 52500;

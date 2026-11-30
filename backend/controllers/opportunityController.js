@@ -1,8 +1,5 @@
-// backend/controllers/opportunityController.js
 const opportunityModel = require('../models/opportunityModel');
 
-// @desc   Get all opportunities
-// @route  GET /api/opportunities
 const getOpportunities = async (req, res) => {
   try {
     const filters = {
@@ -19,8 +16,6 @@ const getOpportunities = async (req, res) => {
   }
 };
 
-// @desc   Get single opportunity
-// @route  GET /api/opportunities/:id
 const getOpportunity = async (req, res) => {
   try {
     const opportunity = await opportunityModel.findById(req.params.id);
@@ -32,8 +27,6 @@ const getOpportunity = async (req, res) => {
   }
 };
 
-// @desc   Create an opportunity (staff/admin)
-// @route  POST /api/opportunities
 const createOpportunity = async (req, res) => {
   try {
     const opportunity = await opportunityModel.create(req.body);

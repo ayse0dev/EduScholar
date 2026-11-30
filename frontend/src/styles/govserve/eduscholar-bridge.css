@@ -1,13 +1,3 @@
-/* EduScholar bridge for the GOVSERVE UI standard.
- *
- * 1. Maps the app's existing semantic variables (used by Tailwind classes such as bg-card, text-muted-foreground)
- *    onto the kit tokens, so existing pages follow the kit palette in light and dark.
- * 2. Adds the shell pieces the kit's React components use but whose CSS was not part of the kit snapshot:
- *    mobile drawer, bottom navigation bar, "More" sheet, top-bar controls and popovers.
- *    Everything here is built only from kit tokens (no new colours, radii or motion values).
- */
-
-/* 1. App variables -> kit tokens ------------------------------------------------------------------ */
 :root {
   --background: var(--bg);
   --foreground: var(--ink);
@@ -26,17 +16,10 @@
   --sidebar-accent: var(--rail-active);
 }
 
-/* One type family across the system (kit rule 4). */
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-family-ui); }
 
-/* 2. Portal shell additions ----------------------------------------------------------------------- */
-
-/* Stacking: EduScholar's modals and overlays use z-index 50, so the kit's top bar (10000) would cover them.
-   Keep the top bar at the old header's level and stack the rest around it:
-   page content < bottom bar 35 < top bar 40 < assistant 42 < drawer backdrop 44 < drawer 45 < More sheet 46 < modals 50. */
 .portal-topbar { z-index: 40; }
 
-/* Rail labels truncate instead of wrapping; counts sit on the right. */
 .portal > aside .side-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .side-badge {
   margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; flex: 0 0 auto;
@@ -44,29 +27,19 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-family-ui); }
   background: var(--brand); color: #fff; font-size: .68rem; font-weight: var(--font-weight-bold);
 }
 
-/* Rail links: a short, quiet slide on hover (motion ladder only). */
 .portal > aside a svg { transition: transform var(--motion-standard) var(--ease-emphasized); }
 .portal > aside a:hover svg { transform: translateX(1px) scale(1.06); }
 
-/* Route content enters with the kit fade on every navigation (the wrapper is keyed by path).
-   Fill mode must not keep the final frame: an animation that stays "in effect" on transform makes the wrapper
-   the containing block for position:fixed, so page modals would centre on the whole page instead of the screen. */
 .portal main > .fade-in {
   animation-duration: var(--motion-slow); animation-timing-function: var(--ease-emphasized);
   animation-fill-mode: backwards;
 }
 
-/* The kit sets html, body, #root to height:100%. Combined with the app's overflow-x:hidden on html/body, that
-   turns <body> into its own scroll box: window.scrollTo() (Back to top, scroll-to-top on route change) stops
-   working. Let the document grow and scroll as before; #root keeps the app's min-height. */
 html, body { height: auto; }
 #root { height: auto; }
 
-/* Kit token fix: tokens.css sets `--container: 100% - 2rem` at <=560px without calc(), which browsers reject
-   (content then runs edge to edge on phones). Same value, valid syntax. */
 @media (max-width: 560px) { :root { --container: calc(100% - 2rem); } }
 
-/* Top bar controls ---------------------------------------------------------------------------------- */
 .topbar-menu-mobile { display: none; }
 .topbar-title {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -95,7 +68,6 @@ button.topbar-user:hover { background: var(--surface-2); }
 button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .topbar-anchor { position: relative; display: inline-flex; }
 
-/* Popovers (notifications, account menu) */
 .gs-pop {
   position: absolute; right: 0; top: calc(100% + .55rem); z-index: 10;
   width: min(380px, calc(100vw - 1.5rem)); padding: .5rem;
@@ -145,7 +117,6 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 .gs-pop-foot a:hover { text-decoration: underline; }
 .gs-empty { text-align: center; padding: 1.4rem .5rem; color: var(--ink-soft); font-size: var(--font-size-sm); }
 
-/* Mobile bottom navigation + More sheet ------------------------------------------------------------ */
 .bottom-nav { display: none; }
 .bottom-nav a, .bottom-nav button {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
@@ -199,14 +170,12 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 .bottom-sheet .bottom-sheet-signout { color: var(--danger); margin-top: .4rem; border-top: 1px solid var(--line-soft); border-radius: 0; }
 .bottom-sheet .bottom-sheet-signout:hover { background: var(--danger-soft); }
 
-/* Drawer backdrop (phone) */
 .portal-drawer-backdrop {
   position: fixed; inset: 0; z-index: 44; border: 0;
   background: color-mix(in srgb, var(--navy) 45%, transparent);
   animation: gs-fade var(--motion-standard) var(--ease-standard) both;
 }
 
-/* Phone layout: rail becomes an off-canvas drawer, bottom bar appears, content leaves room for it. */
 @media (max-width: 820px) {
   .portal > aside, .portal.collapsed > aside {
     position: fixed !important; top: 0; bottom: 0; left: 0; z-index: 45;
@@ -219,7 +188,6 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
     transform: none; visibility: visible; box-shadow: var(--shadow-lg);
     transition: transform var(--motion-slow) var(--ease-emphasized), visibility 0s;
   }
-  /* Undo the kit's older "horizontal strip" rules: inside the drawer the rail is a normal vertical list. */
   .portal > aside nav { display: block !important; overflow-x: hidden; overflow-y: auto; padding-bottom: 0; }
   .portal > aside nav > div { display: block !important; }
   .portal > aside .side-group-label { display: block; }
@@ -241,7 +209,6 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
     border-top: 1px solid var(--line);
     box-shadow: 0 -12px 30px -20px rgba(15, 44, 89, .35);
   }
-  /* The assistant button sits above the bottom bar. */
   .gs-shell { --ai-dock-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
@@ -261,10 +228,6 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
   .topbar-icon-btn:hover, .gs-notif:hover, .portal > aside a:hover svg { transform: none; }
 }
 
-/* Auth pane stays on the kit's light palette in both themes ------------------------------------------
-   The sign-in / registration / verification forms are written with light-only Tailwind colours, so the
-   kit's dark auth card would put dark text on a dark card. These are the kit's own light token values
-   (tokens.css), re-applied inside the pane only; the navy identity panel is identical in both themes. */
 :root[data-theme="dark"] .auth-pane {
   --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --surface-3: #e2e8f0;
   --ink: #1e293b; --ink-soft: #5b6b7f; --line: #e2e8f0; --line-soft: #eef2f7;
@@ -277,6 +240,5 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 :root[data-theme="dark"] .auth-pane .auth-card h1 { color: var(--heading); }
 .auth-split { background: var(--bg); }
 
-/* Footer: a non-link channel (the office address) matches the kit's footer links (pages-public.css values). */
 .footer-link-item .footer-channel-value { font-size: 0.88rem; line-height: 1.4; color: #94a3b8; align-items: flex-start; }
 .footer-link-item .footer-channel-value svg { color: #64748b; flex: 0 0 auto; margin-top: .2rem; }

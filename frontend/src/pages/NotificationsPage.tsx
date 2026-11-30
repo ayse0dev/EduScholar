@@ -18,12 +18,10 @@ export const NotificationsPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [readFilter, setReadFilter] = useState<'all' | 'unread' | 'read'>('all');
   
-  // Modals
   const [selectedNotif, setSelectedNotif] = useState<AppNotification | null>(null);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
-  // Preference Settings
   const [emailAlerts, setEmailAlerts] = useState(true);
   const [smsAlerts, setSmsAlerts] = useState(true);
   const [inAppAlerts, setInAppAlerts] = useState(true);
@@ -41,7 +39,6 @@ export const NotificationsPage: React.FC = () => {
           return;
         }
       } catch {
-        // Fallback to local
       }
       if (isMounted) {
         setNotifications(localScoped);
@@ -65,7 +62,6 @@ export const NotificationsPage: React.FC = () => {
     try {
       await markAllNotificationsRead();
     } catch {
-      // local updated
     }
     toast.success('All notifications marked as read');
   };
@@ -77,7 +73,6 @@ export const NotificationsPage: React.FC = () => {
     try {
       await markNotificationRead(id);
     } catch {
-      // local state
     }
   };
 
@@ -96,7 +91,6 @@ export const NotificationsPage: React.FC = () => {
     toast.success('Notification deleted');
   };
 
-  // Filtered Notifications List
   const filteredNotifs = notifications.filter((n) => {
     const matchesSearch = n.title.toLowerCase().includes(searchQuery.toLowerCase()) || n.message.toLowerCase().includes(searchQuery.toLowerCase());
     const typeStr = ((n as any).type || (n as any).category || '').toString().toLowerCase();
@@ -132,7 +126,6 @@ export const NotificationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-3">
@@ -170,7 +163,6 @@ export const NotificationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Tabs & Search Controls */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex flex-wrap gap-1.5">
@@ -306,7 +298,6 @@ export const NotificationsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Preferences Modal */}
       {showPreferencesModal && (
         <Modal
           isOpen={showPreferencesModal}
@@ -387,7 +378,6 @@ export const NotificationsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Delete Confirmation Modal */}
       {deleteTargetId && (
         <Modal
           isOpen={!!deleteTargetId}
@@ -411,7 +401,6 @@ export const NotificationsPage: React.FC = () => {
         </Modal>
       )}
 
-      {/* Notification Detail & Routing Modal */}
       <NotificationDetailModal
         notification={selectedNotif}
         isOpen={Boolean(selectedNotif)}

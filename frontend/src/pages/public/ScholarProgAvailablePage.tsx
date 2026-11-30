@@ -443,7 +443,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
         return;
       }
 
-      // No record in database -> proceed to application form for selected program
       clearActiveStudentApplication(user.email);
       setActiveApp(null);
       navigate('/student/application-form?program=' + programId);
@@ -472,7 +471,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between">
-      {/* Top Header Navbar */}
       <header className="w-full bg-white dark:bg-slate-900 shadow-md shadow-slate-200/80 dark:shadow-slate-950/50 border-b border-slate-200 dark:border-slate-800 relative z-30 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -488,7 +486,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
               </div>
             </Link>
 
-            {/* Header Navigation */}
             <nav className="flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
@@ -497,7 +494,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                 <span>{t('nav.home')}</span>
               </Link>
 
-              {/* eSERVICES Dropdown */}
               <div className="relative prog-eservices-dropdown">
                 <button
                   onClick={() => setEservicesOpen(!eservicesOpen)}
@@ -564,7 +560,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
             <LanguageSwitcher />
 
             <button
@@ -626,7 +621,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
         </div>
       </header>
 
-      {/* Full-Width Hero Banner Section - Matching E-Scholar */}
       <div
         className="w-full relative overflow-hidden bg-center bg-no-repeat shadow-lg border-b border-slate-700/40 text-white py-12 sm:py-16 lg:py-20 transition-all duration-300"
         style={{
@@ -634,11 +628,9 @@ export const ScholarProgAvailablePage: React.FC = () => {
           backgroundSize: '100% 100%'
         }}
       >
-        {/* Subtle overlay for optimal text contrast across theme modes */}
         <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'bg-slate-950/40' : 'bg-slate-950/20'}`} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          {/* Breadcrumb Navigation */}
           <div className="flex items-center gap-2">
             <Link
               to="/education-scholarship"
@@ -661,9 +653,7 @@ export const ScholarProgAvailablePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Page Container */}
       <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16 flex-1 w-full">
-        {/* Section 1: Detailed Category Accordion Cards */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
@@ -685,7 +675,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                   key={cat.id}
                   className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-soft overflow-hidden transition-all"
                 >
-                  {/* Category Drawer Header */}
                   <button
                     type="button"
                     onClick={() => setOpenCategoryAccordion(isOpen ? '' : cat.id)}
@@ -720,7 +709,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                     </div>
                   </button>
 
-                  {/* Expanded Content Drawer */}
                   {isOpen && (
                     <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800 space-y-6 animate-in fade-in duration-200">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
@@ -739,7 +727,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                                 </Badge>
                               </div>
 
-                              {/* Grant Breakdown & Live Slots Chips */}
                               {(() => {
                                 const dbMatch = dbScholarships.find((s) => {
                                   const pCode = String(s.program_code || s.id || '').toLowerCase();
@@ -784,7 +771,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                                 );
                               })()}
 
-                              {/* Qualifications Box */}
                               <div className="space-y-1.5 pt-1">
                                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                   <CheckCircle2 className="h-3.5 w-3.5 text-blue-600" /> Qualifications & GWA
@@ -799,7 +785,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
                                 </ul>
                               </div>
 
-                              {/* Required Documents */}
                               <div className="space-y-1.5 pt-1 border-t border-slate-200 dark:border-slate-700">
                                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                   <FileText className="h-3.5 w-3.5 text-amber-600" /> Documentary Attachments
@@ -836,7 +821,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Section 2: Reference to Scholar E-Guide & Application Portal */}
         <section className="pt-4 space-y-6">
           <Card className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 border border-blue-800 text-white rounded-3xl p-8 shadow-xl">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -872,7 +856,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
         </section>
       </main>
 
-      {/* Active Application Modal / Single Application Limit Warning */}
       {blockedModalOpen && activeApp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
@@ -943,7 +926,6 @@ export const ScholarProgAvailablePage: React.FC = () => {
         </div>
       )}
 
-      {/* Public Footer */}
       <footer className="bg-slate-900 text-slate-300 py-10 px-4 sm:px-6 border-t border-slate-800 text-xs mt-12">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">

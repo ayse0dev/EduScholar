@@ -1,5 +1,3 @@
-// backend/routes/disbursements.js
-// Payout ledger API (finance roles only). Money-moving steps enforce two-person approval and vault balance.
 const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/auth');
@@ -13,7 +11,6 @@ const fail = (res, error, label) => {
   res.status(error.status || 500).json({ message: error.status ? error.message : `Failed to ${label}` });
 };
 
-// GET /api/disbursements?status=&type=&search=
 router.get('/', async (req, res) => {
   try {
     res.json(await service.list(req.query));
@@ -22,7 +19,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/disbursements/work-study/pending - approved, unpaid hours grouped per student
 router.get('/work-study/pending', async (req, res) => {
   try {
     res.json(await service.pendingWorkStudyHours());
@@ -31,7 +27,6 @@ router.get('/work-study/pending', async (req, res) => {
   }
 });
 
-// POST /api/disbursements/work-study/payroll - create one PENDING payout per student with approved hours
 router.post('/work-study/payroll', async (req, res) => {
   try {
     const created = await service.generateWorkStudyPayroll(req.user);
@@ -41,7 +36,6 @@ router.post('/work-study/payroll', async (req, res) => {
   }
 });
 
-// PATCH /api/disbursements/:id/approve - second person approves (initiator cannot)
 router.patch('/:id/approve', async (req, res) => {
   try {
     res.json(await service.approve(req.params.id, req.user, req.body?.notes));
@@ -50,7 +44,6 @@ router.patch('/:id/approve', async (req, res) => {
   }
 });
 
-// PATCH /api/disbursements/:id/status  { status: PROCESSING|RELEASED|RECONCILED|ON_HOLD|SCHEDULED|CANCELLED, notes?, bankReference? }
 router.patch('/:id/status', async (req, res) => {
   try {
     const status = String(req.body?.status || '').toUpperCase();

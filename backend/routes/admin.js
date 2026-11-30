@@ -1,4 +1,3 @@
-// backend/routes/admin.js
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
@@ -7,7 +6,6 @@ const { resetDatabase } = require('../db/reset');
 const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
-// POST /api/admin/reset-db - Reset and re-seed all tables in database
 router.post('/reset-db', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     await resetDatabase();
@@ -21,7 +19,6 @@ router.post('/reset-db', authMiddleware, requireRole(ROLES.ADMINS), async (req, 
   }
 });
 
-// GET /api/admin/users - List all users in PostgreSQL database
 router.get('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const checkCount = await pool.query('SELECT COUNT(*)::int as count FROM users');
@@ -55,7 +52,6 @@ router.get('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res)
   }
 });
 
-// POST /api/admin/users/sync-passwords - Synchronize all designated role passwords to January10
 router.post('/users/sync-passwords', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const defaultPassHash = await bcrypt.hash('January10', 10);
@@ -87,7 +83,6 @@ router.post('/users/sync-passwords', authMiddleware, requireRole(ROLES.ADMINS), 
   }
 });
 
-// PUT /api/admin/users/:id/password - Reset or set custom password for any user
 router.put('/users/:id/password', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { newPassword } = req.body;
@@ -118,7 +113,6 @@ router.put('/users/:id/password', authMiddleware, requireRole(ROLES.ADMINS), asy
   }
 });
 
-// GET /api/admin/stats - System and table row statistics
 router.get('/stats', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const userCount = await pool.query('SELECT COUNT(*)::int as count FROM users');
@@ -143,7 +137,6 @@ router.get('/stats', authMiddleware, requireRole(ROLES.ADMINS), async (req, res)
   }
 });
 
-// GET /api/admin/audit-logs - List audit logs with user info
 router.get('/audit-logs', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { entityType, actorId, limit = 100, offset = 0 } = req.query;
@@ -161,7 +154,6 @@ router.get('/audit-logs', authMiddleware, requireRole(ROLES.ADMINS), async (req,
   }
 });
 
-// POST /api/admin/users - Create new system user account with audit logging
 router.post('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { name, email, role, department, password } = req.body;
@@ -182,7 +174,6 @@ router.post('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res
 
     const newUser = insertRes.rows[0];
 
-    // Audit log
     const auditLogModel = require('../models/auditLogModel');
     await auditLogModel.recordAuditLog({
       actorId: req.user?.email || 'admin',
@@ -203,7 +194,6 @@ router.post('/users', authMiddleware, requireRole(ROLES.ADMINS), async (req, res
   }
 });
 
-// PUT /api/admin/users/:id/status - Toggle lock/active status with audit log
 router.put('/users/:id/status', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const targetId = req.params.id;
@@ -222,7 +212,6 @@ router.put('/users/:id/status', authMiddleware, requireRole(ROLES.ADMINS), async
       [newStatus, targetId]
     );
 
-    // Audit log
     const auditLogModel = require('../models/auditLogModel');
     await auditLogModel.recordAuditLog({
       actorId: req.user?.email || 'admin',
@@ -244,7 +233,6 @@ router.put('/users/:id/status', authMiddleware, requireRole(ROLES.ADMINS), async
   }
 });
 
-// DELETE /api/admin/users/:id - Delete user with audit log
 router.delete('/users/:id', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const targetId = req.params.id;
@@ -255,7 +243,6 @@ router.delete('/users/:id', authMiddleware, requireRole(ROLES.ADMINS), async (re
 
     await pool.query('DELETE FROM users WHERE id = $1', [targetId]);
 
-    // Audit log
     const auditLogModel = require('../models/auditLogModel');
     await auditLogModel.recordAuditLog({
       actorId: req.user?.email || 'admin',

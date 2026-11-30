@@ -15,12 +15,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) 
     return <Navigate to="/login" replace />;
   }
 
-  // Prevent accessing or mounting any protected route/dashboard while session is locked
   if (isSessionLocked) {
     return null;
   }
 
-  // Redirect new student applicants who have not completed basic form to onboarding
   if (
     role === 'student' &&
     user?.hasCompletedBasicForm === false &&

@@ -1,4 +1,3 @@
-// backend/models/scholarshipModel.js
 const { pool } = require('../config/db');
 
 const findAll = async (filters = {}) => {

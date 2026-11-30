@@ -1,10 +1,6 @@
-// backend/controllers/portalSettingsController.js
 const portalSettingsModel = require('../models/portalSettingsModel');
 const { broadcast } = require('../realtime/socketServer');
 
-// @desc   Get current application portal settings (open/closed, dates, notice)
-// @route  GET /api/portal-settings
-// @access Public / Authenticated
 const getSettings = async (req, res) => {
   try {
     const settings = await portalSettingsModel.getPortalSettings();
@@ -15,9 +11,6 @@ const getSettings = async (req, res) => {
   }
 };
 
-// @desc   Update application portal settings (toggle open/closed, cycle dates)
-// @route  PATCH /api/portal-settings
-// @access Admin / Staff only
 const updateSettings = async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -26,7 +19,6 @@ const updateSettings = async (req, res) => {
 
     const updated = await portalSettingsModel.updatePortalSettings(req.body);
 
-    // Broadcast real-time portal status event to all connected clients
     try {
       broadcast({
         type: 'PORTAL_STATUS_CHANGED',
@@ -36,7 +28,6 @@ const updateSettings = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     } catch (wsErr) {
-      // ws optional
     }
 
     res.json({

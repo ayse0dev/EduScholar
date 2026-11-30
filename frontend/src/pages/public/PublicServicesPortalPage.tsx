@@ -315,7 +315,6 @@ export const PublicServicesPortalPage: React.FC = () => {
         </div>
       </footer>
 
-      {/* Floating Scroll-Up Toggle Button to E-Scholar Portal */}
       {showScrollTop && (
         <button
           onClick={scrollToEscholarBtn}

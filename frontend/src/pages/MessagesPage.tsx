@@ -1,4 +1,3 @@
-// frontend/src/pages/MessagesPage.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -33,10 +32,6 @@ import {
 } from '../api/communication';
 import { AdminLiveChatDashboard } from '../components/admin/AdminLiveChatDashboard';
 
-/**
- * Helper to compute live Philippine Standard Time (PHT, UTC+8)
- * Desk Operating Hours: 8:00 AM to 5:00 PM PHT (08:00 to 17:00 PHT)
- */
 export const getPhilippineTimeInfo = () => {
   const now = new Date();
   const manilaParts = new Intl.DateTimeFormat('en-US', {
@@ -51,7 +46,6 @@ export const getPhilippineTimeInfo = () => {
   const minute = parseInt(manilaParts.find((p) => p.type === 'minute')?.value || '0', 10);
   const second = parseInt(manilaParts.find((p) => p.type === 'second')?.value || '0', 10);
 
-  // Business hours: 8:00 AM (08:00) to 4:59:59 PM (<17:00). At 5:00 PM (17:00), automatically CLOSED!
   const isOpen = hour >= 8 && hour < 17;
 
   const formattedTime = new Intl.DateTimeFormat('en-US', {
@@ -77,7 +71,6 @@ export const MessagesPage: React.FC = () => {
   const { subscribeToTable, isConnected } = useWebSocket();
   const isAdminOrStaff = user?.role !== 'student';
 
-  // Live Philippine Time State (Updates Every Second)
   const [phtInfo, setPhtInfo] = useState(getPhilippineTimeInfo());
 
   useEffect(() => {
@@ -87,7 +80,6 @@ export const MessagesPage: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Announcements State
   const [announcements, setAnnouncements] = useState<AnnouncementItem[]>([]);
   const [showAnnouncements, setShowAnnouncements] = useState(false);
   const [showBulkModal, setShowBulkModal] = useState(false);
@@ -97,7 +89,6 @@ export const MessagesPage: React.FC = () => {
   const [annMessage, setAnnMessage] = useState('');
   const [isBroadcasting, setIsBroadcasting] = useState(false);
 
-  // Conversations & Chat State
   const [mainTab, setMainTab] = useState<'live_dashboard' | 'direct_chat'>(isAdminOrStaff ? 'live_dashboard' : 'direct_chat');
   const [conversations, setConversations] = useState<ConversationThread[]>([]);
   const [selectedConv, setSelectedConv] = useState<ConversationThread | null>(null);
@@ -114,7 +105,6 @@ export const MessagesPage: React.FC = () => {
     selectedConvRef.current = selectedConv;
   }, [selectedConv]);
 
-  // Auto scroll to bottom of chat
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -123,7 +113,6 @@ export const MessagesPage: React.FC = () => {
     scrollToBottom();
   }, [messages]);
 
-  // Load announcements
   const loadAnnouncements = async () => {
     try {
       const res = await getAnnouncements();
@@ -135,7 +124,6 @@ export const MessagesPage: React.FC = () => {
     }
   };
 
-  // Load conversation threads
   const loadConversations = async (autoSelectFirst = false) => {
     try {
       const res = await getConversations();
@@ -154,7 +142,6 @@ export const MessagesPage: React.FC = () => {
     }
   };
 
-  // Load messages for the selected thread
   const loadMessagesForSelected = async (convId: string) => {
     setIsLoadingMessages(true);
     try {
@@ -182,28 +169,22 @@ export const MessagesPage: React.FC = () => {
     }
   };
 
-  // Initial load
   useEffect(() => {
     loadAnnouncements();
     loadConversations(true);
   }, [user]);
 
-  // When selected conversation changes, load messages
   useEffect(() => {
     if (selectedConv) {
       loadMessagesForSelected(selectedConv.conversation_id);
     }
   }, [selectedConv?.conversation_id]);
 
-  // =========================================================================
-  // REAL-TIME WEBSOCKET SUBSCRIPTION FOR LIVE CHAT MESSAGES
-  // =========================================================================
   useEffect(() => {
     const unsubscribe = subscribeToTable('chat_messages', (event) => {
       if (event.action === 'INSERT' && event.record) {
         const incomingMsg = event.record as ChatMessageItem;
         
-        // If message belongs to active chat thread, immediately append in real-time
         if (selectedConvRef.current && incomingMsg.conversation_id === selectedConvRef.current.conversation_id) {
           setMessages((prev) => {
             if (prev.some((m) => m.id === incomingMsg.id)) return prev;
@@ -211,7 +192,6 @@ export const MessagesPage: React.FC = () => {
           });
         }
 
-        // Update the conversations sidebar list preview in real-time
         setConversations((prev) =>
           prev.map((c) => {
             if (c.conversation_id === incomingMsg.conversation_id) {
@@ -237,7 +217,6 @@ export const MessagesPage: React.FC = () => {
     };
   }, [subscribeToTable, user?.id]);
 
-  // Periodic poll fallback for real-time messages (every 4 seconds)
   useEffect(() => {
     const interval = setInterval(() => {
       if (selectedConv) {
@@ -253,7 +232,6 @@ export const MessagesPage: React.FC = () => {
     return () => clearInterval(interval);
   }, [selectedConv?.conversation_id, messages.length]);
 
-  // Send Direct Message
   const handleSendDirectMessage = async () => {
     if (!messageInput.trim() || !selectedConv || isSending) return;
 
@@ -300,7 +278,6 @@ export const MessagesPage: React.FC = () => {
     }
   };
 
-  // Create Announcement
   const handleCreateAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!annTitle.trim() || !annMessage.trim()) {
@@ -358,7 +335,6 @@ export const MessagesPage: React.FC = () => {
   };
   const backNav = getBackNav();
 
-  // Filter conversations
   const filteredConversations = conversations.filter((c) => {
     const q = searchQuery.toLowerCase();
     const matchesSearch =
@@ -377,7 +353,6 @@ export const MessagesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Live support status: one quiet line */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2">
           <span className={`h-2 w-2 rounded-full ${phtInfo.isOpen ? 'bg-emerald-500' : 'bg-rose-500'}`} />
@@ -394,7 +369,6 @@ export const MessagesPage: React.FC = () => {
         </span>
       </div>
 
-      {/* Header: one title, one line of context */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
           <Link
@@ -455,7 +429,6 @@ export const MessagesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* View switcher for admin/staff: plain underline tabs */}
       {isAdminOrStaff && (
         <div className="flex gap-6 border-b border-slate-200 dark:border-slate-800 text-sm">
           <button
@@ -553,9 +526,7 @@ export const MessagesPage: React.FC = () => {
         )}
       </Card>
 
-      {/* Main Direct Live Chat Interface */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[580px]">
-        {/* Left Sidebar: Live Communication Channels List */}
         <Card className="p-3.5 space-y-3 flex flex-col border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
@@ -574,7 +545,6 @@ export const MessagesPage: React.FC = () => {
             </Badge>
           </div>
 
-          {/* Quick Filter Tabs */}
           <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-bold">
             <button
               type="button"
@@ -693,9 +663,7 @@ export const MessagesPage: React.FC = () => {
           </div>
         </Card>
 
-        {/* Right Main Chat Window */}
         <Card className="md:col-span-2 p-4 flex flex-col justify-between border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          {/* Top Chat Header */}
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-10 w-10 rounded-full font-bold flex items-center justify-center text-sm shadow-xs shrink-0 bg-blue-600 text-white">
@@ -747,7 +715,6 @@ export const MessagesPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Off-Hours Notification Banner for Students */}
           {!phtInfo.isOpen && !isAdminOrStaff && (
             <div className="p-3 my-2 rounded-xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-2.5 text-rose-900 dark:text-rose-200 text-xs shadow-xs">
               <div className="p-1 rounded-md bg-rose-200/70 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold shrink-0 mt-0.5">
@@ -767,7 +734,6 @@ export const MessagesPage: React.FC = () => {
             </div>
           )}
 
-          {/* Chat Messages Log */}
           <div className="flex-1 p-3 space-y-3 overflow-y-auto text-xs my-2">
             {isLoadingMessages ? (
               <div className="flex items-center justify-center h-full text-slate-400 font-medium text-xs">
@@ -822,7 +788,6 @@ export const MessagesPage: React.FC = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Message Input Box */}
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex gap-2">
             <input
               id="messages-live-chat-input"
@@ -859,9 +824,6 @@ export const MessagesPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* ========================================================================= */}
-      {/* MODAL: CREATE BULK ANNOUNCEMENT (ADMIN)                                   */}
-      {/* ========================================================================= */}
       {showBulkModal && (
         <Modal
           isOpen={showBulkModal}

@@ -1,14 +1,8 @@
-// backend/routes/liveChat.js
 const express = require('express');
 const router = express.Router();
 const liveChatModel = require('../models/liveChatModel');
 const authMiddleware = require('../middleware/auth');
 
-/**
- * @route   POST /api/live-chat/start
- * @desc    Start a live chat session (Public guest or logged-in student)
- * @access  Public
- */
 router.post('/start', async (req, res) => {
   try {
     const { name, complete_name, guest_name, email, guest_email, category, initial_message, message } = req.body;
@@ -47,11 +41,6 @@ router.post('/start', async (req, res) => {
   }
 });
 
-/**
- * @route   GET /api/live-chat/sessions
- * @desc    List live chat sessions for Admin Dashboard
- * @access  Staff / Admin only
- */
 router.get('/sessions', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -70,14 +59,8 @@ router.get('/sessions', authMiddleware, async (req, res) => {
   }
 });
 
-/**
- * @route   GET /api/live-chat/sessions/:id
- * @desc    Get session details, queue position, and message history
- * @access  Public / Authenticated
- */
 router.get('/sessions/:id', async (req, res) => {
   try {
-    // Check auto-close inactivity before returning session details
     await liveChatModel.autoCloseInactiveSessions();
 
     const session = await liveChatModel.getSessionById(req.params.id);
@@ -92,11 +75,6 @@ router.get('/sessions/:id', async (req, res) => {
   }
 });
 
-/**
- * @route   POST /api/live-chat/sessions/:id/messages
- * @desc    Send a message in a live chat session
- * @access  Public / Authenticated
- */
 router.post('/sessions/:id/messages', async (req, res) => {
   try {
     const { message, sender_name, sender_type } = req.body;
@@ -121,11 +99,6 @@ router.post('/sessions/:id/messages', async (req, res) => {
   }
 });
 
-/**
- * @route   PUT /api/live-chat/sessions/:id/accept
- * @desc    Admin action: Accept a Waiting Chat
- * @access  Staff / Admin only
- */
 router.put('/sessions/:id/accept', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -144,11 +117,6 @@ router.put('/sessions/:id/accept', authMiddleware, async (req, res) => {
   }
 });
 
-/**
- * @route   PUT /api/live-chat/sessions/:id/status
- * @desc    Admin action: Update status (Mark as Resolved, End Chat, Archive)
- * @access  Staff / Admin only
- */
 router.put('/sessions/:id/status', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -176,11 +144,6 @@ router.put('/sessions/:id/status', authMiddleware, async (req, res) => {
   }
 });
 
-/**
- * @route   POST /api/live-chat/check-inactivity
- * @desc    Trigger auto-close check for 1-2 min inactivity
- * @access  Public / Periodic
- */
 router.post('/check-inactivity', async (req, res) => {
   try {
     const expiredCount = await liveChatModel.autoCloseInactiveSessions();

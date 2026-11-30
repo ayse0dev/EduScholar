@@ -9,11 +9,6 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   rightIcon?: React.ReactNode;
 }
 
-/**
- * GOVSERVE form control: label 14px semibold with a 4px gap, control at least --control-height (48px),
- * 12px padding, 16px text (no zoom on phones), 10px radius, accent border + --focus-ring on focus,
- * hint/error 4px below. Errors use the semantic --danger token.
- */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type = 'text', label, error, helperText, leftIcon, rightIcon, id, ...props }, ref) => {
     const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);

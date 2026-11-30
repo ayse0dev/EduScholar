@@ -50,7 +50,6 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose 
       }
     >
       <div className="space-y-6 text-xs">
-        {/* Contact Info Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-2xl flex items-start gap-3">
             <Phone className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
@@ -79,7 +78,6 @@ export const ContactUsModal: React.FC<ContactUsModalProps> = ({ isOpen, onClose 
           </div>
         </div>
 
-        {/* Send Inquiry Form */}
         <form onSubmit={handleSubmit} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
           <h4 className="font-bold text-slate-900 flex items-center gap-2 text-sm">
             <Send className="h-4 w-4 text-blue-600" /> Send Direct Inquiry Message

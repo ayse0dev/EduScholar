@@ -18,7 +18,6 @@ export const AdvancedAnalyticsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">Advanced System Analytics & AI Insights</h1>
@@ -37,7 +36,6 @@ export const AdvancedAnalyticsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Overview Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
@@ -92,9 +90,7 @@ export const AdvancedAnalyticsPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Program Approval & Demographic Breakdown Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Program Approval Metrics Table */}
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -135,7 +131,6 @@ export const AdvancedAnalyticsPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Scholar Demographics */}
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -167,7 +162,6 @@ export const AdvancedAnalyticsPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* AI Smart Tools Grid */}
       <div>
         <ScholarshipRecommender />
       </div>

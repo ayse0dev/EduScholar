@@ -1,23 +1,3 @@
-// backend/services/interopService.js
-/**
- * Quezon City Local Government Enterprise Interoperability Service (EIS Gateway)
- * 
- * Provides unified integration endpoints and webhook receivers connecting
- * Subsystem 5 (Education & Scholarship Management - EduScholar) with the other
- * 9 Quezon City Government Service Management Systems:
- * 
- * 1. Citizen Information & Engagement (Citizen Registry, Barangay Certificate)
- * 2. Permits & Licensing Management (Business & Barangay Permits)
- * 3. Social Services Management (AICS, PWD, Solo Parent, Financial Aid)
- * 4. Health & Sanitation Management (Health Center, Immunization)
- * 5. Education & Scholarship Management (EduScholar Core)
- * 6. Disaster Risk Reduction & Emergency Response (DRRM Alerts, Calamity Map)
- * 7. Urban Planning, Zoning & Housing (Housing Beneficiary Registry)
- * 8. Revenue Collection & Treasury Services (RPTax, Digital Payment, Treasury)
- * 9. Transport & Mobility Management (PUV & Tricycle Franchise verification)
- * 10. Public Assets & Facilities Management (Facility Reservation, Youth Centers)
- */
-
 const { getPool } = require('../config/db');
 const qcIdService = require('./qcIdService');
 
@@ -53,7 +33,6 @@ async function ensureInteropTables() {
   }
 }
 
-// 10 QC Government Subsystems Matrix Metadata
 const QC_GOVERNMENT_SUBSYSTEMS = [
   {
     code: 'SYS-01',
@@ -192,7 +171,6 @@ const QC_GOVERNMENT_SUBSYSTEMS = [
   }
 ];
 
-// Helper to log inter-system exchanges
 async function logInteropEvent(sourceSystem, eventType, payload, response, status = 'SUCCESS') {
   try {
     await ensureInteropTables();
@@ -207,9 +185,6 @@ async function logInteropEvent(sourceSystem, eventType, payload, response, statu
   }
 }
 
-/**
- * 1. Get Integration Catalog (All 10 QC Systems)
- */
 async function getIntegrationCatalog() {
   await ensureInteropTables();
   return {
@@ -223,9 +198,6 @@ async function getIntegrationCatalog() {
   };
 }
 
-/**
- * 2. Subsystem 1 Adapter: Citizen Information & Engagement (QCitizen)
- */
 async function verifyCitizen(qcitizenId) {
   const resident = await qcIdService.lookupById(qcitizenId);
   if (!resident) {
@@ -261,11 +233,7 @@ async function verifyCitizen(qcitizenId) {
   return response;
 }
 
-/**
- * 3. Subsystem 3 Adapter: Social Services Management (SSDD / AICS / PWD)
- */
 async function verifySocialWelfareStatus({ qcitizenId, studentName, requestedAidType }) {
-  // Simulating SSDD database cross-reference
   const mockAicsBeneficiaries = [
     { qcitizenId: 'QC-2024-884920', hasAicsRecord: true, aicsAssistanceDate: '2026-06-15', aicsAmount: 10000, isPwd: true, pwdId: 'PWD-QC-0912', isSoloParent: false },
     { qcitizenId: 'QC-2023-110293', hasAicsRecord: false, isPwd: false, isSoloParent: true, soloParentId: 'SP-QC-2024-441' }
@@ -298,13 +266,9 @@ async function verifySocialWelfareStatus({ qcitizenId, studentName, requestedAid
   return response;
 }
 
-/**
- * 4. Subsystem 8 Adapter: Revenue Collection & Treasury Services (CTO)
- */
 async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference, approvedByOfficer }) {
   const pool = getPool();
   
-  // Update internal disbursement records if matching batch exists
   let affectedRecords = 0;
   try {
     const res = await pool.query(
@@ -320,7 +284,6 @@ async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference,
     );
     affectedRecords = res.rowCount;
   } catch (err) {
-    // If disbursements table isn't present or schema differs, fallback gracefully
     console.warn('[interopService] DB update notice:', err.message);
   }
 
@@ -344,13 +307,9 @@ async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference,
   return response;
 }
 
-/**
- * 5. Subsystem 6 Adapter: Disaster Risk Reduction (QCDRRMO Calamity Alert)
- */
 async function receiveDrrmAlert({ disasterType, affectedBarangays, alertLevel, notes }) {
   const pool = getPool();
   
-  // Look up affected enrolled scholars residing in those barangays
   let affectedScholarCount = 0;
   try {
     const res = await pool.query(
@@ -360,7 +319,7 @@ async function receiveDrrmAlert({ disasterType, affectedBarangays, alertLevel, n
     );
     affectedScholarCount = res.rows[0]?.count || 0;
   } catch (e) {
-    affectedScholarCount = 14; // representative count
+    affectedScholarCount = 14;
   }
 
   const response = {
@@ -381,9 +340,6 @@ async function receiveDrrmAlert({ disasterType, affectedBarangays, alertLevel, n
   return response;
 }
 
-/**
- * 6. Get Recent Interoperability Event Logs
- */
 async function getRecentInteropLogs(limit = 20) {
   await ensureInteropTables();
   const pool = getPool();

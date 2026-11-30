@@ -1,4 +1,3 @@
-// frontend/src/api/admin.ts
 import api from './axios';
 
 export interface AdminStats {

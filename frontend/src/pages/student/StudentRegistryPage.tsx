@@ -43,7 +43,6 @@ export const StudentRegistryPage: React.FC = () => {
       });
   }, [isAdmin]);
 
-  // If Admin, render combined Student Registry Master Console
   if (isAdmin) {
     return <StudentProfilesSearchPage />;
   }
@@ -87,7 +86,6 @@ export const StudentRegistryPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -115,16 +113,12 @@ export const StudentRegistryPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Student Registry Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Digital Scholar Pass (Verified EduScholar Digital ID Card) */}
         <div className="lg:col-span-1">
           <EduScholarDigitalIDCard data={digitalIDData} />
         </div>
 
-        {/* Registry Details & Official Scholarship Standing */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Verified Student Profile Details */}
           <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -188,7 +182,6 @@ export const StudentRegistryPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Official Scholarship Details & Standing Grid */}
           <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -200,7 +193,6 @@ export const StudentRegistryPage: React.FC = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                {/* 1. Scholarship Program */}
                 <div className="p-4 bg-blue-50/60 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-800 space-y-1.5">
                   <span className="text-[10px] font-extrabold uppercase text-blue-700 dark:text-blue-300 block flex items-center gap-1">
                     <BookOpen className="h-3.5 w-3.5 text-blue-600" /> Scholarship Program
@@ -213,7 +205,6 @@ export const StudentRegistryPage: React.FC = () => {
                   </span>
                 </div>
 
-                {/* 2. Current Term */}
                 <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1.5">
                   <span className="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400 block flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5 text-indigo-600" /> Current Term & Application
@@ -226,7 +217,6 @@ export const StudentRegistryPage: React.FC = () => {
                   </span>
                 </div>
 
-                {/* 3. Age of Scholarship */}
                 <div className="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1.5">
                   <span className="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400 block flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5 text-amber-600" /> Age / Tenure of Scholarship
@@ -239,7 +229,6 @@ export const StudentRegistryPage: React.FC = () => {
                   </span>
                 </div>
 
-                {/* 4. Status */}
                 <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800 space-y-1.5">
                   <span className="text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300 block flex items-center gap-1">
                     <FileCheck className="h-3.5 w-3.5 text-emerald-600" /> Status of Scholarship

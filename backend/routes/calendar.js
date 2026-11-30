@@ -1,12 +1,8 @@
-// backend/routes/calendar.js
 const express = require('express');
 const router = express.Router();
 const calendarService = require('../services/calendarService');
 const authMiddleware = require('../middleware/auth');
 
-// @route   GET /api/calendar/events
-// @desc    Get all system milestones and custom calendar notices
-// @access  Public / Authenticated
 router.get('/events', async (req, res) => {
   try {
     const events = await calendarService.getAllCalendarEvents(req.query);
@@ -17,9 +13,6 @@ router.get('/events', async (req, res) => {
   }
 });
 
-// @route   POST /api/calendar/events
-// @desc    Create a custom calendar notice / milestone
-// @access  Staff / Admin only
 router.post('/events', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -37,9 +30,6 @@ router.post('/events', authMiddleware, async (req, res) => {
   }
 });
 
-// @route   DELETE /api/calendar/events/:id
-// @desc    Delete a custom calendar notice
-// @access  Staff / Admin only
 router.delete('/events/:id', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {

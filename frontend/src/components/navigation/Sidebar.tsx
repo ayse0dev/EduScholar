@@ -2,10 +2,8 @@ import { forwardRef } from 'react';
 import NavigationItem from './NavigationItem';
 import { groupItems, type NavItem } from './types';
 
-/** System seal shown in the rail lockup (the GOVSERVE / EduScholar logo already shipped in /public). */
 const SEAL_URL = '/logo-system.webp';
 
-/** The desktop rail (icon-only when collapsed) and the phone off-canvas drawer. GOVSERVE markup. */
 const Sidebar = forwardRef<HTMLElement, { title: string; items: NavItem[] }>(function Sidebar({ title, items }, ref) {
   const groups = groupItems(items);
   return (

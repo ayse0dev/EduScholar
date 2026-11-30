@@ -134,43 +134,27 @@ function mapDbApplicationToReview(app: Application): ReviewApplication {
   };
 }
 
-/**
- * Robust Program Matching Helper
- * Compares an application against a program filter ID/Title across all 10 tracks.
- */
 function matchesProgram(app: ReviewApplication, filter: string): boolean {
   if (!filter || filter === 'all' || filter === 'ALL') return true;
   const f = filter.toLowerCase().trim();
   const title = (app.scholarshipTitle || '').toLowerCase().trim();
   const pId = (app.programId || '').toLowerCase().trim();
 
-  // Direct exact matches
   if (pId && pId === f) return true;
   if (title && title === f) return true;
   if (title && f && (title.includes(f) || f.includes(title))) return true;
 
-  // Normalized matching for all 10 tracks
-  // 1. Economic / Need-based
   if ((f.includes('economic') || f === 'tertiary-economic') && (title.includes('economic') || pId.includes('economic') || title.includes('need-based'))) return true;
-  // 2. Excel
   if ((f.includes('excel') || f === 'tertiary-excel') && (title.includes('excel') || pId.includes('excel'))) return true;
-  // 3. SHS Academic
   if ((f.includes('shs-academic') || (f.includes('academic') && (f.includes('senior') || f.includes('shs')))) &&
       (pId.includes('shs-academic') || (title.includes('academic') && (title.includes('senior') || title.includes('shs') || title.includes('grade'))))) return true;
-  // 4. Tertiary Academic
   if ((f.includes('tertiary-academic') || (f.includes('academic') && (f.includes('tertiary') || f.includes('college')))) &&
       (pId.includes('tertiary-academic') || (title.includes('academic') && !title.includes('senior') && !title.includes('shs')))) return true;
-  // 5. SHS Specialized
   if ((f.includes('specialized') || f === 'shs-specialized') && (title.includes('specialized') || pId.includes('specialized'))) return true;
-  // 6. SHS Athletic
   if ((f.includes('athletic') || f === 'shs-athletic') && (title.includes('athletic') || pId.includes('athletic') || title.includes('arts'))) return true;
-  // 7. SHS Youth Leaders
   if ((f.includes('youth') || f === 'shs-youth-leaders') && (title.includes('youth') || pId.includes('youth') || title.includes('leader'))) return true;
-  // 8. Filipino Literature
   if ((f.includes('filipino') || f.includes('literature') || f === 'tertiary-filipino') && (title.includes('filipino') || title.includes('literature') || pId.includes('filipino'))) return true;
-  // 9. Postgrad Thesis
   if ((f.includes('postgrad') || f.includes('thesis') || f === 'postgrad-thesis') && (title.includes('postgrad') || title.includes('thesis') || pId.includes('postgrad') || pId.includes('thesis'))) return true;
-  // 10. Vocational & Continuing
   if ((f.includes('vocational') || f.includes('continuing') || f === 'continuing-vocational') && (title.includes('vocational') || title.includes('continuing') || pId.includes('vocational') || pId.includes('continuing'))) return true;
 
   return false;
@@ -200,34 +184,28 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     return 'all';
   });
 
-  // Sync prop changes
   useEffect(() => {
     if (initialProgramFilter !== undefined && initialProgramFilter !== null) {
       setProgramFilter(initialProgramFilter);
     }
   }, [initialProgramFilter]);
 
-  // Evaluation Modal State
   const [selectedApp, setSelectedApp] = useState<ReviewApplication | null>(null);
   const [reviewNotes, setReviewNotes] = useState('');
   const [assignedProgramId, setAssignedProgramId] = useState<string>('');
 
-  // Whenever an applicant is selected for evaluation, initialize their assigned track to their current program
   useEffect(() => {
     if (selectedApp) {
       setAssignedProgramId(selectedApp.programId || '');
     }
   }, [selectedApp?.id]);
 
-  // 5-Day Revision Request Modal State (Phase 4)
   const [showRevisionModal, setShowRevisionModal] = useState(false);
   const [revisionDocType, setRevisionDocType] = useState('Proof of Household Income / Indigency');
   const [revisionDetails, setRevisionDetails] = useState('');
 
-  // Interactive Document Attachment Viewer State
   const [docViewerApp, setDocViewerApp] = useState<ReviewApplication | null>(null);
 
-  // Send System Scholarship Notice State
   const [noticeRecipient, setNoticeRecipient] = useState<NoticeRecipient | null>(null);
   const [showNoticeModal, setShowNoticeModal] = useState(false);
 
@@ -286,7 +264,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     const appRecord = applications.find(a => a.id === id);
     const coordinatorVerdict = (appRecord as any)?.coordinatorVerdict || (appRecord?.schoolEndorsed ? 'APPROVE' : 'PENDING');
     
-    // Enforcement: Admin CANNOT override coordinator without documented rationale
     if (coordinatorVerdict !== 'APPROVE' && coordinatorVerdict !== 'PENDING' && !reviewNotes.trim()) {
       toast.error('Admin Override Requires Written Rationale', {
         description: `School coordinator verdict is "${coordinatorVerdict}". Under Segregation of Duties rules, overriding coordinator recommendations requires a documented written rationale in Evaluator Notes.`,
@@ -297,7 +274,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
     const approvedNotes = reviewNotes || 'All documentary attachments verified and approved by QCYDO Review Committee.';
 
-    // Check if admin reclassified or assigned a different track
     const matchedProgramSpec = ALL_SCHOLARSHIP_PROGRAMS.find(p => p.id === assignedProgramId);
     const finalProgramId = matchedProgramSpec ? matchedProgramSpec.id : (appRecord?.programId || 'tertiary-academic');
     const finalProgramTitle = matchedProgramSpec ? matchedProgramSpec.title : (appRecord?.scholarshipTitle || 'Tertiary Academic Scholarship');
@@ -324,20 +300,18 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             : `Applicant ${appRecord.studentName} has been enrolled into the Student Registry. System notification & award certificate email dispatched.`,
           duration: 8000,
         });
-        // Advisory: the student already holds an awarded scholarship/bursary of the other type
         const doubleDipping = (approveRes.data as { doubleDippingWarning?: string } | undefined)?.doubleDippingWarning;
         if (doubleDipping) {
           toast.warning('Possible double-dipping', { description: doubleDipping, duration: 15000 });
         }
       } catch (err) {
         console.error(err);
-        // e.g. 409: the program's slots or the budget are used up -> waitlist instead
         const serverMessage = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
         toast.error(serverMessage ? 'Cannot approve this application' : 'Failed to update status in PostgreSQL', {
           description: serverMessage,
           duration: 12000,
         });
-        return; // do not mark it Approved on screen when the server refused
+        return;
       }
     }
 
@@ -356,7 +330,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
       )
     );
 
-    // Sync to LocalStorage if this is the active student application
     try {
       const activeAppRaw = localStorage.getItem('qc_active_student_application');
       if (activeAppRaw) {
@@ -383,7 +356,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     const appToReject = applications.find((a) => a.id === id);
     const coordinatorVerdict = (appToReject as any)?.coordinatorVerdict || (appToReject?.schoolEndorsed ? 'APPROVE' : 'PENDING');
     
-    // Enforcement: Admin CANNOT override coordinator without documented rationale
     if (coordinatorVerdict === 'APPROVE' && !reviewNotes.trim()) {
       toast.error('Admin Override Requires Written Rationale', {
         description: `School coordinator approved this student. Under Segregation of Duties rules, overriding coordinator approval requires a documented written rationale in Evaluator Notes.`,
@@ -412,7 +384,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
       )
     );
 
-    // Sync to LocalStorage
     try {
       const activeAppRaw = localStorage.getItem('qc_active_student_application');
       if (activeAppRaw) {
@@ -432,8 +403,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     setReviewNotes('');
   };
 
-  // Qualified but no slot/budget available: keep the applicant on the waitlist.
-  // Approving a waitlisted application later (when a slot opens) goes through the normal Approve path.
   const handleWaitlist = async (id: string) => {
     const appToWait = applications.find((a) => a.id === id);
     if (!appToWait?.dbId) return;
@@ -456,7 +425,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     setReviewNotes('');
   };
 
-  // Phase 4: Request 5-Day Document Amendment / Resubmission
   const handleRequestRevision = async () => {
     if (!selectedApp) return;
     const deadline = new Date();
@@ -489,7 +457,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     setRevisionDetails('');
   };
 
-  // Phase 2: Escalate to Fraud & Audit Team
   const handleEscalateFraud = async () => {
     if (!selectedApp) return;
     const fraudNote = `Flagged for Fraud Investigation: Suspicious duplicate ID or mismatched household relation detected. Escalated to Internal Audit Committee. Remarks: ${reviewNotes || 'Automated pre-check anomaly.'}`;
@@ -517,13 +484,10 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
     }
   };
 
-  // When an applicant is selected for evaluation, render the dedicated full-page Evaluation Desk workspace
   if (selectedApp) {
     return (
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
-        {/* Top Navigation & Workspace Header */}
         <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-4">
-          {/* Top Row: Back Navigation + Primary Status */}
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3.5">
             <Button
               variant="outline"
@@ -542,7 +506,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             </div>
           </div>
 
-          {/* Main Header Content Row: Title Info on Left, Action Desk on Right */}
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
@@ -563,7 +526,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </p>
             </div>
 
-            {/* Structured Action Toolbar */}
             <div className="flex items-center gap-2 flex-wrap xl:justify-end">
               <Button
                 variant="outline"
@@ -622,7 +584,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             </div>
           </div>
 
-          {/* Committee Scholarship Track Assignment & Reclassification Strip */}
           {(() => {
             const isReassigned = assignedProgramId && selectedApp.programId && assignedProgramId !== selectedApp.programId;
 
@@ -670,7 +631,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           })()}
         </div>
 
-        {/* Quick Metrics & Financial Grant Ribbon */}
         {(() => {
           const activeSpec = ALL_SCHOLARSHIP_PROGRAMS.find(p => p.id === assignedProgramId);
           const currentGrant = activeSpec ? activeSpec.termGrantAmount : selectedApp.amount;
@@ -703,11 +663,8 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           );
         })()}
 
-        {/* Main 2-Column Full-Page Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Automated Ingestion & Submitted Profile (7 Cols) */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Phase 2: Automated Ingestion & Fraud Pre-Check Inspection Card */}
             <Card className="bg-blue-50/70 dark:bg-slate-900 border-blue-200 dark:border-slate-800">
               <CardHeader className="border-b border-blue-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center justify-between">
@@ -759,7 +716,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </CardContent>
             </Card>
 
-            {/* Applicant Profile & Submitted Form Breakdown */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center gap-2">
@@ -842,7 +798,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </CardContent>
             </Card>
 
-            {/* Compliance Flags If Present */}
             {selectedApp.complianceFlags.length > 0 && (
               <div className="p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-2xl space-y-2">
                 <span className="font-bold text-rose-900 dark:text-rose-200 flex items-center gap-1.5 text-xs">
@@ -857,9 +812,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             )}
           </div>
 
-          {/* Right Column: Attachments & Evaluator Committee Decision (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Uploaded Documents Dossier */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3 flex flex-row items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -905,7 +858,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               </CardContent>
             </Card>
 
-            {/* Committee Evaluation Notes & Decision Panel */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm">
               <CardHeader className="border-b border-slate-100 dark:border-slate-800 pb-3">
                 <h3 className="font-heading font-extrabold text-sm text-slate-900 dark:text-white">
@@ -992,7 +944,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           </div>
         </div>
 
-        {/* Interactive Document Attachment Viewer Modal */}
         {docViewerApp && (
           <DocumentAttachmentViewerModal
             isOpen={!!docViewerApp}
@@ -1009,7 +960,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
           />
         )}
 
-        {/* Phase 4: 5-Day Document Revision Request Modal */}
         {showRevisionModal && selectedApp && (
           <Modal
             isOpen={showRevisionModal}
@@ -1069,7 +1019,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
   return (
     <div className="space-y-4 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -1096,7 +1045,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         )}
       </div>
 
-      {/* Filtered Program Active Banner (when viewing a specific program queue) */}
       {programFilter !== 'all' && (
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 bg-blue-50/90 dark:bg-blue-950/60 border border-blue-200/90 dark:border-blue-800/80 rounded-2xl text-xs shadow-xs animate-in fade-in">
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -1124,11 +1072,9 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         </div>
       )}
 
-      {/* Review Table Controls */}
       <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
         <CardHeader className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
-            {/* Search Input */}
             <div className="relative flex-1 sm:w-60">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
@@ -1140,7 +1086,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
               />
             </div>
 
-            {/* Program Track Selector Dropdown */}
             <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 h-9 text-xs">
               <Layers className="h-3.5 w-3.5 text-slate-400 shrink-0" />
               <select
@@ -1162,7 +1107,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
             </div>
           </div>
 
-          {/* Status Tabs */}
           <div className="flex flex-wrap gap-1.5">
             {[
               { id: 'pending', label: `Pending Queue (${pendingCount})` },
@@ -1351,7 +1295,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         </CardContent>
       </Card>
 
-      {/* Interactive Document Attachment Viewer Modal */}
       {docViewerApp && (
         <DocumentAttachmentViewerModal
           isOpen={!!docViewerApp}
@@ -1368,7 +1311,6 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
         />
       )}
 
-      {/* Send Official Notice Modal */}
       {showNoticeModal && noticeRecipient && (
         <SendScholarshipNoticeModal
           isOpen={showNoticeModal}

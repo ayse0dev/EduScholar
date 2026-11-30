@@ -13,10 +13,6 @@ interface ModalProps {
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl';
 }
 
-/**
- * GOVSERVE dialog: navy-tinted backdrop, surface panel with an 18px radius and the kit's large shadow,
- * a plain header (navy title, muted description) and a pop-in entrance on the motion ladder.
- */
 export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, description, children, footer, maxWidth, size = 'md' }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

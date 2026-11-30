@@ -170,7 +170,6 @@ export const AIChatWidget: React.FC = () => {
 
       {isOpen && (
         <div className="w-[360px] sm:w-[400px] h-[520px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden animate-in zoom-in-95 duration-200 transition-colors">
-          {/* Top Header */}
           <div className="p-4 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white flex items-center justify-between shadow-md">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs">
@@ -308,7 +307,6 @@ export const AIChatWidget: React.FC = () => {
             </button>
           </form>
 
-          {/* Quick Trigger for Live Support Desk Queue */}
           <div className="p-2.5 bg-blue-50 dark:bg-slate-800/90 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
             <span className="text-slate-600 dark:text-slate-300 font-medium">Need human assistance?</span>
             <button
@@ -325,7 +323,6 @@ export const AIChatWidget: React.FC = () => {
         </div>
       )}
 
-      {/* Public / Student Live Support Chat Modal with Queueing & Pre-Chat Form */}
       <PublicLiveChatSupportModal
         isOpen={isLiveSupportOpen}
         onClose={() => setIsLiveSupportOpen(false)}

@@ -1,22 +1,8 @@
-/* Copied from govserve-ui-standard/styles/pages-public.css for EduScholar.
- * Integration changes only (token VALUES unchanged): --radius-* -> --gs-radius-*, .container -> .gs-container,
- * .grid -> .gs-grid, section.block -> section.gs-block (they collide with Tailwind), and element-level rules
- * (headings, p, a, label, inputs, tables) are scoped to :where(.gs) so existing Tailwind pages are not restyled.
- * Loaded in the Tailwind "components" layer, so Tailwind utilities still win where both apply. */
-/* Page layers — public pages — part of the QC-CIE design system.
- *  Ownership: Public footer, legal pages hub and viewer, document cards and the two-column document reader.
- *  Slice of the original src/index.css: lines 9154–9957.
- *  Cascade order matters: index.css imports these partials in order.
- */
-/* --- Public Footer --- */
 .site-footer {
   position: relative;
   z-index: 10;
   background: linear-gradient(180deg, #091a36 0%, #040d1a 100%);
   color: #e2e8f0;
-  /* The footer is a fixed dark surface in both themes, so its text colours are
-     scoped here instead of borrowing theme tokens (which flip with the theme
-     and left --brand-dark navy-on-navy in the light theme). */
   --footer-muted: #94a3b8;
   --footer-accent: color-mix(in srgb, var(--brand) 45%, #fff);
   border-top: 2px solid transparent;
@@ -341,7 +327,6 @@
   text-decoration: underline;
 }
 
-/* --- Footer channels, cookie settings and the channels column --- */
 .footer-col-title-channels {
   margin-top: 1.1rem;
 }
@@ -377,7 +362,6 @@
   text-decoration: underline;
 }
 
-/* --- Contact page (channels, case path, privacy notice) --- */
 .contact-header {
   gap: .35rem;
 }
@@ -452,7 +436,6 @@
   align-items: flex-start;
 }
 
-/* --- Legal Pages Hub & Viewer Styling --- */
 .legal-hub-hero {
   background: linear-gradient(135deg, rgba(15, 44, 89, 0.05) 0%, rgba(24, 112, 213, 0.08) 100%), var(--surface);
   border: 1px solid var(--line);
@@ -541,7 +524,6 @@
   color: var(--ink-soft);
 }
 
-/* Document Cards on Hub */
 .legal-cards-list {
   display: flex;
   flex-direction: column;
@@ -685,7 +667,6 @@
   }
 }
 
-/* Document Page Tabs & Navigation */
 .legal-nav-tabs {
   display: flex;
   align-items: center;
@@ -723,7 +704,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* Two-column Document Reader Layout */
 .legal-reader-layout {
   display: grid;
   grid-template-columns: 280px 1fr;

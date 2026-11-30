@@ -108,7 +108,6 @@ export const OneClickRenewalPage: React.FC = () => {
   const [isRenewing, setIsRenewing] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
 
-  // Fetch real scholar record from database
   useEffect(() => {
     let isMounted = true;
     import('../../api/registry').then(({ getMyScholarRecord }) => {
@@ -215,7 +214,6 @@ export const OneClickRenewalPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary/20 flex flex-col transition-colors duration-200">
-      {/* Top Header Navbar */}
       <header className="w-full bg-white dark:bg-slate-900 shadow-md shadow-slate-200/80 dark:shadow-slate-950/50 border-b border-slate-200 dark:border-slate-800 relative z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-4">
@@ -274,7 +272,6 @@ export const OneClickRenewalPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Expanded Hero Banner Section */}
       <div className="w-full bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white py-10 sm:py-12 border-b border-slate-800 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div className="flex items-center gap-2">
@@ -310,10 +307,8 @@ export const OneClickRenewalPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Expanded Container (max-w-7xl) */}
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         
-        {/* Active Grant Overview Card */}
         <Card className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-medium rounded-3xl overflow-hidden transition-colors">
           <CardHeader className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/80 p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -338,7 +333,6 @@ export const OneClickRenewalPage: React.FC = () => {
           </CardHeader>
 
           <CardContent className="p-6 sm:p-8 space-y-8">
-            {/* EXPANDED SECTION 2: Semestral Renewal Document Upload */}
             <div className="space-y-4 pt-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -406,7 +400,6 @@ export const OneClickRenewalPage: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Action Upload/Replace Button */}
                     <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
                       <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase">{doc.category}</span>
                       {doc.status !== 'Auto-Recognized' ? (
@@ -433,7 +426,6 @@ export const OneClickRenewalPage: React.FC = () => {
               </div>
             </div>
 
-            {/* EXPANDED SECTION 3: Financial Aid Disbursement Breakdown */}
             <div className="space-y-4 pt-2">
               <div>
                 <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
@@ -459,7 +451,6 @@ export const OneClickRenewalPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Compliance Guarantee & Agreement Box */}
             <div className="p-5 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 rounded-2xl text-xs text-blue-950 dark:text-blue-200 space-y-3 shadow-xs">
               <div className="flex items-center gap-2 text-blue-900 dark:text-blue-300 font-bold text-sm">
                 <ShieldCheck className="h-5 w-5 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -499,7 +490,6 @@ export const OneClickRenewalPage: React.FC = () => {
         </Card>
       </main>
 
-      {/* Simple Footer */}
       <footer className="w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
         Quezon City Youth Development Office (QCYDO) • GovServe E-SCHOLAR Portal
       </footer>

@@ -12,10 +12,8 @@ export const SupervisorDashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <DashboardHeroBanner role="supervisor" userName={user?.name} />
 
-      {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
@@ -70,9 +68,7 @@ export const SupervisorDashboardPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Verification Summary & Activity Audit */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Verification Breakdowns */}
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -105,7 +101,6 @@ export const SupervisorDashboardPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Activity Feed */}
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>

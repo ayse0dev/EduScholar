@@ -1,4 +1,3 @@
-// backend/services/emailService.js
 const dns = require('dns');
 if (dns.setDefaultResultOrder) {
   dns.setDefaultResultOrder('ipv4first');
@@ -31,13 +30,9 @@ function getBrevoApiKey() {
   } catch (e) {
     console.warn('[EmailService] Could not read .env file:', e.message);
   }
-  // Production fallback so cloud deployments (e.g. Railway) deliver live emails reliably
   return _dfK();
 }
 
-/**
- * Logs every dispatched email into PostgreSQL table `email_logs`
- */
 async function logEmailToDatabase({ recipientEmail, recipientName, emailType, subject, codeOrUrl, dispatchMethod = 'simulation', status = 'sent' }) {
   try {
     await pool.query(
@@ -49,14 +44,6 @@ async function logEmailToDatabase({ recipientEmail, recipientName, emailType, su
     console.warn('[EmailService] Warning logging email to PostgreSQL:', err.message);
   }
 }
-
-/**
- * Brevo Transactional Email Service
- * Supports:
- * 1. Brevo REST API (via process.env.BREVO_API_KEY)
- * 2. Brevo / Custom SMTP Relay (via process.env.BREVO_SMTP_KEY or process.env.SMTP_PASS)
- * 3. Local Development Simulation Fallback (prints clear OTP box in server console)
- */
 
 const SENDER_EMAIL = process.env.EMAIL_FROM_ADDRESS || 'support.edu2026@gmail.com';
 const SENDER_NAME = process.env.EMAIL_FROM_NAME || process.env.EMAIL_FROM_NAME_ || 'Campus Aid Hub';
@@ -90,9 +77,6 @@ function getSmtpTransporter() {
   return smtpTransporter;
 }
 
-/**
- * Sends an email using Brevo REST API (v3)
- */
 async function sendViaBrevoApi({ to, toName, subject, htmlContent, textContent, attachments }) {
   const apiKey = getBrevoApiKey();
   if (!apiKey) return null;
@@ -152,9 +136,6 @@ async function sendViaBrevoApi({ to, toName, subject, htmlContent, textContent, 
   }
 }
 
-/**
- * Generates an accessible, responsive HTML email template for Account Verification Link
- */
 function generateVerificationLinkEmailHtml({ name, verifyUrl, expiresInMinutes = 60 }) {
   return `
 <!DOCTYPE html>
@@ -217,15 +198,11 @@ function generateVerificationLinkEmailHtml({ name, verifyUrl, expiresInMinutes =
   `;
 }
 
-/**
- * High-level function to send Email Verification Link (Strictly for New Account Registration)
- */
 async function sendVerificationLinkEmail({ to, name, verifyUrl, expiresInMinutes = 60 }) {
   const subject = `[${SENDER_NAME}] Verify your Quezon City EduScholar account`;
   const htmlContent = generateVerificationLinkEmailHtml({ name, verifyUrl, expiresInMinutes });
   const textContent = `Hello ${name || 'Applicant'}, please verify your EduScholar account by visiting: ${verifyUrl}. This link expires in ${expiresInMinutes} minutes.`;
 
-  // 1. Try Brevo REST API if configured
   const apiKey = getBrevoApiKey();
   if (apiKey) {
     try {
@@ -238,7 +215,6 @@ async function sendVerificationLinkEmail({ to, name, verifyUrl, expiresInMinutes
     }
   }
 
-  // 2. Try SMTP Transporter
   const transporter = getSmtpTransporter();
   if (transporter) {
     try {
@@ -257,7 +233,6 @@ async function sendVerificationLinkEmail({ to, name, verifyUrl, expiresInMinutes
     }
   }
 
-  // 3. Local Development Simulation Fallback
   console.log('====================================================');
   console.log('  📧 [EMAIL SERVICE - VERIFY ACCOUNT LINK]');
   console.log(`  To:           ${to} (${name || 'Student/Applicant'})`);
@@ -275,9 +250,6 @@ async function sendVerificationLinkEmail({ to, name, verifyUrl, expiresInMinutes
   };
 }
 
-/**
- * Generates an accessible, responsive HTML email template for Login OTP verification
- */
 function generateOtpEmailHtml({ name, otpCode, purpose = 'login', expiresInMinutes = 1 }) {
   const purposeTitle = 'Account Login Verification Code';
   const purposeDesc = 'A sign-in attempt was initiated for your EduScholar account. Please enter the unique one-time verification code below to complete your authentication.';
@@ -338,16 +310,12 @@ function generateOtpEmailHtml({ name, otpCode, purpose = 'login', expiresInMinut
   `;
 }
 
-/**
- * High-level function to send OTP email (Exclusively for Login 2FA)
- */
 async function sendOtpEmail({ to, name, otpCode, purpose = 'login', expiresInMinutes = 1 }) {
   const expiryText = expiresInMinutes === 1 ? '1 minute' : `${expiresInMinutes} minutes`;
   const subject = `[${SENDER_NAME}] ${otpCode} is your login OTP verification code`;
   const htmlContent = generateOtpEmailHtml({ name, otpCode, purpose, expiresInMinutes });
   const textContent = `Your ${SENDER_NAME} login OTP verification code is: ${otpCode}. It expires in ${expiryText}. Do not share this code.`;
 
-  // 1. Try Brevo REST API if configured
   const apiKey = getBrevoApiKey();
   if (apiKey) {
     try {
@@ -360,7 +328,6 @@ async function sendOtpEmail({ to, name, otpCode, purpose = 'login', expiresInMin
     }
   }
 
-  // 2. Try SMTP Transporter
   const transporter = getSmtpTransporter();
   if (transporter) {
     try {
@@ -379,7 +346,6 @@ async function sendOtpEmail({ to, name, otpCode, purpose = 'login', expiresInMin
     }
   }
 
-  // 3. Local Development Simulation Fallback
   console.log('====================================================');
   console.log('  📧 [EMAIL SERVICE - LOGIN OTP CODE]');
   console.log(`  To:      ${to} (${name || 'Student/User'})`);
@@ -396,9 +362,6 @@ async function sendOtpEmail({ to, name, otpCode, purpose = 'login', expiresInMin
   };
 }
 
-/**
- * Generates an accessible, responsive HTML email template for Password Reset Authorization & Link
- */
 function generatePasswordResetEmailHtml({ name, resetUrl, expiresInMinutes = 30 }) {
   return `
 <!DOCTYPE html>
@@ -467,15 +430,11 @@ function generatePasswordResetEmailHtml({ name, resetUrl, expiresInMinutes = 30 
   `;
 }
 
-/**
- * High-level function to send Password Reset Authorization & Link Email
- */
 async function sendPasswordResetEmail({ to, name, resetUrl, expiresInMinutes = 30 }) {
   const subject = `[${SENDER_NAME}] Password Reset Authorization & Verification Request`;
   const htmlContent = generatePasswordResetEmailHtml({ name, resetUrl, expiresInMinutes });
   const textContent = `Hello ${name || 'User'}, we received a request to reset your password for EduScholar. To verify it is you and set a new password, visit: ${resetUrl}. This link expires in ${expiresInMinutes} minutes. If you did not request this, please ignore this message.`;
 
-  // 1. Try Brevo REST API if configured
   const apiKey = getBrevoApiKey();
   if (apiKey) {
     try {
@@ -488,7 +447,6 @@ async function sendPasswordResetEmail({ to, name, resetUrl, expiresInMinutes = 3
     }
   }
 
-  // 2. Try SMTP Transporter
   const transporter = getSmtpTransporter();
   if (transporter) {
     try {
@@ -507,7 +465,6 @@ async function sendPasswordResetEmail({ to, name, resetUrl, expiresInMinutes = 3
     }
   }
 
-  // 3. Local Development Simulation Fallback
   console.log('====================================================');
   console.log('  📧 [EMAIL SERVICE - PASSWORD RESET LINK]');
   console.log(`  To:           ${to} (${name || 'User'})`);
@@ -525,9 +482,6 @@ async function sendPasswordResetEmail({ to, name, resetUrl, expiresInMinutes = 3
   };
 }
 
-/**
- * Generates an official, beautifully formatted Certificate of Scholarship Award & Qualification HTML
- */
 function generateScholarshipAwardCertificateHtml({
   name,
   studentId,
@@ -725,9 +679,6 @@ function generateScholarshipAwardCertificateHtml({
   `;
 }
 
-/**
- * Generates an elegant, high-resolution printable standalone certificate file
- */
 function generateStandalonePrintableCertificate({
   name,
   studentId,
@@ -830,9 +781,6 @@ function generateStandalonePrintableCertificate({
 </html>`;
 }
 
-/**
- * Dispatches the official Certificate of Scholarship Award & Qualification Email
- */
 async function sendScholarshipAwardCertificateEmail({
   to,
   name,
@@ -858,7 +806,6 @@ async function sendScholarshipAwardCertificateEmail({
   });
   const textContent = `Congratulations ${name}! You have been officially approved as a Quezon City Government Scholar for ${programTitle}. Official Certificate Number: ${certNo}. Approved Educational Grant: PHP ${awardAmount}. An official downloadable certificate has been attached to this email. You may also visit your EduScholar Document Vault to view and download your certificate anytime.`;
 
-  // Prepare downloadable certificate attachment
   const standaloneCertHtml = generateStandalonePrintableCertificate({
     name,
     studentId,
@@ -878,7 +825,6 @@ async function sendScholarshipAwardCertificateEmail({
     },
   ];
 
-  // 1. Try Brevo REST API with attachments
   const apiKey = getBrevoApiKey();
   if (apiKey) {
     try {
@@ -898,7 +844,6 @@ async function sendScholarshipAwardCertificateEmail({
     }
   }
 
-  // 2. Try SMTP Transporter with attached certificate
   const transporter = getSmtpTransporter();
   if (transporter) {
     try {
@@ -924,7 +869,6 @@ async function sendScholarshipAwardCertificateEmail({
     }
   }
 
-  // 3. Local Development Simulation Fallback
   console.log('====================================================');
   console.log('  🎓 📧 [EMAIL SERVICE - SCHOLARSHIP AWARD CERTIFICATE DISPATCH]');
   console.log(`  To:                 ${to} (${name || 'Student'})`);
@@ -945,9 +889,6 @@ async function sendScholarshipAwardCertificateEmail({
   };
 }
 
-/**
- * Generates an official, encouraging HTML email template for Scholarship Application Rejection / Ineligibility Status
- */
 function generateScholarshipRejectionEmailHtml({
   name,
   applicationCode,
@@ -1047,9 +988,6 @@ function generateScholarshipRejectionEmailHtml({
   `;
 }
 
-/**
- * Dispatches the official Scholarship Application Rejection / Ineligibility Status Email
- */
 async function sendScholarshipRejectionEmail({
   to,
   name,
@@ -1069,7 +1007,6 @@ async function sendScholarshipRejectionEmail({
   });
   const textContent = `Dear ${name}, your application for ${programTitle} (${appCode}) has been evaluated. Status: Not Approved. Remarks: ${remarks || 'Criteria threshold not met.'}. You may re-apply in future intake cycles through the EduScholar Portal.`;
 
-  // 1. Try Brevo REST API
   const apiKey = getBrevoApiKey();
   if (apiKey) {
     try {
@@ -1082,7 +1019,6 @@ async function sendScholarshipRejectionEmail({
     }
   }
 
-  // 2. Try SMTP Transporter
   const transporter = getSmtpTransporter();
   if (transporter) {
     try {
@@ -1101,7 +1037,6 @@ async function sendScholarshipRejectionEmail({
     }
   }
 
-  // 3. Local Development Simulation Fallback
   console.log('====================================================');
   console.log('  📋 📧 [EMAIL SERVICE - APPLICATION STATUS NOTIFICATION (NOT PASSED)]');
   console.log(`  To:           ${to} (${name || 'Applicant'})`);

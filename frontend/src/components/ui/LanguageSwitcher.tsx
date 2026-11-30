@@ -63,7 +63,6 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
     );
   }
 
-  // Compact default: Pure white background in light mode
   return (
     <button
       onClick={toggleLanguage}

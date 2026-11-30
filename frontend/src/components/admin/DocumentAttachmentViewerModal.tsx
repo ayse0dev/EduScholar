@@ -107,7 +107,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
   const isMarkdownOrText = fileNameLower.endsWith('.md') || fileNameLower.endsWith('.txt') || currentDoc.mimeType?.startsWith('text/');
   const is2Step = combinedKey.includes('2step') || combinedKey.includes('verification') || idLower === 'sectoral_proof' || combinedKey.includes('mfa');
 
-  // Determine specific document categories
   const isIndigencyCert = combinedKey.includes('indigency') || combinedKey.includes('barangay') || combinedKey.includes('residency') || combinedKey.includes('34b62969');
   const isCorOrGrades = combinedKey.includes('cor') || combinedKey.includes('registration') || combinedKey.includes('matriculation') || combinedKey.includes('grades') || combinedKey.includes('31042836');
   const isTorOrReportCard = combinedKey.includes('tor') || combinedKey.includes('transcript') || combinedKey.includes('form 137') || combinedKey.includes('form 138') || combinedKey.includes('report card');
@@ -218,7 +217,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden animate-in fade-in duration-200">
-      {/* Top Full-Page Header */}
       <div className="flex items-center justify-between px-6 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs shrink-0">
         <div className="flex items-center gap-3">
           <Button
@@ -256,10 +254,8 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
         </div>
       </div>
 
-      {/* Main Full-Page Inspection Canvas */}
       <div className="flex-1 overflow-hidden p-3 sm:p-4 flex flex-col min-h-0">
         <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 flex-1 min-h-0">
-          {/* Left Side: Attachment Index Drawer (Compact, w-72 on desktop) */}
           <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-2.5 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 pb-3 lg:pb-0 lg:pr-3 bg-white dark:bg-slate-900 p-3 sm:p-3.5 rounded-2xl shadow-xs overflow-hidden">
             <div className="flex items-center justify-between shrink-0">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -270,7 +266,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
               </span>
             </div>
 
-            {/* Document list */}
             <div className="space-y-1.5 flex-1 overflow-y-auto pr-1 min-h-0">
             {documents.map((doc, idx) => {
               const isSelected = idx === selectedIndex;
@@ -353,7 +348,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             })}
           </div>
 
-          {/* Quick Summary Applicant Credentials */}
           <div className="p-2.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1 text-[11px] shrink-0">
             <div className="flex justify-between">
               <span className="text-slate-500 dark:text-slate-400">Applicant:</span>
@@ -374,9 +368,7 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
           </div>
         </div>
 
-        {/* Right Side: Document Canvas & Interactive Previewer */}
         <div className="flex-1 min-w-0 flex flex-col space-y-2.5 min-h-0">
-          {/* Top Inspector Controls Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 shrink-0">
             <div className="flex items-center gap-1.5">
               <Button
@@ -425,7 +417,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
               )}
             </div>
 
-            {/* Zoom & Rotation Controls */}
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setZoomLevel((z) => Math.max(z - 15, 60))}
@@ -467,7 +458,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
               </button>
             </div>
 
-            {/* Document Verification Action Status */}
             <div className="flex items-center gap-1.5">
               {isCurrentVerified ? (
                 <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-1 rounded-xl">
@@ -498,7 +488,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             </div>
           </div>
 
-          {/* Flag Issue Notification if present */}
           {currentFlagReason && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 rounded-2xl flex items-center justify-between text-xs text-rose-900 dark:text-rose-200 animate-in fade-in">
               <div className="flex items-center gap-2">
@@ -516,7 +505,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             </div>
           )}
 
-          {/* Flag Input Prompt Drawer/Box */}
           {flagInputModal && (
             <div className="p-4 bg-amber-50 dark:bg-amber-950/80 border border-amber-200 dark:border-amber-800 rounded-2xl space-y-2 text-xs animate-in fade-in">
               <p className="font-bold text-amber-900 dark:text-amber-200">
@@ -544,10 +532,8 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
             </div>
           )}
 
-          {/* Dynamic Visual Document Canvas Preview (Renders Actual Content Inside) */}
           <div className="relative flex-1 bg-slate-950 dark:bg-black rounded-2xl border border-slate-800 p-2.5 sm:p-4 overflow-auto min-h-0 flex items-start justify-center shadow-2xl">
             
-            {/* RAW UPLOADED IMAGE VIEW (if active) */}
             {hasRealImageSource && activeMediaView === 'raw_image' ? (
               <div
                 style={{
@@ -564,7 +550,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 />
               </div>
             ) : isJson ? (
-              /* 1. JSON DOCUMENT PREVIEW (e.g. Citizen_Information_System_Matched.json) */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -643,7 +628,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 )}
               </div>
             ) : isIndigencyCert ? (
-              /* 2. CERTIFICATE OF INDIGENCY / BARANGAY CLEARANCE */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -652,12 +636,10 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 }}
                 className="w-full max-w-4xl bg-[#fffdfa] text-slate-900 rounded-xl shadow-2xl p-8 sm:p-12 space-y-6 border-4 border-double border-amber-900/40 font-serif relative my-2 sm:my-3"
               >
-                {/* Official Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none text-9xl font-black rotate-[-30deg] uppercase select-none text-slate-900">
                   OFFICIAL
                 </div>
 
-                {/* Barangay Header */}
                 <div className="text-center space-y-1 border-b-2 border-amber-900/30 pb-4">
                   <p className="text-[10px] uppercase tracking-widest text-slate-600 font-sans font-bold">
                     Republic of the Philippines • National Capital Region
@@ -673,7 +655,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </p>
                 </div>
 
-                {/* Title */}
                 <div className="text-center py-2">
                   <span className="inline-block px-6 py-1 bg-amber-100/70 border border-amber-900/40 rounded-md font-sans font-extrabold text-xs uppercase tracking-widest text-amber-950">
                     CERTIFICATE OF INDIGENCY & BARANGAY RESIDENCY
@@ -683,7 +664,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </p>
                 </div>
 
-                {/* Body Text */}
                 <div className="space-y-3 text-xs leading-relaxed text-slate-800 text-justify font-serif">
                   <p className="font-bold">TO WHOM IT MAY CONCERN:</p>
                   <p>
@@ -700,7 +680,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </p>
                 </div>
 
-                {/* Signatures & Seal Section */}
                 <div className="pt-6 grid grid-cols-2 gap-4 items-end border-t border-amber-900/20">
                   <div className="text-center space-y-1">
                     <div className="h-10 border-b border-slate-400 w-3/4 mx-auto flex items-end justify-center">
@@ -719,7 +698,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </div>
                 </div>
 
-                {/* Seal Strip */}
                 <div className="pt-2 flex items-center justify-between text-[9px] font-sans text-slate-400 border-t border-dashed border-slate-300">
                   <span className="flex items-center gap-1">
                     <CheckCircle2 className="h-3 w-3 text-emerald-600" />
@@ -729,7 +707,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isCorOrGrades ? (
-              /* 3. CERTIFICATE OF REGISTRATION (COR) & SEMESTER GRADE CARD */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -738,12 +715,10 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 }}
                 className="w-full max-w-4xl bg-white text-slate-900 rounded-xl shadow-2xl p-8 sm:p-10 space-y-4 border-2 border-slate-300 font-sans relative my-2 sm:my-3"
               >
-                {/* Official Watermark */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none text-8xl font-black rotate-[-25deg] uppercase select-none text-blue-900">
                   OFFICIAL COR
                 </div>
 
-                {/* University Header */}
                 <div className="flex items-center justify-between border-b-2 border-blue-900 pb-3">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-black text-xs shadow-xs">
@@ -763,7 +738,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </Badge>
                 </div>
 
-                {/* Student Credentials Strip */}
                 <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div>
                     <span className="text-[9px] uppercase font-bold text-slate-400 block">Student Name</span>
@@ -783,7 +757,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </div>
                 </div>
 
-                {/* Course Subjects & Grade Breakdown Table */}
                 <div className="overflow-x-auto border border-slate-200 rounded-xl">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-100 text-slate-600 font-bold border-b text-[11px]">
@@ -850,7 +823,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                   </table>
                 </div>
 
-                {/* Footer Validation Strip */}
                 <div className="pt-2 flex items-center justify-between text-[10px] text-slate-500 border-t">
                   <span className="flex items-center gap-1 font-semibold text-emerald-700">
                     <ShieldCheck className="h-3.5 w-3.5" /> University Registrar Digital Seal Validated
@@ -859,7 +831,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isTorOrReportCard ? (
-              /* 4. OFFICIAL TRANSCRIPT OF RECORDS (TOR) / FORM 137 / 138 REPORT CARD */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -912,7 +883,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isGoodMoralOrRecommendation ? (
-              /* 5. CERTIFICATE OF GOOD MORAL CHARACTER / RECOMMENDATION LETTER */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -968,7 +938,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isItrOrTax ? (
-              /* 6. INCOME TAX RETURN (ITR) / AFFIDAVIT OF LOW INCOME */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1008,7 +977,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isQCitizenOrId ? (
-              /* 7. QCITIZEN IDENTIFICATION CARD / RESIDENT SMART CARD */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1017,7 +985,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 }}
                 className="w-full max-w-3xl bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-950 text-white rounded-2xl shadow-2xl p-7 sm:p-8 space-y-5 border border-blue-700 font-sans relative overflow-hidden my-2 sm:my-3"
               >
-                {/* Card Glow Elements */}
                 <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="flex items-center justify-between border-b border-blue-700/60 pb-3">
@@ -1065,7 +1032,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isSectoral ? (
-              /* 8. SECTORAL CLEARANCE (SOLO PARENT / PWD / 4PS / INDIGENOUS) */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1112,7 +1078,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : isMarkdownOrText ? (
-              /* 9. MARKDOWN / TEXT FILE PREVIEW (e.g. implementation_plan.md) */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1164,7 +1129,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : is2Step ? (
-              /* 10. 2STEP VERIFICATION PROOF */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1197,7 +1161,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 </div>
               </div>
             ) : (
-              /* 11. GENERAL CERTIFIED DOCUMENT VIEW */
               <div
                 style={{
                   transform: `scale(${zoomLevel / 100}) rotate(${rotation}deg)`,
@@ -1206,7 +1169,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
                 }}
                 className="w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl p-8 sm:p-12 space-y-6 border border-slate-200 font-serif relative my-2 sm:my-3"
               >
-                {/* Header */}
                 <div className="text-center border-b-2 border-slate-800 pb-4 space-y-1">
                   <div className="flex items-center justify-center gap-3">
                     <div className="h-10 w-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs font-sans">
@@ -1264,7 +1226,6 @@ export const DocumentAttachmentViewerModal: React.FC<DocumentAttachmentViewerMod
       </div>
     </div>
 
-      {/* Sticky Bottom Inspection Decision Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between px-6 py-3.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 shadow-lg shrink-0 gap-3 text-xs">
         <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
           <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />

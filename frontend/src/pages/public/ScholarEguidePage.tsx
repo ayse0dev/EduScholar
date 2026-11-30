@@ -46,7 +46,6 @@ export const ScholarEguidePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between">
-      {/* Top Header Navbar */}
       <header className="w-full bg-white dark:bg-slate-900 shadow-md shadow-slate-200/80 dark:shadow-slate-950/50 border-b border-slate-200 dark:border-slate-800 relative z-30 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4 sm:gap-6">
@@ -62,7 +61,6 @@ export const ScholarEguidePage: React.FC = () => {
               </div>
             </Link>
 
-            {/* Header Navigation */}
             <nav className="flex items-center gap-1 sm:gap-2">
               <Link
                 to="/"
@@ -71,7 +69,6 @@ export const ScholarEguidePage: React.FC = () => {
                 <span>{t('nav.home')}</span>
               </Link>
 
-              {/* eSERVICES Dropdown */}
               <div className="relative eguide-eservices-dropdown">
                 <button
                   onClick={() => setEservicesOpen(!eservicesOpen)}
@@ -138,7 +135,6 @@ export const ScholarEguidePage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Language Switcher */}
             <LanguageSwitcher />
 
             <button
@@ -200,7 +196,6 @@ export const ScholarEguidePage: React.FC = () => {
         </div>
       </header>
 
-      {/* Full-Width Hero Banner Section - Matching E-Scholar */}
       <div
         className="w-full relative overflow-hidden bg-center bg-no-repeat shadow-lg border-b border-slate-700/40 text-white py-12 sm:py-16 lg:py-20 transition-all duration-300"
         style={{
@@ -211,7 +206,6 @@ export const ScholarEguidePage: React.FC = () => {
         <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'bg-slate-950/40' : 'bg-slate-950/20'}`} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
-          {/* Breadcrumb Navigation */}
           <div className="flex items-center gap-2">
             <Link
               to="/education-scholarship"
@@ -235,9 +229,7 @@ export const ScholarEguidePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content Area */}
       <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16 flex-1 w-full">
-        {/* Navigation Tabs for E-Guide Sections */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3.5">
           <button
             onClick={() => setActiveTab('matrix')}
@@ -288,7 +280,6 @@ export const ScholarEguidePage: React.FC = () => {
           </button>
         </div>
 
-        {/* TAB 1: Official Benefits & Grant Matrix */}
         {activeTab === 'matrix' && (
           <section className="space-y-4 animate-in fade-in duration-200">
             <div>
@@ -312,7 +303,6 @@ export const ScholarEguidePage: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
-                    {/* Senior High School */}
                     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                       <td rowSpan={4} className="p-4 pl-6 font-bold text-slate-900 dark:text-white align-top border-r border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900">
                         Scholarship for Senior High School Students
@@ -337,7 +327,6 @@ export const ScholarEguidePage: React.FC = () => {
                       <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
                     </tr>
 
-                    {/* Tertiary */}
                     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 border-t-2 border-slate-200 dark:border-slate-700">
                       <td rowSpan={5} className="p-4 pl-6 font-bold text-slate-900 dark:text-white align-top border-r border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900">
                         Scholarship for Tertiary (College) Students
@@ -367,7 +356,6 @@ export const ScholarEguidePage: React.FC = () => {
                       <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 5,000 / sem <span className="text-[11px] font-normal block text-slate-500">(PHP 10,000 / yr)</span></td>
                     </tr>
 
-                    {/* Postgraduate */}
                     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 border-t-2 border-slate-200 dark:border-slate-700">
                       <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
                         Scholarship for Postgraduate Students**
@@ -377,7 +365,6 @@ export const ScholarEguidePage: React.FC = () => {
                       <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 50,000**</td>
                     </tr>
 
-                    {/* Continuing Education / Tech-Voc */}
                     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                       <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
                         Continuing Education / Vocational Courses
@@ -387,7 +374,6 @@ export const ScholarEguidePage: React.FC = () => {
                       <td className="p-4 pr-6 font-bold text-emerald-600 dark:text-emerald-400">PHP 10,000</td>
                     </tr>
 
-                    {/* Creative Writing */}
                     <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                       <td className="p-4 pl-6 font-bold text-slate-900 dark:text-white">
                         Filipino Language & Creative Writing
@@ -417,7 +403,6 @@ export const ScholarEguidePage: React.FC = () => {
           </section>
         )}
 
-        {/* TAB 2: Application & Renewal Procedures */}
         {activeTab === 'procedures' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
@@ -430,7 +415,6 @@ export const ScholarEguidePage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Procedure 1: New Applicants */}
               <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="h-11 w-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
@@ -470,7 +454,6 @@ export const ScholarEguidePage: React.FC = () => {
                 </div>
               </Card>
 
-              {/* Procedure 2: Existing Scholars Renewal */}
               <Card className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-soft space-y-5">
                 <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="h-11 w-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
@@ -513,7 +496,6 @@ export const ScholarEguidePage: React.FC = () => {
           </section>
         )}
 
-        {/* TAB 3: SSC Governance */}
         {activeTab === 'governance' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
@@ -599,7 +581,6 @@ export const ScholarEguidePage: React.FC = () => {
           </section>
         )}
 
-        {/* TAB 4: General Policies & Retention */}
         {activeTab === 'policies' && (
           <section className="space-y-6 animate-in fade-in duration-200">
             <div>
@@ -651,7 +632,6 @@ export const ScholarEguidePage: React.FC = () => {
           </section>
         )}
 
-        {/* Bottom CTA Actions */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center space-y-4 shadow-soft">
           <div className="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold mx-auto border border-blue-200 dark:border-blue-800">
             <GraduationCap className="h-6 w-6" />
@@ -677,7 +657,6 @@ export const ScholarEguidePage: React.FC = () => {
         </div>
       </main>
 
-      {/* Public Footer */}
       <footer className="bg-slate-900 text-slate-300 py-10 px-4 sm:px-6 border-t border-slate-800 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">

@@ -60,7 +60,6 @@ export const ProfileManagementPage: React.FC = () => {
   const activeTabParam = searchParams.get('tab') || 'profile';
   const [activeTab, setActiveTab] = useState<string>(activeTabParam);
 
-  // Profile Edit State
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.phone || '0917-889-1234');
@@ -70,17 +69,14 @@ export const ProfileManagementPage: React.FC = () => {
   const [avatar, setAvatar] = useState(user?.avatar || AVATAR_PRESETS[0]);
   const [bio, setBio] = useState('Passionate Quezon City Scholar pursuing academic excellence and community development.');
 
-  // Password Security State
   const [currentPwd, setCurrentPwd] = useState('');
   const [newPwd, setNewPwd] = useState('');
   const [confirmPwd, setConfirmPwd] = useState('');
   const [showPwd, setShowPwd] = useState(false);
   const [isUpdatingPwd, setIsUpdatingPwd] = useState(false);
 
-  // Custom Color State
   const [customHexInput, setCustomHexInput] = useState(customHex || '#2563eb');
 
-  // Preferences Toggles
   const [emailNotifs, setEmailNotifs] = useState(true);
   const [smsNotifs, setSmsNotifs] = useState(true);
   const [twoFactor, setTwoFactor] = useState(false);
@@ -142,9 +138,7 @@ export const ProfileManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
-      {/* User Header Profile Banner */}
       <div className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg">
-        {/* Banner Graphic Background */}
         <div className="h-36 sm:h-44 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 relative p-6 flex justify-between items-start">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-black/30 pointer-events-none" />
           <div className="relative z-10 flex items-center gap-2">
@@ -157,7 +151,6 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Profile Card Bottom Details */}
         <div className="px-6 pb-6 pt-0 relative flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-14 sm:-mt-16 z-20">
           <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left">
             <div className="relative group">
@@ -213,7 +206,6 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Tab Navigation Menu Bar */}
         <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2">
           <button
             onClick={() => handleTabChange('profile')}
@@ -266,7 +258,6 @@ export const ProfileManagementPage: React.FC = () => {
         </div>
       </div>
 
-      {/* TAB 1: PERSONAL PROFILE */}
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
@@ -404,7 +395,6 @@ export const ProfileManagementPage: React.FC = () => {
             </Card>
           </div>
 
-          {/* Avatar Selector Card */}
           <div className="space-y-6">
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader>
@@ -464,7 +454,6 @@ export const ProfileManagementPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            {/* Quick System Standing Card */}
             <Card className="bg-gradient-to-br from-blue-900 to-indigo-950 text-white border-blue-800">
               <CardContent className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
@@ -486,11 +475,9 @@ export const ProfileManagementPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 2: CUSTOMIZE UI & THEME COLORS */}
       {activeTab === 'appearance' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
-            {/* Color Swatch Customizer Card */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-slate-900 dark:text-white">
@@ -538,7 +525,6 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Custom Hex Color Picker */}
                 <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
@@ -581,7 +567,6 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Light vs Dark Mode Selector */}
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
                     Interface Theme Mode
@@ -625,7 +610,6 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Font Scaling Options */}
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-3">
                     Interface Font Scaling
@@ -663,7 +647,6 @@ export const ProfileManagementPage: React.FC = () => {
             </Card>
           </div>
 
-          {/* Interactive Live Preview Box */}
           <div className="space-y-6">
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 sticky top-20">
               <CardHeader>
@@ -675,7 +658,6 @@ export const ProfileManagementPage: React.FC = () => {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {/* Sample Card */}
                 <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 space-y-3">
                   <div className="flex items-center justify-between">
                     <Badge variant="primary" size="sm" className="font-bold">
@@ -703,7 +685,6 @@ export const ProfileManagementPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Sample Input & Active Progress */}
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Sample Active Focus Input</label>
                   <input
@@ -714,7 +695,6 @@ export const ProfileManagementPage: React.FC = () => {
                   />
                 </div>
 
-                {/* Progress Bar Preview */}
                 <div className="space-y-1.5 pt-1">
                   <div className="flex justify-between text-xs font-bold">
                     <span className="text-slate-700 dark:text-slate-300">Grant Progress</span>
@@ -730,7 +710,6 @@ export const ProfileManagementPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: ACCOUNT & SECURITY */}
       {activeTab === 'security' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
@@ -807,7 +786,6 @@ export const ProfileManagementPage: React.FC = () => {
               </CardContent>
             </Card>
 
-            {/* Active Sessions List */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader>
                 <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -835,7 +813,6 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            {/* 2FA Card */}
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
               <CardHeader>
                 <CardTitle className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -867,7 +844,6 @@ export const ProfileManagementPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 4: NOTIFICATIONS */}
       {activeTab === 'notifications' && (
         <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 animate-in fade-in duration-200">
           <CardHeader>

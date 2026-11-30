@@ -13,7 +13,6 @@ export const SuperAdminPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -46,7 +45,6 @@ export const SuperAdminPage: React.FC = () => {
         </div>
       </div>
 
-      {/* System Metrics Overview */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Card hoverEffect>
           <CardContent className="p-5 flex items-center justify-between">
@@ -101,9 +99,7 @@ export const SuperAdminPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Server Resources & Quick Admin Links Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Server Hardware Resource Usage */}
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -145,7 +141,6 @@ export const SuperAdminPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Administration Tools Quick Matrix */}
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">

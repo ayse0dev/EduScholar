@@ -26,10 +26,8 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
   const [internalActiveTab, setInternalActiveTab] = useState(role === 'student' ? 'applications' : 'all');
   const activeTab = externalActiveTab || internalActiveTab;
 
-  // Display name formatted cleanly
   const displayName = userName && userName.trim() !== '' ? userName : 'Vinzel James Maraño';
 
-  // Role Configurations
   const getRoleConfig = () => {
     switch (role) {
       case 'treasury':
@@ -137,26 +135,21 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
 
   return (
     <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0d1f3f] via-[#152e5a] to-[#1c3b73] p-6 sm:p-8 md:p-10 text-white shadow-2xl border border-white/10 transition-all duration-300">
-      {/* Background Seal Watermark Graphic */}
       <div className="pointer-events-none absolute right-[-40px] top-1/2 -translate-y-1/2 h-[150%] w-auto opacity-15 mix-blend-screen select-none hidden md:block">
         <img
           src="/lgu_qc_seal.webp"
           alt="Quezon City Seal"
           className="h-full w-auto object-contain filter drop-shadow-md"
           onError={(e) => {
-            // Fallback if image fails to load
             (e.target as HTMLImageElement).style.display = 'none';
           }}
         />
       </div>
 
-      {/* Decorative Gradient Glow Orbs */}
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />
 
-      {/* Banner Top Row */}
       <div className="relative z-10 flex items-center justify-end">
-        {/* Top Right Weather & Location Card */}
         <div className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-md shadow-sm w-fit">
           <CloudSun className="h-5 w-5 text-amber-300 shrink-0 animate-pulse" />
           <div className="text-left">
@@ -170,7 +163,6 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
         </div>
       </div>
 
-      {/* Welcome Heading & Subtitle */}
       <div className="relative z-10 mt-6 sm:mt-8">
         <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
           {config.welcome}
@@ -180,7 +172,6 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
         </p>
       </div>
 
-      {/* Bottom Filter & Quick Navigation Pills */}
       <div className="relative z-10 mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
         {config.tabs.map((tab) => {
           const isSelected = activeTab === tab.id;

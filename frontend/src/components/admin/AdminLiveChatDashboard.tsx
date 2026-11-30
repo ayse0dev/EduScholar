@@ -1,4 +1,3 @@
-// frontend/src/components/admin/AdminLiveChatDashboard.tsx
 import React, { useState, useEffect, useRef } from 'react';
 import {
   MessageSquare,
@@ -29,7 +28,6 @@ import {
 export const AdminLiveChatDashboard: React.FC = () => {
   const { user } = useAuth();
 
-  // Sessions & Stats State
   const [sessions, setSessions] = useState<LiveChatSession[]>([]);
   const [stats, setStats] = useState<LiveChatStats>({
     active_count: 0,
@@ -44,12 +42,10 @@ export const AdminLiveChatDashboard: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Selected Session for Live Conversation Modal / Drawer
   const [selectedSession, setSelectedSession] = useState<LiveChatSession | null>(null);
   const [messages, setMessages] = useState<LiveChatMessage[]>([]);
   const [adminReplyText, setAdminReplyText] = useState('');
 
-  // Transfer Modal State
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [targetDepartment, setTargetDepartment] = useState('Scholarship Admin');
 
@@ -74,11 +70,10 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
   useEffect(() => {
     fetchSessionsList();
-    const interval = setInterval(fetchSessionsList, 5000); // Poll every 5s
+    const interval = setInterval(fetchSessionsList, 5000);
     return () => clearInterval(interval);
   }, [activeTab, searchTerm]);
 
-  // Load detailed messages when a session card is clicked
   const handleSelectSession = async (session: LiveChatSession) => {
     setSelectedSession(session);
     try {
@@ -92,7 +87,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
-  // Poll current open chat messages every 3s
   useEffect(() => {
     if (!selectedSession) return;
     const interval = setInterval(async () => {
@@ -103,7 +97,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
           setMessages(res.data.data.messages || []);
         }
       } catch (err) {
-        // ignore
       }
     }, 3000);
 
@@ -114,7 +107,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Admin Action: Accept Chat
   const handleAcceptChat = async (sessionId: number) => {
     try {
       const res = await acceptLiveChatSession(sessionId);
@@ -130,7 +122,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
-  // Admin Action: Reply Message
   const handleSendReply = async () => {
     if (!adminReplyText.trim() || !selectedSession) return;
 
@@ -152,7 +143,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
-  // Admin Action: Mark as Resolved (Active -> Resolved -> Archived)
   const handleMarkResolved = async (sessionId: number) => {
     try {
       const res = await updateLiveChatStatus(sessionId, {
@@ -171,7 +161,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
-  // Admin Action: End Chat (Active -> Closed/Expired)
   const handleEndChat = async (sessionId: number) => {
     try {
       const res = await updateLiveChatStatus(sessionId, { status: 'Closed' });
@@ -187,7 +176,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }
   };
 
-  // Admin Action: Transfer Chat (Optional)
   const handleTransferChat = async () => {
     if (!selectedSession) return;
     try {
@@ -236,7 +224,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
   return (
     <div className="space-y-4 animate-in fade-in duration-300">
-      {/* One quiet row: filters on the left, search + refresh on the right */}
       <div className="flex flex-col lg:flex-row lg:items-center gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {filters.map((f) => (
@@ -279,9 +266,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Queue (left) + conversation (right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Chat list */}
         <div className="lg:col-span-5">
           <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200">
@@ -345,7 +330,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {/* Conversation */}
         <div className="lg:col-span-7">
           {!selectedSession ? (
             <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 h-[560px] flex flex-col items-center justify-center text-center px-6">
@@ -474,7 +458,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Transfer Chat Modal */}
       {showTransferModal && (
         <Modal
           isOpen={showTransferModal}

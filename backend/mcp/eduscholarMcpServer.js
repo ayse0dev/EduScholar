@@ -1,6 +1,3 @@
-// backend/mcp/eduscholarMcpServer.js
-// Model Context Protocol (MCP) Server for EduScholar Quezon City Scholarship Platform
-
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
 const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
 const {
@@ -24,7 +21,6 @@ const server = new Server(
   }
 );
 
-// Define MCP Tools
 const TOOLS = [
   {
     name: 'list_active_scholars',
@@ -84,12 +80,10 @@ const TOOLS = [
   },
 ];
 
-// Handle ListTools
 server.setRequestHandler(ListToolsRequestSchema, async () => {
   return { tools: TOOLS };
 });
 
-// Handle CallTool
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
@@ -172,7 +166,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       const minGwa = program.min_gwa_number ? Number(program.min_gwa_number) : 2.50;
       const studentGwa = Number(args.gwa);
 
-      // In Philippine GPA scale (1.00 is best, 5.00 is fail)
       const meetsAcademic = studentGwa <= minGwa;
       const meetsResidency = args.is_qc_resident !== false;
       const isEligible = meetsAcademic && meetsResidency;
@@ -200,7 +193,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
 });
 
-// Handle ListResources
 server.setRequestHandler(ListResourcesRequestSchema, async () => {
   return {
     resources: [
@@ -218,7 +210,6 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => {
   };
 });
 
-// Handle ReadResource
 server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
   const { uri } = request.params;
   if (uri === 'eduscholar://metrics/overview') {
@@ -251,7 +242,6 @@ server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
   throw new Error(`Resource not found: ${uri}`);
 });
 
-// Start transport
 async function run() {
   const transport = new StdioServerTransport();
   await server.connect(transport);

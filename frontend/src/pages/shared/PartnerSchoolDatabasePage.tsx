@@ -285,7 +285,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-soft border border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -305,7 +304,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
         )}
       </div>
 
-      {/* Search & Filter Options */}
       <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
         <div className="relative w-full sm:w-96">
           <Input
@@ -333,7 +331,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Grid of Partner Schools */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
         {filteredSchools.map((school) => {
           const isExpanded = !!expandedSchools[school.id];
@@ -359,12 +356,10 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                 </CardHeader>
 
                 <CardContent className="space-y-4 text-xs text-slate-600 pt-4 pb-2">
-                  {/* Short Overview Description */}
                   <p className="text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-200/80 font-normal">
                     {school.description}
                   </p>
 
-                  {/* Address & Contact Details */}
                   <div className="space-y-1.5 text-slate-600">
                     <div className="flex items-start gap-2">
                       <MapPin className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
@@ -384,7 +379,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Active Scholars & Accredited Programs */}
                   <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100 space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-slate-800">Active QC Scholars Enrolled:</span>
@@ -401,7 +395,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Verified Partnered Scholarships Section */}
                   <div className="space-y-2.5 pt-1">
                     <button
                       onClick={() => setExpandedSchools((prev) => ({ ...prev, [school.id]: !prev[school.id] }))}
@@ -467,7 +460,6 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
                 </CardContent>
               </div>
 
-              {/* Card Footer Action: Official Website */}
               <div className="p-4 pt-2 border-t border-slate-100 mt-2">
                 <a
                   href={school.website}

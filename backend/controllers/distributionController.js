@@ -1,8 +1,5 @@
-// backend/controllers/distributionController.js
 const { pool } = require('../config/db');
 
-// @desc   Get all school aid distribution batches
-// @route  GET /api/distributions
 const getDistributions = async (req, res) => {
   try {
     const { status, category, search } = req.query;
@@ -36,8 +33,6 @@ const getDistributions = async (req, res) => {
   }
 };
 
-// @desc   Create a new school aid distribution batch
-// @route  POST /api/distributions
 const createDistribution = async (req, res) => {
   try {
     const {
@@ -72,8 +67,6 @@ const createDistribution = async (req, res) => {
   }
 };
 
-// @desc   Update distribution batch status
-// @route  PATCH /api/distributions/:id/status
 const updateDistributionStatus = async (req, res) => {
   try {
     const { status } = req.body;

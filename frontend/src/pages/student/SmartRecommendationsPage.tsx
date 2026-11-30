@@ -87,7 +87,6 @@ export const SmartRecommendationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <div className="flex items-center gap-2">
@@ -109,7 +108,6 @@ export const SmartRecommendationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Toolbar */}
       <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-soft">
         <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
           <Filter className="h-4 w-4 text-slate-400" /> Filter Engine Results:
@@ -131,7 +129,6 @@ export const SmartRecommendationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Recommendations Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredItems.map((item) => (
           <Card key={item.id} hoverEffect className="flex flex-col justify-between border-slate-200">

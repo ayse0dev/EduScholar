@@ -1,5 +1,3 @@
-// backend/utils/passwordValidator.js
-
 const COMMON_DICTIONARY_PHRASES = [
   'password',
   '123456',

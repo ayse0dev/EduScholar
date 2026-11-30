@@ -8,11 +8,6 @@ import { NotificationDetailModal } from '../notifications/NotificationDetailModa
 import type { AppNotification } from '../../types';
 import { badgeLabel } from './types';
 
-/**
- * Top-bar notification bell. Same data behaviour as the previous header (server feed merged with local
- * notifications, refresh on the `qc_new_notification` event, mark one / mark all read, detail modal),
- * presented as a GOVSERVE popover.
- */
 export default function NotificationBell() {
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
@@ -31,7 +26,6 @@ export default function NotificationBell() {
           return;
         }
       } catch {
-        // offline or not available: keep the local list
       }
       if (alive) setItems(local);
     };
@@ -43,7 +37,6 @@ export default function NotificationBell() {
     };
   }, [user]);
 
-  // Close on outside click.
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
@@ -62,7 +55,6 @@ export default function NotificationBell() {
     try {
       await markAllNotificationsRead();
     } catch {
-      // local state already updated
     }
   };
 
@@ -74,7 +66,6 @@ export default function NotificationBell() {
       try {
         await markNotificationRead(n.id);
       } catch {
-        // local state already updated
       }
     }
     setSelected(n);

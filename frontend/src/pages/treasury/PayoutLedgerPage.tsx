@@ -44,7 +44,6 @@ export const PayoutLedgerPage: React.FC = () => {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
 
-  // `loading` starts true for the first load; later refreshes update the table in place.
   const load = useCallback(async () => {
     try {
       const [p, h, f] = await Promise.all([
@@ -63,7 +62,6 @@ export const PayoutLedgerPage: React.FC = () => {
   }, [statusFilter, typeFilter]);
 
   useEffect(() => {
-    // initial data fetch on mount / when filters change
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, [load]);
@@ -121,7 +119,6 @@ export const PayoutLedgerPage: React.FC = () => {
         </Button>
       </div>
 
-      {/* Vault balances */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {pools.map((p) => (
           <div key={p.id} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft">
@@ -137,7 +134,6 @@ export const PayoutLedgerPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Work-study payroll */}
       <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -173,7 +169,6 @@ export const PayoutLedgerPage: React.FC = () => {
         )}
       </div>
 
-      {/* Ledger */}
       <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-soft space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-bold text-slate-900 dark:text-white text-sm mr-auto">Payout ledger</h2>

@@ -1,7 +1,3 @@
-// backend/services/disbursementService.js
-// Payout ledger: scholarship / bursary / work-study payouts with two-person approval and
-// vault-balance control. A payout is only RELEASED if a matching fund pool's vault
-// (credited drawdowns minus payouts already made) can cover it.
 const { pool } = require('../config/db');
 const { ensureDisbursementTable } = require('../models/disbursementModel');
 
@@ -14,7 +10,6 @@ class PayoutError extends Error {
 
 const POOL_PURPOSE = { SCHOLARSHIP: 'scholarship', BURSARY: 'bursary', WORK_STUDY: 'work_study' };
 
-// Forward-only workflow. PENDING -> SCHEDULED happens only through approve() (two-person rule).
 const TRANSITIONS = {
   PENDING: ['ON_HOLD', 'CANCELLED'],
   SCHEDULED: ['PROCESSING', 'RELEASED', 'ON_HOLD', 'CANCELLED'],
@@ -61,9 +56,6 @@ async function insertDisbursement(client, d) {
   return r.rows[0];
 }
 
-// ---------------------------------------------------------------------------
-// Approve: PENDING -> SCHEDULED. The approver must be a different person than the initiator.
-// ---------------------------------------------------------------------------
 async function approveWithClient(client, disbursementId, actor, notes) {
   const r = await client.query('SELECT * FROM disbursements WHERE disbursement_id = $1 FOR UPDATE', [disbursementId]);
   const d = r.rows[0];
@@ -82,9 +74,6 @@ async function approveWithClient(client, disbursementId, actor, notes) {
 
 const approve = (disbursementId, actor, notes) => withTx((client) => approveWithClient(client, disbursementId, actor, notes));
 
-// ---------------------------------------------------------------------------
-// Status transitions (hold, cancel, process, release, reconcile)
-// ---------------------------------------------------------------------------
 async function transitionWithClient(client, disbursementId, to, actor, { notes, bankReference } = {}) {
   const r = await client.query('SELECT * FROM disbursements WHERE disbursement_id = $1 FOR UPDATE', [disbursementId]);
   const d = r.rows[0];
@@ -101,7 +90,6 @@ async function transitionWithClient(client, disbursementId, to, actor, { notes, 
 
   let fundId = d.fund_id;
   if (to === 'RELEASED') {
-    // The vault must be able to cover the payout: credited drawdowns minus payouts already released.
     const purpose = POOL_PURPOSE[d.type] || 'scholarship';
     const pools = await client.query(
       `SELECT * FROM treasury_fund_pools WHERE purpose = $1 AND COALESCE(status, 'Active') = 'Active' ORDER BY id FOR UPDATE`,
@@ -138,7 +126,6 @@ async function transitionWithClient(client, disbursementId, to, actor, { notes, 
   const updated = u.rows[0];
 
   if (to === 'RELEASED' && updated.user_id) {
-    // conditional insert: a failed statement would abort the whole transaction
     await client.query(
       `INSERT INTO payment_history (user_id, amount, paid_date, description, period)
        SELECT u.id, $2, CURRENT_DATE, $3, $4 FROM users u WHERE u.id = $1`,
@@ -152,7 +139,6 @@ async function transitionWithClient(client, disbursementId, to, actor, { notes, 
   }
 
   if (to === 'CANCELLED' && d.type === 'WORK_STUDY') {
-    // free the hours so they can be paid in another payroll run
     await client.query('UPDATE work_study_logs SET disbursement_id = NULL WHERE disbursement_id = $1', [d.id]);
   }
   return updated;
@@ -160,9 +146,6 @@ async function transitionWithClient(client, disbursementId, to, actor, { notes, 
 
 const transition = (disbursementId, to, actor, opts) => withTx((client) => transitionWithClient(client, disbursementId, to, actor, opts));
 
-// ---------------------------------------------------------------------------
-// Work-study payroll: approved, not-yet-paid hours x job rate, one payout per student
-// ---------------------------------------------------------------------------
 async function pendingWorkStudyHours() {
   await ensureDisbursementTable();
   const r = await pool.query(
@@ -181,7 +164,6 @@ async function pendingWorkStudyHours() {
 
 async function generateWorkStudyPayroll(actor) {
   return withTx(async (client) => {
-    // lock the unpaid approved logs first (FOR UPDATE cannot be combined with GROUP BY)
     await client.query(`SELECT id FROM work_study_logs WHERE status = 'Approved' AND disbursement_id IS NULL FOR UPDATE`);
     const groups = await client.query(
       `SELECT l.user_id, u.student_id, ARRAY_AGG(l.id) AS log_ids, SUM(l.hours_logged)::numeric AS hours,
@@ -214,9 +196,6 @@ async function generateWorkStudyPayroll(actor) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Scholar payouts driven by the Treasury "Payroll Authorization" screen (student_registry)
-// ---------------------------------------------------------------------------
 async function findScholar(key) {
   const r = await pool.query(`SELECT * FROM student_registry WHERE id::text = $1 OR student_id = $1 LIMIT 1`, [String(key)]);
   return r.rows[0] || null;
@@ -232,21 +211,16 @@ async function findTermDisbursement(client, scholar) {
   return r.rows[0] || null;
 }
 
-/**
- * Mirror a registry disbursement_status change into the payout ledger.
- * Throws PayoutError (4xx) when the change is not allowed; returns the disbursement or null.
- */
 async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
   const money = ['Approved for Payout', 'Authorized', 'Disbursed', 'On-Hold', 'Scheduled', 'Pending', 'Reconciled'];
   if (!money.includes(disbursementStatus)) return null;
 
   const scholar = await findScholar(scholarKey);
-  if (!scholar) return null; // the registry controller returns the 404
+  if (!scholar) return null;
 
   return withTx(async (client) => {
     const existing = await findTermDisbursement(client, scholar);
 
-    // ---- authorize
     if (disbursementStatus === 'Approved for Payout' || disbursementStatus === 'Authorized') {
       if (existing && ['RELEASED', 'RECONCILED'].includes(existing.status)) {
         throw new PayoutError(`This scholar was already paid for ${scholar.current_term} (${existing.disbursement_id}).`, 409);
@@ -284,7 +258,6 @@ async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
       return d;
     }
 
-    // ---- release
     if (disbursementStatus === 'Disbursed') {
       if (!existing) throw new PayoutError('Authorize this payout first (Approved for Payout) before marking it Disbursed.', 409);
       if (['RELEASED', 'RECONCILED'].includes(existing.status)) return existing;
@@ -292,7 +265,6 @@ async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
       return transitionWithClient(client, existing.disbursement_id, 'RELEASED', actor);
     }
 
-    // ---- hold
     if (disbursementStatus === 'On-Hold') {
       if (existing && ['PENDING', 'SCHEDULED', 'PROCESSING'].includes(existing.status)) {
         return transitionWithClient(client, existing.disbursement_id, 'ON_HOLD', actor);
@@ -300,13 +272,11 @@ async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
       return existing;
     }
 
-    // ---- reconcile
     if (disbursementStatus === 'Reconciled') {
       if (existing && existing.status === 'RELEASED') return transitionWithClient(client, existing.disbursement_id, 'RECONCILED', actor);
       return existing;
     }
 
-    // ---- reset back to Scheduled/Pending: cancel anything not yet paid; paid money is never un-paid
     if (existing && ['PENDING', 'SCHEDULED', 'PROCESSING', 'ON_HOLD'].includes(existing.status)) {
       return transitionWithClient(client, existing.disbursement_id, 'CANCELLED', actor, { notes: 'Reset to scheduled' });
     }

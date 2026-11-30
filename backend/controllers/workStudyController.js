@@ -1,11 +1,9 @@
-// backend/controllers/workStudyController.js
 const workStudyModel = require('../models/workStudyModel');
 const { pool } = require('../config/db');
 
 const JOB_STATUSES = ['Open', 'Closed', 'Filled'];
 const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
 
-// Returns an error message, or null when the payload is valid. `partial` skips required checks.
 const validateJob = (j, partial = false) => {
   if (!partial || j.title !== undefined) {
     if (!String(j.title || '').trim()) return 'Job title is required.';
@@ -27,8 +25,6 @@ const validateJob = (j, partial = false) => {
   return null;
 };
 
-// @desc   Get all available work-study jobs
-// @route  GET /api/work-study/jobs
 const getJobs = async (req, res) => {
   try {
     const filters = {
@@ -44,8 +40,6 @@ const getJobs = async (req, res) => {
   }
 };
 
-// @desc   Get single work-study job details
-// @route  GET /api/work-study/jobs/:id
 const getJobById = async (req, res) => {
   try {
     const job = await workStudyModel.getJobById(req.params.id);
@@ -57,8 +51,6 @@ const getJobById = async (req, res) => {
   }
 };
 
-// @desc   Create a new work-study job opportunity
-// @route  POST /api/work-study/jobs
 const createJob = async (req, res) => {
   try {
     const problem = validateJob(req.body);
@@ -71,8 +63,6 @@ const createJob = async (req, res) => {
   }
 };
 
-// @desc   Update a work-study job (set status 'Closed' to stop applications; nothing is deleted)
-// @route  PUT /api/work-study/jobs/:id
 const updateJob = async (req, res) => {
   try {
     if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Work-study opportunity not found' });
@@ -96,8 +86,6 @@ const updateJob = async (req, res) => {
   }
 };
 
-// @desc   Admin overview: every job with applicant / awarded / pending-hours counts
-// @route  GET /api/work-study/admin/overview
 const getOverview = async (req, res) => {
   try {
     const jobs = await pool.query(
@@ -121,8 +109,6 @@ const getOverview = async (req, res) => {
   }
 };
 
-// @desc   Log work-study hours for a student
-// @route  POST /api/work-study/logs
 const logHours = async (req, res) => {
   try {
     const { job_id, work_date, clock_in, clock_out, hours_logged, tasks_completed, application_id } = req.body;
@@ -148,8 +134,6 @@ const logHours = async (req, res) => {
   }
 };
 
-// @desc   Get work-study logs (for supervisors or student self)
-// @route  GET /api/work-study/logs
 const getLogs = async (req, res) => {
   try {
     const filters = {
@@ -168,8 +152,6 @@ const getLogs = async (req, res) => {
   }
 };
 
-// @desc   Approve or reject a student work-study time log
-// @route  PUT /api/work-study/logs/:id/status
 const updateLogStatus = async (req, res) => {
   try {
     const { status, supervisor_remarks } = req.body;

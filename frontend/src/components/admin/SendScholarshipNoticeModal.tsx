@@ -169,7 +169,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="" maxWidth="2xl">
       <div className="space-y-5">
-        {/* Header Title & System Masking Banner */}
         <div>
           <div className="flex items-center gap-2.5">
             <div className="h-10 w-10 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold border border-blue-200 dark:border-blue-800 shrink-0">
@@ -185,7 +184,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
             </div>
           </div>
 
-          {/* System Identity Masking Guarantee Notice */}
           <div className="mt-3 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-start gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
             <Shield className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div>
@@ -200,7 +198,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </div>
         </div>
 
-        {/* Recipient Details Pill */}
         <div className="p-3 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div className="space-y-0.5">
             <span className="text-[10px] uppercase font-bold text-slate-400 block">Recipient Scholar</span>
@@ -220,7 +217,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </div>
         </div>
 
-        {/* Template Selector */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
             <span>Choose Message Template / Subject Type:</span>
@@ -239,7 +235,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </select>
         </div>
 
-        {/* Subject Input */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
             Notice Subject Line:
@@ -253,7 +248,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           />
         </div>
 
-        {/* Message Body */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -311,7 +305,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           )}
         </div>
 
-        {/* Delivery Channels */}
         <div className="p-3.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
           <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
             Automated Delivery Channels:
@@ -352,7 +345,6 @@ export const SendScholarshipNoticeModal: React.FC<SendScholarshipNoticeModalProp
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
           <Button variant="outline" size="sm" onClick={onClose} className="font-bold text-xs">
             Cancel

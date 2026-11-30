@@ -9,7 +9,6 @@ export const SystemConfigPage: React.FC = () => {
   const [appName, setAppName] = useState('GovServe | EduScholar Portal');
   const [supportEmail, setSupportEmail] = useState('support@eduscholar.qc.edu.ph');
   
-  // Portal Intake Settings (Synced with PostgreSQL database)
   const [portalSettings, setPortalSettings] = useState<PortalSettingsData>({
     isOpen: true,
     academicYear: 'AY 2026-2027',
@@ -20,13 +19,11 @@ export const SystemConfigPage: React.FC = () => {
     nextCycleOpening: 'October 15, 2026',
   });
   
-  // Feature Flags
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [autoVerification, setAutoVerification] = useState(true);
   const [publicPreChecker, setPublicPreChecker] = useState(true);
   const [mfaEnforced, setMfaEnforced] = useState(true);
 
-  // Gateway Keys
   const [gcashApiKey, setGcashApiKey] = useState('pk_live_gcash_904281902489102');
   const [sendgridKey, setSendgridKey] = useState('SG.live_9042189042810924');
 
@@ -72,7 +69,6 @@ export const SystemConfigPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div>
           <h1 className="font-heading font-extrabold text-2xl text-foreground">System Configuration & Feature Flags</h1>
@@ -87,7 +83,6 @@ export const SystemConfigPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Application Portal Intake Enforcer */}
         <Card className="border-blue-200 dark:border-blue-900/50 bg-gradient-to-br from-blue-50/40 via-white to-white dark:from-slate-900 dark:to-slate-900">
           <CardHeader>
             <CardTitle className="text-base flex items-center justify-between">
@@ -159,7 +154,6 @@ export const SystemConfigPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Portal Branding & General */}
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -191,7 +185,6 @@ export const SystemConfigPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Feature Toggles */}
         <Card className="md:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
@@ -243,7 +236,6 @@ export const SystemConfigPage: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Security & Gateways */}
         <Card className="md:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">

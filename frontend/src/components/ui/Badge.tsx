@@ -6,10 +6,6 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md';
 }
 
-/**
- * GOVSERVE `.badge`: a soft pill. State colours come only from the kit's semantic tokens
- * (--ok, --warn, --danger, --brand), so they follow light and dark automatically.
- */
 export const Badge: React.FC<BadgeProps> = ({ className, variant = 'primary', size = 'md', children, ...props }) => {
   const variants = {
     primary: 'bg-[var(--brand-soft)] text-[var(--brand-dark)]',

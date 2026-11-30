@@ -122,7 +122,6 @@ export const ProgramsPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* Header Banner */}
       <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-soft">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -148,7 +147,6 @@ export const ProgramsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Grid of Programs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
         {programs.map((prog) => (
           <Card key={prog.id} hoverEffect className="flex flex-col justify-between">
@@ -211,7 +209,6 @@ export const ProgramsPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Creation Form Modal */}
       {showModal && (
         <Modal
           isOpen={showModal}

@@ -37,14 +37,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
   const tokenParam = searchParams.get('token') || '';
   const viewParam = searchParams.get('view');
 
-  // Stages:
-  // - 'credentials': Email & Password login
-  // - 'otp': 6-digit OTP verification
-  // - 'must-reset-password': Legacy password format redo prompt
-  // - 'forgot-password': Request reset link
-  // - 'forgot-success': Reset link email confirmation
-  // - 'set-new-password': Set new password with token
-  // - 'reset-success': Password update confirmation
   const [stage, setStage] = useState<
     'credentials' | 'otp' | 'must-reset-password' | 'forgot-password' | 'forgot-success' | 'set-new-password' | 'reset-success'
   >(() => {
@@ -64,21 +56,18 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
   const [error, setError] = useState('');
   const [policyReason, setPolicyReason] = useState('');
 
-  // Password Redo / Token Reset State
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [resetError, setResetError] = useState('');
 
-  // 6-digit OTP state
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [countdown, setCountdown] = useState<number>(60);
   const [canResend, setCanResend] = useState<boolean>(false);
   const [isResending, setIsResending] = useState<boolean>(false);
 
-  // Lockout Policy State: 3 Failed Attempts = 2-Minute Lock (120 seconds)
   const [lockoutRemaining, setLockoutRemaining] = useState<number>(() => {
     const cleanEmail = (emailParam || '').toLowerCase().trim();
     if (!cleanEmail) return 0;
@@ -93,7 +82,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
   const { loginRequest, verifyOtp, resendOtp, updateLegacyPassword, resetPassword, login } = useAuth();
   const navigate = useNavigate();
 
-  // Active Lockout countdown timer
   useEffect(() => {
     if (lockoutRemaining <= 0) return;
     const timer = setInterval(() => {
@@ -109,7 +97,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     return () => clearInterval(timer);
   }, [lockoutRemaining, email]);
 
-  // Handle prefilled email and role deduction
   useEffect(() => {
     if (emailParam) {
       setEmail(emailParam);
@@ -127,7 +114,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   }, [searchParams, defaultView]);
 
-  // Countdown timer for Resend OTP
   useEffect(() => {
     let timer: any;
     if (stage === 'otp' && countdown > 0) {
@@ -148,7 +134,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     setEmail(newEmail);
     const emailLower = newEmail.toLowerCase().trim();
 
-    // Check stored lockout for this email
     if (emailLower) {
       const stored = localStorage.getItem(`eduscholar_lockout_${emailLower}`);
       if (stored) {
@@ -198,7 +183,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Stage 1: Validate credentials & request OTP or intercept legacy password format
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (lockoutRemaining > 0) {
@@ -215,12 +199,10 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     try {
       const result = await loginRequest(email, password);
 
-      // Clear any prior lockout on successful credentials validation
       const cleanEmail = email.toLowerCase().trim();
       localStorage.removeItem(`eduscholar_lockout_${cleanEmail}`);
       setLockoutRemaining(0);
 
-      // Check if user has an old format password that needs to be redone
       if (result.requirePasswordReset || result.mustResetPassword) {
         setStage('must-reset-password');
         setPolicyReason(result.reason || 'Password must be at least 12 characters and include uppercase, lowercase, numeric, and symbol characters.');
@@ -233,13 +215,11 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
         return;
       }
 
-      // Server skipped OTP (DISABLE_OTP testing flag): session is already set, go straight in.
       if (result.requireOtp === false && result.token && result.user) {
         navigateAfterLogin((result.user.role as UserRole) || getRoleFromEmail(email));
         return;
       }
 
-      // Enforce OTP stage for all accounts (Student, Admin, System Admin, Supervisor, School Coordinator, Treasury)
       setStage('otp');
       setOtpDigits(['', '', '', '', '', '']);
       setCountdown(60);
@@ -291,7 +271,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Handler: Submit Legacy Password Redo (Update to new secure format & sign in)
   const handleLegacyPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setResetError('');
@@ -324,7 +303,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Handler: Submit Token Reset Password (from email reset link)
   const handleTokenResetSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setResetError('');
@@ -364,9 +342,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Stage 2: OTP Digit Handling
   const handleOtpDigitChange = (index: number, value: string) => {
-    // Check if user pasted multiple digits
     if (value.length > 1) {
       const cleanDigits = value.replace(/\D/g, '').slice(0, 6).split('');
       if (cleanDigits.length > 0) {
@@ -386,7 +362,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     nextOtp[index] = digit;
     setOtpDigits(nextOtp);
 
-    // Auto-advance to next input
     if (digit && index < 5) {
       otpInputRefs.current[index + 1]?.focus();
     }
@@ -418,7 +393,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     otpInputRefs.current[nextFocusIndex]?.focus();
   };
 
-  // Submit Forgot Password
   const handleForgotPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) {
@@ -441,7 +415,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Submit OTP Verification
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (lockoutRemaining > 0) {
@@ -510,7 +483,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     }
   };
 
-  // Mask email for display in OTP stage (e.g. j***n@gmail.com)
   const maskEmail = (str: string) => {
     const [namePart, domainPart] = str.split('@');
     if (!domainPart) return str;
@@ -522,10 +494,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     <div className="auth-split">
       <AuthBrandPanel />
       
-      {/* Right Side Container */}
       <div className="auth-pane flex-col items-center justify-center-safe">
         
-        {/* Top Back to Home Navigation */}
         <div className="w-full max-w-[400px] mb-3 flex items-center justify-between">
           <Link
             to="/"
@@ -536,10 +506,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
           </Link>
         </div>
 
-        {/* Card */}
         <div className="auth-card w-full max-w-[400px] space-y-6">
           
-          {/* Post-Registration Banner */}
           {registeredParam && stage === 'credentials' && (
             <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs flex items-start gap-2.5 shadow-xs">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -552,12 +520,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </div>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 1: CREDENTIALS ENTRY */}
-          {/* ========================================================================= */}
           {stage === 'credentials' && (
             <>
-              {/* Header */}
               <div className="space-y-1">
                 <h2 className="text-[1.6rem] leading-tight font-extrabold tracking-[-0.02em] text-[var(--heading)]">Welcome Back</h2>
                 <p className="text-xs text-slate-500">
@@ -565,7 +529,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </p>
               </div>
 
-              {/* Account Lockout Banner */}
               {lockoutRemaining > 0 && (
                 <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
                   <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
@@ -596,10 +559,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
               )}
 
-              {/* Form */}
               <form onSubmit={handleCredentialsSubmit} className="space-y-4" autoComplete="off" data-lpignore="true" data-form-type="other">
                 
-                {/* Email Address */}
                 <div className="space-y-1.5">
                   <label htmlFor="email" className="block text-sm font-semibold text-[var(--ink)]">
                     Email Address
@@ -620,7 +581,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   />
                 </div>
 
-                {/* Password */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label htmlFor="password" className="block text-sm font-semibold text-[var(--ink)]">
@@ -666,7 +626,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 </div>
 
-                {/* Restrict Password Saving & Caching for Admin / Staff Roles */}
                 {selectedRole !== 'student' && (
                   <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/50 flex items-start gap-2.5 text-[11px] text-amber-900 dark:text-amber-200 font-semibold leading-relaxed">
                     <ShieldAlert className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
@@ -676,7 +635,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 )}
 
-                {/* Submit Button */}
                 <div className="pt-2">
                   <Button
                     type="submit"
@@ -692,12 +650,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 2: INLINE FORGOT PASSWORD VIEW */}
-          {/* ========================================================================= */}
           {stage === 'forgot-password' && (
             <>
-              {/* Header */}
               <div className="space-y-1">
                 <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60 shadow-xs mb-2">
                   <KeyRound className="h-5 w-5" />
@@ -714,7 +668,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
               )}
 
-              {/* Form */}
               <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <label htmlFor="forgot_email" className="block text-sm font-semibold text-[var(--ink)]">
@@ -758,9 +711,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 3: FORGOT PASSWORD SUCCESS VIEW */}
-          {/* ========================================================================= */}
           {stage === 'forgot-success' && (
             <div className="space-y-5 text-center py-2">
               <div className="h-14 w-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200/60 shadow-xs">
@@ -788,12 +738,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </div>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 4: 6-DIGIT EMAIL OTP VERIFICATION */}
-          {/* ========================================================================= */}
           {stage === 'otp' && (
             <>
-              {/* Header */}
               <div className="space-y-2 text-center">
                 <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto border border-blue-200/60 shadow-xs">
                   <ShieldCheck className="h-6 w-6" />
@@ -804,7 +750,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </p>
               </div>
 
-              {/* Account Lockout Banner */}
               {lockoutRemaining > 0 && (
                 <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 flex items-start gap-3 shadow-xs animate-pulse">
                   <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
@@ -826,10 +771,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
               )}
 
-              {/* OTP Input Form */}
               <form onSubmit={handleOtpSubmit} className="space-y-6">
                 
-                {/* 6 Digit Input Boxes */}
                 <div className="flex items-center justify-between gap-1.5 sm:gap-2">
                   {otpDigits.map((digit, idx) => (
                     <input
@@ -853,7 +796,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   ))}
                 </div>
 
-                {/* Resend OTP & Change Email info */}
                 <div className="flex flex-col items-center gap-2 text-xs">
                   <div className="text-slate-400">
                     {countdown > 0 ? (
@@ -894,7 +836,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </button>
                 </div>
 
-                {/* Verify Button */}
                 <Button
                   type="submit"
                   isLoading={isLoading}
@@ -908,12 +849,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 5: INLINE LEGACY PASSWORD REDO / UPGRADE VIEW */}
-          {/* ========================================================================= */}
           {stage === 'must-reset-password' && (
             <>
-              {/* Header */}
               <div className="space-y-1.5">
                 <div className="h-11 w-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200/60 shadow-xs mb-1">
                   <ShieldAlert className="h-5 w-5" />
@@ -940,10 +877,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
               )}
 
-              {/* Form */}
               <form onSubmit={handleLegacyPasswordSubmit} className="space-y-4">
                 
-                {/* New Password */}
                 <div className="space-y-1.5">
                   <label htmlFor="new_password" className="block text-sm font-semibold text-[var(--ink)]">
                     New Standard Password
@@ -970,14 +905,12 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 </div>
 
-                {/* Live Password Strength Indicator & Checklist */}
                 <PasswordStrengthIndicator
                   password={newPassword}
                   userContext={{ name: email.split('@')[0], email }}
                   showChecklist={true}
                 />
 
-                {/* Confirm New Password */}
                 <div className="space-y-1.5">
                   <label htmlFor="confirm_password" className="block text-sm font-semibold text-[var(--ink)]">
                     Confirm New Password
@@ -1003,7 +936,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 </div>
 
-                {/* Submit & Return buttons */}
                 <div className="pt-2 space-y-2.5">
                   <Button
                     type="submit"
@@ -1030,12 +962,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 6: INLINE SET NEW PASSWORD (FROM RESET TOKEN) */}
-          {/* ========================================================================= */}
           {stage === 'set-new-password' && (
             <>
-              {/* Header */}
               <div className="space-y-1.5">
                 <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200/60 shadow-xs mb-1">
                   <KeyRound className="h-5 w-5" />
@@ -1075,10 +1003,8 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                 </div>
               )}
 
-              {/* Form */}
               <form onSubmit={handleTokenResetSubmit} className="space-y-4">
                 
-                {/* New Password */}
                 <div className="space-y-1.5">
                   <label htmlFor="token_new_password" className="block text-sm font-semibold text-[var(--ink)]">
                     New Standard Password
@@ -1105,14 +1031,12 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 </div>
 
-                {/* Live Password Strength Indicator & Checklist */}
                 <PasswordStrengthIndicator
                   password={newPassword}
                   userContext={{ email: email || searchParams.get('email') || '' }}
                   showChecklist={true}
                 />
 
-                {/* Confirm New Password */}
                 <div className="space-y-1.5">
                   <label htmlFor="token_confirm_password" className="block text-sm font-semibold text-[var(--ink)]">
                     Confirm New Password
@@ -1138,7 +1062,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
                   </div>
                 </div>
 
-                {/* Submit & Return buttons */}
                 <div className="pt-2 space-y-2.5">
                   <Button
                     type="submit"
@@ -1164,9 +1087,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
             </>
           )}
 
-          {/* ========================================================================= */}
-          {/* STAGE 7: INLINE PASSWORD RESET SUCCESS CONFIRMATION */}
-          {/* ========================================================================= */}
           {stage === 'reset-success' && (
             <div className="text-center space-y-5 py-3 animate-in fade-in">
               <div className="h-16 w-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200 shadow-md">
@@ -1202,7 +1122,6 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
 
         </div>
 
-        {/* Sign Up Link */}
         {stage === 'credentials' && (
           <div className="text-center text-xs text-slate-500 mt-4">
             Don't have an account yet?{' '}

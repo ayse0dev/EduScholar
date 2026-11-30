@@ -60,10 +60,8 @@ export function RegisterPage() {
     <div className="auth-split">
       <AuthBrandPanel />
       
-      {/* Right Side Container */}
       <div className="auth-pane flex-col items-center justify-center-safe">
         
-        {/* Top Back to Home Navigation */}
         <div className="w-full max-w-[400px] mb-3 flex items-center justify-between">
           <Link
             to="/"
@@ -74,10 +72,8 @@ export function RegisterPage() {
           </Link>
         </div>
 
-        {/* Card */}
         <div className="auth-card w-full max-w-[400px] space-y-6">
           
-          {/* Header */}
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1">
               <Sparkles className="h-3 w-3" />
@@ -113,10 +109,8 @@ export function RegisterPage() {
             </div>
           )}
 
-          {/* Form */}
           <form onSubmit={submit} className="space-y-4">
             
-            {/* Full Name */}
             <div className="space-y-1.5">
               <label htmlFor="name" className="block text-sm font-semibold text-[var(--ink)]">
                 Full Name
@@ -132,7 +126,6 @@ export function RegisterPage() {
               />
             </div>
 
-            {/* Email Address */}
             <div className="space-y-1.5">
               <label htmlFor="email" className="block text-sm font-semibold text-[var(--ink)]">
                 Email Address
@@ -149,7 +142,6 @@ export function RegisterPage() {
               />
             </div>
 
-            {/* Password */}
             <div className="space-y-1.5">
               <label htmlFor="password" className="block text-sm font-semibold text-[var(--ink)]">
                 Password
@@ -180,7 +172,6 @@ export function RegisterPage() {
               />
             </div>
 
-            {/* Confirm Password */}
             <div className="space-y-1.5">
               <label htmlFor="confirm" className="block text-sm font-semibold text-[var(--ink)]">
                 Confirm Password
@@ -196,7 +187,6 @@ export function RegisterPage() {
               />
             </div>
 
-            {/* Terms & Privacy Consent Checkbox (DPA RA 10173 Compliant) */}
             <label className="flex items-start gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none py-1">
               <input
                 type="checkbox"
@@ -215,7 +205,6 @@ export function RegisterPage() {
               </span>
             </label>
 
-            {/* Submit Button */}
             <div className="pt-2">
               <Button
                 type="submit"
@@ -228,7 +217,6 @@ export function RegisterPage() {
           </form>
         </div>
 
-        {/* Subtle Sign In link below card */}
         <div className="text-center text-xs text-slate-400 mt-5">
           Already have an account?{' '}
           <Link

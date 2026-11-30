@@ -1,12 +1,8 @@
-// backend/routes/communication.js
 const express = require('express');
 const router = express.Router();
 const communicationService = require('../services/communicationService');
 const authMiddleware = require('../middleware/auth');
 
-// @route   GET /api/communication/announcements
-// @desc    Get all active announcements
-// @access  Public / Authenticated
 router.get('/announcements', async (req, res) => {
   try {
     const announcements = await communicationService.getAnnouncements(req.query);
@@ -17,9 +13,6 @@ router.get('/announcements', async (req, res) => {
   }
 });
 
-// @route   POST /api/communication/announcements
-// @desc    Create and broadcast bulk announcement
-// @access  Staff / Admin only
 router.post('/announcements', authMiddleware, async (req, res) => {
   try {
     if (req.user?.role === 'student') {
@@ -37,9 +30,6 @@ router.post('/announcements', authMiddleware, async (req, res) => {
   }
 });
 
-// @route   GET /api/communication/conversations
-// @desc    Get chat conversation threads for the current user
-// @access  Authenticated
 router.get('/conversations', authMiddleware, async (req, res) => {
   try {
     const threads = await communicationService.getConversations(req.user);
@@ -50,9 +40,6 @@ router.get('/conversations', authMiddleware, async (req, res) => {
   }
 });
 
-// @route   GET /api/communication/messages/:conversationId
-// @desc    Get message history for a conversation
-// @access  Authenticated
 router.get('/messages/:conversationId', authMiddleware, async (req, res) => {
   try {
     const messages = await communicationService.getMessages(req.params.conversationId, req.user);
@@ -63,9 +50,6 @@ router.get('/messages/:conversationId', authMiddleware, async (req, res) => {
   }
 });
 
-// @route   POST /api/communication/messages
-// @desc    Send a new message in a conversation thread
-// @access  Authenticated
 router.post('/messages', authMiddleware, async (req, res) => {
   try {
     const message = await communicationService.sendMessage(req.body, req.user);

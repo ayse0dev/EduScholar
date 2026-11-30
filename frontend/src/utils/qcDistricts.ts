@@ -1,5 +1,3 @@
-// frontend/src/utils/qcDistricts.ts
-
 export interface DistrictBarangayMapping {
   district: string;
   name: string;

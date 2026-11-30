@@ -1,4 +1,3 @@
-// frontend/src/components/common/PasswordStrengthIndicator.tsx
 import React from 'react';
 import { Check, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { validateStandardPassword, type PasswordRuleResult } from '../../utils/passwordValidation';
@@ -80,7 +79,6 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
 
   return (
     <div className="p-3.5 bg-slate-50 dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs animate-in fade-in">
-      {/* Strength Bar */}
       <div className="space-y-1">
         <div className="flex items-center justify-between text-[11px] font-bold">
           <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
@@ -113,7 +111,6 @@ export const PasswordStrengthIndicator: React.FC<PasswordStrengthIndicatorProps>
         </div>
       </div>
 
-      {/* Checklist */}
       {showChecklist && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[11px]">
           {checklist.map((item, idx) => (

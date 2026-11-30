@@ -12,8 +12,6 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { createApplication, getMyApplications } from '../api/applications';
 
-// Only bursaries from the city catalog (database) can be applied for here.
-// Provider listings (external opportunities) and offline samples are informational.
 type AppRow = { status?: string; program_id?: string };
 type BursaryItem = Bursary & { source?: 'catalog' | 'provider' | 'sample'; requirement_notes?: string };
 
@@ -121,7 +119,6 @@ export const BursariesPage: React.FC = () => {
           .map((a) => String(a.program_id || '').replace(/^bursary-/, ''));
         if (mounted) setAppliedIds(ids);
       } catch {
-        // not signed in or offline: leave empty
       }
     };
     load();
@@ -207,7 +204,6 @@ export const BursariesPage: React.FC = () => {
         </Badge>
       </div>
 
-      {/* Nested Tabs: Federal Bursaries, Institutional Hardship Funds, Emergency Aid */}
       <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         {[
           { id: 'federal', label: 'Federal Bursaries' },

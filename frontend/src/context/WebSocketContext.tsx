@@ -1,4 +1,3 @@
-// frontend/src/context/WebSocketContext.tsx
 import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
 
@@ -47,25 +46,21 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             const dbEvent = payload as DatabaseEvent;
             setLastEvent(dbEvent);
 
-            // Notify specific table subscribers (e.g. ApplicationProgressTracker, Header notifications)
             const tableSubs = subscribersRef.current.get(dbEvent.table);
             if (tableSubs) {
               tableSubs.forEach((cb) => cb(dbEvent));
             }
 
-            // Trigger custom event so header notification bell badge updates in real time
             window.dispatchEvent(new Event('qc_new_notification'));
 
-            // Strict once-only toast deduplication & 15-second freshness filter
             if (dbEvent.table === 'notifications') {
               const notif = dbEvent.record || {};
               const notifId = notif.id || `${notif.title}_${notif.created_at || dbEvent.timestamp}`;
               const toastKey = `qc_toast_shown_${notifId}`;
               
-              // Calculate event age
               const eventTime = notif.created_at || dbEvent.timestamp;
               const ageMs = eventTime ? Date.now() - new Date(eventTime).getTime() : 999999;
-              const isFresh = ageMs >= 0 && ageMs < 15000; // Fresh within 15 seconds
+              const isFresh = ageMs >= 0 && ageMs < 15000;
 
               let alreadyShown = false;
               try {
@@ -74,7 +69,6 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
                 }
               } catch (_) {}
 
-              // Only pop up toast ONCE for fresh notifications created in real time right now
               if (isFresh && !alreadyShown) {
                 try {
                   localStorage.setItem(toastKey, 'true');
@@ -106,13 +100,11 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             }
           }
         } catch (e) {
-          // ignore parsing errors for non-json
         }
       };
 
       ws.onclose = () => {
         setIsConnected(false);
-        // Automatic reconnection attempt after 4 seconds
         setTimeout(connect, 4000);
       };
 
@@ -120,7 +112,6 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setIsConnected(false);
       };
     } catch (e) {
-      // Local development offline fallback
     }
   }, []);
 

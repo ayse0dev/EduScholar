@@ -1,5 +1,3 @@
-// frontend/src/services/api.ts
-
 import axios from 'axios';
 
 const apiBaseUrl = (import.meta as any).env?.VITE_API_URL || '/api';
@@ -11,7 +9,6 @@ export const api = axios.create({
   },
 });
 
-// Interceptor for Auth token
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -20,7 +17,6 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor: Automatic Localhost failover when network connection drops
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -44,7 +40,6 @@ api.interceptors.response.use(
   }
 );
 
-// Reconnection Listener: Auto-sync flush when internet connection is restored
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => {
     console.log('🌐 Internet connection restored. Triggering auto-sync to cloud...');
@@ -53,7 +48,6 @@ if (typeof window !== 'undefined') {
   });
 }
 
-// Mock Fallback for Client-Side AI Matching Simulation
 export const processAiApplicationMatch = (formData: Record<string, any>) => {
   const gwa = Number(formData.gwa) || 1.75;
   const income = Number(formData.annualIncome) || 120000;
@@ -93,7 +87,6 @@ export const processAiApplicationMatch = (formData: Record<string, any>) => {
     },
   ];
 
-  // Save to localStorage for dashboard AI recommendation cards
   localStorage.setItem('student_ai_matches', JSON.stringify(matches));
   localStorage.setItem('student_submitted_application', JSON.stringify(formData));
 

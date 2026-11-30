@@ -10,8 +10,6 @@ if (fs.existsSync(envLocalPath)) {
   require('dotenv').config({ path: envLocalPath });
 }
 require('dotenv').config();
-// LOCAL_ONLY=true: ../.env.local (loaded first) points DATABASE_URL at an online database. Put it back to the
-// local one from backend/.env so nothing (queries, realtime listener, sync) reaches the cloud while testing.
 if (String(process.env.LOCAL_ONLY || '').toLowerCase() === 'true') {
   const localEnv = require('dotenv').parse(fs.readFileSync(path.join(__dirname, '.env')));
   process.env.DATABASE_URL = localEnv.DATABASE_URL || `postgresql://localhost:5432/${localEnv.DB_NAME || 'eduscholar'}`;
@@ -101,7 +99,6 @@ app.use(
 );
 app.use(express.json());
 
-// Middleware: Ensure DB initialization on all hosting platforms (Railway, Localhost, Vercel)
 app.use(async (req, res, next) => {
   try {
     await initDb();
@@ -109,7 +106,6 @@ app.use(async (req, res, next) => {
   next();
 });
 
-// Security Response Headers
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -118,7 +114,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// API Rate Limiting & DoS Protection
 const { generalLimiter } = require('./middleware/rateLimiter');
 app.use('/api', generalLimiter);
 
@@ -178,7 +173,6 @@ app.get(['/api/health', '/health'], async (req, res) => {
   const db = await checkDatabase();
   const { ok, ...database } = db;
   res.set('Cache-Control', 'no-store');
-  // 200 only when a database really answered; 503 otherwise so monitors and platforms see the failure.
   res.status(ok ? 200 : 503).json({
     status: ok ? 'online' : 'database unavailable',
     system: 'EduScholar Quezon City Scholarship Management System',
@@ -246,7 +240,6 @@ app.post('/api/sync/trigger', (req, res) => {
   res.json({ message: 'Sync cycle triggered in background' });
 });
 
-// Guard server.listen & persistent socket services when running as standalone Node process (e.g. Railway/Localhost) vs Vercel Serverless
 if (!process.env.VERCEL && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
   try {
     initSocketServer(server);

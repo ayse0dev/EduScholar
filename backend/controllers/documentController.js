@@ -1,8 +1,5 @@
-// backend/controllers/documentController.js
 const documentModel = require('../models/documentModel');
 
-// @desc   Get documents (role-aware: student gets own, admin can query all or by userId/applicationId)
-// @route  GET /api/documents
 const getMyDocuments = async (req, res) => {
   try {
     if (req.user.role !== 'student') {
@@ -26,8 +23,6 @@ const getMyDocuments = async (req, res) => {
   }
 };
 
-// @desc   Upload a document (metadata + optional fileData)
-// @route  POST /api/documents
 const createDocument = async (req, res) => {
   try {
     const { name, category, size, expiryDate, applicationId, fileData, mimeType, filePath } = req.body;
@@ -49,8 +44,6 @@ const createDocument = async (req, res) => {
   }
 };
 
-// @desc   Delete a document
-// @route  DELETE /api/documents/:id
 const deleteDocument = async (req, res) => {
   try {
     const removed = await documentModel.remove(req.params.id);
