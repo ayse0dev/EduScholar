@@ -6,6 +6,7 @@ import TopBar from './TopBar';
 import MobileNavigation from './MobileNavigation';
 import MobileMoreSheet from './MobileMoreSheet';
 import { AIChatWidget } from '../layout/AIChatWidget';
+import { ScrollMotion } from '../public/ScrollMotion';
 import type { NavItem } from './types';
 
 const EXTRA_TITLES: [RegExp, string][] = [
@@ -52,7 +53,8 @@ export default function PortalShell({ title, items }: { title: string; items: Na
         <Sidebar ref={asideRef} title={title} items={items} />
         <div className="portal-body">
           <TopBar title={pageTitle} collapsed={collapsed} drawerOpen={drawerOpen} onToggle={toggleSidebar} />
-          <main id="main">
+          <main id="main" data-scroll-root>
+            <ScrollMotion />
             <div className="fade-in" key={pathname}>
               <Outlet />
             </div>

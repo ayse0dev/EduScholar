@@ -2,15 +2,22 @@ import React, { useState, useEffect } from 'react';
 import {
   GraduationCap,
   ChevronDown,
+  ChevronRight,
   FileText,
   CheckCircle2,
+  Check,
+  ArrowRight,
   BookOpen,
   AlertTriangle,
-  X
+  X,
+  School,
+  Award,
+  Wrench,
+  PenLine,
+  type LucideIcon,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
-import { Badge } from '../../components/ui/Badge';
 import { Card } from '../../components/ui/Card';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -46,6 +53,14 @@ interface ScholarshipProgramCategory {
   summary: string;
   subCategories: SubCategoryInfo[];
 }
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  shs: School,
+  tertiary: GraduationCap,
+  postgrad: Award,
+  'continuing-vocational': Wrench,
+  'creative-writing': PenLine,
+};
 
 const SCHOLARSHIP_DATA: ScholarshipProgramCategory[] = [
   {
@@ -332,7 +347,8 @@ export const ScholarProgAvailablePage: React.FC = () => {
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  const [openCategoryAccordion, setOpenCategoryAccordion] = useState<string>('');
+  const [activeCategoryId, setActiveCategoryId] = useState<string>(SCHOLARSHIP_DATA[0].id);
+  const activeCategory = SCHOLARSHIP_DATA.find((c) => c.id === activeCategoryId) ?? SCHOLARSHIP_DATA[0];
   const [blockedModalOpen, setBlockedModalOpen] = useState(false);
 
   const [activeApp, setActiveApp] = useState<any | null>(null);
@@ -414,6 +430,20 @@ export const ScholarProgAvailablePage: React.FC = () => {
     }
   }, [syncApplicationFromDb]);
 
+  const slotsFor = (sub: SubCategoryInfo) => {
+    const subId = String(sub.id || '').toLowerCase();
+    const subTitle = String(sub.title || '').toLowerCase();
+    const match = dbScholarships.find((s) => {
+      const code = String(s.program_code || s.id || '').toLowerCase();
+      const title = String(s.title || s.short_title || '').toLowerCase();
+      return code.includes(subId) || subId.includes(code) || title.includes(subTitle) || subTitle.includes(title);
+    });
+    const slots = match?.slots ? Number(match.slots) : 500;
+    const applied = Number(match?.applied_count ?? match?.appliedCount ?? 0);
+    const available = match?.available_slots !== undefined ? Number(match.available_slots) : Math.max(0, slots - applied);
+    return { slots, available };
+  };
+
   const handleApply = async (programId: string) => {
     if (!user) {
       navigate('/login?redirect=' + encodeURIComponent('/student/application-form?program=' + programId));
@@ -482,170 +512,169 @@ export const ScholarProgAvailablePage: React.FC = () => {
       />
 
       <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16 flex-1 w-full">
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
-                {t('prog.accordionTitle')}
-              </h2>
-              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
-                {t('prog.accordionSubtitle')}
-              </p>
-            </div>
+        <section className="space-y-5">
+          <div>
+            <h2 className="font-heading font-bold text-xl sm:text-2xl text-[var(--heading)]">
+              {t('prog.accordionTitle')}
+            </h2>
+            <p className="text-sm text-[var(--ink-soft)] mt-1">
+              {t('prog.accordionSubtitle')}
+            </p>
           </div>
 
-          <div className="space-y-4">
-            {SCHOLARSHIP_DATA.map((cat) => {
-              const isOpen = openCategoryAccordion === cat.id;
-
-              return (
-                <Card
-                  key={cat.id}
-                  className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)] overflow-hidden transition-all"
-                >
+          <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)] items-start">
+            <nav
+              aria-label="Scholarship categories"
+              className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 snap-x lg:sticky lg:top-24"
+            >
+              {SCHOLARSHIP_DATA.map((cat) => {
+                const Icon = CATEGORY_ICONS[cat.id] ?? GraduationCap;
+                const selected = cat.id === activeCategory.id;
+                return (
                   <button
+                    key={cat.id}
                     type="button"
-                    onClick={() => setOpenCategoryAccordion(isOpen ? '' : cat.id)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                    aria-pressed={selected}
+                    aria-controls="scholarship-tracks"
+                    onClick={() => setActiveCategoryId(cat.id)}
+                    className={`snap-start shrink-0 lg:shrink w-[220px] lg:w-full flex items-center gap-3 p-3 rounded-[var(--gs-radius)] border text-left transition-all cursor-pointer ${
+                      selected
+                        ? 'text-[color:var(--on-brand)] bg-[var(--brand)] border-[var(--brand)] shadow-[var(--shadow)]'
+                        : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:border-[color-mix(in_srgb,var(--brand)_40%,var(--line))] hover:bg-[var(--brand-soft)]'
+                    }`}
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] font-bold">
-                        <GraduationCap className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">
-                            {cat.title}
-                          </h3>
-                          <Badge variant="primary" size="sm" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] font-bold">
-                            {cat.badge}
-                          </Badge>
-                        </div>
-                        <p className="text-xs text-[var(--ink-soft)] mt-1 max-w-2xl">
-                          {cat.summary}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-xs font-bold text-[var(--brand)] hidden sm:inline">
-                        {isOpen ? 'Collapse Track Info' : `View ${cat.subCategories.length} Sub-Categories`}
+                    <span
+                      className={`h-10 w-10 rounded-[var(--gs-radius-sm)] flex items-center justify-center shrink-0 ${
+                        selected ? 'bg-white/20' : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold text-sm leading-snug">{cat.shortTitle}</span>
+                      <span className={`block text-xs mt-0.5 ${selected ? 'opacity-85' : 'text-[var(--ink-soft)]'}`}>
+                        {cat.subCategories.length} {cat.subCategories.length === 1 ? 'track' : 'tracks'} · {cat.level}
                       </span>
-                      <div className={`p-2 rounded-[var(--gs-radius-sm)] bg-[var(--surface-3)] text-[var(--ink-soft)] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
-                        <ChevronDown className="h-4 w-4" />
-                      </div>
-                    </div>
+                    </span>
+                    <ChevronRight
+                      className={`h-4 w-4 shrink-0 hidden lg:block ${selected ? '' : 'text-[var(--ink-soft)]'}`}
+                      aria-hidden="true"
+                    />
                   </button>
+                );
+              })}
+            </nav>
 
-                  {isOpen && (
-                    <div className="p-6 pt-0 border-t border-[var(--line-soft)] space-y-6 animate-in fade-in duration-200">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
-                        {cat.subCategories.map((sub, idx) => (
-                          <Card
-                            key={idx}
-                            className="bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius)] p-5 flex flex-col justify-between space-y-4"
-                          >
-                            <div className="space-y-3">
-                              <div className="flex items-start justify-between gap-2">
-                                <h4 className="font-heading font-bold text-base text-[var(--ink)] ">
-                                  {sub.title}
-                                </h4>
-                                <Badge variant="success" size="sm" className="font-bold shrink-0">
-                                  {sub.totalMax}
-                                </Badge>
-                              </div>
+            <div id="scholarship-tracks" key={activeCategory.id} className="space-y-4 min-w-0 animate-in fade-in duration-300">
+              <div className="p-5 sm:p-6 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[var(--brand-soft)] text-[var(--brand-dark)] text-xs font-bold">
+                  {activeCategory.badge}
+                </span>
+                <h3 className="font-heading font-bold text-lg sm:text-xl text-[var(--heading)] mt-2.5">
+                  {activeCategory.title}
+                </h3>
+                <p className="text-sm text-[var(--ink-soft)] mt-1.5 leading-relaxed max-w-3xl">
+                  {activeCategory.summary}
+                </p>
+              </div>
 
-                              {(() => {
-                                const dbMatch = dbScholarships.find((s) => {
-                                  const pCode = String(s.program_code || s.id || '').toLowerCase();
-                                  const pTitle = String(s.title || s.short_title || '').toLowerCase();
-                                  const subIdClean = String(sub.id || '').toLowerCase();
-                                  const subTitleClean = String(sub.title || '').toLowerCase();
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                {activeCategory.subCategories.map((sub) => {
+                  const { slots, available } = slotsFor(sub);
+                  const share = slots > 0 ? Math.min(100, Math.round((available / slots) * 100)) : 0;
+                  const low = share <= 25;
+                  return (
+                    <article
+                      key={sub.id}
+                      className="flex flex-col p-5 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow)] hover:border-[color-mix(in_srgb,var(--brand)_35%,var(--line))] transition-all"
+                    >
+                      <h4 className="font-heading font-bold text-base text-[var(--heading)] leading-snug">{sub.title}</h4>
+                      <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">Total grant</p>
+                      <p className="text-lg font-bold text-[var(--brand-dark)] leading-tight">{sub.totalMax}</p>
 
-                                  return (
-                                    pCode.includes(subIdClean) ||
-                                    subIdClean.includes(pCode) ||
-                                    pTitle.includes(subTitleClean) ||
-                                    subTitleClean.includes(pTitle)
-                                  );
-                                });
+                      <dl className="grid grid-cols-2 gap-2 mt-4 text-xs">
+                        <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)]">
+                          <dt className="text-[var(--ink-soft)] font-semibold">Tuition grant</dt>
+                          <dd className="m-0 mt-0.5 font-bold text-[var(--ink)]">{sub.tuitionGrant}</dd>
+                        </div>
+                        <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)]">
+                          <dt className="text-[var(--ink-soft)] font-semibold">Living stipend</dt>
+                          <dd className="m-0 mt-0.5 font-bold text-[var(--ink)]">{sub.stipend}</dd>
+                        </div>
+                      </dl>
 
-                                const slots = dbMatch?.slots ? Number(dbMatch.slots) : 500;
-                                const applied = dbMatch?.applied_count !== undefined
-                                  ? Number(dbMatch.applied_count)
-                                  : (dbMatch?.appliedCount !== undefined ? Number(dbMatch.appliedCount) : 0);
-                                const available = dbMatch?.available_slots !== undefined
-                                  ? Number(dbMatch.available_slots)
-                                  : Math.max(0, slots - applied);
-
-                                return (
-                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                                    <div className="p-2.5 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
-                                      <span className="text-[0.72rem] text-[var(--ink-soft)] font-semibold block">Tuition Fee Grant</span>
-                                      <span className="font-bold text-[var(--brand)] ">{sub.tuitionGrant}</span>
-                                    </div>
-                                    <div className="p-2.5 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
-                                      <span className="text-[0.72rem] text-[var(--ink-soft)] font-semibold block">Living Stipend</span>
-                                      <span className="font-bold text-[var(--ok)] ">{sub.stipend}</span>
-                                    </div>
-                                    <div className="p-2.5 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] ">
-                                      <span className="text-[0.72rem] text-[var(--ink-soft)] font-semibold block">Live Available Slots</span>
-                                      <span className="font-bold text-[var(--warn)] flex items-center gap-1 mt-0.5">
-                                        <span className="h-2 w-2 rounded-full bg-[var(--warn)] animate-pulse shrink-0" />
-                                        {available.toLocaleString()} / {slots.toLocaleString()} slots
-                                      </span>
-                                    </div>
-                                  </div>
-                                );
-                              })()}
-
-                              <div className="space-y-1.5 pt-1">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)] flex items-center gap-1.5">
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brand)]" /> Qualifications & GWA
-                                </span>
-                                <ul className="space-y-1 text-xs text-[var(--ink)] pl-1">
-                                  {sub.qualifications.map((q, qIdx) => (
-                                    <li key={qIdx} className="flex items-start gap-2">
-                                      <span className="text-[var(--brand)] font-bold">•</span>
-                                      <span>{q}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-
-                              <div className="space-y-1.5 pt-1 border-t border-[var(--line)] ">
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)] flex items-center gap-1.5">
-                                  <FileText className="h-3.5 w-3.5 text-[var(--warn)]" /> Documentary Attachments
-                                </span>
-                                <ul className="space-y-1 text-xs text-[var(--ink-soft)] pl-1">
-                                  {sub.documents.map((d, dIdx) => (
-                                    <li key={dIdx} className="flex items-start gap-2">
-                                      <span className="text-[var(--warn)] font-bold">•</span>
-                                      <span>{d}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-
-                            <div className="pt-2">
-                              <Button
-                                variant="primary"
-                                size="sm"
-                                onClick={() => handleApply(sub.id)}
-                                className="w-full font-bold text-xs bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white cursor-pointer shadow-xs hover:shadow-[var(--shadow-sm)] transition-all"
-                              >
-                                Apply for {sub.title} →
-                              </Button>
-                            </div>
-                          </Card>
-                        ))}
+                      <div className="mt-4">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-[var(--ink-soft)]">Slots open</span>
+                          <span className={`font-bold ${low ? 'text-[var(--warn)]' : 'text-[var(--ok)]'}`}>
+                            {available.toLocaleString()} of {slots.toLocaleString()}
+                          </span>
+                        </div>
+                        <div
+                          className="mt-1.5 h-2 rounded-full bg-[var(--surface-3)] overflow-hidden"
+                          role="meter"
+                          aria-label="Slots open"
+                          aria-valuemin={0}
+                          aria-valuemax={slots}
+                          aria-valuenow={available}
+                        >
+                          <div
+                            className={`h-full rounded-full ${low ? 'bg-[var(--warn)]' : 'bg-[var(--ok)]'}`}
+                            style={{ width: `${share}%` }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </Card>
-              );
-            })}
+
+                      <div className="mt-4 mb-5 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+                        <details className="group py-2.5">
+                          <summary className="flex items-center justify-between gap-2 cursor-pointer list-none text-sm font-semibold text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+                            <span className="flex items-center gap-2">
+                              <CheckCircle2 className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" /> Who can apply
+                              <span className="text-xs font-medium text-[var(--ink-soft)]">({sub.qualifications.length})</span>
+                            </span>
+                            <ChevronDown className="h-4 w-4 text-[var(--ink-soft)] transition-transform group-open:rotate-180" aria-hidden="true" />
+                          </summary>
+                          <ul className="mt-2.5 space-y-1.5 text-xs text-[var(--ink)] leading-relaxed">
+                            {sub.qualifications.map((q, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <Check className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[var(--ok)]" aria-hidden="true" />
+                                <span>{q}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                        <details className="group py-2.5">
+                          <summary className="flex items-center justify-between gap-2 cursor-pointer list-none text-sm font-semibold text-[var(--ink)] [&::-webkit-details-marker]:hidden">
+                            <span className="flex items-center gap-2">
+                              <FileText className="h-4 w-4 text-[var(--warn)]" aria-hidden="true" /> Documents to prepare
+                              <span className="text-xs font-medium text-[var(--ink-soft)]">({sub.documents.length})</span>
+                            </span>
+                            <ChevronDown className="h-4 w-4 text-[var(--ink-soft)] transition-transform group-open:rotate-180" aria-hidden="true" />
+                          </summary>
+                          <ul className="mt-2.5 space-y-1.5 text-xs text-[var(--ink-soft)] leading-relaxed">
+                            {sub.documents.map((d, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <FileText className="h-3.5 w-3.5 mt-0.5 shrink-0 text-[var(--ink-soft)]" aria-hidden="true" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      </div>
+
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => handleApply(sub.id)}
+                        className="text-[color:var(--on-brand)] mt-auto w-full font-bold text-sm bg-[var(--brand)] hover:bg-[var(--brand-dark)] cursor-pointer"
+                      >
+                        Apply now <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
 

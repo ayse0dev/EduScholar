@@ -108,7 +108,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'prog.heroTitle': 'QC Scholars’ Guide & Available Programs',
     'prog.heroSubtitle': 'The Quezon City Scholarship Program (QCSP) aims to provide financial assistance in the form of tuition fee grants and living stipends to deserving and underprivileged students across Senior High School, Tertiary, Postgraduate, and Vocational levels.',
     'prog.accordionTitle': 'Scholarship Categories & Track Details',
-    'prog.accordionSubtitle': 'Click each category drawer to view specific sub-tracks, grant values, eligibility requirements, and documentary attachments.',
+    'prog.accordionSubtitle': 'Pick a category to see its tracks, grant amounts, who can apply, and the documents to prepare.',
 
     'footer.rights': 'All rights reserved. Quezon City Government.',
     'footer.disclaimer': 'Official eServices platform of Quezon City Local Government Unit.',
@@ -213,7 +213,7 @@ export const DICTIONARY: Record<Language, Record<string, string>> = {
     'prog.heroTitle': 'Gabay sa mga Iskolar ng QC at mga Bukas na Programa',
     'prog.heroSubtitle': 'Ang Quezon City Scholarship Program (QCSP) ay naglalayong magkaloob ng tulong-pinansyal sa anyo ng tulong sa matrikula at living stipend sa mga karapat-dapat at kapus-palad na mag-aaral sa Senior High School, Kolehiyo, Postgraduate, at Vocational na antas.',
     'prog.accordionTitle': 'Mga Kategorya ng Iskolarship at Detalye ng Track',
-    'prog.accordionSubtitle': 'I-click ang bawat drawer upang makita ang mga tiyak na sub-track, halaga ng grant, mga kwalipikasyon, at kinakailangang dokumento.',
+    'prog.accordionSubtitle': 'Pumili ng kategorya upang makita ang mga track, halaga ng grant, sino ang maaaring mag-apply, at mga dokumentong ihahanda.',
 
     'footer.rights': 'Lahat ng karapatan ay nakalaan. Pamahalaang Lungsod Quezon.',
     'footer.disclaimer': 'Opisyal na platapormang eServices ng Pamahalaang Lungsod Quezon.',

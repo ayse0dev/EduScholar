@@ -42,7 +42,7 @@ export function ScrollMotion() {
   useEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
-    const root = (bar.closest('.gs-particle-page') as HTMLElement | null) ?? document.body;
+    const root = (bar.closest('[data-scroll-root], .gs-particle-page') as HTMLElement | null) ?? document.body;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let frame = 0;
