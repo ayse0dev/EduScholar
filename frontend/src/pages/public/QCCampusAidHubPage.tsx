@@ -8,11 +8,13 @@ import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 export const QCCampusAidHubPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] flex flex-col font-sans transition-colors duration-200 gs-particle-page">
       <InteractiveBackground />
+      <ScrollMotion />
       <PublicHeader />
 
       <main className="flex-1 pb-16">

@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 export const QCeServicesHomePage: React.FC = () => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -192,6 +193,7 @@ export const QCeServicesHomePage: React.FC = () => {
   return (
     <div className={`min-h-screen font-sans selection:bg-primary/20 transition-colors duration-300 bg-[var(--surface)] text-[var(--ink)] gs-particle-page`}>
       <InteractiveBackground />
+      <ScrollMotion />
       <header className={`w-full shadow-[var(--shadow)] relative z-30 transition-colors duration-300 bg-[var(--surface)]`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">

@@ -14,6 +14,7 @@ import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 export const PublicServicesPortalPage: React.FC = () => {
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -68,6 +69,7 @@ export const PublicServicesPortalPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-blue-600/20 transition-colors duration-200 gs-particle-page">
       <InteractiveBackground />
+      <ScrollMotion />
       <PublicHeader />
 
       <PublicPageHero

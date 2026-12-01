@@ -27,6 +27,7 @@ import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 export const EScholarPage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -180,6 +181,7 @@ export const EScholarPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 gs-particle-page">
       <InteractiveBackground />
+      <ScrollMotion />
       <PublicHeader />
 
       <PublicPageHero

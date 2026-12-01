@@ -165,8 +165,6 @@ a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-int
 .landing-cta .btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
 .landing-cta .btn-ghost:hover { background: rgba(255, 255, 255, .1); color: #fff; border-color: #fff; }
 
-.landing-root.js-reveal .landing-section-gsap { opacity: 0; }
-
 @keyframes landing-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes landing-pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--ok-soft); } 50% { box-shadow: 0 0 0 7px transparent; } }
 
@@ -186,10 +184,8 @@ a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-int
 @media (prefers-reduced-motion: reduce) {
   .landing-orb, .landing-float-card, .landing-trust-dot { animation: none; }
   .landing-feature-card, .landing-stat, .landing-preview-list a, .landing-feature-line, .landing-preview-card { transition: none; }
-  .landing-root.js-reveal .landing-section-gsap { opacity: 1; }
 }
 
-/* Interactive particle background + glass surfaces (landing) */
 .gs-particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .landing-root > main,
 .landing-root > .site-footer { position: relative; z-index: 1; }

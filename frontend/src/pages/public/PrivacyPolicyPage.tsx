@@ -5,12 +5,14 @@ import { useLanguage } from '../../context/LanguageContext';
 
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 export const PrivacyPolicyPage: React.FC = () => {
   const { isTagalog } = useLanguage();
 
   return (
     <div className={`min-h-screen font-sans transition-colors duration-200 bg-[var(--surface-2)] text-[var(--ink)] gs-particle-page`}>
       <InteractiveBackground />
+      <ScrollMotion />
       <PublicHeader />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">

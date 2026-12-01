@@ -23,6 +23,7 @@ import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
+import { ScrollMotion } from '../../components/public/ScrollMotion';
 import api from '../../services/api';
 
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
@@ -138,27 +139,11 @@ export const LandingPage: React.FC = () => {
   useEffect(() => {
     const root = rootRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.classList.add('js-reveal');
     const ctx = gsap.context(() => {
       gsap.fromTo('.landing-hero-gsap', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.09, ease: 'power2.out', clearProps: 'transform' });
     }, root);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          const cards = entry.target.querySelectorAll('.landing-feature-card, .step-card');
-          gsap.fromTo(entry.target, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', clearProps: 'transform' });
-          if (cards.length) gsap.fromTo(cards, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.07, ease: 'power2.out', delay: 0.1, clearProps: 'transform,opacity' });
-        });
-      },
-      { threshold: 0.12 }
-    );
-    root.querySelectorAll('.landing-section-gsap').forEach((el) => observer.observe(el));
     return () => {
-      observer.disconnect();
       ctx.revert();
-      root.classList.remove('js-reveal');
     };
   }, []);
 
@@ -170,10 +155,11 @@ export const LandingPage: React.FC = () => {
         Skip to main content
       </a>
       <InteractiveBackground />
+      <ScrollMotion />
       <PublicHeader />
 
       <main id="main">
-        <section className="landing-hero">
+        <section className="landing-hero" data-scroll-skip>
           <div className="gs-container landing-hero-grid">
             <div className="landing-hero-copy landing-hero-gsap">
               <span className="landing-kicker">
