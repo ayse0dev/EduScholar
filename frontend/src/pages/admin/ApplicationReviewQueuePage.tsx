@@ -8,8 +8,11 @@ import { Badge } from '../../components/ui/Badge';
 import { Modal } from '../../components/ui/Modal';
 import { formatCurrency } from '../../utils/cn';
 import { DocumentAttachmentViewerModal } from '../../components/admin/DocumentAttachmentViewerModal';
+import { DocumentChecksCard } from '../../components/admin/DocumentChecksCard';
+import type { DocCheckResult } from '../../utils/documentCheck';
 import { SendScholarshipNoticeModal, type NoticeRecipient } from '../../components/admin/SendScholarshipNoticeModal';
 import { getMyApplications, updateApplicationStatus } from '../../api/applications';
+import { getPortalSettings } from '../../api/portalSettings';
 import { ALL_SCHOLARSHIP_PROGRAMS, getProgramTermGrant } from '../../utils/scholarshipPrograms';
 import type { Application } from '../../types';
 import { useAutoRefresh } from '../../hooks/useAutoRefresh';
@@ -23,6 +26,8 @@ export interface ReviewDocItem {
   uploadedAt?: string;
   verified?: boolean;
   category?: string;
+  fileData?: string;
+  mimeType?: string;
 }
 
 export interface ReviewApplication {
@@ -45,6 +50,8 @@ export interface ReviewApplication {
   schoolEndorsed?: boolean;
   formData?: any;
   phone?: string;
+  declaredGwa?: number | null;
+  documentChecks?: Record<string, DocCheckResult> | null;
 }
 
 export interface ApplicationReviewQueuePageProps {
@@ -132,6 +139,8 @@ function mapDbApplicationToReview(app: Application): ReviewApplication {
     schoolEndorsed: isSchoolEndorsed,
     formData: formData,
     phone: formData.mobileNumber || formData.phone || '',
+    declaredGwa: Number.isFinite(parseFloat(String(formData.gwa))) ? parseFloat(String(formData.gwa)) : null,
+    documentChecks: app.document_checks || null,
   };
 }
 
@@ -228,6 +237,29 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
   useEffect(() => {
     loadReviewsFromDb();
   }, []);
+
+  const [autoDocumentCheck, setAutoDocumentCheck] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getPortalSettings()
+      .then((res) => {
+        if (active) setAutoDocumentCheck(res.data?.data?.autoDocumentCheck !== false);
+      })
+      .catch(() => {
+        if (active) setAutoDocumentCheck(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleDocumentChecksSaved = (appId: string, checks: Record<string, DocCheckResult>) => {
+    const merge = (app: ReviewApplication) =>
+      app.id === appId ? { ...app, documentChecks: { ...(app.documentChecks || {}), ...checks } } : app;
+    setApplications((prev) => prev.map(merge));
+    setSelectedApp((prev) => (prev ? merge(prev) : prev));
+  };
 
   useAutoRefresh(loadReviewsFromDb, {
     tableNames: ['applications', 'documents'],
@@ -666,56 +698,20 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <Card className="bg-[var(--brand-soft)] border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
-              <CardHeader className="border-b border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] pb-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--heading)] flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-[var(--brand)] " />
-                    Automated Ingestion & Fraud Pre-Check
-                  </span>
-                  <Badge variant="success" className="text-[0.72rem] py-0.5">
-                    Pre-Check Passed
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
-                    <div>
-                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">MIME & Hash Check</p>
-                      <p className="text-[0.72rem] text-[var(--ink-soft)]">SHA-256 cryptographic check</p>
-                    </div>
-                    <span className="font-bold text-[var(--ok)] text-xs">✅ Clean</span>
-                  </div>
-
-                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
-                    <div>
-                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">OCR Grade Slip</p>
-                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Confidence match ({selectedApp.gpa.toFixed(2)})</p>
-                    </div>
-                    <span className="font-bold text-[var(--ok)] text-xs">✅ 97.4% Match</span>
-                  </div>
-
-                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
-                    <div>
-                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">QC Residency & QCID</p>
-                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Cross-reference municipal records</p>
-                    </div>
-                    <span className="font-bold text-[var(--ok)] text-xs">✅ Validated</span>
-                  </div>
-
-                  <div className="p-3 bg-[var(--surface)] rounded-[var(--gs-radius-sm)] border border-[var(--line)] flex items-center justify-between shadow-2xs">
-                    <div>
-                      <p className="text-[var(--ink-soft)] font-semibold text-[11px]">School Registry Match</p>
-                      <p className="text-[0.72rem] text-[var(--ink-soft)]">Accreditation registry</p>
-                    </div>
-                    <span className={`font-bold text-xs ${selectedApp.school?.includes('Other') ? 'text-[var(--warn)]' : 'text-[var(--ok)] '}`}>
-                      {selectedApp.school?.includes('Other') ? '⚠️ Unlisted School' : '✅ DepEd/CHED Verified'}
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <DocumentChecksCard
+              key={selectedApp.id}
+              applicationId={selectedApp.dbId}
+              applicant={{
+                name: selectedApp.studentName,
+                school: selectedApp.school,
+                gwa: selectedApp.declaredGwa,
+                barangay: selectedApp.formData?.barangay,
+              }}
+              documents={selectedApp.documentsUploaded}
+              savedChecks={selectedApp.documentChecks}
+              onSaved={(checks) => handleDocumentChecksSaved(selectedApp.id, checks)}
+              autoRun={autoDocumentCheck}
+            />
 
             <Card className="bg-[var(--surface)] border-[var(--line)] ">
               <CardHeader className="border-b border-[var(--line-soft)] pb-3">

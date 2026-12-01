@@ -8,6 +8,7 @@ export interface PortalSettingsData {
   closingDate: string;
   closedMessage: string;
   nextCycleOpening: string;
+  autoDocumentCheck?: boolean;
   updatedAt?: string;
 }
 

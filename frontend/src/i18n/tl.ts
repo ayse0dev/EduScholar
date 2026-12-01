@@ -2074,7 +2074,7 @@ const tl: TranslationDictionary = {
   "Validate active units and semester registration": "I-validate ang mga aktibong unit at rehistro sa semestre",
   "Vault File Repository": "Imbakan ng File sa Vault",
   "Vault File Repository: Store, manage, and inspect the current and required attachments submitted with your scholarship application.": "Imbakan ng File sa Vault: Iimbak, pamahalaan, at suriin ang kasalukuyan at kinakailangang attachment na isinumite kasama ng iyong aplikasyon sa iskolarship.",
-  "Vault OCR Verification": "Beripikasyon ng Vault OCR",
+  "Document Check": "Pagsusuri ng Dokumento",
   "Vault Storage": "Storage ng Vault",
   "Verification Complete": "Tapos na ang Beripikasyon",
   "Verification Link Expired": "Nag-expire na ang Verification Link",

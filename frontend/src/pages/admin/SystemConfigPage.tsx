@@ -20,7 +20,6 @@ export const SystemConfigPage: React.FC = () => {
   });
   
   const [maintenanceMode, setMaintenanceMode] = useState(false);
-  const [autoVerification, setAutoVerification] = useState(true);
   const [publicPreChecker, setPublicPreChecker] = useState(true);
   const [mfaEnforced, setMfaEnforced] = useState(true);
 
@@ -54,6 +53,21 @@ export const SystemConfigPage: React.FC = () => {
       );
     } catch (err: any) {
       toast.error('Failed to update portal setting: ' + err.message);
+    }
+  };
+
+  const autoDocumentCheck = portalSettings.autoDocumentCheck !== false;
+
+  const handleToggleAutoDocumentCheck = async () => {
+    const next = !autoDocumentCheck;
+    setPortalSettings((prev) => ({ ...prev, autoDocumentCheck: next }));
+    try {
+      const res = await updatePortalSettings({ autoDocumentCheck: next });
+      if (res.data?.data) setPortalSettings(res.data.data);
+      toast.success(next ? 'Documents will be checked automatically when a reviewer opens an application.' : 'Automatic document check is off. Reviewers can still run it by hand.');
+    } catch (err) {
+      setPortalSettings((prev) => ({ ...prev, autoDocumentCheck: !next }));
+      toast.error('Failed to update setting: ' + (err instanceof Error ? err.message : 'unknown error'));
     }
   };
 
@@ -204,13 +218,22 @@ export const SystemConfigPage: React.FC = () => {
               </button>
             </div>
 
-            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between">
+            <div className="p-3 bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] flex items-center justify-between gap-3">
               <div>
-                <p className="font-bold text-[var(--ink)]">Automated Document Verification</p>
-                <p className="text-[11px] text-[var(--ink-soft)]">AI auto-verification of OCR transcript uploads</p>
+                <p className="font-bold text-[var(--ink)]">Automatic Document Check</p>
+                <p className="text-[11px] text-[var(--ink-soft)]">
+                  Read uploaded PDFs and images on the reviewer's computer when an application is opened. When off, reviewers start the check themselves.
+                </p>
               </div>
-              <button type="button" onClick={() => setAutoVerification(!autoVerification)}>
-                {autoVerification ? <ToggleRight className="h-7 w-7 text-[var(--ok)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoDocumentCheck}
+                aria-label="Automatic document check"
+                onClick={handleToggleAutoDocumentCheck}
+                className="shrink-0"
+              >
+                {autoDocumentCheck ? <ToggleRight className="h-7 w-7 text-[var(--ok)]" /> : <ToggleLeft className="h-7 w-7 text-[var(--ink-soft)]" />}
               </button>
             </div>
 

@@ -1,5 +1,6 @@
 import api from './axios';
 import type { Application } from '../types';
+import type { DocCheckResult } from '../utils/documentCheck';
 
 export const getMyApplications = (params?: { status?: string; type?: string }) => {
   return api.get<Application[]>('/applications', { params });
@@ -65,6 +66,10 @@ export const resubmitApplicationDocument = (
   payload: { documentId: string; name: string; size?: string; fileData?: string; category?: string }
 ) => {
   return api.post<{ success: boolean; message: string; newStatus: string }>(`/applications/${id}/resubmit-document`, payload);
+};
+
+export const saveDocumentChecks = (id: string | number, checks: Record<string, DocCheckResult>) => {
+  return api.put<{ success: boolean; documentChecks: Record<string, DocCheckResult> }>(`/applications/${id}/document-checks`, { checks });
 };
 
 export const sendSchoolVerificationNotice = (id: string | number) => {

@@ -159,6 +159,7 @@ export interface Application {
   applicant_email?: string;
   student_id?: string;
   documents_submitted?: any[];
+  document_checks?: Record<string, import('../utils/documentCheck').DocCheckResult> | null;
   created_at?: string;
   updated_at?: string;
 }

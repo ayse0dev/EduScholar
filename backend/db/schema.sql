@@ -174,6 +174,7 @@ CREATE TABLE applications (
   notes TEXT,
   form_data JSONB DEFAULT '{}',
   documents_submitted JSONB DEFAULT '[]',
+  document_checks JSONB DEFAULT '{}',
   remarks TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()

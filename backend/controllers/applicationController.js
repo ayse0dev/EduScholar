@@ -766,7 +766,65 @@ const sendSchoolVerificationNotice = async (req, res) => {
   }
 };
 
+const CHECK_STATUSES = new Set(['pass', 'warn', 'fail', 'info']);
+const CHECK_OUTCOMES = new Set(['clear', 'review', 'unreadable', 'unsupported', 'error']);
+const CHECK_METHODS = new Set(['pdf-text', 'ocr', 'none']);
+
+const clip = (value, max) => String(value ?? '').slice(0, max);
+
+const cleanDocumentCheck = (docId, raw) => {
+  if (!raw || typeof raw !== 'object') return null;
+  if (!CHECK_OUTCOMES.has(raw.outcome) || !CHECK_METHODS.has(raw.method)) return null;
+  const items = Array.isArray(raw.items) ? raw.items.slice(0, 12) : [];
+  const found = raw.found && typeof raw.found === 'object' ? raw.found : {};
+  const gwa = Number(found.gwa);
+  const confidence = Number(raw.confidence);
+  return {
+    version: Number(raw.version) || 1,
+    docId: clip(docId, 80),
+    fingerprint: clip(raw.fingerprint, 80),
+    checkedAt: new Date().toISOString(),
+    method: raw.method,
+    confidence: raw.confidence === null || !Number.isFinite(confidence) ? null : Math.max(0, Math.min(100, confidence)),
+    outcome: raw.outcome,
+    items: items
+      .filter((it) => it && CHECK_STATUSES.has(it.status))
+      .map((it) => ({ key: clip(it.key, 30), label: clip(it.label, 60), status: it.status, detail: clip(it.detail, 300) })),
+    found: {
+      gwa: found.gwa === null || !Number.isFinite(gwa) ? null : gwa,
+      schoolYears: Array.isArray(found.schoolYears) ? found.schoolYears.slice(0, 6).map((y) => clip(y, 12)) : [],
+      semester: found.semester ? clip(found.semester, 30) : null,
+    },
+  };
+};
+
+const saveDocumentChecks = async (req, res) => {
+  try {
+    const input = req.body && req.body.checks;
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      return res.status(400).json({ message: 'checks must be an object keyed by document id' });
+    }
+    const entries = Object.entries(input).slice(0, 30);
+    const cleaned = {};
+    for (const [docId, raw] of entries) {
+      const result = cleanDocumentCheck(docId, raw);
+      if (result) cleaned[clip(docId, 80)] = { ...result, checkedBy: req.user.id };
+    }
+    if (!Object.keys(cleaned).length) {
+      return res.status(400).json({ message: 'No valid document checks to save' });
+    }
+    const application = await applicationModel.findById(req.params.id);
+    if (!application) return res.status(404).json({ message: 'Application not found' });
+    const saved = await applicationModel.saveDocumentChecks(application.id, cleaned);
+    res.json({ success: true, documentChecks: saved ? saved.document_checks : cleaned });
+  } catch (error) {
+    console.error('[applicationController] saveDocumentChecks error:', error.message);
+    res.status(500).json({ message: 'Server error saving document checks' });
+  }
+};
+
 module.exports = {
+  saveDocumentChecks,
   getMyApplications,
   getApplicationById,
   createApplication,

@@ -24,7 +24,7 @@ export interface StudentApplicationItem {
 
 const MILESTONES = [
   { step: 1, name: 'Application', desc: 'Form Filed & Encoded' },
-  { step: 2, name: 'Document Review', desc: 'Vault OCR Verification' },
+  { step: 2, name: 'Document Review', desc: 'Document Check' },
   { step: 3, name: 'Eligibility', desc: 'GWA & Residency Check' },
   { step: 4, name: 'Assessment', desc: 'QCYDO Board Scoring' },
   { step: 5, name: 'Approval', desc: 'Board Final Decision' },

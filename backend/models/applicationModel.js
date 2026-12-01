@@ -379,4 +379,30 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
   }
 };
 
-module.exports = { findAll, findByUser, findActiveByUserId, findById, create, updateStatus };
+let documentChecksColumnReady = null;
+
+const ensureDocumentChecksColumn = () => {
+  if (!documentChecksColumnReady) {
+    documentChecksColumnReady = pool
+      .query("ALTER TABLE applications ADD COLUMN IF NOT EXISTS document_checks JSONB DEFAULT '{}'")
+      .catch((err) => {
+        documentChecksColumnReady = null;
+        throw err;
+      });
+  }
+  return documentChecksColumnReady;
+};
+
+const saveDocumentChecks = async (id, checks) => {
+  await ensureDocumentChecksColumn();
+  const result = await pool.query(
+    `UPDATE applications
+     SET document_checks = COALESCE(document_checks, '{}'::jsonb) || $2::jsonb
+     WHERE id = $1
+     RETURNING id, document_checks`,
+    [id, JSON.stringify(checks)]
+  );
+  return result.rows[0] || null;
+};
+
+module.exports = { findAll, findByUser, findActiveByUserId, findById, create, updateStatus, saveDocumentChecks };

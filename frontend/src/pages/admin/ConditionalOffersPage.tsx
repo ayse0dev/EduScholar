@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { XCircle, CheckCircle, AlertTriangle, UserX, ShieldCheck, RefreshCw, Sparkles, Check } from 'lucide-react';
+import { XCircle, CheckCircle, AlertTriangle, UserX, ShieldCheck, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card, CardContent } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -32,11 +32,16 @@ interface RenewalConditionalOffer {
 
 const INITIAL_RENEWAL_OFFERS: RenewalConditionalOffer[] = [];
 
+const RENEWAL_DOCUMENTS = [
+  'Certificate of Registration (COR)',
+  'Statement of Account (SOA)',
+  'Certificate of Grades (COG)',
+];
+
 export const ConditionalOffersPage: React.FC = () => {
   const [offers, setOffers] = useState<RenewalConditionalOffer[]>(INITIAL_RENEWAL_OFFERS);
   const [selectedOfferForEnd, setSelectedOfferForEnd] = useState<RenewalConditionalOffer | null>(null);
   const [endReason, setEndReason] = useState('');
-  const [isScanning, setIsScanning] = useState(false);
   const [dbIdMap, setDbIdMap] = useState<{ [key: string]: number }>({});
 
   const loadRenewalsFromDb = async () => {
@@ -55,6 +60,15 @@ export const ConditionalOffersPage: React.FC = () => {
         const studentId = app.student_id || formData.studentId || '2026-884920';
         const programTitle = app.program_name || app.title || 'QC Scholarship Program';
         const awardValue = Number(app.amount) || 10000;
+        const isApproved = app.status === 'Approved' || app.status === 'Paid';
+        const declaredGwa = parseFloat(String(formData.gwa ?? ''));
+        const gwaItem: ComplianceItem = Number.isFinite(declaredGwa)
+          ? {
+              name: 'GWA Standard (≤ 2.50)',
+              status: declaredGwa <= 2.5 ? 'Met' : 'Unmet',
+              details: `GWA ${declaredGwa.toFixed(2)} (declared)`,
+            }
+          : { name: 'GWA Standard (≤ 2.50)', status: 'Missing', details: 'Not declared' };
 
         let status: 'Pending Requirements' | 'Accepted & Confirmed' | 'Transaction Ended (Non-Compliant)' =
           'Pending Requirements';
@@ -81,20 +95,14 @@ export const ConditionalOffersPage: React.FC = () => {
               ? 'Compliance Audit Verified: All Renewal Requirements Confirmed'
               : 'Compliance Audit Flag: Review Pending',
           complianceItems: [
-            { name: 'Certificate of Registration (COR)', status: 'Met' as const, details: 'Uploaded & Verified' },
-            {
-              name: 'Statement of Account (SOA)',
-              status: app.status === 'Approved' ? ('Met' as const) : ('Missing' as const),
-              details: app.status === 'Approved' ? 'Uploaded & Verified' : 'Pending upload',
-            },
-            {
-              name: 'Certificate of Grades (COG)',
-              status: app.status === 'Approved' ? ('Met' as const) : ('Missing' as const),
-              details: app.status === 'Approved' ? 'Uploaded & Verified' : 'Pending upload',
-            },
-            { name: 'GWA Standard (≤ 2.50)', status: 'Met' as const, details: `GWA ${formData.gwa || 1.75} (Verified)` },
+            ...RENEWAL_DOCUMENTS.map((name) => ({
+              name,
+              status: isApproved ? ('Met' as const) : ('Missing' as const),
+              details: isApproved ? 'Confirmed by reviewer' : 'Pending upload',
+            })),
+            gwaItem,
           ],
-          missingSummary: app.status === 'Approved' ? [] : ['Statement of Account (SOA)', 'Certificate of Grades (COG)'],
+          missingSummary: isApproved ? [] : [...RENEWAL_DOCUMENTS],
         };
       });
 
@@ -113,15 +121,6 @@ export const ConditionalOffersPage: React.FC = () => {
   useEffect(() => {
     loadRenewalsFromDb();
   }, []);
-
-  const handleRunAiAuditScan = () => {
-    setIsScanning(true);
-    toast.info('Running System Document Vault Audit & OCR Verification Scan...');
-    setTimeout(() => {
-      setIsScanning(false);
-      toast.success('System Compliance Scan Complete! Analyzed submitted student renewal documents & grade reports.');
-    }, 1200);
-  };
 
   const handleApproveRenewal = async (offerId: string) => {
     const dbId = dbIdMap[offerId];
@@ -146,7 +145,9 @@ export const ConditionalOffersPage: React.FC = () => {
             ...off,
             status: 'Accepted & Confirmed' as const,
             aiAuditSummary: 'Compliance Audit Verified: All Renewal Requirements Confirmed',
-            complianceItems: off.complianceItems.map((item) => ({ ...item, status: 'Met' as const, details: 'Verified' })),
+            complianceItems: off.complianceItems.map((item) =>
+              RENEWAL_DOCUMENTS.includes(item.name) ? { ...item, status: 'Met' as const, details: 'Confirmed by reviewer' } : item,
+            ),
             missingSummary: [],
           }
         : off
@@ -203,20 +204,8 @@ export const ConditionalOffersPage: React.FC = () => {
             <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Applicant Renewal</h1>
           </div>
           <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
-            Automated system audit scanner reading student renewal compliance, detecting missing documents (COG, SOA, COR), and managing non-compliance transaction terminations.
+            Track each renewal's requirements (COR, SOA, COG and GWA), approve renewals, and end those that don't comply.
           </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="md"
-            onClick={handleRunAiAuditScan}
-            disabled={isScanning}
-            leftIcon={isScanning ? <RefreshCw className="h-4 w-4 animate-spin text-primary" /> : <Sparkles className="h-4 w-4 text-[var(--warn)]" />}
-            className="font-bold border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] hover:bg-[var(--warn-soft)] text-[var(--ink)]"
-          >
-            {isScanning ? 'Scanning Documents...' : 'Re-Scan Documents'}
-          </Button>
         </div>
       </div>
 

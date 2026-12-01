@@ -8,6 +8,7 @@ const DEFAULT_PORTAL_SETTINGS = {
   closingDate: '2026-09-30',
   closedMessage: 'The Quezon City Scholarship Application Portal is currently closed for new submissions. Evaluators are processing active candidate review queues.',
   nextCycleOpening: 'October 15, 2026',
+  autoDocumentCheck: true,
 };
 
 const getPortalSettings = async () => {

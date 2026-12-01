@@ -8,6 +8,7 @@ router.get('/', authMiddleware, applicationController.getMyApplications);
 router.get('/:id', authMiddleware, applicationController.getApplicationById);
 router.post('/', authMiddleware, applicationController.createApplication);
 router.patch('/:id/status', authMiddleware, requireRole(ROLES.STAFF), applicationController.updateStatus);
+router.put('/:id/document-checks', authMiddleware, requireRole(ROLES.STAFF), applicationController.saveDocumentChecks);
 router.post('/:id/send-certificate', authMiddleware, requireRole(ROLES.STAFF), applicationController.sendAwardCertificate);
 router.post('/:id/resubmit-document', authMiddleware, applicationController.resubmitDocument);
 router.post('/:id/send-school-verification', authMiddleware, requireRole(ROLES.STAFF), applicationController.sendSchoolVerificationNotice);
