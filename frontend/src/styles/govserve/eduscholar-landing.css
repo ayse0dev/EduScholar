@@ -223,3 +223,6 @@ a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-int
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .landing-preview-card, .landing-float-card, .landing-feature-card, .landing-stat, .landing-section-alt { background: var(--surface); }
 }
+
+.landing-hero { background: var(--surface); }
+.landing-hero .landing-orb { display: none; }
