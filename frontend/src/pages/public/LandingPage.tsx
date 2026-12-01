@@ -24,6 +24,7 @@ import { PublicFooter } from '../../components/layout/PublicFooter';
 import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
+import { AIChatWidget } from '../../components/layout/AIChatWidget';
 import api from '../../services/api';
 
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
@@ -156,6 +157,7 @@ export const LandingPage: React.FC = () => {
       </a>
       <InteractiveBackground />
       <ScrollMotion />
+      <AIChatWidget />
       <PublicHeader />
 
       <main id="main">

@@ -1,0 +1,86 @@
+/* Globals — part of the QC-CIE design system.
+ *  Ownership: Reset, root height, reading-size preference, body typography, headings, base utilities (.container, .stack, .muted, .small, .row).
+ *  Slice of the original src/index.css: lines 36–71.
+ *  Cascade order matters: index.css imports these partials in order.
+ *
+ *  Typography hierarchy is owned here (audit §4–§6): every heading level h1–h6
+ *  has one documented size, and every weight comes from the --font-weight-*
+ *  ladder. Page stylesheets must not redefine heading primitives — they compose
+ *  them with the text-role utilities below.
+ */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+/* Reading-size preference (accessibility). Scales every rem-based surface —
+   navigation, tables, dialogs, forms and notifications — not just body text. */
+html { font-size: 100%; }
+html[data-font-size="large"] { font-size: 112.5%; }
+html[data-font-size="xlarge"] { font-size: 128%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings — the only heading scale in the system.
+   Level | Size token            | Typical use
+   h1    | clamp(page title)     | Page title / hero
+   h2    | clamp(section title)  | Section title
+   h3    | clamp(card title)     | Card / panel title
+   h4    | --font-size-lg        | Sub-card title
+   h5    | --font-size-md        | Grouping title inside a panel
+   h6    | --font-size-sm        | Label-style heading (eyebrow casing)      */
+h1, h2, h3, h4, h5, h6 {
+  line-height: var(--line-height-tight);
+  margin: 0 0 0.5em;
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--font-weight-semibold);
+}
+/* Headings in page content are navy (LAYOUT-STANDARD §1.1). Scoped to <main>
+   with :where() so it stays at element specificity: dark chrome (rail, header,
+   auth aside) and every class-level rule still win. */
+:where(main) :is(h1, h2, h3, h4, h5, h6) { color: var(--heading); }
+h1 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.1rem); }
+h2 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); }
+h3 { font-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-md); }
+h6 {
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--ink-soft);
+}
+p { margin: 0 0 1em; }
+a { color: var(--brand-dark); }
+
+/* Layout primitives (audit §14) — the four sanctioned content widths.
+   Standard page content must use one of these instead of a local max-width. */
+.container { width: var(--container); margin-inline: auto; }
+.container-narrow { width: min(780px, 100% - 2rem); margin-inline: auto; }
+.container-wide { width: var(--container-wide); margin-inline: auto; }
+.container-full { width: 100%; margin-inline: 0; }
+
+img, svg, video { max-width: 100%; }
+.stack > * + * { margin-top: 1rem; }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.875rem; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+/* Text roles (audit §6) — the semantic typography vocabulary. New UI writes a
+   role, not a px/rem size, so a role can be re-tuned in one place. */
+.text-display { font-size: var(--font-size-display); line-height: 1.1; font-weight: var(--font-weight-extrabold); letter-spacing: -0.03em; color: var(--heading); }
+.text-title { font-size: var(--font-size-2xl); line-height: var(--line-height-tight); font-weight: var(--font-weight-semibold); color: var(--heading); }
+.text-section { font-size: var(--font-size-xl); line-height: var(--line-height-tight); font-weight: var(--font-weight-semibold); color: var(--heading); }
+.text-body { font-size: var(--font-size-md); line-height: var(--line-height-relaxed); color: var(--ink); }
+.text-body-sm { font-size: var(--font-size-sm); line-height: var(--line-height-normal); color: var(--ink); }
+.text-label { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: var(--line-height-normal); color: var(--ink); }
+.text-eyebrow { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--ink-soft); }
+.text-caption { font-size: var(--font-size-xs); line-height: var(--line-height-normal); color: var(--ink-soft); }
+.text-mono { font-family: var(--font-family-mono); font-variant-ligatures: none; }

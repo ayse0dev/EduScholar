@@ -1,0 +1,202 @@
+/* Public pages and auth — part of the QC-CIE design system.
+ *  Ownership: Mobile navigation, centred hero, auth split screen, responsive rules, feature tiles, public tabs and polish.
+ *  Slice of the original src/index.css: lines 398–585.
+ *  Cascade order matters: index.css imports these partials in order.
+ */
+/* ===================================================================
+   Responsive + refreshed surfaces (mobile → ultrawide)
+   =================================================================== */
+
+/* Header / mobile nav ------------------------------------------------ */
+.nav-toggle {
+  display: none; border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--radius-sm); width: 40px; height: 40px; place-items: center;
+  cursor: pointer; color: var(--heading);
+}
+.header-actions { display: flex; gap: .5rem; align-items: center; }
+@media (max-width: 900px) {
+  .header-bar { flex-wrap: wrap; }
+  .nav-toggle { display: grid; }
+  nav.main-nav {
+    display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch;
+    gap: .15rem; padding: .6rem 0 .4rem; border-top: 1px solid var(--line-soft);
+  }
+  nav.main-nav.open { display: flex; }
+  nav.main-nav a { border-radius: var(--radius-sm); padding: .6rem .8rem; }
+  .header-actions .btn { padding: .45rem .8rem; font-size: .85rem; }
+  .brand small { display: none; }
+}
+@media (min-width: 901px) { .nav-toggle { display: none !important; } }
+
+/* Hero (centered, GovCheck-inspired) --------------------------------- */
+.hero-center {
+  position: relative; overflow: hidden; text-align: center;
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2.5rem, 7vw, 5rem);
+  /* Phase 9.1 — one quiet wash of official blue, no decorative grid. */
+  background:
+    radial-gradient(760px 380px at 50% -12%, #eaf2fd 0%, transparent 72%),
+    linear-gradient(180deg, #fbfdff 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-center > * { position: relative; z-index: 1; }
+.hero-center h1 {
+  font-size: clamp(2rem, 1.2rem + 4.2vw, 3.9rem); line-height: 1.08;
+  letter-spacing: -0.035em; color: var(--heading); margin-inline: auto;
+  font-weight: 700; max-width: 17ch;
+}
+.hero-center h1 em { font-style: normal; color: var(--brand); }
+.hero-center .lead {
+  margin: 1.1rem auto 0; max-width: 60ch; color: var(--ink-soft);
+  font-size: clamp(.98rem, .92rem + .3vw, 1.15rem);
+}
+.hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+.pill-badge {
+  display: inline-flex; align-items: center; gap: .5rem; background: var(--surface);
+  border: 1px solid #cfe0f6; color: var(--brand); border-radius: var(--radius-pill);
+  padding: .45rem 1rem; font-size: .82rem; font-weight: var(--font-weight-semibold);
+  box-shadow: 0 4px 14px rgba(24,112,213,.08);
+}
+.btn-lg { padding: .85rem 1.7rem; font-size: 1rem; border-radius: var(--radius-pill); }
+.btn-primary.btn-lg { box-shadow: 0 14px 30px -12px rgba(24,112,213,.65); }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem; margin-top: clamp(2.2rem, 5vw, 3.5rem);
+}
+.hero-stats .stat-card {
+  background: rgba(255,255,255,.75); border: 1px solid var(--line); border-color: #e6edf7;
+  border-radius: var(--radius); padding: 1rem .8rem; backdrop-filter: blur(6px);
+}
+.hero-stats b { display: block; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.75rem); color: var(--heading); letter-spacing: -.02em; }
+.hero-stats span { font-size: .78rem; color: var(--ink-soft); }
+
+/* Auth split screen --------------------------------------------------- */
+.auth-split { display: grid; grid-template-columns: 1fr 1fr; height: 100dvh; min-height: 100dvh; overflow: hidden; }
+.auth-aside {
+  height: 100dvh; min-height: 100dvh; overflow: hidden;
+  background: linear-gradient(180deg, #10305e 0%, var(--navy) 55%, #0b2348 100%);
+  color: #fff; padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; gap: 1.2rem;
+}
+.auth-aside h2 { color: #fff; font-size: clamp(1.7rem, 1.1rem + 2.2vw, 2.7rem); letter-spacing: -.03em; max-width: 14ch; }
+.auth-aside p { color: #d6e4f7; max-width: 44ch; }
+.auth-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin-top: .6rem; }
+.auth-features div {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16);
+  border-radius: var(--radius); padding: .7rem .9rem; font-size: .9rem; font-weight: 600;
+  display: flex; align-items: center; gap: .55rem;
+}
+.auth-aside > * { width: 100%; max-width: 620px; margin-inline: auto; }
+.auth-pane {
+  height: 100dvh; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; align-items: flex-start; justify-content: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem) 1.25rem; background: #f9fafc; }
+.auth-pane-content { width: 100%; max-width: 400px; min-height: 100%; display: flex; flex-direction: column; justify-content: center;}
+/* Phase 4: the branding column never scrolls; only the form pane does, and its
+   scroll never chains to the page. The gutter is reserved so the content does
+   not shift sideways when a long step makes the scrollbar appear. */
+.auth-pane { overscroll-behavior: contain; scrollbar-gutter: stable both-edges; scroll-padding-block: 1.5rem; }
+/* Registration is a longer form than sign-in, so its pane may be wider. */
+.auth-pane-wide .auth-pane-content { max-width: 720px; }
+@media (min-width: 1600px) { .auth-card { width: min(400px, 100%); } }
+.auth-card {
+  width: min(390px, 100%); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2rem);
+  box-shadow: 0 12px 35px rgba(15, 44, 88, .10);
+}
+.auth-card h1 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); color: var(--heading); margin-bottom: .3rem; }
+@media (max-width: 900px) {
+  .auth-split { display: block; height: auto; min-height: 100dvh; overflow: visible; }
+  .auth-aside { height: auto; min-height: 0; overflow: visible; padding: 1.75rem 1.25rem; gap: .6rem; }
+  .auth-pane { height: auto; min-height: 0; overflow: visible;}
+  .auth-aside h2 { font-size: 1.35rem; }
+  .auth-aside p, .auth-features { display: none; }
+  .auth-seal { display: none; }
+  .auth-kicker, .auth-footnote { position: static; left: auto; top: auto; bottom: auto; }
+  .auth-footnote { display: none; }
+}
+
+
+/* Portal shell responsive -------------------------------------------- */
+@media (max-width: 820px) {
+  .portal > aside nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .3rem; padding-bottom: .3rem; }
+  .portal > aside nav > div { display: flex; gap: .3rem; }
+  .side-group-label { display: none; }
+  .portal > aside a { padding: .45rem .7rem; font-size: .85rem; }
+  .side-top { display: none; }
+}
+
+/* Tables scroll on small screens -------------------------------------- */
+@media (max-width: 760px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .card { padding: 1rem; }
+  section.block { padding: 1.75rem 0; }
+}
+
+/* Wide screens -------------------------------------------------------- */
+@media (min-width: 1600px) {
+  .portal main { max-width: 1560px; padding: 2.4rem; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+}
+
+/* Feature / info tiles ------------------------------------------------ */
+.icon-chip {
+  width: 42px; height: 42px; border-radius: var(--radius-md); display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); margin-bottom: .85rem;
+}
+.cta-band {
+  background: linear-gradient(140deg, var(--navy), #17417d); color: #fff;
+  border-radius: var(--radius-lg); padding: clamp(1.6rem, 4vw, 2.8rem); text-align: center;
+}
+.cta-band h2 { color: #fff; }
+.cta-band p { color: #cddcf1; max-width: 54ch; margin-inline: auto; }
+
+/* ===================================================================
+   Minimal refinements + motion primitives
+   =================================================================== */
+
+/* Rotating headline word */
+.rotating-text {
+  display: inline-block; overflow: hidden; vertical-align: bottom;
+  color: var(--brand);
+}
+.rotating-text-inner { display: inline-block; will-change: transform, opacity; }
+
+/* Quieter, more minimal hero */
+.hero-center::before { background-size: 72px 72px; opacity: .7; }
+
+/* Softer, flatter cards */
+.card {
+  box-shadow: none;
+  transition: border-color var(--motion-standard) var(--ease-standard), box-shadow var(--motion-slow) var(--ease-standard), transform var(--motion-slow) var(--ease-emphasized);
+}
+/* Phase 8 — only interactive cards react to hover. */
+.card-link:hover {
+  border-color: #33507f;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -26px rgba(15,44,89,.45);
+}
+.icon-chip {
+  background: linear-gradient(150deg, #eef4fe, #e3edfc);
+  border: 1px solid #dbe7f8; box-shadow: none;
+}
+
+/* Section headings: lighter, more editorial */
+.section-head h2 { font-weight: var(--font-weight-semibold); letter-spacing: -.025em; }
+.section-head p { font-size: .93rem; }
+
+/* Minimal sidebar polish */
+.portal > aside a { transition: background var(--motion-standard) var(--ease-standard), color var(--motion-standard) var(--ease-standard); }
+.portal > aside a.active { box-shadow: inset 2px 0 0 var(--brand); }
+
+/* Tabs (public services portal pattern) */
+.tabs {
+  display: inline-flex; gap: .25rem; padding: .3rem;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  flex-wrap: wrap;
+}
+.tabs button {
+  border: 0; background: transparent; border-radius: var(--radius-pill); cursor: pointer;
+  padding: .5rem 1rem; font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink-soft);
+  display: inline-flex; align-items: center; gap: .45rem; transition: all var(--motion-standard) var(--ease-standard);
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button.active { background: var(--surface); color: var(--brand-dark); box-shadow: var(--shadow-sm); }
+

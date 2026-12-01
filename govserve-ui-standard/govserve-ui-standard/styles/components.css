@@ -1,0 +1,519 @@
+/* Components — part of the QC-CIE design system.
+ *  Ownership: Public header, buttons, cards, hero, forms, portal shell, page shell, tables, charts, skeletons, steps/wizard, slot picker.
+ *  Slice of the original src/index.css: lines 72–397.
+ *  Cascade order matters: index.css imports these partials in order.
+ */
+/* Header ------------------------------------------------------------ */
+.site-header {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 30;
+}
+.site-header a { color: var(--ink); text-decoration: none; }
+.header-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0.7rem 0; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; font-weight: var(--font-weight-semibold); }
+.system-brand { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: var(--radius-circle); object-fit: cover; flex: 0 0 auto;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.brand small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.75rem; }
+nav.main-nav { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+nav.main-nav a {
+  font-size: 0.92rem; padding: 0.4rem 0.7rem; border-radius: var(--radius-pill); color: var(--ink-soft);
+  transition: background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard);
+}
+nav.main-nav a.active { background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; }
+nav.main-nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+/* Buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; text-align: center;
+  border: 1px solid transparent; border-radius: var(--radius-pill);
+  padding: 0.55rem 1.05rem; font: inherit; font-weight: var(--font-weight-semibold); font-size: 0.93rem;
+  cursor: pointer; text-decoration: none; position: relative; overflow: hidden;
+  line-height: 1.25; white-space: nowrap;
+  transition: background var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-standard) var(--ease-standard),
+    transform var(--motion-standard) var(--ease-emphasized);
+}
+/* Phase 8 — the decorative shimmer sweep was removed; hover is a quiet
+   brightness shift so the button reads as stable, not animated. */
+.btn:hover { filter: brightness(.96); }
+.btn:active { transform: translateY(0) scale(.985); }
+/* One focus system (audit §20/§21): the ring is the --focus-ring-* token set,
+   keyboard-only via :focus-visible. */
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn svg { flex: 0 0 auto; transition: transform var(--motion-standard) var(--ease-emphasized); }
+.btn:hover svg:last-child { transform: translateX(2px); }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--brand) 55%, transparent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--brand) 88%, #000); box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--brand) 60%, transparent); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: color-mix(in srgb, var(--navy) 88%, #fff); }
+.btn-outline { background: var(--surface); color: var(--brand-dark); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--accent); background: var(--brand-soft); }
+/* Phase 3: ghost keeps a surface fill and a visible border in every context, so it
+   never collapses into plain text. */
+.btn-ghost { background: var(--surface); color: var(--ink-soft); border-color: var(--line); }
+.btn-ghost:hover { background: var(--surface-2); color: var(--ink); border-color: var(--ink-soft); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 28%, transparent); }
+.btn-success { background: var(--ok); color: #fff; border-color: color-mix(in srgb, var(--ok) 80%, #000); }
+.btn-success:hover { background: color-mix(in srgb, var(--ok) 88%, #000); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; filter: none; }
+/* Size + shape variants (audit §17–§19): size is .btn-sm, shape is .btn-rect.
+   Shape must come from a variant class, never from the parent context. */
+.btn-sm { padding: .3rem .7rem; font-size: .82rem; }
+.btn-lg { padding: .75rem 1.4rem; font-size: 1rem; }
+.btn-rect { border-radius: var(--radius-sm); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn svg { transition: none; }
+  .btn:hover { transform: none; filter: none; }
+}
+
+/* Cards -------------------------------------------------------------- */
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm);
+}
+.card-quiet { box-shadow: none; background: var(--surface-2); }
+.grid { display: grid; gap: 1rem; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+/* Hero --------------------------------------------------------------- */
+.hero {
+  background:
+    radial-gradient(760px 320px at 10% -20%, #e6eefb 0%, transparent 62%),
+    radial-gradient(620px 280px at 95% -10%, #f4f7fd 0%, transparent 58%),
+    var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.hero h1 {
+  font-size: clamp(1.85rem, 4.4vw, 2.9rem); max-width: 18ch;
+  color: var(--heading); letter-spacing: -0.025em;
+}
+.hero p { max-width: 56ch; color: var(--ink-soft); font-size: clamp(.98rem, 1.6vw, 1.08rem); }
+.hero .actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+}
+@media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--heading); background: var(--gold-soft); border: 1px solid var(--gold-line);
+  padding: .28rem .7rem; border-radius: var(--radius-pill); margin-bottom: 1rem;
+}
+.section-head { max-width: 62ch; margin-bottom: 1.35rem; }
+.section-head h2 { color: var(--heading); }
+.section-head p { color: var(--ink-soft); margin: 0; }
+.card-link {
+  display: block; text-decoration: none; color: inherit;
+  transition: transform var(--motion-standard) var(--ease-standard), box-shadow var(--motion-standard) var(--ease-standard), border-color var(--motion-standard) var(--ease-standard);
+}
+.card-link:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #cfe0f6; }
+.card h3 { color: var(--heading); }
+.step-card { position: relative; padding-top: 1.5rem; }
+.step-card .step-index {
+  width: 30px; height: 30px; border-radius: var(--radius-sm); display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: .85rem;
+  margin-bottom: .7rem;
+}
+.panel-navy {
+  background: linear-gradient(140deg, var(--navy), #17417d);
+  color: #fff; border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem);
+}
+.panel-navy h2, .panel-navy h3 { color: #fff; }
+.panel-navy p { color: #cddcf1; }
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.stat-strip .stat { background: rgba(255,255,255,.08); border-radius: var(--radius); padding: .9rem 1rem; }
+.stat-strip .stat b { display: block; font-size: 1.5rem; color: var(--gold); letter-spacing: -.02em; }
+.stat-strip .stat span { font-size: .8rem; color: #cddcf1; }
+
+section.block { padding: 2.5rem 0; }
+
+/* Forms -------------------------------------------------------------- */
+/* Canonical geometry (UI/UX consistency plan, Phase 1): 48px min-height,
+   12px padding, 16/24 text; label 14/21 · 600 with a 4px gap to its control;
+   16px between fields; 4px above hint/error. `min-height` (not `height`) so
+   larger text settings can grow the control. Compact (.input-sm) and
+   specialised controls (checkbox, radio, range, file, colour, segmented)
+   are intentionally outside this contract. */
+label { display: block; font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); line-height: var(--line-height-normal); margin-bottom: var(--space-1); }
+input, select, textarea {
+  width: 100%; font: inherit;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--ink);
+  transition: border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+}
+input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], .input-sm)),
+select:where(:not(.input-sm)), textarea:where(:not(.input-sm)) {
+  min-height: var(--control-height); padding: var(--space-3);
+  font-size: var(--font-size-md); line-height: var(--line-height-normal);
+}
+input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], input[type="color"] {
+  padding: 0.6rem 0.8rem; font-size: 0.95rem;
+}
+textarea { min-height: 104px; }
+/* Select (Phase 1E): same box as every other control; the chevron is painted
+   as a centred background so it stays vertically centred whatever the label or
+   hint above it does — no per-page ::after offsets. `background-color` (never
+   the `background` shorthand) must be used by page overrides to keep it. */
+select:where(:not([multiple], [size], .input-sm)) {
+  appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
+  padding-right: 2.75rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%),
+    linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 1.75rem) 50%, calc(100% - 1.375rem) 50%;
+  background-size: .375rem .375rem, .375rem .375rem;
+  background-repeat: no-repeat;
+}
+select:where(:not([multiple], [size], .input-sm)):focus { background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%); }
+select:disabled, input:disabled, textarea:disabled { cursor: not-allowed; }
+/* Same ring as .btn — one focus system (audit §20). Text-entry controls keep
+   :focus alongside :focus-visible so a pointer focus still shows the ring. */
+input:focus, select:focus, textarea:focus,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none; border-color: var(--accent); box-shadow: var(--focus-ring);
+}
+.field + .field { margin-top: var(--space-4); }
+/* Grid/columns own their spacing through `gap`, so sibling fields must not add a top margin that would misalign columns. */
+.grid > .field + .field { margin-top: 0; }
+.input-sm { padding: .32rem .55rem; font-size: .85rem; max-width: 280px; }
+.stack-sm { display: grid; gap: .45rem; }
+/* Validation state (audit §27): Label → Control → Hint → Error, with the error
+   expressed through the semantic danger token, never a local red. */
+.field-error, .field .field-error, .field-hint, .field .field-hint { display: block; margin: var(--space-1) 0 0; font-size: var(--font-size-xs); line-height: var(--line-height-normal); }
+.field-error, .field .field-error { color: var(--color-danger); }
+/* Proactive guidance shown before submit (Phase 2). The slot keeps its height
+   when empty, so a hint turning into an error — or disappearing once the field
+   is valid — never shifts the fields below it. */
+.field-hint, .field .field-hint { color: var(--ink-soft); }
+.field-guidance, .field .field-guidance { min-height: calc(var(--font-size-xs) * var(--line-height-normal)); }
+.field.has-error input, .field.has-error select, .field.has-error textarea,
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 15%, transparent);
+}
+
+.alert { border-radius: var(--radius-sm); padding: 0.7rem 0.9rem; font-size: 0.9rem; }
+.alert-error { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 28%, transparent); }
+.alert-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent); }
+.alert-info { background: var(--brand-soft); color: var(--brand-dark); border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); }
+
+/* Portal shell ------------------------------------------------------- */
+.portal {
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 255px) 1fr;
+  min-height: 100vh;
+  transition: grid-template-columns var(--motion-standard) var(--ease-standard);
+}
+.portal.collapsed {
+  --sidebar-w: 68px;
+  grid-template-columns: 68px 1fr !important;
+}
+.portal > aside {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 1rem 0.7rem;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  width: var(--sidebar-w, 255px);
+  min-width: var(--sidebar-w, 255px);
+  max-width: var(--sidebar-w, 255px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width var(--motion-standard) var(--ease-standard), min-width var(--motion-standard) var(--ease-standard), max-width var(--motion-standard) var(--ease-standard), padding var(--motion-standard) var(--ease-standard);
+  box-sizing: border-box;
+}
+.portal.collapsed > aside {
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  padding: 1rem 0.35rem !important;
+}
+.side-top { display: flex; align-items: center; justify-content: space-between; padding: .1rem .35rem .8rem; }
+.side-top .side-title { font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+.side-toggle {
+  border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-sm);
+  width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: var(--ink-soft);
+}
+.side-toggle:hover { background: var(--brand-soft); color: var(--brand-dark); border-color: #cddffb; }
+.side-group-label {
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft);
+  font-weight: 700; padding: .9rem .75rem .3rem;
+}
+.portal > aside a {
+  display: flex; align-items: center; gap: .65rem;
+  padding: 0.55rem 0.7rem; border-radius: var(--radius-sm);
+  color: var(--ink-soft); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+  white-space: nowrap; overflow: hidden;
+}
+.portal > aside a:hover { background: var(--surface-2); color: var(--ink); }
+.portal > aside a.active { background: var(--brand-soft); color: var(--brand-dark); font-weight: var(--font-weight-semibold); }
+.portal > aside a svg { flex: 0 0 auto; }
+.portal.collapsed > aside a { justify-content: center !important; padding: 0.65rem 0 !important; gap: 0 !important; }
+.portal.collapsed > aside a svg { margin: 0 auto !important; }
+.portal.collapsed .side-label,
+.portal.collapsed .side-group-label,
+.portal.collapsed .side-title,
+.portal.collapsed .side-subtitle,
+.portal.collapsed .side-badge { display: none !important; }
+@media (max-width: 820px) {
+  .portal, .portal.collapsed { grid-template-columns: 1fr !important; }
+  .portal > aside, .portal.collapsed > aside {
+    position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line);
+    width: 100% !important; min-width: 100% !important; max-width: 100% !important;
+  }
+  .portal > aside nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+}
+
+/* Page shell --------------------------------------------------------- */
+.page-head { margin-bottom: 1.3rem; }
+.page-head h1 { margin-bottom: .2rem; }
+.page-head p { color: var(--ink-soft); margin: 0; max-width: 70ch; }
+
+/* Tables ------------------------------------------------------------- */
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line-soft); }
+th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 700; }
+tbody tr:hover { background: var(--surface-2); }
+
+.badge {
+  display: inline-block; padding: 0.15rem 0.65rem; border-radius: var(--radius-pill);
+  font-size: 0.74rem; font-weight: var(--font-weight-semibold); background: var(--brand-soft); color: var(--brand-dark);
+}
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-muted { background: var(--surface-2); color: var(--ink-soft); }
+
+/* The public footer is styled once in pages-public.css (fixed dark surface). */
+
+
+.skip-link { position: absolute; left: -9999px; background: #fff; padding: 0.5rem 1rem; }
+.skip-link:focus { left: 1rem; top: 0.5rem; z-index: 50; }
+
+/* Charts ------------------------------------------------------------- */
+.chart { margin-top: .6rem; }
+.chart-bars { display: flex; align-items: flex-end; gap: .5rem; border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
+.chart-bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .25rem; }
+.chart-bar-fill { width: 100%; min-height: 2px; border-radius: var(--radius-xs) var(--radius-xs) 0 0; display: block; background: var(--accent); }
+.chart-bar-value { color: var(--ink-soft); }
+.chart-labels { display: flex; justify-content: space-between; gap: .5rem; margin-top: .35rem; }
+.chart-labels span { flex: 1; text-align: center; }
+.share-row { display: flex; justify-content: space-between; gap: .5rem; }
+.share-track { height: 8px; border-radius: var(--radius-pill); background: var(--line-soft); overflow: hidden; margin-top: .2rem; }
+.share-fill { display: block; height: 100%; background: var(--brand); }
+.shortcut-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+
+/* Skeletons & loading ------------------------------------------------ */
+@keyframes sk-shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #edf2f7 0%, #f8fafc 40%, #e2e8f0 60%, #edf2f7 100%);
+  background-size: 1200px 100%;
+  animation: sk-shimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02);
+}
+.skeleton + .skeleton { margin-top: .5rem; }
+.skeleton-card-wrap, .skeleton-chart-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+:root[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #1e293b 0%, #334155 40%, #1e293b 60%, #1e293b 100%);
+  background-size: 1200px 100%;
+}
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+/* Screen-reader-only text (skeleton regions announce "Loading…" without showing it). */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* Skeleton compositions. The form variant mirrors the canonical form geometry. */
+.skeleton-list { display: grid; gap: var(--space-1); }
+.skeleton-list-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.skeleton-list-text { flex: 1 1 auto; min-width: 0; display: grid; gap: var(--space-2); }
+.skeleton-form { display: grid; gap: var(--space-4); }
+.skeleton-field { display: grid; gap: var(--space-1); }
+.skeleton-list .skeleton + .skeleton, .skeleton-list-text > .skeleton + .skeleton, .skeleton-field > .skeleton + .skeleton { margin-top: 0; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-up .28s ease-out both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* One loading primitive (audit §23/§24) — size variants only, no per-feature
+   re-implementations. Sizes come from the icon ladder, duration from motion. */
+.spinner {
+  width: var(--icon-sm); height: var(--icon-sm); border-radius: var(--radius-circle);
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin var(--motion-loading) linear infinite; display: inline-block;
+}
+.spinner-xs { width: var(--icon-xs); height: var(--icon-xs); border-width: 2px; }
+.spinner-sm { width: var(--icon-sm); height: var(--icon-sm); border-width: 2px; }
+.spinner-md { width: var(--icon-md); height: var(--icon-md); border-width: 3px; }
+.spinner-lg { width: var(--icon-xl); height: var(--icon-xl); border-width: 3px; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: calc(var(--motion-loading) * 2); } }
+
+.empty-state { text-align: center; padding: 2.2rem 1rem; color: var(--ink-soft); }
+.empty-state h3 { color: var(--ink); }
+
+/* Steps / wizard ------------------------------------------------------ */
+.steps { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.step {
+  display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600;
+  color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--line);
+  padding: .35rem .8rem; border-radius: var(--radius-pill);
+}
+.step .step-no {
+  width: 20px; height: 20px; border-radius: var(--radius-circle); display: grid; place-items: center;
+  font-size: .72rem; background: var(--line); color: var(--ink-soft);
+}
+.step.active { background: var(--brand-soft); border-color: #cddffb; color: var(--brand-dark); }
+.step.active .step-no { background: var(--brand); color: #fff; }
+.step.done .step-no { background: var(--ok); color: #fff; }
+
+/* Slot picker --------------------------------------------------------- */
+.slots { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slot {
+  border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-pill);
+  padding: .4rem .9rem; font-size: .88rem; cursor: pointer; font-weight: 600; color: var(--ink-soft);
+}
+.slot.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
+.slot:hover:not(.selected) { border-color: var(--accent); color: var(--brand-dark); }
+
+.tile-value { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
+.tile-label { font-size: .8rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; font-weight: var(--font-weight-semibold); }
+
+.toast-wrap { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 80; }
+.toast {
+  background: var(--ink); color: #fff; padding: .65rem 1rem; border-radius: var(--radius-sm);
+  font-size: .9rem; box-shadow: var(--shadow); animation: fade-up .2s ease-out both; max-width: 340px;
+}
+.toast.err { background: var(--danger); }
+
+
+/* ------------------------------------------------------------ cookie notice */
+/* Notice + preference dialog (implementation plan §5.3). Non-blocking: it never
+   covers a sign-in or registration control, and every optional category starts off. */
+.cookie-notice {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  padding: .85rem clamp(.75rem, 3vw, 2rem);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 30px -18px rgba(15, 44, 89, .35);
+}
+.cookie-notice-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+.cookie-notice-copy { flex: 1 1 22rem; min-width: 16rem; }
+.cookie-notice-title { display: flex; align-items: center; gap: .45rem; font-weight: 700; }
+.cookie-notice-copy p { margin: .2rem 0 0; color: var(--ink-soft); font-size: .84rem; line-height: 1.5; }
+.cookie-notice-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.cookie-prefs { display: flex; flex-direction: column; gap: .65rem; margin-top: .5rem; }
+.cookie-pref {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .75rem .85rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.cookie-pref input { width: auto; margin-top: .25rem; }
+.cookie-pref-body { flex: 1; }
+.cookie-pref-body strong { display: block; font-size: .9rem; }
+.cookie-pref-body span { display: block; margin-top: .15rem; color: var(--ink-soft); font-size: .8rem; line-height: 1.5; }
+.cookie-pref-state { font-size: .74rem; font-weight: 700; color: var(--brand-dark); white-space: nowrap; }
+.cookie-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 71;
+  background: rgba(15, 44, 89, .45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.cookie-dialog {
+  width: min(38rem, 100%);
+  max-height: 85vh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+@media (max-width: 640px) {
+  .cookie-notice-actions { width: 100%; }
+  .cookie-notice-actions .btn { flex: 1 1 auto; }
+}
+
+.cookie-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  max-width: 76rem;
+  margin: .75rem auto 0;
+  padding: .6rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2, var(--surface));
+  color: var(--ink-soft);
+}
+
+.cookie-saved {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: 76rem;
+  margin: .75rem auto 0;
+  color: var(--ink-soft);
+}
+
+/* Refund record — a parallel, clearly-labelled panel beside the payment card,
+   so a refund never reads as a change to the payment state itself. */
+.refund-panel {
+  border-left: 3px solid var(--brand);
+}
+.refund-panel.refund-rejected {
+  border-left-color: var(--danger);
+}
+.refund-panel.refund-released {
+  border-left-color: var(--ok);
+}
+
+/* Language switch on the sign-in / registration pane (plan §8.4). */
+.auth-pane-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 .5rem;
+}

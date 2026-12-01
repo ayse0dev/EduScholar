@@ -5,11 +5,13 @@ import { Button } from '../../components/ui/Button';
 
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
+import { AIChatWidget } from '../../components/layout/AIChatWidget';
 export const NotFoundPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[var(--surface-2)] flex items-center justify-center p-4 gs-particle-page">
       <InteractiveBackground />
       <ScrollMotion />
+      <AIChatWidget />
       <div className="gs-particle-content max-w-md w-full text-center space-y-6 bg-[var(--surface)] p-8 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-medium animate-in fade-in duration-300">
         <div className="h-16 w-16 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] text-[var(--danger)] flex items-center justify-center mx-auto border border-[color-mix(in_srgb,var(--danger)_30%,transparent)] shadow-xs">
           <ShieldAlert className="h-8 w-8" />

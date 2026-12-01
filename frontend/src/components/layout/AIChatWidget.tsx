@@ -1,282 +1,413 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Bot, Send, Minimize2, RefreshCw, User as UserIcon, Headphones } from 'lucide-react';
-import type { ChatMessage } from '../../types';
-import { cn } from '../../utils/cn';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Bot, Headphones, RotateCcw, Send, X } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { PublicLiveChatSupportModal } from '../public/PublicLiveChatSupportModal';
+import { askAssistant, type AssistantTurn } from '../../api/assistant';
+
+type Lang = 'en' | 'tl';
+
+interface ChatAction {
+  label: string;
+  to: string;
+  studentOnly?: boolean;
+}
+
+interface BotMessage {
+  id: string;
+  sender: 'user' | 'assistant';
+  text: string;
+  time: string;
+  action?: ChatAction;
+  suggestions?: string[];
+}
+
+interface Topic {
+  id: string;
+  keywords: string[];
+  answer: Record<Lang, string>;
+  action?: Record<Lang, ChatAction>;
+  followUps: string[];
+}
+
+const UI = {
+  en: {
+    title: 'EduScholar Assistant',
+    subtitle: 'Answers about QC scholarships',
+    disclaimer: 'AI answers can be wrong. Check the E-Guide for official details.',
+    welcome: 'Hi! I can answer questions about QC scholarship programs, grant amounts, requirements, renewal and payouts. What would you like to know?',
+    fallback: "Sorry, I don't have an answer for that yet. I can help with programs, grant amounts, requirements, application status, renewal and payouts. Try one of these, or ask a person through the Live Support Desk.",
+    placeholder: 'Ask about scholarships...',
+    human: 'Need a person?',
+    live: 'Live Support Desk',
+    reset: 'Start over',
+    close: 'Close assistant',
+    open: 'Open the EduScholar Assistant',
+    lang: 'Switch to Tagalog',
+    typing: 'Assistant is typing',
+    you: 'You',
+  },
+  tl: {
+    title: 'EduScholar Assistant',
+    subtitle: 'Sagot tungkol sa iskolarship ng QC',
+    disclaimer: 'Maaaring magkamali ang AI. Tingnan ang E-Guide para sa opisyal na detalye.',
+    welcome: 'Kumusta! Makakatulong ako sa mga tanong tungkol sa mga programa ng iskolarship ng QC, halaga ng grant, mga kailangan, renewal at payout. Ano ang gusto mong malaman?',
+    fallback: 'Paumanhin, wala pa akong sagot diyan. Makakatulong ako sa mga programa, halaga ng grant, mga kailangan, status ng aplikasyon, renewal at payout. Subukan ang isa sa mga ito, o magtanong sa tao sa Live Support Desk.',
+    placeholder: 'Magtanong tungkol sa iskolarship...',
+    human: 'Kailangan ng tao?',
+    live: 'Live Support Desk',
+    reset: 'Magsimula muli',
+    close: 'Isara ang assistant',
+    open: 'Buksan ang EduScholar Assistant',
+    lang: 'Switch to English',
+    typing: 'Nagta-type ang assistant',
+    you: 'Ikaw',
+  },
+};
+
+const QUESTIONS: Record<string, Record<Lang, string>> = {
+  programs: { en: 'Which scholarships can I apply for?', tl: 'Anong mga iskolarship ang pwede kong applyan?' },
+  grants: { en: 'How much is the grant?', tl: 'Magkano ang grant?' },
+  documents: { en: 'What documents do I need?', tl: 'Anong mga dokumento ang kailangan?' },
+  status: { en: 'How do I check my application status?', tl: 'Paano tingnan ang status ng aplikasyon ko?' },
+  renewal: { en: 'How do I renew my scholarship?', tl: 'Paano mag-renew ng iskolarship?' },
+  eligibility: { en: 'Who is eligible?', tl: 'Sino ang kwalipikado?' },
+  payouts: { en: 'When is the stipend released?', tl: 'Kailan ilalabas ang stipend?' },
+  contact: { en: 'How do I contact the office?', tl: 'Paano makipag-ugnayan sa opisina?' },
+};
+
+const TOPICS: Topic[] = [
+  {
+    id: 'programs',
+    keywords: ['program', 'apply', 'application form', 'which scholarship', 'what scholarship', 'track', 'category', 'categories', 'available', 'stem', 'mag-apply', 'applyan', 'anong mga iskolarship'],
+    answer: {
+      en: 'The Quezon City Scholarship Program has 5 categories: Senior High School, Tertiary (College), Postgraduate, Continuing Education & Vocational, and Filipino Language & Creative Writing. Each has its own tracks, like Academic, QC Excel, Athletic and Arts, Youth Leaders and Economic (need-based). Pick a track on the Programs page and press Apply now. You can only have one active application at a time.',
+      tl: 'May 5 kategorya ang Quezon City Scholarship Program: Senior High School, Tertiary (Kolehiyo), Postgraduate, Continuing Education & Vocational, at Filipino Language & Creative Writing. Bawat isa ay may sariling track gaya ng Academic, QC Excel, Athletic and Arts, Youth Leaders at Economic (need-based). Pumili ng track sa Programs page at pindutin ang Apply now. Isang aktibong aplikasyon lang ang pwede sa isang pagkakataon.',
+    },
+    action: { en: { label: 'View programs', to: '/scholar-prog-available' }, tl: { label: 'Tingnan ang mga programa', to: '/scholar-prog-available' } },
+    followUps: ['eligibility', 'documents', 'grants'],
+  },
+  {
+    id: 'grants',
+    keywords: ['grant', 'amount', 'how much', 'stipend', 'allowance', 'tuition', 'magkano', 'halaga', 'pera', 'benefit'],
+    answer: {
+      en: 'Maximum grants per school year (tuition + stipend):\n• Senior High School: PHP 20,000 + PHP 10,000\n• College, QC Excel: PHP 110,000 + PHP 50,000\n• College, Academic: PHP 80,000 + PHP 25,000\n• College, Athletic and Arts or Youth Leaders: PHP 55,000 + PHP 25,000\n• College, Economic: PHP 5,000 + PHP 5,000 per semester\n• Postgraduate: PHP 55,000 + PHP 50,000\nThe full matrix is in the E-Guide.',
+      tl: 'Pinakamataas na grant bawat taon (tuition + stipend):\n• Senior High School: PHP 20,000 + PHP 10,000\n• Kolehiyo, QC Excel: PHP 110,000 + PHP 50,000\n• Kolehiyo, Academic: PHP 80,000 + PHP 25,000\n• Kolehiyo, Athletic and Arts o Youth Leaders: PHP 55,000 + PHP 25,000\n• Kolehiyo, Economic: PHP 5,000 + PHP 5,000 bawat semestre\n• Postgraduate: PHP 55,000 + PHP 50,000\nNasa E-Guide ang buong matrix.',
+    },
+    action: { en: { label: 'Open the grant matrix', to: '/scholar-eguide' }, tl: { label: 'Buksan ang grant matrix', to: '/scholar-eguide' } },
+    followUps: ['payouts', 'programs'],
+  },
+  {
+    id: 'documents',
+    keywords: ['document', 'requirement', 'papers', 'upload', ' cor', 'report card', 'transcript', ' tor', 'form 137', 'kailangan', 'dokumento', 'verification'],
+    answer: {
+      en: 'Most tracks ask for: your report card or transcript showing your GWA, a Certificate of Enrollment or Registration (COR), and proof of QC residency (QCitizen ID or barangay clearance). Some tracks add their own, like award certificates, a coach or trainer endorsement, or a barangay certificate for need-based grants. Each track lists its exact documents on the Programs page.',
+      tl: 'Karaniwang kailangan: report card o transcript na may GWA, Certificate of Enrollment o Registration (COR), at patunay ng paninirahan sa QC (QCitizen ID o barangay clearance). May dagdag ang ilang track gaya ng award certificate, endorsement ng coach o trainer, o barangay certificate para sa need-based. Nakalista sa Programs page ang eksaktong dokumento ng bawat track.',
+    },
+    action: { en: { label: 'Go to my documents', to: '/documents', studentOnly: true }, tl: { label: 'Pumunta sa aking mga dokumento', to: '/documents', studentOnly: true } },
+    followUps: ['eligibility', 'status'],
+  },
+  {
+    id: 'status',
+    keywords: ['status', 'check', 'track my', 'tracking', 'approved', 'pending', 'result', 'update', 'nasaan', 'resulta'],
+    answer: {
+      en: 'Open Applications in the sidebar to see where your application is and what is still needed. You also get a portal notification and SMS when it moves to the next step.',
+      tl: 'Buksan ang Applications sa sidebar para makita kung nasaan na ang aplikasyon mo at kung ano pa ang kulang. Makakatanggap ka rin ng notification at SMS kapag umusad ito.',
+    },
+    action: { en: { label: 'Open my applications', to: '/applications', studentOnly: true }, tl: { label: 'Buksan ang aking aplikasyon', to: '/applications', studentOnly: true } },
+    followUps: ['documents', 'payouts'],
+  },
+  {
+    id: 'renewal',
+    keywords: ['renew', 'renewal', 'next semester', 'continue', 'mag-renew'],
+    answer: {
+      en: 'Senior High School scholars renew once a year; college and postgraduate scholars renew every semester. During the renewal window, upload your previous term grades (TOR or Form 137/138), your current COR and your new Statement of Account (SOA). If your GWA is slightly below the threshold for a valid reason, attach an appeal form.',
+      tl: 'Isang beses kada taon nagre-renew ang Senior High School; bawat semestre naman ang kolehiyo at postgraduate. Sa renewal window, i-upload ang grades ng nakaraang term (TOR o Form 137/138), ang kasalukuyang COR at ang bagong Statement of Account (SOA). Kung bahagyang mababa ang GWA dahil sa valid na dahilan, maglakip ng appeal form.',
+    },
+    action: { en: { label: 'Go to renewal', to: '/renewal', studentOnly: true }, tl: { label: 'Pumunta sa renewal', to: '/renewal', studentOnly: true } },
+    followUps: ['documents', 'payouts'],
+  },
+  {
+    id: 'eligibility',
+    keywords: ['eligible', 'eligibility', 'qualify', 'qualification', 'gwa', 'grade', 'average', 'resident', 'residency', 'who can', 'kwalipikado', 'pwede ba'],
+    answer: {
+      en: 'You need to be a bona fide Quezon City resident (1 to 3 years depending on the category) with a verified QCitizen ID, and meet the minimum GWA for your track: about 85% to 90% for Academic and QC Excel tracks, and a passing average for the need-based Economic track.',
+      tl: 'Kailangang tunay kang residente ng Quezon City (1 hanggang 3 taon depende sa kategorya) na may verified na QCitizen ID, at maabot ang minimum na GWA ng iyong track: mga 85% hanggang 90% para sa Academic at QC Excel, at pasadong grado para sa need-based na Economic track.',
+    },
+    action: { en: { label: 'Read the policies', to: '/scholar-eguide' }, tl: { label: 'Basahin ang mga patakaran', to: '/scholar-eguide' } },
+    followUps: ['programs', 'documents'],
+  },
+  {
+    id: 'payouts',
+    keywords: ['payout', 'release', 'released', 'disburse', 'disbursement', 'gcash', 'cash card', 'landbank', 'when will', 'kailan', 'ilalabas', 'bayad', 'sahod'],
+    answer: {
+      en: 'Tuition grants are paid straight to your school once you upload your Statement of Account (SOA). Living stipends are released each semester (once a year for Senior High School) to your registered GCash or QCitizen Cash Card, and you get a notice when they go out.',
+      tl: 'Direktang ibinabayad sa paaralan ang tuition grant kapag na-upload mo na ang Statement of Account (SOA). Ang stipend ay inilalabas bawat semestre (isang beses kada taon para sa Senior High School) sa iyong rehistradong GCash o QCitizen Cash Card, at aabisuhan ka kapag naipadala na.',
+    },
+    followUps: ['grants', 'status'],
+  },
+  {
+    id: 'contact',
+    keywords: ['contact', 'office', 'hotline', 'phone', 'call', 'address', 'where', 'human', 'person', 'agent', 'help desk', 'ticket', 'tawag', 'opisina', 'makipag-ugnayan'],
+    answer: {
+      en: 'The QC Youth Development Office is on the 4th Floor, Civic Center Building A, QC Hall Complex, Diliman. Call the QC Hotline 122 or (02) 8988-4242 loc. 8175, Monday to Friday, 8:00 AM to 5:00 PM. You can also file a ticket or use the Live Support Desk below.',
+      tl: 'Nasa 4th Floor, Civic Center Building A, QC Hall Complex, Diliman ang QC Youth Development Office. Tumawag sa QC Hotline 122 o (02) 8988-4242 loc. 8175, Lunes hanggang Biyernes, 8:00 AM hanggang 5:00 PM. Pwede ka ring mag-file ng ticket o gamitin ang Live Support Desk sa ibaba.',
+    },
+    action: { en: { label: 'Open the help desk', to: '/contact' }, tl: { label: 'Buksan ang help desk', to: '/contact' } },
+    followUps: ['status', 'programs'],
+  },
+];
+
+const WELCOME_SUGGESTIONS = ['programs', 'grants', 'documents', 'renewal', 'status'];
+
+function matchTopic(text: string): Topic | null {
+  const q = ` ${text.toLowerCase()} `;
+  let best: Topic | null = null;
+  let bestScore = 0;
+  for (const topic of TOPICS) {
+    const score = topic.keywords.reduce((n, k) => (q.includes(k) ? n + k.length : n), 0);
+    if (score > bestScore) {
+      best = topic;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+const now = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 export const AIChatWidget: React.FC = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { language, toggleLanguage } = useLanguage();
+  const lang: Lang = language === 'tl' ? 'tl' : 'en';
+  const t = UI[lang];
+  const isStudent = user?.role === 'student';
+
   const [isOpen, setIsOpen] = useState(false);
   const [isLiveSupportOpen, setIsLiveSupportOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { language, toggleLanguage } = useLanguage();
+  const [messages, setMessages] = useState<BotMessage[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const replyTimer = useRef<number | undefined>(undefined);
+  const conversationRef = useRef(0);
+  const aiEnabledRef = useRef(true);
+  const [aiUsed, setAiUsed] = useState(false);
 
-  const TRANSLATIONS = {
-    en: {
-      welcome: 'Hello! I am your Campus Aid AI Assistant. How can I help you today with scholarships, bursaries, or educational grants?',
-      sug1: 'How do I apply for STEM scholarships?',
-      sug2: 'Check my application status',
-      sug3: 'How to renew my scholarship?',
-      sug4: 'What documents are needed for verification?',
-      placeholder: 'Ask Aid Assistant...',
-      botTitle: 'Campus Aid AI',
-      online: 'Online Assistance',
-    },
-    tl: {
-      welcome: 'Kumusta! Ako ang iyong Campus Aid AI Assistant. Paano ko kayo matutulungan ngayon tungkol sa mga scholarship, bursary, o educational grants?',
-      sug1: 'Paano mag-apply para sa STEM scholarship?',
-      sug2: 'Tingnan ang status ng aking aplikasyon',
-      sug3: 'Paano mag-renew ng aking scholarship?',
-      sug4: 'Anong mga dokumento ang kailangan sa verification?',
-      placeholder: 'Magtanong sa Aid Assistant...',
-      botTitle: 'Campus Aid AI',
-      online: 'Kasalukuyang Online',
-    }
+  const [openedAt] = useState(now);
+  const welcome: BotMessage = {
+    id: 'welcome',
+    sender: 'assistant',
+    text: t.welcome,
+    time: openedAt,
+    suggestions: WELCOME_SUGGESTIONS.map((id) => QUESTIONS[id][lang]),
   };
-
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-
-  useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([
-        {
-          id: 'm-1',
-          sender: 'assistant',
-          text: TRANSLATIONS[language].welcome,
-          timestamp: 'Just now',
-          suggestions: [
-            TRANSLATIONS[language].sug1,
-            TRANSLATIONS[language].sug2,
-            TRANSLATIONS[language].sug3,
-            TRANSLATIONS[language].sug4,
-          ],
-        }
-      ]);
-    }
-  }, []);
+  const thread = [welcome, ...messages];
 
   useEffect(() => {
-    if (messages.length === 1 && messages[0].id === 'm-1') {
-      setMessages([
-        {
-          id: 'm-1',
-          sender: 'assistant',
-          text: TRANSLATIONS[language].welcome,
-          timestamp: 'Just now',
-          suggestions: [
-            TRANSLATIONS[language].sug1,
-            TRANSLATIONS[language].sug2,
-            TRANSLATIONS[language].sug3,
-            TRANSLATIONS[language].sug4,
-          ],
-        }
-      ]);
-    }
-  }, [language]);
+    if (!isOpen) return;
+    const el = listRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+  }, [messages, isTyping, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    inputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
+  useEffect(() => () => window.clearTimeout(replyTimer.current), []);
 
   const handleReset = () => {
-    setMessages([
-      {
-        id: 'm-1',
-        sender: 'assistant',
-        text: TRANSLATIONS[language].welcome,
-        timestamp: 'Just now',
-        suggestions: [
-          TRANSLATIONS[language].sug1,
-          TRANSLATIONS[language].sug2,
-          TRANSLATIONS[language].sug3,
-          TRANSLATIONS[language].sug4,
-        ],
-      }
-    ]);
+    window.clearTimeout(replyTimer.current);
+    conversationRef.current += 1;
+    setIsTyping(false);
+    setMessages([]);
   };
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const handleSend = async (textToSend?: string) => {
+    const text = (textToSend ?? input).trim();
+    if (!text || isTyping) return;
+    const history: AssistantTurn[] = messages.map((m) => ({ sender: m.sender, text: m.text }));
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, sender: 'user', text, time: now() }]);
+    setInput('');
+    setIsTyping(true);
+    const conversation = conversationRef.current;
 
-  useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
-  }, [messages, isOpen]);
-
-  const handleSend = (textToSend?: string) => {
-    const text = textToSend || input;
-    if (!text.trim()) return;
-
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      sender: 'user',
-      text: text.trim(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    const topic = matchTopic(text);
+    const action = topic?.action?.[lang];
+    const extras = {
+      action: action && (!action.studentOnly || isStudent) ? action : undefined,
+      suggestions: (topic ? topic.followUps : ['programs', 'grants', 'contact']).map((id) => QUESTIONS[id][lang]),
     };
 
-    setMessages((prev) => [...prev, userMsg]);
-    if (!textToSend) setInput('');
-    setIsTyping(true);
-
-    setTimeout(() => {
-      let botReply = "I understand your query! For comprehensive guidance, please check our Scholarships page or consult your school aid coordinator.";
-      const lower = text.toLowerCase();
-
-      if (lower.includes('stem')) {
-        botReply = language === 'en' 
-          ? "For STEM Scholarships, you'll need a minimum GPA of 3.5, 2 letters of recommendation from science/math faculty, and to submit your research statement."
-          : "Para sa STEM Scholarship, kailangan ng minimum GPA na 3.5, 2 recommendation letters mula sa science/math professors, at research statement.";
-      } else if (lower.includes('status') || lower.includes('check')) {
-        botReply = language === 'en'
-          ? "You can view your real-time application timeline under the 'Applications' tab on your left navigation menu."
-          : "Maaari mong makita ang real-time application status sa 'Applications' tab sa iyong navigation menu.";
-      } else if (lower.includes('renew') || lower.includes('renewal')) {
-        botReply = language === 'en'
-          ? "You can perform one-click semestral renewal directly on the 'One-Click Renewal' page under your student tools."
-          : "Maaari kang mag-renew bawat semestre sa pamamagitan ng 'One-Click Renewal' page.";
-      } else if (lower.includes('document') || lower.includes('requirements')) {
-        botReply = language === 'en'
-          ? "Required documents include: Certificate of Indigency, Student ID, Enrollment Verification (COR), and your Transcript of Records."
-          : "Kabilang sa mga kailangan: Certificate of Indigency, Student ID, Certificate of Registration (COR), at Transcript of Records.";
+    let replyText: string | null = null;
+    if (aiEnabledRef.current) {
+      try {
+        const res = await askAssistant(text, history, lang);
+        if (res.success && res.reply) {
+          replyText = res.reply;
+          setAiUsed(true);
+        } else if (res.code === 'AI_DISABLED') {
+          aiEnabledRef.current = false;
+        }
+      } catch (err) {
+        const status = (err as { response?: { status?: number; data?: { message?: string } } })?.response;
+        if (status?.status === 429) replyText = status.data?.message || t.fallback;
       }
+    } else {
+      await new Promise((r) => {
+        replyTimer.current = window.setTimeout(r, 450);
+      });
+    }
 
-      const assistantMsg: ChatMessage = {
+    if (conversation !== conversationRef.current) return;
+    setMessages((prev) => [
+      ...prev,
+      {
         id: `a-${Date.now()}`,
         sender: 'assistant',
-        text: botReply,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-
-      setMessages((prev) => [...prev, assistantMsg]);
-      setIsTyping(false);
-    }, 900);
+        text: replyText ?? (topic ? topic.answer[lang] : t.fallback),
+        time: now(),
+        ...extras,
+      },
+    ]);
+    setIsTyping(false);
   };
 
+  const lastId = thread[thread.length - 1].id;
+
   return (
-    <div className="fixed bottom-[var(--ai-dock-bottom,1.5rem)] right-6 z-[42]">
+    <div className="fixed bottom-[var(--ai-dock-bottom,1.5rem)] right-4 sm:right-6 z-[42]">
       {!isOpen && (
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
-          className="h-14 w-14 rounded-full bg-[linear-gradient(120deg,var(--brand),var(--brand-dark))] text-white shadow-[var(--shadow)] hover:shadow-[var(--shadow-lg)] hover:scale-105 flex items-center justify-center transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-500/30"
-          title="Open AI Aid Assistant"
+          aria-label={t.open}
+          title={t.open}
+          className="group relative h-14 w-14 rounded-full bg-[var(--brand)] text-[color:var(--on-brand)] shadow-[var(--shadow-lg)] hover:scale-105 flex items-center justify-center transition-transform duration-200 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
         >
-          <Bot className="h-7 w-7 group-hover:rotate-12 transition-transform" />
-          <span className="absolute -top-1 -right-1 flex h-4 w-4">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-[var(--ok)] border-2 border-white " />
-          </span>
+          <Bot className="h-7 w-7 transition-transform group-hover:-rotate-6" aria-hidden="true" />
+          <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-[var(--ok)] border-2 border-[var(--surface)]" aria-hidden="true" />
         </button>
       )}
 
       {isOpen && (
-        <div className="w-[360px] sm:w-[400px] h-[520px] bg-[var(--surface)] rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] border border-[var(--line)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200 transition-colors">
-          <div className="p-4 bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white flex items-center justify-between shadow-[var(--shadow-sm)]">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] flex items-center justify-center text-white shadow-xs">
-                <Bot className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="font-heading font-bold text-sm">{TRANSLATIONS[language].botTitle}</h3>
-                <p className="text-[0.72rem] text-blue-300 flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 inline-block" /> {TRANSLATIONS[language].online}
-                </p>
-              </div>
+        <section
+          role="dialog"
+          aria-label={t.title}
+          className="w-[calc(100vw-2rem)] sm:w-[400px] h-[min(580px,calc(100dvh-var(--ai-dock-bottom,1.5rem)-5.5rem))] min-h-[360px] flex flex-col overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-lg)] animate-in zoom-in-95 fade-in duration-200 origin-bottom-right"
+        >
+          <header className="flex items-center gap-3 px-4 py-3 border-b border-[var(--line)]">
+            <span className="relative h-10 w-10 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+              <Bot className="h-5 w-5" aria-hidden="true" />
+              <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[var(--ok)] border-2 border-[var(--surface)]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="m-0 font-heading font-bold text-[0.95rem] text-[var(--heading)] leading-tight">{t.title}</h2>
+              <p className="m-0 text-xs text-[var(--ink-soft)] truncate">{t.subtitle}</p>
             </div>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={toggleLanguage}
-                className="px-2 py-1 text-[0.72rem] font-bold rounded-lg bg-blue-500/30 text-blue-300 hover:bg-blue-500/50 hover:text-white transition-all cursor-pointer mr-1"
-                title={language === 'en' ? 'Switch to Tagalog / Palitan sa Tagalog' : 'Switch to English / Palitan sa Ingles'}
-              >
-                {language === 'en' ? 'EN' : 'TL'}
-              </button>
-              <button
-                onClick={handleReset}
-                title={language === 'en' ? 'Reset Chat' : 'I-reset ang Chat'}
-                className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-white hover:bg-slate-700/50 transition-colors cursor-pointer"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-              </button>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-white hover:bg-slate-700/50 transition-colors cursor-pointer"
-              >
-                <Minimize2 className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              title={t.lang}
+              aria-label={t.lang}
+              className="h-8 px-2.5 rounded-full border border-[var(--line)] text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--brand-dark)] hover:border-[var(--brand)] transition-colors cursor-pointer"
+            >
+              {lang === 'en' ? 'EN' : 'TL'}
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              title={t.reset}
+              aria-label={t.reset}
+              className="h-8 w-8 rounded-full flex items-center justify-center text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              title={t.close}
+              aria-label={t.close}
+              className="h-8 w-8 rounded-full flex items-center justify-center text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </header>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[var(--surface-2)] scrollbar-thin text-xs">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={cn(
-                  'flex gap-2.5 max-w-[85%]',
-                  msg.sender === 'user' ? 'ml-auto flex-row-reverse' : 'mr-auto'
-                )}
-              >
-                <div
-                  className={cn(
-                    'h-7 w-7 rounded-lg flex items-center justify-center text-xs shrink-0',
-                    msg.sender === 'user'
-                      ? 'bg-[var(--brand)] text-white'
-                      : 'bg-slate-900 text-blue-400'
+          <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[var(--surface-2)] text-sm" aria-live="polite">
+            {thread.map((msg) => {
+              const mine = msg.sender === 'user';
+              return (
+                <div key={msg.id} className={`flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
+                  {!mine && (
+                    <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
+                      <Bot className="h-4 w-4" />
+                    </span>
                   )}
-                >
-                  {msg.sender === 'user' ? <UserIcon className="h-3.5 w-3.5" /> : <Bot className="h-3.5 w-3.5" />}
-                </div>
-
-                <div className="space-y-1.5">
-                  <div
-                    className={cn(
-                      'p-3 rounded-[var(--gs-radius)] leading-relaxed shadow-xs',
-                      msg.sender === 'user'
-                        ? 'bg-[var(--brand)] text-white rounded-tr-none'
-                        : 'bg-[var(--surface)]  text-[var(--ink)]  border border-[var(--line)]  rounded-tl-none'
-                    )}
-                  >
-                    <p>{msg.text}</p>
-                  </div>
-
-                  {msg.suggestions && msg.suggestions.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {msg.suggestions.map((sug, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => handleSend(sug)}
-                          className="px-2.5 py-1 bg-[var(--surface)] hover:bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] text-[var(--brand-dark)] text-[11px] font-medium rounded-full shadow-2xs transition-all hover:border-blue-400 cursor-pointer"
-                        >
-                          {sug}
-                        </button>
-                      ))}
+                  <div className={`min-w-0 max-w-[85%] space-y-2 ${mine ? 'items-end flex flex-col' : ''}`}>
+                    <div
+                      className={`px-3.5 py-2.5 leading-relaxed whitespace-pre-line ${
+                        mine
+                          ? 'rounded-[16px_16px_4px_16px] bg-[var(--brand)] text-[color:var(--on-brand)]'
+                          : 'rounded-[4px_16px_16px_16px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)]'
+                      }`}
+                    >
+                      <span className="sr-only">{mine ? `${t.you}: ` : `${t.title}: `}</span>
+                      {msg.text}
                     </div>
-                  )}
 
-                  <span
-                    className={cn(
-                      'text-[0.7rem] text-[var(--ink-soft)] block px-1',
-                      msg.sender === 'user' ? 'text-right' : 'text-left'
+                    {msg.action && (
+                      <button
+                        type="button"
+                        onClick={() => navigate(msg.action!.to)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--brand)] text-[color:var(--on-brand)] text-xs font-bold hover:bg-[var(--brand-dark)] transition-colors cursor-pointer"
+                      >
+                        {msg.action.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     )}
-                  >
-                    {msg.timestamp}
-                  </span>
+
+                    {msg.suggestions && msg.id === lastId && !isTyping && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {msg.suggestions.map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => handleSend(s)}
+                            className="px-3 py-1.5 rounded-full border border-[color-mix(in_srgb,var(--brand)_30%,var(--line))] bg-[var(--surface)] text-xs font-semibold text-[var(--brand-dark)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer text-left"
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <span className={`block text-[0.7rem] text-[var(--ink-soft)] px-1 ${mine ? 'text-right' : ''}`}>{msg.time}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {isTyping && (
-              <div className="flex gap-2.5 items-center text-[var(--ink-soft)] text-[11px]">
-                <div className="h-7 w-7 rounded-lg bg-slate-900 text-blue-400 flex items-center justify-center">
-                  <Bot className="h-3.5 w-3.5 animate-bounce" />
-                </div>
-                <div className="bg-[var(--surface)] px-3 py-2 rounded-[var(--gs-radius)] border border-[var(--line)] flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 bg-[var(--brand)] rounded-full animate-pulse" />
-                  <span className="h-1.5 w-1.5 bg-[var(--brand)] rounded-full animate-pulse delay-100" />
-                  <span className="h-1.5 w-1.5 bg-[var(--brand)] rounded-full animate-pulse delay-200" />
-                </div>
+              <div className="flex gap-2.5 items-center" role="status" aria-label={t.typing}>
+                <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0" aria-hidden="true">
+                  <Bot className="h-4 w-4" />
+                </span>
+                <span className="inline-flex items-center gap-1 px-3.5 py-3 rounded-[4px_16px_16px_16px] bg-[var(--surface)] border border-[var(--line)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-soft)] animate-bounce [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-soft)] animate-bounce [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-soft)] animate-bounce" />
+                </span>
               </div>
             )}
-            <div ref={messagesEndRef} />
           </div>
 
           <form
@@ -284,49 +415,51 @@ export const AIChatWidget: React.FC = () => {
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 bg-[var(--surface)] border-t border-[var(--line)] flex items-center gap-2"
+            className="flex items-center gap-2 px-3 py-3 border-t border-[var(--line)]"
           >
             <label htmlFor="ai-chat-input" className="sr-only">
-              Type your message to AI Assistant
+              {t.placeholder}
             </label>
             <input
+              ref={inputRef}
               id="ai-chat-input"
               name="aiChatMessage"
               type="text"
+              autoComplete="off"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={TRANSLATIONS[language].placeholder}
-              className="flex-1 h-9 px-3 text-xs bg-[var(--surface-3)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:bg-[var(--surface)] focus:outline-none focus:border-primary transition-all"
+              placeholder={t.placeholder}
+              className="flex-1 min-w-0 h-11 px-4 text-sm rounded-full border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink)] focus:bg-[var(--surface)] focus:outline-none focus:border-[var(--brand)] transition-colors"
             />
             <button
               type="submit"
-              disabled={!input.trim()}
-              className="h-9 w-9 bg-primary text-white rounded-[var(--gs-radius-sm)] flex items-center justify-center hover:bg-[var(--brand)] disabled:opacity-40 transition-all shrink-0 cursor-pointer"
+              disabled={!input.trim() || isTyping}
+              aria-label="Send"
+              className="h-11 w-11 rounded-full bg-[var(--brand)] text-[color:var(--on-brand)] flex items-center justify-center shrink-0 hover:bg-[var(--brand-dark)] disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
+          {aiUsed && <p className="m-0 -mt-1.5 px-4 pb-2 text-[0.7rem] text-[var(--ink-soft)]">{t.disclaimer}</p>}
 
-          <div className="p-2.5 bg-[var(--brand-soft)] border-t border-[var(--line)] flex items-center justify-between text-[11px]">
-            <span className="text-[var(--ink-soft)] font-medium">Need human assistance?</span>
+          <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-t border-[var(--line)] bg-[var(--surface-2)] text-xs">
+            <span className="text-[var(--ink-soft)]">{t.human}</span>
             <button
+              type="button"
               onClick={() => {
                 setIsOpen(false);
                 setIsLiveSupportOpen(true);
               }}
-              className="px-2.5 py-1 rounded-lg bg-[var(--brand)] text-white font-bold hover:bg-[var(--brand-dark)] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] cursor-pointer"
             >
-              <Headphones className="h-3.5 w-3.5" />
-              Live Support Desk
+              <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.live}
             </button>
           </div>
-        </div>
+        </section>
       )}
 
-      <PublicLiveChatSupportModal
-        isOpen={isLiveSupportOpen}
-        onClose={() => setIsLiveSupportOpen(false)}
-      />
+      <PublicLiveChatSupportModal isOpen={isLiveSupportOpen} onClose={() => setIsLiveSupportOpen(false)} />
     </div>
   );
 };

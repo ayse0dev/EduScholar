@@ -29,6 +29,7 @@ import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
+import { AIChatWidget } from '../../components/layout/AIChatWidget';
 
 type SectionId = 'matrix' | 'procedures' | 'governance' | 'policies';
 
@@ -223,6 +224,7 @@ export const ScholarEguidePage: React.FC = () => {
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between gs-particle-page">
       <InteractiveBackground />
       <ScrollMotion />
+      <AIChatWidget />
       <PublicHeader />
 
       <PublicPageHero
