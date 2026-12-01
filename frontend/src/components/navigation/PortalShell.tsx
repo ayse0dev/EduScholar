@@ -29,7 +29,7 @@ function titleFromPath(pathname: string): string {
 }
 
 export default function PortalShell({ title, items }: { title: string; items: NavItem[] }) {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const { pathname } = useLocation();
   const { moreOpen, setMoreOpen, collapsed, drawerOpen, setDrawerOpen, portalRef, asideRef, toggleSidebar } = useSidebarChrome();
 
@@ -70,7 +70,7 @@ export default function PortalShell({ title, items }: { title: string; items: Na
       />
       {moreOpen && <MobileMoreSheet items={secondary} onClose={() => setMoreOpen(false)} onSignOut={logout} />}
 
-      <AIChatWidget />
+      {user?.role === 'student' && <AIChatWidget />}
     </div>
   );
 }
