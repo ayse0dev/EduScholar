@@ -1,18 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import {
-  DollarSign,
-  FileText,
+  Award,
   CheckCircle2,
+  ChevronRight,
+  FileText,
+  GraduationCap,
+  Info,
+  Landmark,
   Layers,
+  PenLine,
   RefreshCw,
   Scale,
-  Sparkles,
+  School,
   ShieldCheck,
-  GraduationCap,
+  Sparkles,
+  Users,
+  Wallet,
+  Wrench,
+  ArrowRight,
+  type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { useLanguage } from '../../context/LanguageContext';
 
 import { PublicHeader } from '../../components/public/PublicHeader';
@@ -20,25 +29,195 @@ import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
+
+type SectionId = 'matrix' | 'procedures' | 'governance' | 'policies';
+
+interface MatrixRow {
+  track: string;
+  tuition?: string;
+  tuitionNote?: string;
+  stipend: string;
+  stipendNote?: string;
+}
+
+interface MatrixGroup {
+  category: string;
+  icon: LucideIcon;
+  rows: MatrixRow[];
+}
+
+const MATRIX: MatrixGroup[] = [
+  {
+    category: 'Scholarship for Senior High School Students',
+    icon: School,
+    rows: [
+      { track: 'Academic Scholarship', tuition: 'PHP 20,000', stipend: 'PHP 10,000' },
+      { track: 'Specialized Track Scholarship', tuition: 'PHP 20,000', stipend: 'PHP 10,000' },
+      { track: 'Athletic and Arts Scholarship', tuition: 'PHP 20,000', stipend: 'PHP 10,000' },
+      { track: 'Youth Leaders Scholarship', tuition: 'PHP 20,000', stipend: 'PHP 10,000' },
+    ],
+  },
+  {
+    category: 'Scholarship for Tertiary (College) Students',
+    icon: GraduationCap,
+    rows: [
+      { track: 'QC Excel Scholarship*', tuition: 'PHP 110,000', stipend: 'PHP 50,000' },
+      { track: 'Academic Scholarship', tuition: 'PHP 80,000', stipend: 'PHP 25,000' },
+      { track: 'Athletic and Arts Scholarship', tuition: 'PHP 55,000', stipend: 'PHP 25,000' },
+      { track: 'Youth Leaders Scholarship', tuition: 'PHP 55,000', stipend: 'PHP 25,000' },
+      {
+        track: 'Economic Scholarship (Need-Based)',
+        tuition: 'PHP 5,000 / sem',
+        tuitionNote: '(PHP 10,000 / yr)',
+        stipend: 'PHP 5,000 / sem',
+        stipendNote: '(PHP 10,000 / yr)',
+      },
+    ],
+  },
+  {
+    category: 'Scholarship for Postgraduate Students**',
+    icon: Award,
+    rows: [{ track: 'Postgraduate / Thesis Grant', tuition: 'PHP 55,000', stipend: 'PHP 50,000**' }],
+  },
+  {
+    category: 'Continuing Education / Vocational Courses',
+    icon: Wrench,
+    rows: [{ track: 'Short Courses & Board/Bar Review', stipend: 'PHP 10,000' }],
+  },
+  {
+    category: 'Filipino Language & Creative Writing',
+    icon: PenLine,
+    rows: [{ track: 'Creative Writing and Literary Grant', stipend: '₱10,000 (Fixed) + ₱30,000 (Pub. Aid)' }],
+  },
+];
+
+const MATRIX_NOTES: [string, string][] = [
+  ['*QC Excel Scholarship:', 'Requires Top 10 High School GWA or Top 5% in University, subject to enrollment in priority CHED/LGU identified programs.'],
+  ['**Postgraduate Grant Note:', 'Base financial stipend is ₱20,000. An additional ₱30,000 is released upon formal approval and submission of Thesis/Dissertation defense proposals.'],
+  ['Disbursement Frequency:', "Tuition fee grants are credited directly to partner schools upon SOA submission; living stipends are disbursed semestrally (or annually for SHS) to the scholar's registered digital cash account."],
+];
+
+const NEW_STEPS = [
+  { title: 'QCitizen ID Registration', desc: 'Secure an active QCitizen ID through the QC eServices Portal.' },
+  { title: 'Portal Sign-in', desc: 'Log in to QC eServices website using your verified QCitizen ID credentials.' },
+  { title: 'Form & General Requirements', desc: 'Fill out online application form and upload certified GWA grades, Certificate of Registration (COR), and Enrollment Proof.' },
+  { title: 'Evaluator Interview', desc: 'Undergo online or in-person evaluation interview with QCYDO scholarship officers.' },
+  { title: 'Track Document Submission', desc: 'Upload track-specific documents (e.g., coach endorsement for athletic, barangay need cert for economic).' },
+  { title: 'Approval Notification', desc: 'Receive official eligibility and committee approval notice via SMS and portal inbox.' },
+  { title: 'Certificate of Scholarship', desc: 'Download your official digital Certificate of Scholarship directly from the portal.' },
+  { title: 'Sworn Attestation & Contract', desc: 'Claim and sign the Sworn Attestation and Scholarship Agreement at the QCYDO office.' },
+  { title: 'Statement of Account (SOA)', desc: 'Upload certified Statement of Account (SOA) issued by your educational institution.' },
+  { title: 'Electronic Disbursement', desc: 'Receive stipend and tuition electronic release notice via registered GCash / QCitizen Cash Card.' },
+];
+
+const RENEWAL_STEPS = [
+  { title: 'Portal Login', desc: 'Log in to QC eServices using registered QCitizen email account during the announced renewal window.' },
+  { title: 'Upload Academic Credentials', desc: 'Submit previous term Transcript of Records (TOR) or Form 137/138 and current semester Certificate of Registration (COR).' },
+  { title: 'Special Case Documents (If applicable)', desc: 'Attach Appeal Form if GWA is slightly below threshold due to valid medical/family reason, or submit LOA notice if deferring.' },
+  { title: 'Automated Evaluation Check', desc: 'QCYDO automated system checks grade threshold and verifies school standing for continued eligibility.' },
+  { title: 'Upload New Statement of Account (SOA)', desc: 'Submit updated school billing statement for the new academic semester.' },
+  { title: 'Stipend Release & Confirmation', desc: 'Receive electronic stipend and tuition remittance confirmation via QCitizen Cash Card.' },
+];
+
+const MANDATES: { title: string; desc: string; icon: LucideIcon }[] = [
+  { title: 'Policy & Ordinance Execution', desc: 'Directs and supervises city-wide implementation of Ordinance SP-3283 across all 6 districts.', icon: Landmark },
+  { title: 'Rules & Regulation Formulation', desc: 'Standardizes application procedures, eligibility guidelines, and termination protocols.', icon: FileText },
+  { title: 'Roster of Scholars Approval', desc: 'Reviews and formally adopts the certified Roster of Scholars formulated by QCYDO.', icon: CheckCircle2 },
+  { title: 'Appeals & Special Cases', desc: 'Adjudicates scholar appeal petitions regarding GWA exemptions, grade retention, and leave of absence requests.', icon: Scale },
+  { title: 'Fund Allocation Advisory', desc: 'Recommends scholarship budget appropriations to the City Council and Local Finance Committee.', icon: Wallet },
+];
+
+const MEMBERS = [
+  'Sangguniang Panlungsod Chairperson on Education',
+  'Head, Quezon City Youth Development Office (QCYDO)',
+  'Schools Division Superintendent, DepEd QC',
+  'President, Quezon City University (QCU)',
+  'SK Federation President',
+  'City Treasurer',
+  'City Budget Officer',
+  'Head, Social Services Development Department (SSDD)',
+];
+
+const POLICIES: { title: string; desc: string; icon: LucideIcon; tone: 'brand' | 'ok' | 'warn' }[] = [
+  {
+    title: 'Residency & Identity',
+    desc: 'Applicants must be bona fide residents of Quezon City for at least 1 to 3 years (depending on category) with a registered, verified QCitizen ID card.',
+    icon: ShieldCheck,
+    tone: 'brand',
+  },
+  {
+    title: 'Grade Retention Threshold',
+    desc: 'Scholars must maintain the minimum General Weighted Average (GWA) required per track (85% to 90% for Academic/Excel; passing for Need-Based) with no unexcused failing grades.',
+    icon: CheckCircle2,
+    tone: 'ok',
+  },
+  {
+    title: 'Community & Civic Service',
+    desc: 'Scholars are encouraged to actively participate in QCYDO youth engagement programs, civic initiatives, and community service activities across Quezon City.',
+    icon: Sparkles,
+    tone: 'warn',
+  },
+];
+
+const TONE_ICON = {
+  brand: 'bg-[var(--brand-soft)] text-[var(--brand)]',
+  ok: 'bg-[var(--ok-soft)] text-[var(--ok)]',
+  warn: 'bg-[var(--warn-soft)] text-[var(--warn)]',
+};
+
+const CARD = 'rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)]';
+
+function SectionHeading({ title, desc }: { title: string; desc: string }) {
+  return (
+    <div>
+      <h2 className="font-heading font-bold text-xl sm:text-2xl text-[var(--heading)]">{title}</h2>
+      <p className="text-sm text-[var(--ink-soft)] mt-1 leading-relaxed max-w-3xl">{desc}</p>
+    </div>
+  );
+}
+
+function Timeline({ steps, tone }: { steps: { title: string; desc: string }[]; tone: 'brand' | 'ok' }) {
+  const dot = tone === 'brand' ? 'bg-[var(--brand)]' : 'bg-[var(--ok)]';
+  return (
+    <ol className="relative m-0 p-0 list-none">
+      {steps.map((s, i) => (
+        <li key={s.title} className="relative flex gap-4 pb-6 last:pb-0">
+          {i < steps.length - 1 && (
+            <span aria-hidden="true" className="absolute left-[17px] top-10 bottom-1 w-0.5 rounded-full bg-[var(--line)]" />
+          )}
+          <span
+            className={`relative z-[1] h-9 w-9 shrink-0 rounded-full ${dot} text-[color:var(--on-brand)] font-bold text-sm flex items-center justify-center shadow-[var(--shadow-sm)]`}
+          >
+            {i + 1}
+          </span>
+          <div className="pt-1.5 min-w-0">
+            <p className="m-0 font-bold text-[0.95rem] text-[var(--heading)] leading-snug">{s.title}</p>
+            <p className="m-0 mt-1 text-sm text-[var(--ink-soft)] leading-relaxed">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export const ScholarEguidePage: React.FC = () => {
   const { t } = useLanguage();
-  const [eservicesOpen, setEservicesOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'matrix' | 'procedures' | 'governance' | 'policies'>('matrix');
+  const [active, setActive] = useState<SectionId>('matrix');
+  const [procedure, setProcedure] = useState<'new' | 'renewal'>('new');
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (eservicesOpen && !target.closest('.eguide-eservices-dropdown')) {
-        setEservicesOpen(false);
-      }
-      if (userDropdownOpen && !target.closest('.eguide-user-dropdown')) {
-        setUserDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [eservicesOpen, userDropdownOpen]);
+  const sections: { id: SectionId; label: string; hint: string; icon: LucideIcon }[] = [
+    { id: 'matrix', label: t('eguide.tabMatrix'), hint: 'Grants and stipends per track', icon: Wallet },
+    { id: 'procedures', label: t('eguide.tabProcedures'), hint: 'How to apply and how to renew', icon: RefreshCw },
+    { id: 'governance', label: t('eguide.tabGovernance'), hint: 'Who reviews and approves', icon: Scale },
+    { id: 'policies', label: t('eguide.tabPolicies'), hint: 'Rules to keep your scholarship', icon: ShieldCheck },
+  ];
+
+  const select = (id: SectionId) => {
+    setActive(id);
+    const top = contentRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80) contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans selection:bg-primary/20 transition-colors duration-200 flex flex-col justify-between gs-particle-page">
@@ -53,432 +232,290 @@ export const ScholarEguidePage: React.FC = () => {
         description={t('eguide.heroSubtitle')}
       />
 
-      <main className="max-w-7xl mx-auto space-y-8 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 animate-in fade-in duration-300 pb-16 flex-1 w-full">
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 border-b border-[var(--line)] pb-3.5">
-          <button
-            onClick={() => setActiveTab('matrix')}
-            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
- activeTab === 'matrix'
-                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
-                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
-            }`}
+      <main className="max-w-7xl mx-auto space-y-10 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
+        <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)] items-start">
+          <nav
+            aria-label="E-Guide sections"
+            className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 snap-x lg:sticky lg:top-24"
           >
-            <DollarSign className="h-4 w-4 text-current shrink-0" />
-            <span>{t('eguide.tabMatrix')}</span>
-          </button>
+            {sections.map((s) => {
+              const Icon = s.icon;
+              const selected = s.id === active;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={selected}
+                  aria-controls="eguide-content"
+                  onClick={() => select(s.id)}
+                  className={`snap-start shrink-0 lg:shrink w-[230px] lg:w-full flex items-center gap-3 p-3 rounded-[var(--gs-radius)] border text-left transition-all cursor-pointer ${
+                    selected
+                      ? 'text-[color:var(--on-brand)] bg-[var(--brand)] border-[var(--brand)] shadow-[var(--shadow)]'
+                      : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:border-[color-mix(in_srgb,var(--brand)_40%,var(--line))] hover:bg-[var(--brand-soft)]'
+                  }`}
+                >
+                  <span
+                    className={`h-10 w-10 rounded-[var(--gs-radius-sm)] flex items-center justify-center shrink-0 ${
+                      selected ? 'bg-white/20' : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold text-sm leading-snug">{s.label}</span>
+                    <span className={`block text-xs mt-0.5 ${selected ? 'opacity-85' : 'text-[var(--ink-soft)]'}`}>{s.hint}</span>
+                  </span>
+                  <ChevronRight className={`h-4 w-4 shrink-0 hidden lg:block ${selected ? '' : 'text-[var(--ink-soft)]'}`} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </nav>
 
-          <button
-            onClick={() => setActiveTab('procedures')}
-            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
- activeTab === 'procedures'
-                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
-                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
-            }`}
-          >
-            <RefreshCw className="h-4 w-4 text-current shrink-0" />
-            <span>{t('eguide.tabProcedures')}</span>
-          </button>
+          <div id="eguide-content" ref={contentRef} key={active} className="min-w-0 space-y-5 scroll-mt-24 animate-in fade-in duration-300">
+            {active === 'matrix' && (
+              <>
+                <SectionHeading
+                  title="Official Benefits & Grant Matrix"
+                  desc="Complete schedule of maximum tuition fee grants and living stipends per school year authorized under QC Ordinance No. SP-3283, S-2024."
+                />
 
-          <button
-            onClick={() => setActiveTab('governance')}
-            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
- activeTab === 'governance'
-                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
-                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
-            }`}
-          >
-            <Scale className="h-4 w-4 text-current shrink-0" />
-            <span>{t('eguide.tabGovernance')}</span>
-          </button>
+                {MATRIX.map((group) => {
+                  const Icon = group.icon;
+                  return (
+                    <section key={group.category} className={`${CARD} overflow-hidden`}>
+                      <header className="flex items-center gap-3 px-5 py-4 border-b border-[var(--line)] bg-[var(--surface-2)]">
+                        <span className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="m-0 font-heading font-bold text-base text-[var(--heading)] leading-snug flex-1">{group.category}</h3>
+                        <span className="text-xs font-semibold text-[var(--ink-soft)] shrink-0">
+                          {group.rows.length} {group.rows.length === 1 ? 'track' : 'tracks'}
+                        </span>
+                      </header>
+                      <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_180px_200px] gap-4 px-5 pt-3 pb-1 text-[0.72rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">
+                        <span>Track</span>
+                        <span>Tuition grant / year (max)</span>
+                        <span>Stipend per school year</span>
+                      </div>
+                      <ul className="m-0 p-0 list-none divide-y divide-[var(--line-soft)]">
+                        {group.rows.map((row) => (
+                          <li key={row.track} className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_180px_200px] gap-x-4 gap-y-1.5 px-5 py-3.5 hover:bg-[var(--surface-2)] transition-colors">
+                            <span className="col-span-2 sm:col-span-1 font-semibold text-sm text-[var(--ink)]">{row.track}</span>
+                            <span className="text-sm">
+                              <span className="sm:hidden block text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">Tuition</span>
+                              {row.tuition ? (
+                                <span className="font-bold text-[var(--brand-dark)]">
+                                  {row.tuition}
+                                  {row.tuitionNote && <span className="block text-xs font-normal text-[var(--ink-soft)]">{row.tuitionNote}</span>}
+                                </span>
+                              ) : (
+                                <span className="text-[var(--ink-soft)]">No tuition grant</span>
+                              )}
+                            </span>
+                            <span className="text-sm">
+                              <span className="sm:hidden block text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]">Stipend</span>
+                              <span className="font-bold text-[var(--ok)]">
+                                {row.stipend}
+                                {row.stipendNote && <span className="block text-xs font-normal text-[var(--ink-soft)]">{row.stipendNote}</span>}
+                              </span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  );
+                })}
 
-          <button
-            onClick={() => setActiveTab('policies')}
-            className={`px-4 py-2.5 rounded-[var(--gs-radius-sm)] text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
- activeTab === 'policies'
-                ? 'bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/25'
-                : 'bg-[var(--surface)]  text-[var(--ink)]  hover:bg-[var(--surface-2)]  border border-[var(--line)]  shadow-xs hover:shadow-sm'
-            }`}
-          >
-            <ShieldCheck className="h-4 w-4 text-current shrink-0" />
-            <span>{t('eguide.tabPolicies')}</span>
-          </button>
+                <aside className="rounded-[var(--gs-radius)] border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--brand-soft)] p-5">
+                  <p className="m-0 flex items-center gap-2 font-bold text-sm text-[var(--brand-dark)]">
+                    <Info className="h-4 w-4" aria-hidden="true" /> Good to know
+                  </p>
+                  <ul className="m-0 mt-3 p-0 list-none space-y-2.5 text-sm text-[var(--ink)] leading-relaxed">
+                    {MATRIX_NOTES.map(([label, text]) => (
+                      <li key={label}>
+                        <strong>{label}</strong> {text}
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              </>
+            )}
+
+            {active === 'procedures' && (
+              <>
+                <SectionHeading
+                  title="Step-by-Step Application & Renewal Procedures"
+                  desc="Official guide for onboarding new QC scholars and renewing active scholarship accounts each term."
+                />
+
+                <div role="group" aria-label="Choose a procedure" className="inline-flex flex-wrap gap-1 p-1 rounded-[var(--gs-radius)] bg-[var(--surface-3)] border border-[var(--line)]">
+                  {[
+                    { id: 'new' as const, label: 'New applicants', count: NEW_STEPS.length, icon: FileText },
+                    { id: 'renewal' as const, label: 'Renewing scholars', count: RENEWAL_STEPS.length, icon: RefreshCw },
+                  ].map((opt) => {
+                    const Icon = opt.icon;
+                    const on = procedure === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => setProcedure(opt.id)}
+                        className={`inline-flex items-center gap-2 px-4 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold transition-all cursor-pointer ${
+                          on ? 'bg-[var(--surface)] text-[var(--brand-dark)] shadow-[var(--shadow-sm)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                        {opt.label}
+                        <span className={`text-xs font-semibold ${on ? 'text-[var(--brand)]' : ''}`}>{opt.count} steps</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {procedure === 'new' ? (
+                  <section className={`${CARD} p-5 sm:p-7`}>
+                    <header className="flex items-center gap-3 pb-5 mb-6 border-b border-[var(--line-soft)]">
+                      <span className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+                        <FileText className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="m-0 font-heading font-bold text-lg text-[var(--heading)]">Procedure for New Applicants</h3>
+                        <p className="m-0 text-sm font-semibold text-[var(--brand)]">10-Step Digital Onboarding</p>
+                      </div>
+                    </header>
+                    <Timeline steps={NEW_STEPS} tone="brand" />
+                  </section>
+                ) : (
+                  <section className={`${CARD} p-5 sm:p-7`}>
+                    <header className="flex items-center gap-3 pb-5 mb-6 border-b border-[var(--line-soft)]">
+                      <span className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0">
+                        <RefreshCw className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="m-0 font-heading font-bold text-lg text-[var(--heading)]">Scholarship Renewal (Existing Scholars)</h3>
+                        <p className="m-0 text-sm font-semibold text-[var(--ok)]">6-Step Term Validation</p>
+                      </div>
+                    </header>
+                    <Timeline steps={RENEWAL_STEPS} tone="ok" />
+                    <div className="mt-6 p-4 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-sm text-[var(--ink)] leading-relaxed">
+                      <strong>Important Renewal Schedule:</strong> Senior High School scholars renew annually at the end of each school year. Tertiary and Postgraduate scholars renew every semester.
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+
+            {active === 'governance' && (
+              <>
+                <SectionHeading
+                  title="Scholarship Screening Committee (SSC) Governance"
+                  desc="Statutory functions, committee representation, and oversight mandates under Quezon City Ordinance No. SP-3283, S-2024."
+                />
+
+                <section className={`${CARD} p-5 sm:p-6`}>
+                  <header className="flex items-center gap-3 mb-5">
+                    <span className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+                      <Layers className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="m-0 font-heading font-bold text-base text-[var(--heading)]">Committee Composition</h3>
+                      <p className="m-0 text-sm text-[var(--ink-soft)]">Representation & Voting Members</p>
+                    </div>
+                  </header>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {[
+                      ['Head of Committee', 'City Mayor of Quezon City'],
+                      ['Chairperson', 'City Administrator'],
+                    ].map(([role, who]) => (
+                      <div key={role} className="p-4 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] border border-[color-mix(in_srgb,var(--brand)_25%,var(--line))]">
+                        <p className="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--brand-dark)]">{role}</p>
+                        <p className="m-0 mt-1 font-bold text-[var(--heading)]">{who}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="m-0 mt-5 mb-2.5 flex items-center gap-2 text-sm font-bold text-[var(--ink)]">
+                    <Users className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" /> Institutional Members
+                  </p>
+                  <ul className="m-0 p-0 list-none flex flex-wrap gap-2">
+                    {MEMBERS.map((m) => (
+                      <li key={m} className="px-3 py-1.5 rounded-full border border-[var(--line)] bg-[var(--surface-2)] text-xs font-semibold text-[var(--ink)]">
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <div>
+                  <h3 className="m-0 mb-3 font-heading font-bold text-base text-[var(--heading)]">Key SSC Mandates & Powers</h3>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {MANDATES.map((m) => {
+                      const Icon = m.icon;
+                      return (
+                        <article key={m.title} className={`${CARD} p-5 flex gap-4`}>
+                          <span className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <h4 className="m-0 font-bold text-[0.95rem] text-[var(--heading)]">{m.title}</h4>
+                            <p className="m-0 mt-1 text-sm text-[var(--ink-soft)] leading-relaxed">{m.desc}</p>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {active === 'policies' && (
+              <>
+                <SectionHeading
+                  title="General Eligibility & Retention Policies"
+                  desc="Core academic, residency, and civic participation guidelines for maintaining active scholarship status."
+                />
+                <div className="grid md:grid-cols-3 gap-4">
+                  {POLICIES.map((p) => {
+                    const Icon = p.icon;
+                    return (
+                      <article key={p.title} className={`${CARD} p-6`}>
+                        <span className={`h-11 w-11 rounded-[var(--gs-radius)] flex items-center justify-center ${TONE_ICON[p.tone]}`}>
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <h3 className="m-0 mt-4 font-heading font-bold text-base text-[var(--heading)]">{p.title}</h3>
+                        <p className="m-0 mt-2 text-sm text-[var(--ink-soft)] leading-relaxed">{p.desc}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
         </div>
 
-        {activeTab === 'matrix' && (
-          <section className="space-y-4 animate-in fade-in duration-200">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
-                Official Benefits & Grant Matrix
-              </h2>
-              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
-                Complete schedule of maximum tuition fee grants and living stipends per school year authorized under QC Ordinance No. SP-3283, S-2024.
-              </p>
-            </div>
-
-            <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] shadow-[var(--shadow-sm)] overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr className="bg-[var(--surface-2)] text-[var(--ink)] font-bold border-b border-[var(--line)] ">
-                      <th className="p-4 pl-6">Scholarship Category</th>
-                      <th className="p-4">Sub-Category / Track</th>
-                      <th className="p-4">Tuition Fee Grant / Year (Max)</th>
-                      <th className="p-4 pr-6">Stipend Per School Year</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--line-soft)] text-[var(--ink)] ">
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td rowSpan={4} className="p-4 pl-6 font-bold text-[var(--ink)] align-top border-r border-[var(--line-soft)] bg-[var(--surface-2)] ">
-                        Scholarship for Senior High School Students
-                      </td>
-                      <td className="p-4 font-semibold">Academic Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Specialized Track Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Athletic and Arts Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Youth Leaders Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 20,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
-                    </tr>
-
-                    <tr className="hover:bg-[var(--surface-2)] border-t-2 border-[var(--line)] ">
-                      <td rowSpan={5} className="p-4 pl-6 font-bold text-[var(--ink)] align-top border-r border-[var(--line-soft)] bg-[var(--surface-2)] ">
-                        Scholarship for Tertiary (College) Students
-                      </td>
-                      <td className="p-4 font-semibold">QC Excel Scholarship*</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 110,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 50,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Academic Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 80,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Athletic and Arts Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Youth Leaders Scholarship</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 25,000</td>
-                    </tr>
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 font-semibold">Economic Scholarship (Need-Based)</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 5,000 / sem <span className="text-[11px] font-normal block text-[var(--ink-soft)]">(PHP 10,000 / yr)</span></td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 5,000 / sem <span className="text-[11px] font-normal block text-[var(--ink-soft)]">(PHP 10,000 / yr)</span></td>
-                    </tr>
-
-                    <tr className="hover:bg-[var(--surface-2)] border-t-2 border-[var(--line)] ">
-                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
-                        Scholarship for Postgraduate Students**
-                      </td>
-                      <td className="p-4 font-semibold">Postgraduate / Thesis Grant</td>
-                      <td className="p-4 font-bold text-[var(--brand)] ">PHP 55,000</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 50,000**</td>
-                    </tr>
-
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
-                        Continuing Education / Vocational Courses
-                      </td>
-                      <td className="p-4 font-semibold">Short Courses & Board/Bar Review</td>
-                      <td className="p-4 text-[var(--ink-soft)] font-medium">—</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">PHP 10,000</td>
-                    </tr>
-
-                    <tr className="hover:bg-[var(--surface-2)] ">
-                      <td className="p-4 pl-6 font-bold text-[var(--ink)] ">
-                        Filipino Language & Creative Writing
-                      </td>
-                      <td className="p-4 font-semibold">Creative Writing and Literary Grant</td>
-                      <td className="p-4 text-[var(--ink-soft)] font-medium">—</td>
-                      <td className="p-4 pr-6 font-bold text-[var(--ok)] ">
-                        ₱10,000 (Fixed) + ₱30,000 (Pub. Aid)
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="p-5 bg-[var(--surface-2)] border-t border-[var(--line)] text-xs text-[var(--ink-soft)] space-y-1.5 leading-relaxed">
-                <p>
-                  <strong>*QC Excel Scholarship:</strong> Requires Top 10 High School GWA or Top 5% in University, subject to enrollment in priority CHED/LGU identified programs.
-                </p>
-                <p>
-                  <strong>**Postgraduate Grant Note:</strong> Base financial stipend is ₱20,000. An additional ₱30,000 is released upon formal approval and submission of Thesis/Dissertation defense proposals.
-                </p>
-                <p>
-                  <strong>Disbursement Frequency:</strong> Tuition fee grants are credited directly to partner schools upon SOA submission; living stipends are disbursed semestrally (or annually for SHS) to the scholar's registered digital cash account.
-                </p>
-              </div>
-            </Card>
-          </section>
-        )}
-
-        {activeTab === 'procedures' && (
-          <section className="space-y-6 animate-in fade-in duration-200">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
-                Step-by-Step Application & Renewal Procedures
-              </h2>
-              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
-                Official guide for onboarding new QC scholars and renewing active scholarship accounts each term.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-5">
-                <div className="flex items-center gap-3 pb-3 border-b border-[var(--line-soft)] ">
-                  <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
-                    <FileText className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
-                      Procedure for New Applicants
-                    </h3>
-                    <span className="text-xs text-[var(--brand)] font-bold">10-Step Digital Onboarding</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3 text-xs text-[var(--ink)] ">
-                  {[
-                    { step: '01', title: 'QCitizen ID Registration', desc: 'Secure an active QCitizen ID through the QC eServices Portal.' },
-                    { step: '02', title: 'Portal Sign-in', desc: 'Log in to QC eServices website using your verified QCitizen ID credentials.' },
-                    { step: '03', title: 'Form & General Requirements', desc: 'Fill out online application form and upload certified GWA grades, Certificate of Registration (COR), and Enrollment Proof.' },
-                    { step: '04', title: 'Evaluator Interview', desc: 'Undergo online or in-person evaluation interview with QCYDO scholarship officers.' },
-                    { step: '05', title: 'Track Document Submission', desc: 'Upload track-specific documents (e.g., coach endorsement for athletic, barangay need cert for economic).' },
-                    { step: '06', title: 'Approval Notification', desc: 'Receive official eligibility and committee approval notice via SMS and portal inbox.' },
-                    { step: '07', title: 'Certificate of Scholarship', desc: 'Download your official digital Certificate of Scholarship directly from the portal.' },
-                    { step: '08', title: 'Sworn Attestation & Contract', desc: 'Claim and sign the Sworn Attestation and Scholarship Agreement at the QCYDO office.' },
-                    { step: '09', title: 'Statement of Account (SOA)', desc: 'Upload certified Statement of Account (SOA) issued by your educational institution.' },
-                    { step: '10', title: 'Electronic Disbursement', desc: 'Receive stipend and tuition electronic release notice via registered GCash / QCitizen Cash Card.' }
-                  ].map((item) => (
-                    <div key={item.step} className="flex items-start gap-3 p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
-                      <span className="h-6 w-6 rounded-lg bg-[var(--brand)] text-white font-bold text-[0.72rem] flex items-center justify-center shrink-0">
-                        {item.step}
-                      </span>
-                      <div>
-                        <p className="font-bold text-[var(--ink)] text-xs">{item.title}</p>
-                        <p className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-5">
-                <div className="flex items-center gap-3 pb-3 border-b border-[var(--line-soft)] ">
-                  <div className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center font-bold">
-                    <RefreshCw className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
-                      Scholarship Renewal (Existing Scholars)
-                    </h3>
-                    <span className="text-xs text-[var(--ok)] font-bold">6-Step Term Validation</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3 text-xs text-[var(--ink)] ">
-                  {[
-                    { step: '01', title: 'Portal Login', desc: 'Log in to QC eServices using registered QCitizen email account during the announced renewal window.' },
-                    { step: '02', title: 'Upload Academic Credentials', desc: 'Submit previous term Transcript of Records (TOR) or Form 137/138 and current semester Certificate of Registration (COR).' },
-                    { step: '03', title: 'Special Case Documents (If applicable)', desc: 'Attach Appeal Form if GWA is slightly below threshold due to valid medical/family reason, or submit LOA notice if deferring.' },
-                    { step: '04', title: 'Automated Evaluation Check', desc: 'QCYDO automated system checks grade threshold and verifies school standing for continued eligibility.' },
-                    { step: '05', title: 'Upload New Statement of Account (SOA)', desc: 'Submit updated school billing statement for the new academic semester.' },
-                    { step: '06', title: 'Stipend Release & Confirmation', desc: 'Receive electronic stipend and tuition remittance confirmation via QCitizen Cash Card.' }
-                  ].map((item) => (
-                    <div key={item.step} className="flex items-start gap-3 p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
-                      <span className="h-6 w-6 rounded-lg bg-[var(--ok)] text-white font-bold text-[0.72rem] flex items-center justify-center shrink-0">
-                        {item.step}
-                      </span>
-                      <div>
-                        <p className="font-bold text-[var(--ink)] text-xs">{item.title}</p>
-                        <p className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="p-4 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] text-[11px] text-[var(--ink)] ">
-                  <strong>Important Renewal Schedule:</strong> Senior High School scholars renew annually at the end of each school year. Tertiary and Postgraduate scholars renew every semester.
-                </div>
-              </Card>
-            </div>
-          </section>
-        )}
-
-        {activeTab === 'governance' && (
-          <section className="space-y-6 animate-in fade-in duration-200">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
-                Scholarship Screening Committee (SSC) Governance
-              </h2>
-              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
-                Statutory functions, committee representation, and oversight mandates under Quezon City Ordinance No. SP-3283, S-2024.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
-                    <Scale className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
-                      Key SSC Mandates & Powers
-                    </h3>
-                    <span className="text-xs text-[var(--ink-soft)] font-semibold">City-Wide Scholarship Oversight</span>
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 text-xs text-[var(--ink)] leading-relaxed">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-[var(--brand)] font-bold">✓</span>
-                    <span><strong>Policy & Ordinance Execution:</strong> Directs and supervises city-wide implementation of Ordinance SP-3283 across all 6 districts.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-[var(--brand)] font-bold">✓</span>
-                    <span><strong>Rules & Regulation Formulation:</strong> Standardizes application procedures, eligibility guidelines, and termination protocols.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-[var(--brand)] font-bold">✓</span>
-                    <span><strong>Roster of Scholars Approval:</strong> Reviews and formally adopts the certified Roster of Scholars formulated by QCYDO.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-[var(--brand)] font-bold">✓</span>
-                    <span><strong>Appeals & Special Cases:</strong> Adjudicates scholar appeal petitions regarding GWA exemptions, grade retention, and leave of absence requests.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-[var(--brand)] font-bold">✓</span>
-                    <span><strong>Fund Allocation Advisory:</strong> Recommends scholarship budget appropriations to the City Council and Local Finance Committee.</span>
-                  </li>
-                </ul>
-              </Card>
-
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
-                    <Layers className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-base text-[var(--ink)] ">
-                      Committee Composition
-                    </h3>
-                    <span className="text-xs text-[var(--ink-soft)] font-semibold">Representation & Voting Members</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2 text-xs text-[var(--ink)] ">
-                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
-                    <strong className="text-[var(--ink)] block">Head of Committee:</strong>
-                    <span className="text-[var(--ink-soft)] ">City Mayor of Quezon City</span>
-                  </div>
-
-                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
-                    <strong className="text-[var(--ink)] block">Chairperson:</strong>
-                    <span className="text-[var(--ink-soft)] ">City Administrator</span>
-                  </div>
-
-                  <div className="p-2.5 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line-soft)] ">
-                    <strong className="text-[var(--ink)] block">Institutional Members:</strong>
-                    <p className="text-[var(--ink-soft)] text-[11px] mt-0.5 leading-relaxed">
-                      Sangguniang Panlungsod Chairperson on Education • Head, Quezon City Youth Development Office (QCYDO) • Schools Division Superintendent, DepEd QC • President, Quezon City University (QCU) • SK Federation President • City Treasurer • City Budget Officer • Head, Social Services Development Department (SSDD).
-                    </p>
-                  </div>
-                </div>
-              </Card>
-            </div>
-          </section>
-        )}
-
-        {activeTab === 'policies' && (
-          <section className="space-y-6 animate-in fade-in duration-200">
-            <div>
-              <h2 className="font-heading font-bold text-xl text-[var(--ink)] ">
-                General Eligibility & Retention Policies
-              </h2>
-              <p className="text-xs text-[var(--ink-soft)] mt-0.5">
-                Core academic, residency, and civic participation guidelines for maintaining active scholarship status.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
-                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
-                  Residency & Identity
-                </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
-                  Applicants must be bona fide residents of Quezon City for at least 1 to 3 years (depending on category) with a registered, verified QCitizen ID card.
-                </p>
-              </Card>
-
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
-                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center font-bold">
-                  <CheckCircle2 className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
-                  Grade Retention Threshold
-                </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
-                  Scholars must maintain the minimum General Weighted Average (GWA) required per track (85% to 90% for Academic/Excel; passing for Need-Based) with no unexcused failing grades.
-                </p>
-              </Card>
-
-              <Card className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-6 shadow-[var(--shadow-sm)] space-y-3">
-                <div className="h-10 w-10 rounded-[var(--gs-radius-sm)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center font-bold">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <h3 className="font-heading font-bold text-sm text-[var(--ink)] ">
-                  Community & Civic Service
-                </h3>
-                <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
-                  Scholars are encouraged to actively participate in QCYDO youth engagement programs, civic initiatives, and community service activities across Quezon City.
-                </p>
-              </Card>
-            </div>
-          </section>
-        )}
-
-        <div className="bg-[var(--surface)] border border-[var(--line)] rounded-[var(--gs-radius)] p-8 text-center space-y-4 shadow-[var(--shadow-sm)]">
-          <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center font-bold mx-auto border border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] ">
-            <GraduationCap className="h-6 w-6" />
+        <section className={`${CARD} p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6`}>
+          <span className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+            <GraduationCap className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div className="flex-1 min-w-0">
+            <h3 className="m-0 font-heading font-bold text-xl sm:text-2xl text-[var(--heading)]">Ready to View Tracks or Apply?</h3>
+            <p className="m-0 mt-1.5 text-sm text-[var(--ink-soft)] max-w-xl leading-relaxed">
+              Explore the available scholarship tracks and documentary requirements, or sign in to submit your scholarship application.
+            </p>
           </div>
-          <h3 className="font-heading font-bold text-2xl text-[var(--ink)] ">
-            Ready to View Tracks or Apply?
-          </h3>
-          <p className="text-xs sm:text-sm text-[var(--ink-soft)] max-w-md mx-auto">
-            Explore the available scholarship tracks and documentary requirements, or sign in to submit your scholarship application.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link to="/scholar-prog-available">
-              <Button variant="primary" size="md" className="font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)] text-white shadow-[var(--shadow-sm)] shadow-blue-600/30">
-                Explore Available Programs →
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link to="/scholar-prog-available" className="no-underline">
+              <Button variant="primary" size="md" className="text-[color:var(--on-brand)] font-bold bg-[var(--brand)] hover:bg-[var(--brand-dark)]">
+                Explore Available Programs <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </Link>
-            <Link to="/scholar-prog-available">
-              <Button variant="outline" size="md" className="font-bold border-[var(--line)] ">
+            <Link to="/scholar-prog-available" className="no-underline">
+              <Button variant="outline" size="md" className="font-bold">
                 Start Scholarship Application
               </Button>
             </Link>
           </div>
-        </div>
+        </section>
       </main>
 
       <PublicFooter />
