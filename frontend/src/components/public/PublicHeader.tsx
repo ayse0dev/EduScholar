@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -11,6 +12,23 @@ export function PublicHeader() {
   const { theme, toggleTheme } = useTheme();
   const { t, isTagalog } = useLanguage();
   const L = (en: string, tl: string) => (isTagalog ? tl : en);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const bar = barRef.current;
+    const nav = bar?.querySelector<HTMLElement>('.nav-pills');
+    if (!bar || !nav) return;
+    const fit = () => {
+      bar.classList.remove('nav-stacked');
+      bar.classList.toggle('nav-stacked', nav.scrollWidth > nav.clientWidth + 1);
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(bar);
+    nav.querySelectorAll('.nav-pill').forEach((pill) => observer.observe(pill));
+    document.fonts?.ready.then(fit);
+    return () => observer.disconnect();
+  }, [isTagalog]);
 
   const NAV: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: L('Education & Scholarship', 'Edukasyon at Iskolarship'), end: true },
@@ -22,7 +40,7 @@ export function PublicHeader() {
 
   return (
     <header className="gs site-header">
-      <div className="gs-container header-bar">
+      <div ref={barRef} className="gs-container header-bar">
         <Link to="/" className="brand" aria-label="GOVSERVE Quezon City home">
           <span className="system-brand">
             <img className="brand-logo" src="/logo-system.webp" alt="" aria-hidden="true" />

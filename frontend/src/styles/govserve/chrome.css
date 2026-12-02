@@ -250,13 +250,11 @@
 .header-bar .brand, .header-bar .header-actions { flex: 0 0 auto; }
 .header-bar .header-actions { flex-wrap: nowrap; }
 .header-bar .header-actions .btn { white-space: nowrap; }
-.header-bar .nav-pills { flex: 1 1 0; min-width: 0; justify-content: center; flex-wrap: wrap; row-gap: .2rem; }
+.header-bar .nav-pills { flex: 1 1 0; min-width: 0; justify-content: center; flex-wrap: nowrap; }
 .header-bar .nav-pill { padding: .45rem .7rem; }
-@media (max-width: 1380px) {
-  .header-bar .nav-pills { order: 3; flex-basis: 100%; }
-}
+.header-bar.nav-stacked .nav-pills { order: 3; flex-basis: 100%; flex-wrap: wrap; row-gap: .2rem; }
 @media (max-width: 900px) {
-  .header-bar .nav-pills { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .header-bar .nav-pills, .header-bar.nav-stacked .nav-pills { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
   .header-bar .nav-pills::-webkit-scrollbar { display: none; }
   .header-bar .nav-pill { font-size: .85rem; }
 }

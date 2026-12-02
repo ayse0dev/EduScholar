@@ -1,6 +1,6 @@
 const trim = (url: string | undefined) => (url || '').trim().replace(/\/+$/, '');
 
-export const IS_HUB = import.meta.env.VITE_SITE === 'hub';
+export const IS_HUB = String(import.meta.env.VITE_SITE || '').trim().toLowerCase() === 'hub';
 export const EDUSCHOLAR_URL = trim(import.meta.env.VITE_EDUSCHOLAR_URL) || 'https://eduscholar-app.vercel.app';
 export const HUB_URL = trim(import.meta.env.VITE_HUB_URL);
 
