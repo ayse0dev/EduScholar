@@ -238,7 +238,7 @@ export const EScholarPage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/education-scholarship', label: t('nav.eduScholarTitle') }}
+        back={{ to: '/', label: t('nav.eduScholarTitle') }}
         current={<>E-SCHOLAR Hub</>}
         title={<>E-SCHOLAR: Education & Scholarship Services</>}
         description={<>The Quezon City Local Government Unit (LGU QC) Scholarship Program provides ₱5,000 educational fund grant along with ₱5,000 semestral stipend allowance for eligible Quezon City resident scholars.</>}

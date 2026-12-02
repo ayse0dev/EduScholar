@@ -226,22 +226,23 @@ export const getNotificationDestination = (
     else if (notif.link.includes('/messages')) actionLabel = 'Open Chat & Messages →';
     else if (notif.link.includes('/documents')) actionLabel = 'Open Document Vault →';
     else if (notif.link.includes('/school')) actionLabel = 'Open School Coordinator Portal →';
-    return { link: notif.link, actionLabel, contextHint: 'Direct System Link' };
+    const link = notif.link === '/support' || notif.link.startsWith('/support/') || notif.link.startsWith('/support?') ? '/contact' : notif.link;
+    return { link, actionLabel, contextHint: 'Direct System Link' };
   }
 
   const title = (notif.title || '').toLowerCase();
   const msg = (notif.message || '').toLowerCase();
 
   if (title.includes('ticket') || title.includes('tkt-') || msg.includes('ticket') || title.includes('support')) {
-    if (userRole === 'admin' || userRole === 'system_admin') {
+    if (userRole !== 'student') {
       return {
-        link: '/admin/ticket-inbox',
-        actionLabel: 'Open Ticket in Admin Desk →',
-        contextHint: 'Administrative Help Desk',
+        link: '/contact',
+        actionLabel: 'Open Inquiry Desk Queue →',
+        contextHint: 'Help Desk',
       };
     }
     return {
-      link: '/support',
+      link: '/contact',
       actionLabel: 'View Ticket in Support Desk →',
       contextHint: 'Help & Support Center',
     };

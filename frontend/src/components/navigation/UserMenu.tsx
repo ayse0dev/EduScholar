@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, FileText, Home, Lock, LogOut, Palette, UserRound } from 'lucide-react';
+import { HUB_URL } from '../../config/site';
 import { useAuth } from '../../context/AuthContext';
 
 function initials(name?: string): string {
@@ -71,9 +72,15 @@ export default function UserMenu() {
           <a role="menuitem" className="gs-pop-link" href="/citizens_charter.pdf" target="_blank" rel="noopener noreferrer" onClick={close}>
             <FileText size={16} /> Citizen's Charter
           </a>
-          <Link role="menuitem" className="gs-pop-link" to="/" onClick={close}>
-            <Home size={16} /> GOVSERVE home
-          </Link>
+          {HUB_URL ? (
+            <a role="menuitem" className="gs-pop-link" href={HUB_URL} onClick={close}>
+              <Home size={16} /> GOVSERVE home
+            </a>
+          ) : (
+            <Link role="menuitem" className="gs-pop-link" to="/" onClick={close}>
+              <Home size={16} /> Scholarship home
+            </Link>
+          )}
           <div className="gs-pop-divider" />
           <button
             type="button"

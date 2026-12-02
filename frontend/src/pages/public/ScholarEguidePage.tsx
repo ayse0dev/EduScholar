@@ -228,7 +228,7 @@ export const ScholarEguidePage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/education-scholarship', label: t('nav.eduScholarTitle') }}
+        back={{ to: '/', label: t('nav.eduScholarTitle') }}
         current={t('eguide.breadcrumb')}
         title={t('eguide.heroTitle')}
         description={t('eguide.heroSubtitle')}

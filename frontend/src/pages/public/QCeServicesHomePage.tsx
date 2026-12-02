@@ -6,11 +6,10 @@ import {
   ChevronDown,
   Menu
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { LanguageSwitcher } from '../../components/ui/LanguageSwitcher';
-import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { toast } from 'sonner';
@@ -18,15 +17,12 @@ import { PublicFooter } from '../../components/layout/PublicFooter';
 
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
-import { AIChatWidget } from '../../components/layout/AIChatWidget';
+import { EDUSCHOLAR_URL } from '../../config/site';
 export const QCeServicesHomePage: React.FC = () => {
-  const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { t, isTagalog } = useLanguage();
-  const navigate = useNavigate();
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   const isDark = theme === 'dark';
 
@@ -36,39 +32,28 @@ export const QCeServicesHomePage: React.FC = () => {
       if (eservicesOpen && !target.closest('.home-eservices-dropdown')) {
         setEservicesOpen(false);
       }
-      if (userDropdownOpen && !target.closest('.home-user-dropdown')) {
-        setUserDropdownOpen(false);
-      }
     };
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
-  }, [eservicesOpen, userDropdownOpen]);
+  }, [eservicesOpen]);
 
-  const handleCardClick = (title: string, path?: string, externalUrl?: string) => {
+  const handleCardClick = (title: string, externalUrl?: string) => {
     if (externalUrl) {
       window.open(externalUrl, '_blank', 'noopener,noreferrer');
       return;
     }
-    if (path) {
-      if (!user && (path === '/education-scholarship' || path === '/dashboard' || path.startsWith('/admin') || path.startsWith('/supervisor'))) {
-        navigate(`/login?redirect=${encodeURIComponent(path)}`);
-      } else {
-        navigate(path);
-      }
-    } else {
-      toast.info(
-        isTagalog
-          ? `Ang ${title} ay nakatakda para sa susunod na bersyon. I-access ang Pamamahala ng Edukasyon at Iskolarship para sa mga aktibong serbisyo.`
-          : `${title} is scheduled for next release. Access Education & Scholarship Management for active services.`
-      );
-    }
+    toast.info(
+      isTagalog
+        ? `Ang ${title} ay nakatakda para sa susunod na bersyon. I-access ang Pamamahala ng Edukasyon at Iskolarship para sa mga aktibong serbisyo.`
+        : `${title} is scheduled for next release. Access Education & Scholarship Management for active services.`
+    );
   };
 
   const serviceCards = [
     {
       title: t('service.edu.title'),
       description: t('service.edu.desc'),
-      path: '/education-scholarship',
+      externalUrl: EDUSCHOLAR_URL,
       active: true,
       featured: true,
       bgImage: '/ScholarHat.webp',
@@ -195,7 +180,6 @@ export const QCeServicesHomePage: React.FC = () => {
     <div className={`min-h-screen font-sans selection:bg-primary/20 transition-colors duration-300 bg-[var(--surface)] text-[var(--ink)] gs-particle-page`}>
       <InteractiveBackground />
       <ScrollMotion />
-      <AIChatWidget />
       <header className={`w-full shadow-[var(--shadow)] relative z-30 transition-colors duration-300 bg-[var(--surface)]`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
@@ -223,37 +207,35 @@ export const QCeServicesHomePage: React.FC = () => {
                 <span>{t('nav.home')}</span>
               </Link>
 
-              {!user && (
-                <div className="relative home-eservices-dropdown">
-                  <button
-                    onClick={() => setEservicesOpen(!eservicesOpen)}
-                    className={`flex items-center gap-1 px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
-                  >
-                    <span>{t('nav.eservices')}</span>
-                    <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-soft)]" />
-                  </button>
+              <div className="relative home-eservices-dropdown">
+                <button
+                  onClick={() => setEservicesOpen(!eservicesOpen)}
+                  className={`flex items-center gap-1 px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
+                >
+                  <span>{t('nav.eservices')}</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-soft)]" />
+                </button>
 
-                  {eservicesOpen && (
-                    <div className={`absolute left-0 top-11 w-80 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] overflow-hidden z-50 p-2 animate-in fade-in duration-150 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]`}>
-                      <div className={`px-3 py-2 rounded-[var(--gs-radius-sm)] mb-1 bg-[var(--surface-2)]`}>
-                        <p className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)]">{t('nav.available')}</p>
-                      </div>
-
-                      <Link
-                        to="/login?redirect=%2Feducation-scholarship"
-                        onClick={() => setEservicesOpen(false)}
-                        className={`block p-2.5 rounded-[var(--gs-radius-sm)] shadow-sm transition-all group bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)]`}
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <p className={`text-xs font-bold group-hover:text-[var(--brand)] text-[var(--heading)]`}>{t('nav.eduScholarTitle')}</p>
-                          <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.2 rounded-full">{t('nav.primary')}</span>
-                        </div>
-                        <p className={`text-[0.72rem] font-medium mt-0.5 text-[var(--ink-soft)]`}>{t('nav.eduScholarDesc')}</p>
-                      </Link>
+                {eservicesOpen && (
+                  <div className={`absolute left-0 top-11 w-80 rounded-[var(--gs-radius)] shadow-[var(--shadow-lg)] overflow-hidden z-50 p-2 animate-in fade-in duration-150 border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]`}>
+                    <div className={`px-3 py-2 rounded-[var(--gs-radius-sm)] mb-1 bg-[var(--surface-2)]`}>
+                      <p className="text-[0.72rem] font-bold uppercase tracking-wider text-[var(--ink-soft)]">{t('nav.available')}</p>
                     </div>
-                  )}
-                </div>
-              )}
+
+                    <a
+                      href={EDUSCHOLAR_URL}
+                      onClick={() => setEservicesOpen(false)}
+                      className={`block p-2.5 rounded-[var(--gs-radius-sm)] shadow-sm transition-all group bg-[var(--brand-soft)] hover:bg-[var(--brand-soft)]`}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <p className={`text-xs font-bold group-hover:text-[var(--brand)] text-[var(--heading)]`}>{t('nav.eduScholarTitle')}</p>
+                        <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.2 rounded-full">{t('nav.primary')}</span>
+                      </div>
+                      <p className={`text-[0.72rem] font-medium mt-0.5 text-[var(--ink-soft)]`}>{t('nav.eduScholarDesc')}</p>
+                    </a>
+                  </div>
+                )}
+              </div>
 
               <a
                 href="/citizens_charter.pdf"
@@ -265,13 +247,13 @@ export const QCeServicesHomePage: React.FC = () => {
                 <span className="md:hidden">{isTagalog ? 'KARTA' : 'CHARTER'}</span>
               </a>
 
-              <Link
-                to="/contact"
+              <a
+                href={`${EDUSCHOLAR_URL}/contact`}
                 className={`flex items-center px-3 py-2 rounded-[var(--gs-radius-sm)] text-xs font-bold transition-all cursor-pointer text-[var(--ink)] hover:text-[var(--brand)] hover:bg-[var(--surface-3)]`}
               >
                 <span className="hidden md:inline">{t('nav.contact')}</span>
                 <span className="md:hidden">{isTagalog ? 'KONTAK' : 'CONTACT'}</span>
-              </Link>
+              </a>
             </nav>
           </div>
 
@@ -285,80 +267,6 @@ export const QCeServicesHomePage: React.FC = () => {
             >
               {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--ink-soft)]" />}
             </button>
-
-            {user ? (
-              <div className="relative home-user-dropdown">
-                <button
-                  onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 rounded-[var(--gs-radius)] p-1.5 pl-2.5 pr-2 transition-all cursor-pointer hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--line)] group"
-                >
-                  <div className="text-right hidden md:block leading-tight">
-                    <p className="text-xs font-bold tracking-tight text-[var(--ink)] uppercase font-heading">
-                      {user.name || 'PIA MARIE FANER'}
-                    </p>
-                    <p className="text-[0.72rem] font-semibold text-[var(--ink-soft)] font-mono mt-0.5">
-                      {user.role === 'student'
-                        ? (user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001'))
-                        : (user.role ? user.role.replace('_', ' ') : 'Administrator')}
-                    </p>
-                  </div>
-
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] font-bold text-xs text-white shadow-xs ring-2 ring-blue-600/20 shrink-0">
-                    {user.name ? (user.name.split(/\s+/).filter(w => !w.endsWith('.')).length >= 2 ? (user.name.split(/\s+/).filter(w => !w.endsWith('.'))[0][0] + user.name.split(/\s+/).filter(w => !w.endsWith('.'))[1][0]).toUpperCase() : user.name.substring(0, 2).toUpperCase()) : 'PM'}
-                  </div>
-
-                  <ChevronDown className="h-3.5 w-3.5 text-[var(--ink-soft)] group-hover:text-[var(--ink-soft)] transition-colors shrink-0" />
-                </button>
-                {userDropdownOpen && (
-                  <div className={`absolute right-0 top-12 w-56 rounded-[var(--gs-radius)] border shadow-[var(--shadow)] z-50 p-2 animate-in fade-in duration-150 ${
- 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)]'
-                  }`}>
-                    <div className="px-3 py-2 border-b border-[var(--line-soft)] mb-1">
-                      <p className="text-xs font-bold uppercase truncate">{user.name}</p>
-                      <p className="text-[0.72rem] text-[var(--ink-soft)] font-semibold font-mono">
-                        {user.role === 'student'
-                          ? `Application ID: ${user.application_code || user.reference_id || user.applicationId || user.application_id || (user.id ? `APP-2026-${String(user.id).padStart(4, '0')}` : 'APP-2026-0001')}`
-                          : user.role.replace('_', ' ')}
-                      </p>
-                      {user.email && (
-                        <p className="text-[0.72rem] text-[var(--ink-soft)] truncate mt-0.5">{user.email}</p>
-                      )}
-                    </div>
-                    <Link
-                      to="/education-scholarship"
-                      onClick={() => setUserDropdownOpen(false)}
-                      className={`w-full flex items-center gap-2 rounded-[var(--gs-radius-sm)] px-3 py-2 text-left text-xs font-semibold transition-colors ${
- 'hover:bg-[var(--surface-3)] text-[var(--ink)]'
-                      }`}
-                    >
-                      <span>{t('nav.eduScholarTitle')}</span>
-                    </Link>
-                    <button
-                      onClick={() => {
-                        setUserDropdownOpen(false);
-                        logout();
-                      }}
-                      className="w-full flex items-center gap-2 rounded-[var(--gs-radius-sm)] px-3 py-2 text-left text-xs font-bold text-[var(--danger)] hover:bg-[var(--danger-soft)] transition-colors cursor-pointer border-t border-[var(--line-soft)] mt-1 pt-2"
-                    >
-                      <span>{t('nav.signout')}</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-                <Link to="/signup" className="hidden sm:inline-flex">
-                  <Button variant="outline" size="sm" className="font-bold border-[var(--line)] ">
-                    {t('nav.signup')}
-                  </Button>
-                </Link>
-                <Link to="/login">
-                  <Button variant="primary" size="sm" className="font-bold shadow-[var(--shadow)] shadow-blue-600/30">
-                    {t('nav.signin')}
-                  </Button>
-                </Link>
-              </>
-            )}
           </div>
         </div>
 
@@ -372,16 +280,14 @@ export const QCeServicesHomePage: React.FC = () => {
               >
                 {t('nav.home')}
               </Link>
-              {!user && (
-                <Link
-                  to="/login?redirect=%2Feducation-scholarship"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] flex items-center justify-between"
-                >
-                  <span>{t('nav.eduScholarTitle')}</span>
-                  <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.5 rounded-full">{t('nav.primary')}</span>
-                </Link>
-              )}
+              <a
+                href={EDUSCHOLAR_URL}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] flex items-center justify-between"
+              >
+                <span>{t('nav.eduScholarTitle')}</span>
+                <span className="bg-[var(--brand)] text-white text-[0.7rem] font-bold px-1.5 py-0.5 rounded-full">{t('nav.primary')}</span>
+              </a>
               <a
                 href="/citizens_charter.pdf"
                 target="_blank"
@@ -391,29 +297,14 @@ export const QCeServicesHomePage: React.FC = () => {
               >
                 {t('nav.charter')}
               </a>
-              <Link
-                to="/contact"
+              <a
+                href={`${EDUSCHOLAR_URL}/contact`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-[var(--gs-radius-sm)] text-sm font-bold text-[var(--ink)] hover:bg-[var(--surface-3)] "
               >
                 {t('nav.contact')}
-              </Link>
+              </a>
             </div>
-
-            {!user && (
-              <div className="pt-2 border-t border-[var(--line-soft)] flex gap-2">
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="flex-1">
-                  <Button variant="primary" size="sm" className="w-full font-bold">
-                    {t('nav.signin')}
-                  </Button>
-                </Link>
-                <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="flex-1">
-                  <Button variant="outline" size="sm" className="w-full font-bold border-[var(--line)] ">
-                    {t('nav.signup')}
-                  </Button>
-                </Link>
-              </div>
-            )}
           </div>
         )}
       </header>
@@ -527,7 +418,7 @@ export const QCeServicesHomePage: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  onClick={() => handleCardClick(card.title, card.path, (card as any).externalUrl)}
+                  onClick={() => handleCardClick(card.title, (card as any).externalUrl)}
                   className={`group relative overflow-hidden rounded-[var(--gs-radius)] cursor-pointer shadow-[var(--shadow)] transition-all duration-300 p-6 flex flex-col justify-between border ${borderHoverClass} ${
  'bg-[var(--surface)] text-[var(--ink)]'
                   } hover:shadow-[var(--shadow-lg)] hover:scale-[1.02] min-h-[230px]`}
@@ -589,7 +480,7 @@ export const QCeServicesHomePage: React.FC = () => {
             return (
               <div
                 key={idx}
-                onClick={() => handleCardClick(card.title, card.path, (card as any).externalUrl)}
+                onClick={() => handleCardClick(card.title, (card as any).externalUrl)}
                 className={`group p-6 rounded-[var(--gs-radius)] transition-all duration-300 cursor-pointer shadow-[var(--shadow)] flex flex-col justify-between border border-[var(--line)] ${
  'bg-[var(--surface)] text-[var(--ink)]'
                 } ${

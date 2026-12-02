@@ -177,7 +177,7 @@ export function LoginPage({ defaultView }: LoginPageProps = {}) {
     if (redirectParam && redirectParam !== '/login' && redirectParam !== '/') {
       navigate(redirectParam, { replace: true });
     } else if (roleToUse === 'student') {
-      navigate('/education-scholarship', { replace: true });
+      navigate('/', { replace: true });
     } else {
       navigate('/dashboard', { replace: true });
     }

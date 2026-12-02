@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -10,7 +10,6 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 
 import { LandingPage } from './pages/public/LandingPage';
-import { QCeServicesHomePage } from './pages/public/QCeServicesHomePage';
 import { PublicServicesPortalPage } from './pages/public/PublicServicesPortalPage';
 import { EScholarPage } from './pages/public/EScholarPage';
 import { ScholarEguidePage } from './pages/public/ScholarEguidePage';
@@ -100,10 +99,10 @@ export function App() {
               <ResponsiveToaster />
               <CookieConsentBanner />
               <Routes>
-          <Route path="/" element={<QCeServicesHomePage />} />
-          <Route path="/home" element={<QCeServicesHomePage />} />
-          <Route path="/education-scholarship" element={<LandingPage />} />
-          <Route path="/landing" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="/education-scholarship" element={<Navigate to="/" replace />} />
+          <Route path="/landing" element={<Navigate to="/" replace />} />
           <Route path="/scholar-eguide" element={<ScholarEguidePage />} />
           <Route path="/scholarship-eguide" element={<ScholarEguidePage />} />
           <Route path="/scholar-prog-available" element={<ScholarProgAvailablePage />} />

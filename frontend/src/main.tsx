@@ -1,15 +1,19 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import { IS_HUB } from './config/site'
 import { initSecurityProtection } from './utils/securityProtection'
 import { initMobileBridge } from './utils/mobileBridge'
 
 initSecurityProtection();
-initMobileBridge();
+if (!IS_HUB) initMobileBridge();
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const load: Promise<{ default: ComponentType }> = IS_HUB ? import('./HubApp') : import('./App.tsx');
+
+load.then(({ default: Root }) => {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  );
+});

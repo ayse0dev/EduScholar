@@ -2,11 +2,32 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, Building2, ChevronRight, FileCheck2, GraduationCap, Lock, MessageSquareText, Scale, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { HUB_URL, IS_HUB, eduHref } from '../../config/site';
+
+const FooterLink: React.FC<{ to: string; className?: string; children: React.ReactNode }> = ({ to, className, children }) =>
+  /^https?:/.test(to) ? (
+    <a href={to} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link to={to} className={className}>
+      {children}
+    </Link>
+  );
 
 export const PublicFooter: React.FC = () => {
   const { isTagalog } = useLanguage();
   const year = new Date().getFullYear();
   const L = (en: string, tl: string) => (isTagalog ? tl : en);
+
+  const cityLinks: [string, string][] = IS_HUB
+    ? [['/', L('GOVSERVE home', 'GOVSERVE home')]]
+    : [
+        ...(HUB_URL ? ([[HUB_URL, L('GOVSERVE home', 'GOVSERVE home')]] as [string, string][]) : []),
+        ['/campus-aid-hub', L('Public services portal', 'Portal ng pampublikong serbisyo')],
+        ['/login', L('Sign in', 'Mag-sign in')],
+        ['/signup', L('Create an account', 'Gumawa ng account')],
+      ];
 
   const badges = [
     { Icon: Lock, text: L('Encrypted connection (HTTPS)', 'Naka-encrypt na koneksyon (HTTPS)') },
@@ -26,10 +47,15 @@ export const PublicFooter: React.FC = () => {
                 <span className="footer-civic-badge">{L('Official portal', 'Opisyal na portal')}</span>
               </div>
               <p className="footer-brand-desc">
-                {L(
-                  'Official Quezon City Education & Scholarship Management portal: scholarships, bursaries and work-study for QCitizen students, in one place.',
-                  'Opisyal na portal ng Edukasyon at Iskolarship ng Lungsod Quezon: iskolarship, bursary at work-study para sa mga estudyanteng QCitizen.'
-                )}
+                {IS_HUB
+                  ? L(
+                      'Quezon City eServices hub: one place to reach the city systems for education, disaster response, citizen records and more.',
+                      'Hub ng QC eServices: iisang lugar para marating ang mga sistema ng lungsod para sa edukasyon, disaster response, rekord ng mamamayan at iba pa.'
+                    )
+                  : L(
+                      'Official Quezon City Education & Scholarship Management portal: scholarships, bursaries and work-study for QCitizen students, in one place.',
+                      'Opisyal na portal ng Edukasyon at Iskolarship ng Lungsod Quezon: iskolarship, bursary at work-study para sa mga estudyanteng QCitizen.'
+                    )}
               </p>
             </div>
           </div>
@@ -39,10 +65,10 @@ export const PublicFooter: React.FC = () => {
               <strong>{L('Need help with an application?', 'Kailangan ng tulong sa aplikasyon?')}</strong>
               <span>{L('Talk to the scholarship help desk during office hours.', 'Makipag-usap sa help desk tuwing oras ng opisina.')}</span>
             </div>
-            <Link className="btn btn-primary btn-sm" to="/contact">
+            <FooterLink className="btn btn-primary btn-sm" to={eduHref('/contact')}>
               <MessageSquareText size={14} aria-hidden="true" />
               <span>{L('Contact support', 'Makipag-ugnayan')}</span>
-            </Link>
+            </FooterLink>
           </div>
         </div>
 
@@ -54,16 +80,16 @@ export const PublicFooter: React.FC = () => {
             </h4>
             <ul className="footer-links">
               {[
-                ['/education-scholarship', L('Education & Scholarship', 'Edukasyon at Iskolarship')],
+                ['/', L('Education & Scholarship', 'Edukasyon at Iskolarship')],
                 ['/scholar-prog-available', L('Available programs', 'Mga bukas na programa')],
                 ['/scholar-eguide', L('Scholar e-guide', 'Gabay ng iskolar')],
                 ['/e-scholar', 'E-SCHOLAR Hub'],
               ].map(([to, label]) => (
                 <li className="footer-link-item" key={to}>
-                  <Link to={to}>
+                  <FooterLink to={eduHref(to)}>
                     <ChevronRight size={13} aria-hidden="true" />
                     <span>{label}</span>
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>
@@ -75,17 +101,12 @@ export const PublicFooter: React.FC = () => {
               <span>{L('City services', 'Serbisyo ng lungsod')}</span>
             </h4>
             <ul className="footer-links">
-              {[
-                ['/', L('GOVSERVE home', 'GOVSERVE home')],
-                ['/campus-aid-hub', L('Public services portal', 'Portal ng pampublikong serbisyo')],
-                ['/login', L('Sign in', 'Mag-sign in')],
-                ['/signup', L('Create an account', 'Gumawa ng account')],
-              ].map(([to, label]) => (
+              {cityLinks.map(([to, label]) => (
                 <li className="footer-link-item" key={to}>
-                  <Link to={to}>
+                  <FooterLink to={to}>
                     <ChevronRight size={13} aria-hidden="true" />
                     <span>{label}</span>
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>
@@ -104,10 +125,10 @@ export const PublicFooter: React.FC = () => {
                 ['/cookies', L('Cookie & storage policy', 'Patakaran sa cookie')],
               ].map(([to, label]) => (
                 <li className="footer-link-item" key={to}>
-                  <Link to={to}>
+                  <FooterLink to={eduHref(to)}>
                     <ChevronRight size={13} aria-hidden="true" />
                     <span>{label}</span>
-                  </Link>
+                  </FooterLink>
                 </li>
               ))}
             </ul>
@@ -178,15 +199,15 @@ export const PublicFooter: React.FC = () => {
             © {year} Quezon City Local Government Unit. {L('All rights reserved.', 'Nakalaan ang lahat ng karapatan.')}
           </p>
           <div className="footer-legal-quickrow">
-            <Link to="/terms">{L('Terms', 'Tuntunin')}</Link>
+            <FooterLink to={eduHref('/terms')}>{L('Terms', 'Tuntunin')}</FooterLink>
             <span>·</span>
-            <Link to="/privacy">{L('Privacy', 'Privacy')}</Link>
+            <FooterLink to={eduHref('/privacy')}>{L('Privacy', 'Privacy')}</FooterLink>
             <span>·</span>
-            <Link to="/cookies">Cookies</Link>
+            <FooterLink to={eduHref('/cookies')}>Cookies</FooterLink>
             <span>·</span>
-            <Link to="/refund-policy">{L('Refunds', 'Refund')}</Link>
+            <FooterLink to={eduHref('/refund-policy')}>{L('Refunds', 'Refund')}</FooterLink>
             <span>·</span>
-            <Link to="/contact">{L('Contact', 'Kontak')}</Link>
+            <FooterLink to={eduHref('/contact')}>{L('Contact', 'Kontak')}</FooterLink>
           </div>
         </div>
       </div>

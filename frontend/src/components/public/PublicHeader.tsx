@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
+import { HUB_URL } from '../../config/site';
 
 export function PublicHeader() {
   const { user } = useAuth();
@@ -12,8 +13,7 @@ export function PublicHeader() {
   const L = (en: string, tl: string) => (isTagalog ? tl : en);
 
   const NAV: { to: string; label: string; end?: boolean }[] = [
-    { to: '/', label: L('Home', 'Home'), end: true },
-    { to: '/education-scholarship', label: L('Education & Scholarship', 'Edukasyon at Iskolarship') },
+    { to: '/', label: L('Education & Scholarship', 'Edukasyon at Iskolarship'), end: true },
     { to: '/scholar-prog-available', label: L('Programs', 'Mga programa') },
     { to: '/scholar-eguide', label: L('Scholar e-guide', 'Gabay ng iskolar') },
     { to: '/e-scholar', label: 'E-SCHOLAR Hub' },
@@ -33,6 +33,11 @@ export function PublicHeader() {
           </span>
         </Link>
         <nav className="nav-pills" aria-label={L('Main', 'Pangunahin')}>
+          {HUB_URL && (
+            <a href={HUB_URL} className="nav-pill">
+              {L('QC eServices', 'QC eServices')}
+            </a>
+          )}
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="nav-pill">
               {n.label}
