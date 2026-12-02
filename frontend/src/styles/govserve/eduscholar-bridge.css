@@ -92,6 +92,9 @@ button.topbar-user:focus-visible { outline: none; box-shadow: var(--focus-ring);
 .gs-pop-link.is-danger svg { color: var(--danger); }
 .gs-pop-link.is-danger:hover { background: var(--danger-soft); color: var(--danger); }
 .gs-pop-divider { height: 1px; background: var(--line-soft); margin: .35rem 0; }
+.gs-pop-caret { margin-left: auto; transition: transform var(--motion-fast) var(--ease-standard); }
+.gs-pop-caret.is-open { transform: rotate(180deg); }
+.gs-pop-sub { margin: .1rem 0 .25rem 1.1rem; padding-left: .5rem; border-left: 1px solid var(--line-soft); }
 .gs-text-btn {
   border: 0; background: none; padding: 0; cursor: pointer; font: inherit;
   font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--brand);

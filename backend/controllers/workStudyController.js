@@ -25,6 +25,12 @@ const validateJob = (j, partial = false) => {
   return null;
 };
 
+const forViewer = (req, job) => {
+  if (req.user) return job;
+  const { supervisor_email, ...rest } = job;
+  return rest;
+};
+
 const getJobs = async (req, res) => {
   try {
     const filters = {
@@ -33,7 +39,8 @@ const getJobs = async (req, res) => {
       search: req.query.search,
     };
     const jobs = await workStudyModel.getJobs(filters);
-    res.json(jobs);
+    const visible = req.user ? jobs : jobs.filter((j) => j.status === 'Open');
+    res.json(visible.map((j) => forViewer(req, j)));
   } catch (error) {
     console.error('[workStudyController] getJobs error:', error);
     res.status(500).json({ message: 'Failed to fetch work-study opportunities' });
@@ -43,8 +50,8 @@ const getJobs = async (req, res) => {
 const getJobById = async (req, res) => {
   try {
     const job = await workStudyModel.getJobById(req.params.id);
-    if (!job) return res.status(404).json({ message: 'Work-study opportunity not found' });
-    res.json(job);
+    if (!job || (!req.user && job.status !== 'Open')) return res.status(404).json({ message: 'Work-study opportunity not found' });
+    res.json(forViewer(req, job));
   } catch (error) {
     console.error('[workStudyController] getJobById error:', error);
     res.status(500).json({ message: 'Failed to fetch work-study opportunity' });

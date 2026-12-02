@@ -53,7 +53,20 @@ const requireRole = (...allowed) => {
   };
 };
 
+const optionalAuth = (req, res, next) => {
+  const token = String(req.headers.authorization || '').split(' ')[1];
+  if (token) {
+    try {
+      req.user = jwt.verify(token, JWT_SECRET);
+    } catch (_) {
+      req.user = undefined;
+    }
+  }
+  return next();
+};
+
 authMiddleware.requireRole = requireRole;
+authMiddleware.optional = optionalAuth;
 authMiddleware.ROLES = ROLES;
 
 module.exports = authMiddleware;

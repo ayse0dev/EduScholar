@@ -14,6 +14,8 @@ import { PublicServicesPortalPage } from './pages/public/PublicServicesPortalPag
 import { EScholarPage } from './pages/public/EScholarPage';
 import { ScholarEguidePage } from './pages/public/ScholarEguidePage';
 import { ScholarProgAvailablePage } from './pages/public/ScholarProgAvailablePage';
+import { BursaryProgramsPage } from './pages/public/BursaryProgramsPage';
+import { WorkStudyProgramsPage } from './pages/public/WorkStudyProgramsPage';
 import { ContactPage } from './pages/public/ContactPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -106,6 +108,8 @@ export function App() {
           <Route path="/scholar-eguide" element={<ScholarEguidePage />} />
           <Route path="/scholarship-eguide" element={<ScholarEguidePage />} />
           <Route path="/scholar-prog-available" element={<ScholarProgAvailablePage />} />
+          <Route path="/bursary-programs" element={<BursaryProgramsPage />} />
+          <Route path="/work-study-programs" element={<WorkStudyProgramsPage />} />
           <Route path="/campus-aid-hub" element={<PublicServicesPortalPage />} />
           <Route path="/public" element={<PublicServicesPortalPage />} />
           <Route path="/e-scholar" element={<EScholarPage />} />

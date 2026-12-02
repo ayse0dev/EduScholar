@@ -442,3 +442,34 @@
 .language-switch-option:hover { color: var(--brand-dark); background: var(--brand-soft); }
 .language-switch-option.is-active { background: var(--brand); color: #fff; }
 .language-switch-option:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.programs-menu-trigger { display: inline-flex; align-items: center; gap: .3rem; border: 0; background: none; cursor: pointer; font-family: inherit; line-height: inherit; }
+.site-header .programs-menu-trigger:not(.active) { color: var(--ink); }
+.programs-menu-trigger:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.programs-menu-caret { transition: transform var(--motion-fast) var(--ease-standard); }
+.programs-menu-caret.is-open { transform: rotate(180deg); }
+.programs-menu-panel {
+  position: fixed; z-index: 80; padding: .4rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--gs-radius);
+  box-shadow: var(--shadow-lg); transform-origin: top left;
+  animation: gs-pop-in var(--motion-standard) var(--ease-emphasized) both;
+}
+.programs-menu-item {
+  display: flex; align-items: flex-start; gap: .7rem; padding: .6rem .65rem;
+  border-radius: var(--gs-radius-sm); color: var(--ink); text-decoration: none;
+  transition: background var(--motion-fast) var(--ease-standard);
+}
+.programs-menu-item:hover { background: var(--surface-2); }
+.programs-menu-item:focus-visible { outline: none; background: var(--surface-2); box-shadow: var(--focus-ring); }
+.programs-menu-item.is-current { background: var(--brand-soft); }
+.programs-menu-icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.2rem; height: 2.2rem; border-radius: var(--gs-radius-sm);
+  background: var(--brand-soft); color: var(--brand);
+}
+.programs-menu-item.is-current .programs-menu-icon { background: var(--surface); }
+.programs-menu-text { min-width: 0; }
+.programs-menu-text strong { display: block; font-size: .92rem; font-weight: 600; color: var(--heading); }
+.programs-menu-text small { display: block; margin-top: .1rem; font-size: .78rem; line-height: 1.35; color: var(--ink-soft); }
+
+#campus-aid { scroll-margin-top: 6rem; }

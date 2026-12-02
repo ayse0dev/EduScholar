@@ -34,9 +34,9 @@ interface Topic {
 const UI = {
   en: {
     title: 'EduScholar Assistant',
-    subtitle: 'Answers about QC scholarships',
+    subtitle: 'Scholarships, bursaries and work-study',
     disclaimer: 'AI answers can be wrong. Check the E-Guide for official details.',
-    welcome: 'Hi! I can answer questions about QC scholarship programs, grant amounts, requirements, renewal and payouts. What would you like to know?',
+    welcome: 'Hi! I can answer questions about QC scholarships, bursaries, work-study, requirements, renewal and payouts. What would you like to know?',
     fallback: "Sorry, I don't have an answer for that yet. I can help with programs, grant amounts, requirements, application status, renewal and payouts. Try one of these, or ask a person through the Live Support Desk.",
     placeholder: 'Ask about scholarships...',
     human: 'Need a person?',
@@ -52,7 +52,7 @@ const UI = {
     title: 'EduScholar Assistant',
     subtitle: 'Sagot tungkol sa iskolarship ng QC',
     disclaimer: 'Maaaring magkamali ang AI. Tingnan ang E-Guide para sa opisyal na detalye.',
-    welcome: 'Kumusta! Makakatulong ako sa mga tanong tungkol sa mga programa ng iskolarship ng QC, halaga ng grant, mga kailangan, renewal at payout. Ano ang gusto mong malaman?',
+    welcome: 'Kumusta! Makakatulong ako sa mga tanong tungkol sa iskolarship ng QC, bursary, work-study, mga kailangan, renewal at payout. Ano ang gusto mong malaman?',
     fallback: 'Paumanhin, wala pa akong sagot diyan. Makakatulong ako sa mga programa, halaga ng grant, mga kailangan, status ng aplikasyon, renewal at payout. Subukan ang isa sa mga ito, o magtanong sa tao sa Live Support Desk.',
     placeholder: 'Magtanong tungkol sa iskolarship...',
     human: 'Kailangan ng tao?',
@@ -75,6 +75,8 @@ const QUESTIONS: Record<string, Record<Lang, string>> = {
   eligibility: { en: 'Who is eligible?', tl: 'Sino ang kwalipikado?' },
   payouts: { en: 'When is the stipend released?', tl: 'Kailan ilalabas ang stipend?' },
   contact: { en: 'How do I contact the office?', tl: 'Paano makipag-ugnayan sa opisina?' },
+  bursary: { en: 'What bursaries can I get?', tl: 'Anong bursary ang pwede sa akin?' },
+  workstudy: { en: 'How does work-study work?', tl: 'Paano gumagana ang work-study?' },
 };
 
 const TOPICS: Topic[] = [
@@ -82,11 +84,11 @@ const TOPICS: Topic[] = [
     id: 'programs',
     keywords: ['program', 'apply', 'application form', 'which scholarship', 'what scholarship', 'track', 'category', 'categories', 'available', 'stem', 'mag-apply', 'applyan', 'anong mga iskolarship'],
     answer: {
-      en: 'The Quezon City Scholarship Program has 5 categories: Senior High School, Tertiary (College), Postgraduate, Continuing Education & Vocational, and Filipino Language & Creative Writing. Each has its own tracks, like Academic, QC Excel, Athletic and Arts, Youth Leaders and Economic (need-based). Pick a track on the Programs page and press Apply now. You can only have one active application at a time.',
-      tl: 'May 5 kategorya ang Quezon City Scholarship Program: Senior High School, Tertiary (Kolehiyo), Postgraduate, Continuing Education & Vocational, at Filipino Language & Creative Writing. Bawat isa ay may sariling track gaya ng Academic, QC Excel, Athletic and Arts, Youth Leaders at Economic (need-based). Pumili ng track sa Programs page at pindutin ang Apply now. Isang aktibong aplikasyon lang ang pwede sa isang pagkakataon.',
+      en: 'The Quezon City Scholarship Program has 5 categories: Senior High School, Tertiary (College), Postgraduate, Continuing Education & Vocational, and Filipino Language & Creative Writing. Each has its own tracks, like Academic, QC Excel, Athletic and Arts, Youth Leaders and Economic (need-based). Pick a track on the Programs page and press Apply now. You can have one active scholarship application at a time; bursaries and work-study are applied for separately.',
+      tl: 'May 5 kategorya ang Quezon City Scholarship Program: Senior High School, Tertiary (Kolehiyo), Postgraduate, Continuing Education & Vocational, at Filipino Language & Creative Writing. Bawat isa ay may sariling track gaya ng Academic, QC Excel, Athletic and Arts, Youth Leaders at Economic (need-based). Pumili ng track sa Programs page at pindutin ang Apply now. Isang aktibong aplikasyon sa iskolarship lang ang pwede sa isang pagkakataon; hiwalay ang pag-apply sa bursary at work-study.',
     },
     action: { en: { label: 'View programs', to: '/scholar-prog-available' }, tl: { label: 'Tingnan ang mga programa', to: '/scholar-prog-available' } },
-    followUps: ['eligibility', 'documents', 'grants'],
+    followUps: ['eligibility', 'bursary', 'workstudy'],
   },
   {
     id: 'grants',
@@ -148,6 +150,26 @@ const TOPICS: Topic[] = [
     followUps: ['grants', 'status'],
   },
   {
+    id: 'bursary',
+    keywords: ['bursary', 'bursaries', 'emergency aid', 'hardship', 'financial aid', 'calamity', 'indigency', 'solo parent', 'pwd', 'tulong pinansyal', 'emergency'],
+    answer: {
+      en: 'Bursaries are one-time, need-based aid for Quezon City students facing hardship, emergencies or special circumstances, such as PWD students or dependents of solo parents. They are based on need, not grades. Open the Bursaries page to see each award, who can apply and the documents to prepare, then apply from your student account with a short statement of need and your household income.',
+      tl: 'Ang bursary ay minsanang tulong batay sa pangangailangan para sa mga estudyanteng taga-QC na dumaranas ng kahirapan, emergency o espesyal na sitwasyon, gaya ng PWD o anak ng solo parent. Batay ito sa pangangailangan, hindi sa grado. Buksan ang Bursaries page para makita ang bawat award, sino ang pwede at anong dokumento ang ihahanda, saka mag-apply gamit ang student account na may maikling paliwanag at kita ng pamilya.',
+    },
+    action: { en: { label: 'See bursaries', to: '/bursary-programs' }, tl: { label: 'Tingnan ang mga bursary', to: '/bursary-programs' } },
+    followUps: ['workstudy', 'documents', 'programs'],
+  },
+  {
+    id: 'workstudy',
+    keywords: ['work-study', 'work study', 'workstudy', 'part-time', 'part time', 'campus job', 'student assistant', 'trabaho', ' earn', 'hourly'],
+    answer: {
+      en: 'Work-study gives you a paid part-time job in a campus office or city program, with weekly hours capped so it fits around your classes. Pick a position on the Work-study page and apply from your student account. Once hired, you log each shift in the portal, your supervisor approves it, and approved hours are paid at the job\'s hourly rate. You can hold work-study together with a scholarship or a bursary.',
+      tl: 'Sa work-study, may bayad na part-time na trabaho ka sa opisina ng campus o programa ng lungsod, na may limitadong oras bawat linggo para hindi maapektuhan ang klase. Pumili ng posisyon sa Work-study page at mag-apply gamit ang student account. Kapag natanggap, itatala mo ang bawat shift sa portal, aaprubahan ito ng supervisor, at babayaran ang naaprubahang oras ayon sa hourly rate. Pwede itong kasabay ng iskolarship o bursary.',
+    },
+    action: { en: { label: 'See work-study jobs', to: '/work-study-programs' }, tl: { label: 'Tingnan ang work-study', to: '/work-study-programs' } },
+    followUps: ['bursary', 'programs', 'payouts'],
+  },
+  {
     id: 'contact',
     keywords: ['contact', 'office', 'hotline', 'phone', 'call', 'address', 'where', 'human', 'person', 'agent', 'help desk', 'ticket', 'tawag', 'opisina', 'makipag-ugnayan'],
     answer: {
@@ -159,7 +181,7 @@ const TOPICS: Topic[] = [
   },
 ];
 
-const WELCOME_SUGGESTIONS = ['programs', 'grants', 'documents', 'renewal', 'status'];
+const WELCOME_SUGGESTIONS = ['programs', 'bursary', 'workstudy', 'documents', 'status'];
 
 function matchTopic(text: string): Topic | null {
   const q = ` ${text.toLowerCase()} `;

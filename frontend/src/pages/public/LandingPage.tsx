@@ -25,6 +25,7 @@ import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
 import { AIChatWidget } from '../../components/layout/AIChatWidget';
+import { CampusAidPreview } from '../../components/public/CampusAidPreview';
 import api from '../../services/api';
 
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
@@ -221,14 +222,14 @@ export const LandingPage: React.FC = () => {
                     <span>Apply for a scholarship</span>
                     <ArrowRight size={15} />
                   </Link>
-                  <Link to={user ? '/applications' : '/login'}>
+                  <a href="#campus-aid">
                     <span className="landing-preview-number">02</span>
-                    <span>Track your application</span>
+                    <span>Find a bursary or work-study</span>
                     <ArrowRight size={15} />
-                  </Link>
-                  <Link to="/e-scholar">
+                  </a>
+                  <Link to={user ? '/applications' : '/login'}>
                     <span className="landing-preview-number">03</span>
-                    <span>Renew or find work-study</span>
+                    <span>Track your application</span>
                     <ArrowRight size={15} />
                   </Link>
                 </div>
@@ -304,7 +305,18 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="landing-section landing-section-alt landing-section-gsap">
+        <section id="campus-aid" className="landing-section landing-section-alt landing-section-gsap">
+          <div className="gs-container">
+            <div className="landing-section-heading">
+              <span className="section-eyebrow">More ways to fund your studies</span>
+              <h2>Bursaries &amp; work-study</h2>
+              <p>Need help now, or want to earn while you study? See what is open today.</p>
+            </div>
+            <CampusAidPreview />
+          </div>
+        </section>
+
+        <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
               <span className="section-eyebrow">Built for students and the city</span>
@@ -329,7 +341,7 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="landing-section landing-section-gsap">
+        <section className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
               <span className="section-eyebrow">How to apply</span>
@@ -351,7 +363,7 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="landing-section landing-section-alt landing-section-gsap">
+        <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
               <span className="section-eyebrow">Stay updated</span>
@@ -395,7 +407,7 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="landing-section landing-section-gsap">
+        <section className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="cta-band landing-cta">
               <div>

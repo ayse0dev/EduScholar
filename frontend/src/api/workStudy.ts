@@ -39,12 +39,12 @@ export interface WorkStudyLog {
 }
 
 export const getWorkStudyJobs = async (params?: { department?: string; status?: string; search?: string }) => {
-  const response = await axios.get('/api/work-study/jobs', { params });
+  const response = await axios.get('/work-study/jobs', { params });
   return response.data;
 };
 
 export const getWorkStudyJobById = async (id: string | number) => {
-  const response = await axios.get(`/api/work-study/jobs/${id}`);
+  const response = await axios.get(`/work-study/jobs/${id}`);
   return response.data;
 };
 
@@ -57,12 +57,12 @@ export const submitWorkStudyLog = async (data: {
   tasks_completed: string;
   application_id?: number;
 }) => {
-  const response = await axios.post('/api/work-study/logs', data);
+  const response = await axios.post('/work-study/logs', data);
   return response.data;
 };
 
 export const getWorkStudyLogs = async (params?: { user_id?: number; job_id?: number; status?: string }) => {
-  const response = await axios.get('/api/work-study/logs', { params });
+  const response = await axios.get('/work-study/logs', { params });
   return response.data;
 };
 
@@ -71,6 +71,6 @@ export const updateWorkStudyLogStatus = async (
   status: 'Approved' | 'Rejected' | 'Pending Approval',
   supervisor_remarks?: string
 ) => {
-  const response = await axios.put(`/api/work-study/logs/${logId}/status`, { status, supervisor_remarks });
+  const response = await axios.put(`/work-study/logs/${logId}/status`, { status, supervisor_remarks });
   return response.data;
 };

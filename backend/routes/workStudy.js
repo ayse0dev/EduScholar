@@ -5,8 +5,8 @@ const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
 router.get('/admin/overview', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.getOverview);
-router.get('/jobs', workStudyController.getJobs);
-router.get('/jobs/:id', workStudyController.getJobById);
+router.get('/jobs', authMiddleware.optional, workStudyController.getJobs);
+router.get('/jobs/:id', authMiddleware.optional, workStudyController.getJobById);
 router.post('/jobs', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.createJob);
 router.put('/jobs/:id', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.updateJob);
 

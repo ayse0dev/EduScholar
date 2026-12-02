@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, FileText, Home, Lock, LogOut, Palette, UserRound } from 'lucide-react';
+import { Bell, ChevronDown, FileText, Home, Lock, LogOut, Palette, Settings, UserRound } from 'lucide-react';
 import { HUB_URL } from '../../config/site';
 import { useAuth } from '../../context/AuthContext';
 
@@ -25,6 +25,7 @@ function subtitleFor(user: ReturnType<typeof useAuth>['user']): string {
 export default function UserMenu() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const name = user?.name || user?.email?.split('@')[0] || 'Account';
   const sub = subtitleFor(user);
@@ -38,11 +39,14 @@ export default function UserMenu() {
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    setSettingsOpen(false);
+  };
 
   return (
     <div className="topbar-anchor" ref={rootRef}>
-      <button type="button" className="topbar-user" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="topbar-user" aria-haspopup="menu" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>
         <span className="topbar-user-id">
           <b>{name}</b>
           <small>{sub || user?.email}</small>
@@ -59,15 +63,30 @@ export default function UserMenu() {
           <Link role="menuitem" className="gs-pop-link" to="/profile-management" onClick={close}>
             <UserRound size={16} /> My profile & account
           </Link>
-          <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=appearance" onClick={close}>
-            <Palette size={16} /> Appearance & theme
-          </Link>
-          <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=security" onClick={close}>
-            <Lock size={16} /> Security & password
-          </Link>
-          <Link role="menuitem" className="gs-pop-link" to="/notifications" onClick={close}>
-            <Bell size={16} /> Notification center
-          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            className="gs-pop-link"
+            aria-expanded={settingsOpen}
+            aria-controls="user-menu-settings"
+            onClick={() => setSettingsOpen((v) => !v)}
+          >
+            <Settings size={16} /> Settings
+            <ChevronDown size={16} className={`gs-pop-caret${settingsOpen ? ' is-open' : ''}`} aria-hidden="true" />
+          </button>
+          {settingsOpen && (
+            <div id="user-menu-settings" role="group" aria-label="Settings" className="gs-pop-sub">
+              <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=appearance" onClick={close}>
+                <Palette size={16} /> Appearance & theme
+              </Link>
+              <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=security" onClick={close}>
+                <Lock size={16} /> Security & password
+              </Link>
+              <Link role="menuitem" className="gs-pop-link" to="/notifications" onClick={close}>
+                <Bell size={16} /> Notification center
+              </Link>
+            </div>
+          )}
           <div className="gs-pop-divider" />
           <a role="menuitem" className="gs-pop-link" href="/citizens_charter.pdf" target="_blank" rel="noopener noreferrer" onClick={close}>
             <FileText size={16} /> Citizen's Charter

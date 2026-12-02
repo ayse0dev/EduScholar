@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -6,6 +6,8 @@ import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { HUB_URL } from '../../config/site';
+import { ProgramsMenu } from './ProgramsMenu';
+import { programLinks } from './programLinks';
 
 export function PublicHeader() {
   const { user } = useAuth();
@@ -32,7 +34,6 @@ export function PublicHeader() {
 
   const NAV: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: L('Education & Scholarship', 'Edukasyon at Iskolarship'), end: true },
-    { to: '/scholar-prog-available', label: L('Programs', 'Mga programa') },
     { to: '/scholar-eguide', label: L('Scholar e-guide', 'Gabay ng iskolar') },
     { to: '/e-scholar', label: 'E-SCHOLAR Hub' },
     { to: '/contact', label: L('Contact', 'Kontak') },
@@ -56,10 +57,13 @@ export function PublicHeader() {
               {L('QC eServices', 'QC eServices')}
             </a>
           )}
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className="nav-pill">
-              {n.label}
-            </NavLink>
+          {NAV.map((n, i) => (
+            <Fragment key={n.to}>
+              <NavLink to={n.to} end={n.end} className="nav-pill">
+                {n.label}
+              </NavLink>
+              {i === 0 && <ProgramsMenu label={L('Programs', 'Mga programa')} links={programLinks(L)} />}
+            </Fragment>
           ))}
         </nav>
         <div className="header-actions">

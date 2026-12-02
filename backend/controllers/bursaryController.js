@@ -3,6 +3,15 @@ const { pool } = require('../config/db');
 
 const STATUSES = ['Ongoing', 'Upcoming', 'Closed'];
 const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
+const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator', 'supervisor', 'treasury'];
+
+const isStaff = (req) => STAFF_ROLES.includes(String(req.user?.role || '').toLowerCase());
+
+const forViewer = (req, bursary) => {
+  if (isStaff(req)) return bursary;
+  const { funds_available, ...rest } = bursary;
+  return rest;
+};
 
 const validateBursary = (b, partial = false) => {
   if (!partial || b.title !== undefined) {
@@ -27,7 +36,8 @@ const getBursaries = async (req, res) => {
       search: req.query.search,
     };
     const bursaries = await bursaryModel.findAll(filters);
-    res.json(bursaries);
+    const visible = req.user ? bursaries : bursaries.filter((b) => b.status !== 'Closed');
+    res.json(visible.map((b) => forViewer(req, b)));
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Server error' });
@@ -37,8 +47,8 @@ const getBursaries = async (req, res) => {
 const getBursary = async (req, res) => {
   try {
     const bursary = await bursaryModel.findById(req.params.id);
-    if (!bursary) return res.status(404).json({ message: 'Bursary not found' });
-    res.json(bursary);
+    if (!bursary || (!req.user && bursary.status === 'Closed')) return res.status(404).json({ message: 'Bursary not found' });
+    res.json(forViewer(req, bursary));
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Server error' });

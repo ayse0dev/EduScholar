@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Search, ArrowRight, WalletCards, Coins } from 'lucide-react';
 import { getBursaries } from '../api/scholarships';
 import { getOpportunities } from '../api/opportunities';
@@ -8,7 +8,7 @@ import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
 import { formatCurrency, formatDate } from '../utils/cn';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { createApplication, getMyApplications } from '../api/applications';
 
@@ -60,6 +60,8 @@ export const BursariesPage: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('All');
   const [selected, setSelected] = useState<BursaryItem | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const applyRef = useRef(searchParams.get('apply'));
   const [needStatement, setNeedStatement] = useState('');
   const [householdIncome, setHouseholdIncome] = useState('');
   const [consent, setConsent] = useState(false);
@@ -106,7 +108,13 @@ export const BursariesPage: React.FC = () => {
             status: b.status === 'Ongoing' ? 'Open' : (b.status ?? 'Open'),
           })),
         ];
-        if (mounted) setItems(combined.length ? combined : QC_BURSARIES);
+        if (mounted) {
+          setItems(combined.length ? combined : QC_BURSARIES);
+          const wanted = applyRef.current;
+          applyRef.current = null;
+          const match = wanted ? combined.find((b) => b.source === 'catalog' && String(b.id) === wanted) : undefined;
+          if (match) setSelected(match);
+        }
       } catch {
         if (mounted) setItems(QC_BURSARIES);
       }
@@ -125,6 +133,15 @@ export const BursariesPage: React.FC = () => {
     loadMine();
     return () => { mounted = false; };
   }, []);
+
+  useEffect(() => {
+    if (!searchParams.has('apply')) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('apply');
+      return next;
+    }, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const filtered = items.filter((b) => {
     const matchesSearch =

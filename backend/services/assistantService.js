@@ -26,7 +26,12 @@ GENERAL ELIGIBILITY AND RETENTION:
 - Bona fide Quezon City resident for 1 to 3 years depending on the category, with a registered, verified QCitizen ID.
 - Keep the minimum GWA for the track (85% to 90% for Academic/Excel; passing for Need-Based) with no unexcused failing grades.
 - Only one active scholarship application at a time.
+- Bursaries and work-study are applied for separately: one active application of each type at a time, and they can be held together with a scholarship.
 - Scholars are encouraged to join QCYDO youth, civic and community service activities.
+
+BURSARIES (public page /bursary-programs): one-time, need-based aid for QC students facing hardship, emergencies or special circumstances (for example PWD students, dependents of solo parents, calamity-affected families). Not based on grades. Each bursary lists its award, deadline, household income tier, who can apply and the documents to prepare. Students apply from their student account with a short statement of need and their monthly household income; the scholarship office reviews it and may ask for supporting documents such as a Certificate of Indigency. Partner agencies (such as CHED) also list bursaries that are applied for on the provider's own website.
+
+WORK-STUDY (public page /work-study-programs): paid part-time jobs in campus offices and city programs, with an hourly rate and a cap on hours per week so work fits around classes. Students apply from their student account with a short note to the supervisor. Once hired, they log each shift (date, time in, time out, tasks) in the portal; the supervisor approves the logs and approved hours are paid at the hourly rate.
 
 COMMON DOCUMENTS: report card (Form 137/138) or transcript showing the GWA; Certificate of Enrollment or Registration (COR); proof of QC residency (QCitizen ID or barangay clearance). Track-specific extras: award certificates, coach/trainer or school head endorsement, SK/SSG certificate of incumbency, barangay need certificate for the Economic track. Each track's exact list is on the Programs page.
 

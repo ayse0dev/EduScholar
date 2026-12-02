@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Briefcase, Clock, CheckCircle2, XCircle, AlertCircle, 
   Search, Plus, MapPin
@@ -10,6 +10,7 @@ import {
 import type { WorkStudyJob, WorkStudyLog } from '../api/workStudy';
 import { createApplication, getMyApplications } from '../api/applications';
 import { toast } from 'sonner';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
@@ -30,6 +31,8 @@ export const WorkStudyPage: React.FC = () => {
   const [selectedDept, setSelectedDept] = useState('All');
 
   const [selectedJob, setSelectedJob] = useState<WorkStudyJob | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const applyRef = useRef(searchParams.get('apply'));
   const [myJobApps, setMyJobApps] = useState<Record<string, string>>({});
   const [applyStatement, setApplyStatement] = useState('');
   const [applying, setApplying] = useState(false);
@@ -54,6 +57,15 @@ export const WorkStudyPage: React.FC = () => {
     loadData();
   }, [activeTab]);
 
+  useEffect(() => {
+    if (!searchParams.has('apply')) return;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('apply');
+      return next;
+    }, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   const loadData = async () => {
     setLoading(true);
     try {
@@ -63,6 +75,10 @@ export const WorkStudyPage: React.FC = () => {
       ]);
       setJobs(jobsData || []);
       setLogs(logsData || []);
+      const wanted = applyRef.current;
+      applyRef.current = null;
+      const match = wanted ? ((jobsData || []) as WorkStudyJob[]).find((j) => String(j.id) === wanted) : undefined;
+      if (match) setSelectedJob(match);
       if (isStudent) await loadMyJobApplications();
     } catch (err) {
       console.error('Failed to load work-study data:', err);
