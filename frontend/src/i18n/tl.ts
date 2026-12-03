@@ -2570,7 +2570,11 @@ const tl: TranslationDictionary = {
   "Where each of your applications stands.": "Kung nasaan na ang bawat aplikasyon mo.",
   "You have no applications yet. Once you apply for a scholarship, bursary or work-study job, its progress shows here.": "Wala ka pang aplikasyon. Kapag nag-apply ka sa iskolarship, bursary o work-study na trabaho, dito lalabas ang takbo nito.",
   "See where your applications stand and read the latest news from the scholarship office.": "Tingnan kung nasaan na ang iyong mga aplikasyon at basahin ang pinakabagong balita mula sa scholarship office.",
-  "My progress": "Aking progreso"
+  "My progress": "Aking progreso",
+  "My shifts": "Aking mga shift",
+  "No shifts logged yet.": "Wala pang naitalang shift.",
+  "Your name, course and contact details are sent from your student profile. Once you are hired, you log your shifts on this page.": "Ipinapadala mula sa iyong student profile ang pangalan, kurso at contact details mo. Kapag natanggap ka na, itatala mo ang iyong mga shift sa pahinang ito.",
+  ". Log each shift after you work it.": ". Itala ang bawat shift pagkatapos mong magtrabaho."
  },
  "patterns": [
   [
@@ -2940,6 +2944,10 @@ const tl: TranslationDictionary = {
   [
    "{0} hour sent to your supervisor for approval.",
    "Naipadala sa iyong supervisor ang {0} oras para maaprubahan."
+  ],
+  [
+   "You work as {0}. Log each shift after you work it.",
+   "Nagtatrabaho ka bilang {0}. Itala ang bawat shift pagkatapos mong magtrabaho."
   ]
  ]
 };

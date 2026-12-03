@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Briefcase, CheckCircle2, Clock, HandCoins, Plus, XCircle, type LucideIcon } from 'lucide-react';
+import { Briefcase, HandCoins, type LucideIcon } from 'lucide-react';
 import { getMyApplications } from '../../api/applications';
-import { getWorkStudyJobs, getWorkStudyLogs, type WorkStudyLog } from '../../api/workStudy';
 import { formatCurrency, formatDate } from '../../utils/cn';
-import { aidStage, HIRED_STATUSES, startOfWeek, STEPS, TONE_CLASS, type AidKind } from './aidStatus';
-import { LogHoursDialog, type HiredJob } from './LogHoursDialog';
+import { aidStage, HIRED_STATUSES, STEPS, TONE_CLASS, type AidKind } from './aidStatus';
 
 interface AppRow {
   id: number | string;
@@ -19,13 +17,6 @@ interface AppRow {
   created_at?: string;
   job_id?: number | string | null;
   amount?: number | string;
-}
-
-interface JobRow {
-  id: number | string;
-  title: string;
-  hourly_rate?: number | string;
-  max_hours_per_week?: number | string;
 }
 
 type Load = 'loading' | 'ready' | 'error';
@@ -90,33 +81,22 @@ function Panel({ icon: Icon, title, children }: { icon: LucideIcon; title: strin
   );
 }
 
-const logTone: Record<string, string> = {
-  Approved: TONE_CLASS.ok,
-  Rejected: TONE_CLASS.bad,
-  'Pending Approval': TONE_CLASS.warn,
-};
-
 export function CampusAidStatus() {
   const [apps, setApps] = useState<AppRow[]>([]);
-  const [logs, setLogs] = useState<WorkStudyLog[]>([]);
-  const [jobs, setJobs] = useState<JobRow[]>([]);
   const [state, setState] = useState<Load>('loading');
   const [attempt, setAttempt] = useState(0);
-  const [logOpen, setLogOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    Promise.allSettled([getMyApplications(), getWorkStudyLogs(), getWorkStudyJobs()]).then(([a, l, j]) => {
-      if (!alive) return;
-      if (a.status !== 'fulfilled') {
-        setState('error');
-        return;
-      }
-      setApps((Array.isArray(a.value.data) ? a.value.data : []) as unknown as AppRow[]);
-      if (l.status === 'fulfilled' && Array.isArray(l.value)) setLogs(l.value as WorkStudyLog[]);
-      if (j.status === 'fulfilled' && Array.isArray(j.value)) setJobs(j.value as JobRow[]);
-      setState('ready');
-    });
+    getMyApplications()
+      .then((res) => {
+        if (!alive) return;
+        setApps((Array.isArray(res.data) ? res.data : []) as unknown as AppRow[]);
+        setState('ready');
+      })
+      .catch(() => {
+        if (alive) setState('error');
+      });
     return () => {
       alive = false;
     };
@@ -127,28 +107,6 @@ export function CampusAidStatus() {
   const bursaryApps = apps.filter((a) => String(a.type).toLowerCase() === 'bursary');
   const jobApps = apps.filter((a) => String(a.type).toLowerCase() === 'work-study');
   const latestBursary = bursaryApps[0];
-
-  const hired: (HiredJob & { rate: number; cap: number })[] = useMemo(() => {
-    const seen = new Set<string>();
-    return jobApps
-      .filter((a) => a.job_id != null && HIRED_STATUSES.includes(String(a.status).toLowerCase()))
-      .flatMap((a) => {
-        const id = String(a.job_id);
-        if (seen.has(id)) return [];
-        seen.add(id);
-        const job = jobs.find((j) => String(j.id) === id);
-        return [{ id, title: job?.title || a.program_name || a.title || 'Work-study job', rate: Number(job?.hourly_rate) || 0, cap: Number(job?.max_hours_per_week) || 0 }];
-      });
-  }, [jobApps, jobs]);
-
-  const weekStart = startOfWeek().getTime();
-  const counted = logs.filter((l) => l.status !== 'Rejected');
-  const weekHours = counted.filter((l) => new Date(l.work_date).getTime() >= weekStart).reduce((s, l) => s + Number(l.hours_logged || 0), 0);
-  const approved = logs.filter((l) => l.status === 'Approved');
-  const approvedHours = approved.reduce((s, l) => s + Number(l.hours_logged || 0), 0);
-  const earned = approved.reduce((s, l) => s + Number(l.hours_logged || 0) * Number(l.hourly_rate || hired.find((h) => h.id === String(l.job_id))?.rate || 0), 0);
-  const pending = logs.filter((l) => l.status === 'Pending Approval').length;
-  const cap = hired.reduce((s, h) => s + h.cap, 0);
 
   if (state === 'loading') {
     return (
@@ -200,65 +158,6 @@ export function CampusAidStatus() {
       {jobApps.length > 0 && (
       <Panel icon={Briefcase} title="Work-study">
           <div className="space-y-5">
-            {hired.length > 0 && (
-              <div className="rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-4 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="m-0 text-sm text-[var(--ink)]">
-                    You work as <strong>{hired.map((h) => h.title).join(', ')}</strong>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setLogOpen(true)}
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-[color:var(--on-brand)] text-sm font-bold hover:bg-[var(--brand-dark)] cursor-pointer"
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" /> Log hours
-                  </button>
-                </div>
-                <dl className="m-0 grid grid-cols-3 gap-3 text-center">
-                  <div>
-                    <dt className="text-xs text-[var(--ink-soft)]">This week</dt>
-                    <dd className="m-0 mt-0.5 font-heading font-bold text-lg text-[var(--heading)]">
-                      {weekHours}
-                      {cap > 0 && <span className="text-xs font-semibold text-[var(--ink-soft)]"> / {cap} h</span>}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[var(--ink-soft)]">Approved</dt>
-                    <dd className="m-0 mt-0.5 font-heading font-bold text-lg text-[var(--heading)]">{approvedHours} h</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[var(--ink-soft)]">Earned</dt>
-                    <dd className="m-0 mt-0.5 font-heading font-bold text-lg text-[var(--ok)]">{formatCurrency(earned)}</dd>
-                  </div>
-                </dl>
-                {cap > 0 && weekHours > cap && <p className="m-0 text-xs font-semibold text-[var(--warn)]">You are over your weekly hour limit. Check with your supervisor.</p>}
-                {logs.length > 0 ? (
-                  <ul className="m-0 p-0 list-none divide-y divide-[var(--line-soft)]">
-                    {logs.slice(0, 3).map((l) => (
-                      <li key={l.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                        <span className="min-w-0">
-                          <span className="block text-[var(--ink)]">
-                            {formatDate(l.work_date)} · {Number(l.hours_logged)} h
-                          </span>
-                          <span className="block text-xs text-[var(--ink-soft)] truncate">{l.tasks_completed}</span>
-                        </span>
-                        <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${logTone[l.status] ?? TONE_CLASS.info}`}>
-                          {l.status === 'Approved' ? <CheckCircle2 className="h-3 w-3" /> : l.status === 'Rejected' ? <XCircle className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
-                          {l.status === 'Pending Approval' ? 'Waiting' : l.status}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="m-0 text-xs text-[var(--ink-soft)]">No shifts logged yet. Log each shift after you work it.</p>
-                )}
-                {pending > 0 && (
-                  <p className="m-0 text-xs text-[var(--ink-soft)]">
-                    {pending} {pending === 1 ? 'shift is' : 'shifts are'} waiting for your supervisor.
-                  </p>
-                )}
-              </div>
-            )}
             <ul className="m-0 p-0 list-none space-y-5">
               {jobApps.slice(0, 3).map((a) => (
                 <li key={a.id}>
@@ -278,8 +177,6 @@ export function CampusAidStatus() {
           </div>
       </Panel>
       )}
-
-      {logOpen && <LogHoursDialog jobs={hired} onClose={() => setLogOpen(false)} onLogged={reload} />}
     </div>
   );
 }

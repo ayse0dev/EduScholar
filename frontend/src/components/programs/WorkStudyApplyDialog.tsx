@@ -84,7 +84,7 @@ export function WorkStudyApplyDialog({
           className="w-full px-3 py-2.5 text-sm leading-relaxed bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)]"
         />
         <p className="m-0 text-xs text-[var(--ink-soft)] leading-relaxed">
-          Your name, course and contact details are sent from your student profile. Once you are hired, you log your shifts from your dashboard.
+          Your name, course and contact details are sent from your student profile. Once you are hired, you log your shifts on this page.
         </p>
       </div>
     </Modal>

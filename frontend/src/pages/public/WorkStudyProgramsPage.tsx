@@ -38,6 +38,7 @@ import { useStudentApply } from '../../hooks/useStudentApply';
 import { useMyApplied } from '../../hooks/useMyApplied';
 import { useAuth } from '../../context/AuthContext';
 import { WorkStudyApplyDialog } from '../../components/programs/WorkStudyApplyDialog';
+import { MyShifts } from '../../components/student/MyShifts';
 
 interface PublicJob {
   id: number | string;
@@ -168,6 +169,8 @@ export const WorkStudyProgramsPage: React.FC = () => {
       />
 
       <main className="max-w-7xl mx-auto space-y-10 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 pb-16 flex-1 w-full">
+        <MyShifts />
+
         <section className="space-y-5" aria-labelledby="job-list-title">
           <div>
             <h2 id="job-list-title" className="font-heading font-bold text-xl sm:text-2xl text-[var(--heading)]">
