@@ -199,7 +199,7 @@ export const ApplicationForm: React.FC = () => {
       setActiveApp(existing);
     }
 
-    api.get('/applications')
+    api.get('/applications', { params: { type: 'Scholarship' } })
       .then((res) => {
         const apps = Array.isArray(res.data) ? res.data : [];
         const activeDbApp = apps.find((a: any) => {
@@ -919,7 +919,7 @@ export const ApplicationForm: React.FC = () => {
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() => navigate('/scholarships')}
+                onClick={() => navigate('/scholar-prog-available')}
                 className="w-full sm:w-auto font-bold bg-[var(--brand)] text-white"
               >
                 Browse Scholarships Catalog

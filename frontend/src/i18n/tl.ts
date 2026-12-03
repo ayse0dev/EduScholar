@@ -2489,7 +2489,62 @@ const tl: TranslationDictionary = {
   "Find a bursary or work-study": "Maghanap ng bursary o work-study",
   "Applications are submitted from a student account.": "Ang aplikasyon ay isinusumite mula sa student account.",
   "Bursary types": "Mga uri ng bursary",
-  "Offices": "Mga opisina"
+  "Offices": "Mga opisina",
+  "My application progress": "Takbo ng aking mga aplikasyon",
+  "Where each of your applications stands. Apply for programs from the Programs menu.": "Kung nasaan na ang bawat aplikasyon mo. Mag-apply sa mga programa mula sa Programs menu.",
+  "You have not applied for a bursary yet.": "Wala ka pang inaaplayang bursary.",
+  "Browse bursaries": "Tingnan ang mga bursary",
+  "You have not applied for a work-study job yet.": "Wala ka pang inaaplayang work-study na trabaho.",
+  "Browse work-study jobs": "Tingnan ang mga work-study na trabaho",
+  "You work as": "Nagtatrabaho ka bilang",
+  "Log hours": "Itala ang oras",
+  "This week": "Ngayong linggo",
+  "Earned": "Kinita",
+  "Waiting": "Naghihintay",
+  "No shifts logged yet. Log each shift after you work it.": "Wala pang naitalang shift. Itala ang bawat shift pagkatapos mong magtrabaho.",
+  "Under review": "Sinusuri",
+  "Hired": "Natanggap",
+  "Aid released": "Nailabas na ang tulong",
+  "Not approved": "Hindi naaprubahan",
+  "Not selected": "Hindi napili",
+  "Your bursary and work-study status could not be loaded.": "Hindi ma-load ang status ng iyong bursary at work-study.",
+  "Announcements": "Mga anunsyo",
+  "News from the scholarship office about your programs.": "Balita mula sa scholarship office tungkol sa iyong mga programa.",
+  "All": "Lahat",
+  "General": "Pangkalahatan",
+  "Important": "Mahalaga",
+  "Read more": "Magbasa pa",
+  "Show less": "Ipakita nang mas kaunti",
+  "Show more announcements": "Magpakita pa ng anunsyo",
+  "Announcements could not be loaded.": "Hindi ma-load ang mga anunsyo.",
+  "No announcements yet. Updates about scholarships, bursaries and work-study will show here.": "Wala pang anunsyo. Dito lalabas ang balita tungkol sa iskolarship, bursary at work-study.",
+  "Log a work-study shift": "Magtala ng work-study na shift",
+  "Your supervisor approves each shift before it is paid.": "Inaaprubahan ng iyong supervisor ang bawat shift bago ito bayaran.",
+  "Job": "Trabaho",
+  "Time in": "Oras ng pasok",
+  "Time out": "Oras ng labas",
+  "Time out must be later than time in.": "Dapat mas huli ang oras ng labas kaysa sa oras ng pasok.",
+  "What you did": "Ano ang ginawa mo",
+  "For example: shelved returned books and staffed the help desk.": "Halimbawa: inayos ang mga ibinalik na libro at nagbantay sa help desk.",
+  "Send for approval": "Ipadala para maaprubahan",
+  "Saving...": "Sine-save...",
+  "Choose the job you worked on.": "Piliin ang trabahong pinasukan mo.",
+  "Pick the date you worked. It cannot be in the future.": "Piliin ang petsa ng iyong trabaho. Hindi ito pwedeng sa hinaharap.",
+  "Describe what you did during this shift.": "Ilarawan ang ginawa mo sa shift na ito.",
+  "Could not save your shift. Please try again.": "Hindi ma-save ang iyong shift. Pakisubukan muli.",
+  "Briefly describe your situation and why you need this help.": "Ilarawan nang maikli ang iyong sitwasyon at kung bakit kailangan mo ang tulong na ito.",
+  "Looks good.": "Ayos na.",
+  "I consent to the processing of my data under RA 10173 (Data Privacy Act) and certify that the information above is true. The scholarship office may ask for supporting documents, such as a Barangay Certificate of Indigency, during review.": "Pumapayag ako sa pagproseso ng aking datos alinsunod sa RA 10173 (Data Privacy Act) at pinatutunayan kong totoo ang impormasyon sa itaas. Maaaring humingi ang scholarship office ng mga sumusuportang dokumento, gaya ng Barangay Certificate of Indigency, habang sinusuri.",
+  "Submit application": "Isumite ang aplikasyon",
+  "Submitting...": "Isinusumite...",
+  "Note to the supervisor": "Mensahe sa supervisor",
+  "(optional)": "(opsyonal)",
+  "Your class schedule, related skills or experience, and why you want this job.": "Ang iskedyul ng iyong klase, kaugnay na kasanayan o karanasan, at kung bakit gusto mo ang trabahong ito.",
+  "Your name, course and contact details are sent from your student profile. Once you are hired, you log your shifts from your dashboard.": "Ipinapadala mula sa iyong student profile ang pangalan, kurso at contact details mo. Kapag natanggap ka na, itatala mo ang iyong mga shift mula sa dashboard.",
+  "You are over your weekly hour limit. Check with your supervisor.": "Lampas ka na sa limitasyon ng oras ngayong linggo. Makipag-usap sa iyong supervisor.",
+  "Program:": "Programa:",
+  "General (all programs)": "Pangkalahatan (lahat ng programa)",
+  "Students see this on their dashboard under the matching program, with that program's picture.": "Makikita ito ng mga estudyante sa kanilang dashboard sa ilalim ng katugmang programa, kasama ang larawan ng programang iyon."
  },
  "patterns": [
   [
@@ -2823,6 +2878,42 @@ const tl: TranslationDictionary = {
   [
    "Deadline {0}",
    "Deadline {0}"
+  ],
+  [
+   "Applied · {0}",
+   "Nag-apply na · {0}"
+  ],
+  [
+   "At least 20 characters ({0}/20)",
+   "Hindi bababa sa 20 titik ({0}/20)"
+  ],
+  [
+   "{0} · Filed {1}",
+   "{0} · Isinampa {1}"
+  ],
+  [
+   "Filed {0}",
+   "Isinampa {0}"
+  ],
+  [
+   "{0} shift is waiting for your supervisor.",
+   "{0} shift ang naghihintay sa iyong supervisor."
+  ],
+  [
+   "{0} shifts are waiting for your supervisor.",
+   "{0} shift ang naghihintay sa iyong supervisor."
+  ],
+  [
+   "Application for \"{0}\" submitted. Track it on your dashboard.",
+   "Naisumite ang aplikasyon para sa \"{0}\". Subaybayan ito sa iyong dashboard."
+  ],
+  [
+   "{0} hours sent to your supervisor for approval.",
+   "Naipadala sa iyong supervisor ang {0} oras para maaprubahan."
+  ],
+  [
+   "{0} hour sent to your supervisor for approval.",
+   "Naipadala sa iyong supervisor ang {0} oras para maaprubahan."
   ]
  ]
 };

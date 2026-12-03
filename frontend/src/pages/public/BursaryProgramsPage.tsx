@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Bell,
@@ -35,6 +36,9 @@ import {
   type CategoryOption,
 } from '../../components/public/ProgramPageParts';
 import { useStudentApply } from '../../hooks/useStudentApply';
+import { useMyApplied } from '../../hooks/useMyApplied';
+import { useAuth } from '../../context/AuthContext';
+import { BursaryApplyDialog } from '../../components/programs/BursaryApplyDialog';
 
 interface PublicBursary {
   id: number | string;
@@ -100,6 +104,11 @@ function safeUrl(url?: string | null): string | null {
 
 export const BursaryProgramsPage: React.FC = () => {
   const apply = useStudentApply();
+  const { user } = useAuth();
+  const { applied, markApplied } = useMyApplied('Bursary');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const wantedRef = useRef(searchParams.get('apply'));
+  const [applying, setApplying] = useState<PublicBursary | null>(null);
   const [bursaries, setBursaries] = useState<PublicBursary[]>([]);
   const [partners, setPartners] = useState<PartnerBursary[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -112,8 +121,15 @@ export const BursaryProgramsPage: React.FC = () => {
     Promise.allSettled([getBursaries(), getOpportunities({ category: 'Bursary' })]).then(([own, external]) => {
       if (!alive) return;
       if (own.status === 'fulfilled') {
-        setBursaries((Array.isArray(own.value.data) ? own.value.data : []) as unknown as PublicBursary[]);
+        const list = (Array.isArray(own.value.data) ? own.value.data : []) as unknown as PublicBursary[];
+        setBursaries(list);
         setState('ready');
+        const wanted = wantedRef.current;
+        const match = wanted && user?.role === 'student' ? list.find((b) => String(b.id) === wanted) : undefined;
+        if (match) {
+          wantedRef.current = null;
+          if (match.status !== 'Upcoming' && !isPast(match.deadline)) setApplying(match);
+        }
       } else {
         setState('error');
       }
@@ -125,7 +141,19 @@ export const BursaryProgramsPage: React.FC = () => {
     return () => {
       alive = false;
     };
-  }, [attempt]);
+  }, [attempt, user?.role]);
+
+  useEffect(() => {
+    if (!searchParams.has('apply')) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('apply');
+        return next;
+      },
+      { replace: true }
+    );
+  }, [searchParams, setSearchParams]);
 
   const retry = () => {
     setState('loading');
@@ -193,7 +221,8 @@ export const BursaryProgramsPage: React.FC = () => {
                     const docs = documentsOf(b);
                     const upcoming = b.status === 'Upcoming';
                     const closed = isPast(b.deadline);
-                    const canApply = !upcoming && !closed;
+                    const appliedStatus = applied[String(b.id)];
+                    const canApply = !upcoming && !closed && !appliedStatus;
                     return (
                       <article
                         key={b.id}
@@ -281,10 +310,10 @@ export const BursaryProgramsPage: React.FC = () => {
                         <button
                           type="button"
                           disabled={!canApply}
-                          onClick={() => apply(`/bursaries?apply=${encodeURIComponent(String(b.id))}`)}
+                          onClick={() => apply(`/bursary-programs?apply=${encodeURIComponent(String(b.id))}`, () => setApplying(b))}
                           className="mt-auto w-full inline-flex items-center justify-center gap-2 h-10 rounded-[var(--gs-radius-sm)] text-sm font-bold bg-[var(--brand)] text-[color:var(--on-brand)] hover:bg-[var(--brand-dark)] disabled:bg-[var(--surface-3)] disabled:text-[var(--ink-soft)] disabled:cursor-not-allowed transition-colors cursor-pointer"
                         >
-                          {closed ? 'Applications closed' : upcoming ? 'Opens soon' : 'Apply for this bursary'}
+                          {appliedStatus ? `Applied · ${appliedStatus}` : closed ? 'Applications closed' : upcoming ? 'Opens soon' : 'Apply for this bursary'}
                           {canApply && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
                         </button>
                       </article>
@@ -372,6 +401,8 @@ export const BursaryProgramsPage: React.FC = () => {
       </main>
 
       <PublicFooter />
+
+      {applying && <BursaryApplyDialog bursary={applying} onClose={() => setApplying(null)} onApplied={markApplied} />}
     </div>
   );
 };

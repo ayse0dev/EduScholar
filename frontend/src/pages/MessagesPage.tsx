@@ -27,6 +27,7 @@ import {
   getMessages,
   sendMessage,
   type AnnouncementItem,
+  type AnnouncementProgram,
   type ConversationThread,
   type ChatMessageItem,
 } from '../api/communication';
@@ -86,6 +87,7 @@ export const MessagesPage: React.FC = () => {
   const [annTitle, setAnnTitle] = useState('');
   const [targetGroup, setTargetGroup] = useState('All Students');
   const [priority, setPriority] = useState<'normal' | 'high' | 'urgent'>('normal');
+  const [annProgram, setAnnProgram] = useState<AnnouncementProgram>('General');
   const [annMessage, setAnnMessage] = useState('');
   const [isBroadcasting, setIsBroadcasting] = useState(false);
 
@@ -292,6 +294,7 @@ export const MessagesPage: React.FC = () => {
         target_group: targetGroup,
         message: annMessage.trim(),
         priority: priority,
+        program: annProgram,
         sent_by: `${user?.name || 'Admin'} (QCYDO Desk)`,
       });
 
@@ -301,6 +304,7 @@ export const MessagesPage: React.FC = () => {
         setAnnTitle('');
         setAnnMessage('');
         setPriority('normal');
+        setAnnProgram('General');
         loadAnnouncements();
       }
     } catch (err) {
@@ -823,6 +827,8 @@ export const MessagesPage: React.FC = () => {
           </div>
         </Card>
       </div>
+      </>
+      )}
 
       {showBulkModal && (
         <Modal
@@ -885,6 +891,23 @@ export const MessagesPage: React.FC = () => {
                   <option value="urgent" className=" ">Urgent Notice (Red Alert)</option>
                 </select>
               </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="announcement-program-select" className="font-bold text-[var(--ink)] block mb-1">Program:</label>
+                <select
+                  id="announcement-program-select"
+                  name="program"
+                  value={annProgram}
+                  onChange={(e) => setAnnProgram(e.target.value as AnnouncementProgram)}
+                  className="w-full h-10 px-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-semibold"
+                >
+                  <option value="General">General (all programs)</option>
+                  <option value="Scholarship">Scholarships</option>
+                  <option value="Bursary">Bursaries</option>
+                  <option value="Work-Study">Work-study</option>
+                </select>
+                <p className="m-0 mt-1 text-[11px] text-[var(--ink-soft)]">Students see this on their dashboard under the matching program, with that program's picture.</p>
+              </div>
             </div>
 
             <div>
@@ -917,8 +940,6 @@ export const MessagesPage: React.FC = () => {
             </div>
           </form>
         </Modal>
-      )}
-      </>
       )}
     </div>
   );

@@ -1,6 +1,8 @@
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 
+const ANNOUNCEMENT_PROGRAMS = ['General', 'Scholarship', 'Bursary', 'Work-Study'];
+
 function getPhilippineTimeInfo() {
   const now = new Date();
   const formatter = new Intl.DateTimeFormat('en-US', {
@@ -34,9 +36,9 @@ class CommunicationService {
 
   async getAnnouncements(filters = {}) {
     try {
-      const { targetGroup, search } = filters;
+      const { targetGroup, search, program } = filters;
       let query = `
-        SELECT id, announcement_code, title, target_group, message, priority, sent_by, status, created_at
+        SELECT id, announcement_code, title, target_group, message, priority, sent_by, status, COALESCE(program, 'General') AS program, created_at
         FROM announcements
         WHERE status = 'active'
       `;
@@ -45,6 +47,14 @@ class CommunicationService {
       if (targetGroup && targetGroup !== 'All') {
         params.push(targetGroup);
         query += ` AND (target_group = $${params.length} OR target_group = 'All Students' OR target_group = 'All Qualified Scholars' OR target_group = 'All Applicants')`;
+      }
+
+      if (program && program !== 'All') {
+        const wanted = String(program).split(',').map((p) => p.trim()).filter((p) => ANNOUNCEMENT_PROGRAMS.includes(p));
+        if (wanted.length) {
+          params.push(wanted);
+          query += ` AND COALESCE(program, 'General') = ANY($${params.length}::text[])`;
+        }
       }
 
       if (search) {
@@ -69,14 +79,15 @@ class CommunicationService {
       const targetGroup = data.target_group || data.targetGroup || 'All Students';
       const message = data.message;
       const priority = data.priority || 'normal';
+      const program = ANNOUNCEMENT_PROGRAMS.includes(data.program) ? data.program : 'General';
       const sentBy = data.sent_by || data.sentBy || (creatorUser?.name ? `${creatorUser.name} (QCYDO Desk)` : 'Quezon City Scholarship Administration');
       const userId = creatorUser?.id || null;
 
       const res = await pool.query(
-        `INSERT INTO announcements (announcement_code, title, target_group, message, priority, sent_by, created_by_user_id, status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
+        `INSERT INTO announcements (announcement_code, title, target_group, message, priority, sent_by, created_by_user_id, status, program)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'active', $8)
          RETURNING *`,
-        [code, title, targetGroup, message, priority, sentBy, userId]
+        [code, title, targetGroup, message, priority, sentBy, userId, program]
       );
 
       const createdAnnouncement = res.rows[0];

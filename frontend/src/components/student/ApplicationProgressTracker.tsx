@@ -151,7 +151,7 @@ export const ApplicationProgressTracker: React.FC = () => {
   const fetchApplicationData = useCallback(async (showLoading = false) => {
     if (showLoading) setIsLoading(true);
     try {
-      const res = await getMyApplications();
+      const res = await getMyApplications({ type: 'Scholarship' });
       const apps = Array.isArray(res?.data) ? res.data : [];
 
       if (apps.length > 0) {

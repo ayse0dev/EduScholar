@@ -91,7 +91,7 @@ export const ScholarshipApplyPage: React.FC = () => {
 
   React.useEffect(() => {
     if (user && user.role === 'student') {
-      getMyApplications()
+      getMyApplications({ type: 'Scholarship' })
         .then((res) => {
           const dbApps = res && Array.isArray(res.data) ? res.data : [];
           const active = dbApps.find((a: any) => {
@@ -316,7 +316,7 @@ export const ScholarshipApplyPage: React.FC = () => {
     return (
       <div className="mx-auto max-w-2xl space-y-6 animate-in fade-in duration-300 py-8">
         <button
-          onClick={() => navigate('/scholarships')}
+          onClick={() => navigate('/scholar-prog-available')}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Scholarships
@@ -358,7 +358,7 @@ export const ScholarshipApplyPage: React.FC = () => {
               <Button
                 variant="outline"
                 size="md"
-                onClick={() => navigate('/scholarships')}
+                onClick={() => navigate('/scholar-prog-available')}
                 className="font-bold"
               >
                 Browse Scholarships Catalog
@@ -382,7 +382,7 @@ export const ScholarshipApplyPage: React.FC = () => {
     return (
       <div className="mx-auto max-w-2xl space-y-6 animate-in fade-in duration-300 py-8">
         <button
-          onClick={() => navigate('/scholarships')}
+          onClick={() => navigate('/scholar-prog-available')}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Scholarships
@@ -448,7 +448,7 @@ export const ScholarshipApplyPage: React.FC = () => {
               <Button
                 variant="outline"
                 size="lg"
-                onClick={() => navigate('/scholarships')}
+                onClick={() => navigate('/scholar-prog-available')}
                 className="w-full sm:w-auto font-bold"
               >
                 Browse Scholarships Catalog

@@ -9,8 +9,11 @@ export interface AnnouncementItem {
   priority: 'normal' | 'high' | 'urgent';
   sent_by: string;
   status: 'active' | 'archived';
+  program?: AnnouncementProgram;
   created_at: string;
 }
+
+export type AnnouncementProgram = 'General' | 'Scholarship' | 'Bursary' | 'Work-Study';
 
 export interface ConversationThread {
   conversation_id: string;
@@ -55,6 +58,7 @@ export interface CreateAnnouncementPayload {
   message: string;
   priority: 'normal' | 'high' | 'urgent';
   sent_by?: string;
+  program?: AnnouncementProgram;
 }
 
 export interface SendMessagePayload {
@@ -63,7 +67,7 @@ export interface SendMessagePayload {
   recipient_id?: number;
 }
 
-export const getAnnouncements = (params?: { targetGroup?: string; search?: string }) => {
+export const getAnnouncements = (params?: { targetGroup?: string; search?: string; program?: string }) => {
   return api.get<{ success: boolean; data: AnnouncementItem[] }>('/communication/announcements', { params });
 };
 

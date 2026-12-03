@@ -280,7 +280,7 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
   });
 
   const handleApplyScholarship = (scholarshipTitle: string) => {
-    navigate(`/scholarships?search=${encodeURIComponent(scholarshipTitle)}`);
+    navigate(`/scholar-prog-available?search=${encodeURIComponent(scholarshipTitle)}`);
   };
 
   return (
@@ -298,7 +298,7 @@ export const PartnerSchoolDatabasePage: React.FC = () => {
           </p>
         </div>
         {!isStaffOrAdmin && (
-          <Button variant="primary" size="sm" onClick={() => navigate('/scholarships')} className="font-bold shrink-0">
+          <Button variant="primary" size="sm" onClick={() => navigate('/scholar-prog-available')} className="font-bold shrink-0">
             Browse All Scholarships →
           </Button>
         )}

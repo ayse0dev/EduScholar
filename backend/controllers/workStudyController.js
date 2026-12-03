@@ -123,15 +123,33 @@ const logHours = async (req, res) => {
       return res.status(400).json({ message: 'Job, time, hours logged, and tasks completed are required.' });
     }
 
+    const hours = Number(hours_logged);
+    if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
+      return res.status(400).json({ message: 'Hours logged must be more than 0 and at most 24.' });
+    }
+
     const userId = req.user ? req.user.id : (req.body.user_id || 1);
+    let applicationId = application_id || null;
+    if (req.user && req.user.role === 'student') {
+      const hired = await pool.query(
+        `SELECT id FROM applications
+         WHERE user_id = $1 AND LOWER(type) = 'work-study' AND job_id::text = $2::text AND LOWER(status) = ANY($3::text[])
+         ORDER BY id DESC LIMIT 1`,
+        [req.user.id, String(job_id), AWARDED]
+      );
+      if (!hired.rows[0]) {
+        return res.status(403).json({ message: 'You can only log hours for a work-study job you were hired for.' });
+      }
+      applicationId = hired.rows[0].id;
+    }
     const newLog = await workStudyModel.logHours({
-      application_id,
+      application_id: applicationId,
       user_id: userId,
       job_id,
       work_date,
       clock_in,
       clock_out,
-      hours_logged,
+      hours_logged: hours,
       tasks_completed,
     });
     res.status(201).json(newLog);

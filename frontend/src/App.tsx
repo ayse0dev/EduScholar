@@ -24,8 +24,7 @@ import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { OpportunitiesPage } from './pages/OpportunitiesPage';
 import { ScholarshipsPage } from './pages/ScholarshipsPage';
-import { BursariesPage } from './pages/BursariesPage';
-import { WorkStudyPage } from './pages/WorkStudyPage';
+import { KeepQueryRedirect } from './components/auth/KeepQueryRedirect';
 import { ScholarshipApplyPage } from './pages/ScholarshipApplyPage';
 import { ApplicationsPage } from './pages/ApplicationsPage';
 import { DocumentVaultPage } from './pages/DocumentVaultPage';
@@ -110,6 +109,12 @@ export function App() {
           <Route path="/scholar-prog-available" element={<ScholarProgAvailablePage />} />
           <Route path="/bursary-programs" element={<BursaryProgramsPage />} />
           <Route path="/work-study-programs" element={<WorkStudyProgramsPage />} />
+          <Route path="/scholarships" element={<KeepQueryRedirect to="/scholar-prog-available" />} />
+          <Route path="/bursaries" element={<KeepQueryRedirect to="/bursary-programs" />} />
+          <Route path="/bursary" element={<KeepQueryRedirect to="/bursary-programs" />} />
+          <Route path="/work-study" element={<KeepQueryRedirect to="/work-study-programs" />} />
+          <Route path="/workstudy" element={<KeepQueryRedirect to="/work-study-programs" />} />
+          <Route path="/apply/work-study" element={<KeepQueryRedirect to="/work-study-programs" />} />
           <Route path="/campus-aid-hub" element={<PublicServicesPortalPage />} />
           <Route path="/public" element={<PublicServicesPortalPage />} />
           <Route path="/e-scholar" element={<EScholarPage />} />
@@ -151,12 +156,6 @@ export function App() {
               <Route path="/reports" element={<ReportsModulePage />} />
               <Route element={<ProtectedRoute allowedRoles={['student']} />}>
                 <Route path="/apply/scholarship" element={<ScholarshipApplyPage />} />
-                <Route path="/scholarships" element={<ScholarshipsPage />} />
-                <Route path="/bursaries" element={<BursariesPage />} />
-                <Route path="/bursary" element={<BursariesPage />} />
-                <Route path="/work-study" element={<WorkStudyPage />} />
-                <Route path="/workstudy" element={<WorkStudyPage />} />
-                <Route path="/apply/work-study" element={<WorkStudyPage />} />
                 <Route path="/applications" element={<ApplicationsPage />} />
                 <Route path="/applications/certificate" element={<ApplicationsPage />} />
                 <Route path="/certificate" element={<ApplicationsPage />} />

@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
@@ -34,6 +35,9 @@ import {
   type CategoryOption,
 } from '../../components/public/ProgramPageParts';
 import { useStudentApply } from '../../hooks/useStudentApply';
+import { useMyApplied } from '../../hooks/useMyApplied';
+import { useAuth } from '../../context/AuthContext';
+import { WorkStudyApplyDialog } from '../../components/programs/WorkStudyApplyDialog';
 
 interface PublicJob {
   id: number | string;
@@ -51,6 +55,7 @@ interface PublicJob {
   description?: string | null;
   requirements?: string[] | string | null;
   status?: string | null;
+  job_code?: string | null;
 }
 
 const ALL = 'all';
@@ -79,6 +84,11 @@ function requirementsOf(job: PublicJob): string[] {
 
 export const WorkStudyProgramsPage: React.FC = () => {
   const apply = useStudentApply();
+  const { user } = useAuth();
+  const { applied, markApplied } = useMyApplied('Work-Study');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const wantedRef = useRef(searchParams.get('apply'));
+  const [applying, setApplying] = useState<PublicJob | null>(null);
   const [jobs, setJobs] = useState<PublicJob[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [department, setDepartment] = useState(ALL);
@@ -90,8 +100,15 @@ export const WorkStudyProgramsPage: React.FC = () => {
     getWorkStudyJobs()
       .then((data) => {
         if (!alive) return;
-        setJobs((Array.isArray(data) ? data : []) as PublicJob[]);
+        const list = (Array.isArray(data) ? data : []) as PublicJob[];
+        setJobs(list);
         setState('ready');
+        const wanted = wantedRef.current;
+        const match = wanted && user?.role === 'student' ? list.find((j) => String(j.id) === wanted) : undefined;
+        if (match) {
+          wantedRef.current = null;
+          if (match.status === 'Open' && (Number(match.slots_available) || 0) > (Number(match.slots_filled) || 0)) setApplying(match);
+        }
       })
       .catch(() => {
         if (alive) setState('error');
@@ -99,7 +116,19 @@ export const WorkStudyProgramsPage: React.FC = () => {
     return () => {
       alive = false;
     };
-  }, [attempt]);
+  }, [attempt, user?.role]);
+
+  useEffect(() => {
+    if (!searchParams.has('apply')) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('apply');
+        return next;
+      },
+      { replace: true }
+    );
+  }, [searchParams, setSearchParams]);
 
   const retry = () => {
     setState('loading');
@@ -282,12 +311,12 @@ export const WorkStudyProgramsPage: React.FC = () => {
 
                         <button
                           type="button"
-                          disabled={full}
-                          onClick={() => apply(`/work-study?apply=${encodeURIComponent(String(job.id))}`)}
+                          disabled={full || !!applied[String(job.id)]}
+                          onClick={() => apply(`/work-study-programs?apply=${encodeURIComponent(String(job.id))}`, () => setApplying(job))}
                           className="mt-auto w-full inline-flex items-center justify-center gap-2 h-10 rounded-[var(--gs-radius-sm)] text-sm font-bold bg-[var(--brand)] text-[color:var(--on-brand)] hover:bg-[var(--brand-dark)] disabled:bg-[var(--surface-3)] disabled:text-[var(--ink-soft)] disabled:cursor-not-allowed transition-colors cursor-pointer"
                         >
-                          {full ? 'Position filled' : 'Apply for this job'}
-                          {!full && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                          {applied[String(job.id)] ? `Applied · ${applied[String(job.id)]}` : full ? 'Position filled' : 'Apply for this job'}
+                          {!full && !applied[String(job.id)] && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
                         </button>
                       </article>
                     );
@@ -326,6 +355,8 @@ export const WorkStudyProgramsPage: React.FC = () => {
       </main>
 
       <PublicFooter />
+
+      {applying && <WorkStudyApplyDialog job={applying} onClose={() => setApplying(null)} onApplied={markApplied} />}
     </div>
   );
 };

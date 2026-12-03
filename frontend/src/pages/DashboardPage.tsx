@@ -4,7 +4,6 @@ import {
   Building2,
   ShieldCheck,
   BarChart3,
-  FileText,
   Calendar,
   HelpCircle,
   WalletCards,
@@ -22,6 +21,8 @@ import { Card, CardContent } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../context/AuthContext';
 import { DashboardHeroBanner } from '../components/dashboard/DashboardHeroBanner';
+import { CampusAidStatus } from '../components/student/CampusAidStatus';
+import { ProgramAnnouncements } from '../components/student/ProgramAnnouncements';
 
 export function DashboardPage() {
   const { user } = useAuth();
@@ -317,64 +318,21 @@ export function DashboardPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 animate-fade-in-up">
+    <div className="mx-auto max-w-7xl space-y-8 animate-fade-in-up">
       <DashboardHeroBanner role="student" userName={user?.name} />
 
-      <ApplicationProgressTracker />
-
-      <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
-          <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">
-            Utilities & Services
-          </h3>
-          <span className="text-xs font-semibold text-[var(--ink-soft)] ">
-            Quick Communication & Tools
-          </span>
+      <section aria-labelledby="progress-title" className="space-y-4">
+        <div>
+          <h2 id="progress-title" className="m-0 font-heading font-bold text-lg text-[var(--heading)]">
+            My application progress
+          </h2>
+          <p className="m-0 mt-0.5 text-sm text-[var(--ink-soft)]">Where each of your applications stands. Apply for programs from the Programs menu.</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Link to="/messages" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] group-hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <FileText className="h-6 w-6" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-bold text-sm text-[var(--ink)] ">Messages</h4>
-                  <p className="text-xs text-[var(--ink-soft)] mt-0.5">System advisories & notices</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
+        <ApplicationProgressTracker />
+        <CampusAidStatus />
+      </section>
 
-          <Link to="/calendar" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--surface)] group-hover:border-[color-mix(in_srgb,var(--ok)_30%,transparent)] group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <Calendar className="h-6 w-6" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-bold text-sm text-[var(--ink)] ">Calendar</h4>
-                  <p className="text-xs text-[var(--ink-soft)] mt-0.5">Disbursement dates & deadlines</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/contact" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] group-hover:border-purple-300 group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-5 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  <HelpCircle className="h-6 w-6" />
-                </div>
-                <div>
-                  <h4 className="font-heading font-bold text-sm text-[var(--ink)] ">Help Desk & Support</h4>
-                  <p className="text-xs text-[var(--ink-soft)] mt-0.5">Citizen charter & inquiries</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
-      </div>
+      <ProgramAnnouncements />
     </div>
   );
 }

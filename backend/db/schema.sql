@@ -356,6 +356,7 @@ CREATE TABLE IF NOT EXISTS announcements (
   sent_by VARCHAR(150),
   created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   status VARCHAR(30) DEFAULT 'active',
+  program VARCHAR(30) DEFAULT 'General',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_announcements_status ON announcements(status, created_at);

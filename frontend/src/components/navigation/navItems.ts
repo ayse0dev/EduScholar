@@ -40,9 +40,9 @@ type RoleItem = NavItem & { roles: Role[] };
 const ITEMS: RoleItem[] = [
   { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, roles: ALL },
 
-  { to: '/scholarships', label: 'Scholarships', icon: GraduationCap, group: 'Programs', roles: ['student'] },
-  { to: '/bursaries', label: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['student'] },
-  { to: '/work-study', label: 'Work-study', icon: Briefcase, group: 'Programs', roles: ['student'] },
+  { to: '/scholar-prog-available', label: 'Scholarships', icon: GraduationCap, group: 'Programs', roles: ['student'] },
+  { to: '/bursary-programs', label: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['student'] },
+  { to: '/work-study-programs', label: 'Work-study', icon: Briefcase, group: 'Programs', roles: ['student'] },
   { to: '/applications', label: 'My applications', short: 'Applications', icon: CheckSquare, group: 'My records', roles: ['student'] },
   { to: '/documents', label: 'Document vault', short: 'Documents', icon: FileText, group: 'My records', roles: ['student'] },
 

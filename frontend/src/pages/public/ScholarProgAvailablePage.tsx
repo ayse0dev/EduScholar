@@ -361,7 +361,7 @@ export const ScholarProgAvailablePage: React.FC = () => {
       return;
     }
     try {
-      const res = await getMyApplications();
+      const res = await getMyApplications({ type: 'Scholarship' });
       const apps = Array.isArray(res.data) ? res.data : [];
       const active = apps.find((a: any) => {
         const s = String(a.status || '').toLowerCase();
@@ -452,7 +452,7 @@ export const ScholarProgAvailablePage: React.FC = () => {
     }
 
     try {
-      const res = await getMyApplications();
+      const res = await getMyApplications({ type: 'Scholarship' });
       const apps = Array.isArray(res.data) ? res.data : [];
       const active = apps.find((a: any) => {
         const s = String(a.status || '').toLowerCase();
