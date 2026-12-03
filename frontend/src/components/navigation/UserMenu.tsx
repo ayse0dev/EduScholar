@@ -76,14 +76,14 @@ export default function UserMenu() {
           </button>
           {settingsOpen && (
             <div id="user-menu-settings" role="group" aria-label="Settings" className="gs-pop-sub">
-              <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=appearance" onClick={close}>
-                <Palette size={16} /> Appearance & theme
+              <Link role="menuitem" className="gs-pop-link" to="/settings?tab=appearance" onClick={close}>
+                <Palette size={16} /> Customize UI & colors
               </Link>
-              <Link role="menuitem" className="gs-pop-link" to="/profile-management?tab=security" onClick={close}>
+              <Link role="menuitem" className="gs-pop-link" to="/settings?tab=security" onClick={close}>
                 <Lock size={16} /> Security & password
               </Link>
-              <Link role="menuitem" className="gs-pop-link" to="/notifications" onClick={close}>
-                <Bell size={16} /> Notification center
+              <Link role="menuitem" className="gs-pop-link" to="/settings?tab=notifications" onClick={close}>
+                <Bell size={16} /> Notifications
               </Link>
             </div>
           )}

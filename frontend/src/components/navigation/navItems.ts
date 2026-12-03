@@ -29,6 +29,7 @@ import {
   Wallet,
   Scale,
   ReceiptText,
+  Settings,
 } from 'lucide-react';
 import type { NavItem } from './types';
 
@@ -85,6 +86,7 @@ const ITEMS: RoleItem[] = [
   { to: '/messages', label: 'Messages & live support', short: 'Messages', icon: MessagesSquare, group: 'Account', roles: ALL },
   { to: '/calendar', label: 'Calendar', icon: CalendarDays, group: 'Account', roles: ALL },
   { to: '/profile-management', label: 'My profile & account', short: 'Profile', icon: UserRound, group: 'Account', roles: ALL },
+  { to: '/settings', label: 'Settings', icon: Settings, group: 'Account', roles: ALL },
   { to: '/contact', label: 'Help desk & support', short: 'Help', icon: HelpCircle, group: 'Account', roles: ALL },
 ];
 
@@ -100,6 +102,7 @@ const TAGALOG: Record<string, string> = {
   Calendar: 'Kalendaryo',
   'Help desk & support': 'Tulong at suporta',
   'My profile & account': 'Aking profile at account',
+  Settings: 'Mga setting',
   'Batch verification': 'Batch na beripikasyon',
   'Academic monitoring': 'Akademikong pagsubaybay',
   'Partner schools': 'Katuwang na paaralan',

@@ -23,7 +23,8 @@ import {
   Globe,
   Sliders,
   Award,
-  Check
+  Check,
+  Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme, ACCENT_COLOR_PRESETS } from '../context/ThemeContext';
@@ -32,7 +33,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../co
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { toast } from 'sonner';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams, useLocation, Link, Navigate } from 'react-router-dom';
+
+const SETTINGS_TABS = ['appearance', 'security', 'notifications'] as const;
 
 const AVATAR_PRESETS = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80',
@@ -57,8 +60,11 @@ export const ProfileManagementPage: React.FC = () => {
   } = useTheme();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTabParam = searchParams.get('tab') || 'profile';
-  const [activeTab, setActiveTab] = useState<string>(activeTabParam);
+  const { pathname } = useLocation();
+  const isSettings = pathname === '/settings';
+  const tabParam = searchParams.get('tab') || '';
+  const settingsTab = (SETTINGS_TABS as readonly string[]).includes(tabParam) ? tabParam : 'appearance';
+  const activeTab = isSettings ? settingsTab : 'profile';
 
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -82,7 +88,6 @@ export const ProfileManagementPage: React.FC = () => {
   const [twoFactor, setTwoFactor] = useState(false);
 
   const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId);
     setSearchParams({ tab: tabId });
   };
 
@@ -136,8 +141,50 @@ export const ProfileManagementPage: React.FC = () => {
     }
   };
 
+  if (!isSettings && (SETTINGS_TABS as readonly string[]).includes(tabParam)) {
+    return <Navigate to={`/settings?tab=${tabParam}`} replace />;
+  }
+
+  const settingsTabs = [
+    { id: 'appearance', label: 'Customize UI & Colors', icon: <Palette className="h-4 w-4 text-[var(--brand)]" /> },
+    { id: 'security', label: 'Security & Password', icon: <Lock className="h-4 w-4 text-[var(--ok)]" /> },
+    { id: 'notifications', label: 'Notifications', icon: <Bell className="h-4 w-4 text-[var(--warn)]" /> },
+  ];
+
   return (
     <div className="space-y-6 animate-in fade-in duration-300 pb-12">
+      {isSettings ? (
+        <div className="rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)] overflow-hidden">
+          <div className="px-6 py-5 flex items-start gap-3">
+            <span className="h-11 w-11 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+              <Settings className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="m-0 text-[clamp(1.45rem,2.2vw,1.85rem)] font-bold leading-tight tracking-[-0.02em] text-[var(--heading)]">Settings</h1>
+              <p className="m-0 mt-1 text-[0.95rem] text-[var(--ink-soft)]">Choose how the portal looks, keep your account secure, and pick which alerts you get.</p>
+            </div>
+          </div>
+          <div role="tablist" aria-label="Settings sections" className="border-t border-[var(--line)] bg-[var(--surface-2)] px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2">
+            {settingsTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                onClick={() => handleTabChange(tab.id)}
+                className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+                  activeTab === tab.id
+                    ? 'border-[var(--brand)] text-[var(--brand)] bg-[var(--surface)] shadow-xs rounded-t-xl'
+                    : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
       <div className="relative overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow)]">
         <div className="h-36 sm:h-44 bg-[linear-gradient(120deg,var(--navy)_0%,var(--brand-dark)_55%,var(--brand)_100%)] relative p-6 flex justify-between items-start">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/20 via-transparent to-black/30 pointer-events-none" />
@@ -195,68 +242,15 @@ export const ProfileManagementPage: React.FC = () => {
                 </Button>
               </Link>
             )}
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => handleTabChange('appearance')}
-              leftIcon={<Palette className="h-4 w-4" />}
-            >
-              Customize UI Theme
-            </Button>
+            <Link to="/settings">
+              <Button variant="primary" size="sm" leftIcon={<Settings className="h-4 w-4" />}>
+                Settings
+              </Button>
+            </Link>
           </div>
         </div>
-
-        <div className="border-t border-[var(--line)] bg-[var(--surface-2)] px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2">
-          <button
-            onClick={() => handleTabChange('profile')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
- activeTab === 'profile'
-                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
-                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
-            }`}
-          >
-            <UserIcon className="h-4 w-4" />
-            <span>Personal Profile</span>
-          </button>
-
-          <button
-            onClick={() => handleTabChange('appearance')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
- activeTab === 'appearance'
-                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
-                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
-            }`}
-          >
-            <Palette className="h-4 w-4 text-[var(--brand)]" />
-            <span>Customize UI & Colors</span>
-            <span className="bg-[var(--brand-soft)] text-[var(--brand-dark)] text-[0.72rem] px-1.5 py-0.2 rounded-full font-bold">New</span>
-          </button>
-
-          <button
-            onClick={() => handleTabChange('security')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
- activeTab === 'security'
-                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
-                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
-            }`}
-          >
-            <Lock className="h-4 w-4 text-[var(--ok)]" />
-            <span>Security & Password</span>
-          </button>
-
-          <button
-            onClick={() => handleTabChange('notifications')}
-            className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
- activeTab === 'notifications'
-                ? 'border-[var(--brand)] text-[var(--brand)]  bg-[var(--surface)]  shadow-xs rounded-t-xl'
-                : 'border-transparent text-[var(--ink-soft)]  hover:text-[var(--ink)] '
-            }`}
-          >
-            <Bell className="h-4 w-4 text-[var(--warn)]" />
-            <span>Notifications</span>
-          </button>
-        </div>
       </div>
+      )}
 
       {activeTab === 'profile' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">

@@ -2574,7 +2574,10 @@ const tl: TranslationDictionary = {
   "My shifts": "Aking mga shift",
   "No shifts logged yet.": "Wala pang naitalang shift.",
   "Your name, course and contact details are sent from your student profile. Once you are hired, you log your shifts on this page.": "Ipinapadala mula sa iyong student profile ang pangalan, kurso at contact details mo. Kapag natanggap ka na, itatala mo ang iyong mga shift sa pahinang ito.",
-  ". Log each shift after you work it.": ". Itala ang bawat shift pagkatapos mong magtrabaho."
+  ". Log each shift after you work it.": ". Itala ang bawat shift pagkatapos mong magtrabaho.",
+  "Settings": "Mga setting",
+  "Choose how the portal looks, keep your account secure, and pick which alerts you get.": "Piliin ang itsura ng portal, panatilihing ligtas ang iyong account, at piliin kung aling mga alerto ang matatanggap mo.",
+  "Customize UI & colors": "I-customize ang UI at kulay"
  },
  "patterns": [
   [
