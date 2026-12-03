@@ -92,7 +92,7 @@ export function ProgramAnnouncements() {
   const count = (f: Filter) => (f === 'All' ? items.length : items.filter((a) => programOf(a) === f).length);
 
   return (
-    <section aria-labelledby="announcements-title" className="space-y-4">
+    <section id="announcements" aria-labelledby="announcements-title" className="space-y-4 scroll-mt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="announcements-title" className="m-0 font-heading font-bold text-lg text-[var(--heading)]">

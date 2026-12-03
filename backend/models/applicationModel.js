@@ -8,17 +8,32 @@ const findAll = async (filters = {}) => {
     let i = 1;
 
     if (filters.status && filters.status !== 'All') {
-      clauses.push(`status = $${i++}`);
+      clauses.push(`a.status = $${i++}`);
       values.push(filters.status);
     }
     if (filters.type && filters.type !== 'All') {
-      clauses.push(`type = $${i++}`);
+      clauses.push(`LOWER(a.type) = LOWER($${i++})`);
       values.push(filters.type);
     }
 
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
     const result = await pool.query(
-      `SELECT a.*, u.name as applicant_name, u.email as applicant_email, u.student_id, u.gpa
+      `SELECT a.*, u.name as applicant_name, u.email as applicant_email, u.student_id, u.gpa,
+              COALESCE((
+                SELECT json_agg(json_build_object(
+                         'id', 'file-' || d.id, 'name', d.name, 'category', d.category, 'size', d.size,
+                         'uploadedAt', d.upload_date, 'fileData', d.file_data, 'mimeType', d.mime_type
+                       ) ORDER BY d.id)
+                FROM documents d
+                WHERE d.application_id = a.id
+                  AND d.category <> 'award_certificate'
+                  AND NOT COALESCE(
+                    CASE WHEN jsonb_typeof(a.documents_submitted::jsonb) = 'array'
+                         THEN a.documents_submitted::jsonb @> jsonb_build_array(jsonb_build_object('name', d.name)) END, false)
+                  AND NOT COALESCE(
+                    CASE WHEN jsonb_typeof(a.form_data::jsonb -> 'documentsSubmitted') = 'array'
+                         THEN (a.form_data::jsonb -> 'documentsSubmitted') @> jsonb_build_array(jsonb_build_object('name', d.name)) END, false)
+              ), '[]'::json) AS extra_documents
        FROM applications a
        LEFT JOIN users u ON a.user_id = u.id
        ${where}

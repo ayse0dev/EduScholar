@@ -31,6 +31,7 @@ import { DocumentVaultPage } from './pages/DocumentVaultPage';
 import { MessagesPage } from './pages/MessagesPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { NotificationsPage } from './pages/NotificationsPage';
+import { NotificationDetailPage } from './pages/NotificationDetailPage';
 import { SupportPage } from './pages/SupportPage';
 import { ProfileManagementPage } from './pages/ProfileManagementPage';
 import { AdminPartnerSchoolsPage } from './pages/admin/AdminPartnerSchoolsPage';
@@ -162,6 +163,7 @@ export function App() {
                 <Route path="/documents" element={<DocumentVaultPage />} />
               </Route>
               <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/notifications/:id" element={<NotificationDetailPage />} />
               <Route path="/support" element={<SupportPage />} />
               <Route path="/messages" element={<MessagesPage />} />
               <Route path="/calendar" element={<CalendarPage />} />

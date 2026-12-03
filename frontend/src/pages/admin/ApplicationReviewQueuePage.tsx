@@ -90,8 +90,12 @@ function mapDbApplicationToReview(app: Application): ReviewApplication {
     return String(val).split('T')[0];
   };
 
-  const rawDocs = app.documents_submitted || formData.documentsSubmitted;
-  const documentsUploaded = Array.isArray(rawDocs) && rawDocs.length > 0
+  const firstFiles = [app.documents_submitted, formData.documentsSubmitted].find(
+    (list) => Array.isArray(list) && list.length > 0
+  ) || [];
+  const laterFiles = Array.isArray(app.extra_documents) ? app.extra_documents : [];
+  const rawDocs = [...firstFiles, ...laterFiles];
+  const documentsUploaded = rawDocs.length > 0
     ? rawDocs.map((d: any, idx: number) => ({
         id: d.id || `doc-${idx}`,
         name: d.name || 'Submitted_Attachment.pdf',
@@ -221,7 +225,7 @@ export const ApplicationReviewQueuePage: React.FC<ApplicationReviewQueuePageProp
 
   const loadReviewsFromDb = async () => {
     try {
-      const res = await getMyApplications();
+      const res = await getMyApplications({ type: 'Scholarship' });
       const dbApps = Array.isArray(res.data) ? res.data : [];
       const mapped = dbApps.map(mapDbApplicationToReview);
       

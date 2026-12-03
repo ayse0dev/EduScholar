@@ -93,11 +93,10 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
       default:
         return {
           welcome: `Welcome, ${displayName}!`,
-          subtitle:
-            'Track your scholarship applications, review educational grant disbursements, and discover financial aid programs.',
+          subtitle: 'See where your applications stand and read the latest news from the scholarship office.',
           tabs: [
-            { id: 'applications', label: 'Scholarship Applications', link: '/dashboard' },
-            { id: 'registry', label: 'Student Registry', link: '/student/registry' },
+            { id: 'applications', label: 'My progress', link: '/dashboard' },
+            { id: 'announcements', label: 'Announcements', link: '/dashboard' },
             { id: 'documents', label: 'Document Vault', link: '/documents' },
           ],
         };
@@ -111,20 +110,14 @@ export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
     if (onTabChange) {
       onTabChange(tab.id);
     }
-    if (tab.id === 'applications') {
+    if (role === 'student' && (tab.id === 'applications' || tab.id === 'announcements')) {
+      const target = tab.id === 'applications' ? 'my-progress' : 'announcements';
+      const jump = () => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (window.location.pathname === '/dashboard') {
-        const el = document.getElementById('application-milestones');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        jump();
       } else {
         navigate('/dashboard');
-        setTimeout(() => {
-          const el = document.getElementById('application-milestones');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 150);
+        setTimeout(jump, 150);
       }
       return;
     }

@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { CheckCircle2, Clock, XCircle, FileText, ShieldCheck, ArrowRight, RefreshCw } from 'lucide-react';
+import { CheckCircle2, Clock, XCircle, ShieldCheck, RefreshCw } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
-import { Button } from '../ui/Button';
 import { useAuth } from '../../context/AuthContext';
 import { getMyApplications } from '../../api/applications';
-import { Link } from 'react-router-dom';
 import { clearActiveStudentApplication } from '../../utils/scholarshipPrograms';
 import { useWebSocket } from '../../context/WebSocketContext';
 
@@ -252,31 +250,7 @@ export const ApplicationProgressTracker: React.FC = () => {
   }
 
   if (!appData) {
-    return (
-      <Card className="border border-dashed border-[var(--line)] bg-[var(--surface)] overflow-hidden shadow-xs rounded-[var(--gs-radius)]">
-        <div className="p-8 text-center max-w-xl mx-auto space-y-4">
-          <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center mx-auto shadow-xs">
-            <FileText className="h-7 w-7" />
-          </div>
-          <div>
-            <h3 className="font-heading font-bold text-xl text-[var(--ink)] ">
-              No Active Scholarship Application Found
-            </h3>
-            <p className="text-xs text-[var(--ink-soft)] mt-1.5 leading-relaxed">
-              You do not have an active scholarship or educational grant application filed under this account. Choose an accredited program track to apply.
-            </p>
-          </div>
-          <div className="pt-2">
-            <Link to="/scholar-prog-available">
-              <Button variant="primary" size="md" className="font-bold shadow-[var(--shadow-sm)] shadow-blue-600/30 gap-2 cursor-pointer">
-                <span>Select Scholarship Program & Apply</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </Card>
-    );
+    return null;
   }
 
   const currentStage = appData.statusStage;

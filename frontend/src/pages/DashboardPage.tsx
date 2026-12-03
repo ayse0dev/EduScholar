@@ -16,12 +16,11 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ApplicationProgressTracker } from '../components/student/ApplicationProgressTracker';
 import { Card, CardContent } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../context/AuthContext';
 import { DashboardHeroBanner } from '../components/dashboard/DashboardHeroBanner';
-import { CampusAidStatus } from '../components/student/CampusAidStatus';
+import { MyProgress } from '../components/student/MyProgress';
 import { ProgramAnnouncements } from '../components/student/ProgramAnnouncements';
 
 export function DashboardPage() {
@@ -321,16 +320,7 @@ export function DashboardPage() {
     <div className="mx-auto max-w-7xl space-y-8 animate-fade-in-up">
       <DashboardHeroBanner role="student" userName={user?.name} />
 
-      <section aria-labelledby="progress-title" className="space-y-4">
-        <div>
-          <h2 id="progress-title" className="m-0 font-heading font-bold text-lg text-[var(--heading)]">
-            My application progress
-          </h2>
-          <p className="m-0 mt-0.5 text-sm text-[var(--ink-soft)]">Where each of your applications stands. Apply for programs from the Programs menu.</p>
-        </div>
-        <ApplicationProgressTracker />
-        <CampusAidStatus />
-      </section>
+      <MyProgress />
 
       <ProgramAnnouncements />
     </div>

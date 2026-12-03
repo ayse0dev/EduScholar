@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, CheckCircle2, Clock, HandCoins, Plus, XCircle, type LucideIcon } from 'lucide-react';
+import { Briefcase, CheckCircle2, Clock, HandCoins, Plus, XCircle, type LucideIcon } from 'lucide-react';
 import { getMyApplications } from '../../api/applications';
 import { getWorkStudyJobs, getWorkStudyLogs, type WorkStudyLog } from '../../api/workStudy';
 import { formatCurrency, formatDate } from '../../utils/cn';
@@ -76,17 +76,7 @@ function AppSummary({ app, kind }: { app: AppRow; kind: AidKind }) {
   );
 }
 
-function Panel({
-  icon: Icon,
-  title,
-  children,
-  footer,
-}: {
-  icon: LucideIcon;
-  title: string;
-  children: React.ReactNode;
-  footer?: React.ReactNode;
-}) {
+function Panel({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)] overflow-hidden">
       <header className="flex items-center gap-3 px-5 py-4 border-b border-[var(--line-soft)]">
@@ -96,19 +86,7 @@ function Panel({
         <h3 className="m-0 font-heading font-bold text-base text-[var(--heading)]">{title}</h3>
       </header>
       <div className="flex-1 p-5">{children}</div>
-      {footer && <div className="px-5 py-3 border-t border-[var(--line-soft)] bg-[var(--surface-2)]">{footer}</div>}
     </section>
-  );
-}
-
-function Empty({ text, to, cta }: { text: string; to: string; cta: string }) {
-  return (
-    <div className="text-center py-4">
-      <p className="m-0 text-sm text-[var(--ink-soft)]">{text}</p>
-      <Link to={to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] no-underline">
-        {cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
-    </div>
   );
 }
 
@@ -193,20 +171,12 @@ export function CampusAidStatus() {
     );
   }
 
+  if (!latestBursary && jobApps.length === 0) return null;
+
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <Panel
-        icon={HandCoins}
-        title="Bursary"
-        footer={
-          latestBursary && (
-            <Link to="/bursary-programs" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] no-underline">
-              Browse bursaries <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )
-        }
-      >
-        {latestBursary ? (
+    <div className={`grid gap-5 ${latestBursary && jobApps.length > 0 ? 'lg:grid-cols-2' : ''}`}>
+      {latestBursary && (
+      <Panel icon={HandCoins} title="Bursary">
           <div className="space-y-4">
             <AppSummary app={latestBursary} kind="Bursary" />
             {HIRED_STATUSES.includes(String(latestBursary.status).toLowerCase()) && Number(latestBursary.amount) > 0 && (
@@ -224,25 +194,11 @@ export function CampusAidStatus() {
               </p>
             )}
           </div>
-        ) : (
-          <Empty text="You have not applied for a bursary yet." to="/bursary-programs" cta="Browse bursaries" />
-        )}
       </Panel>
+      )}
 
-      <Panel
-        icon={Briefcase}
-        title="Work-study"
-        footer={
-          jobApps.length > 0 && (
-            <Link to="/work-study-programs" className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] no-underline">
-              Browse work-study jobs <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )
-        }
-      >
-        {jobApps.length === 0 ? (
-          <Empty text="You have not applied for a work-study job yet." to="/work-study-programs" cta="Browse work-study jobs" />
-        ) : (
+      {jobApps.length > 0 && (
+      <Panel icon={Briefcase} title="Work-study">
           <div className="space-y-5">
             {hired.length > 0 && (
               <div className="rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-4 space-y-4">
@@ -320,8 +276,8 @@ export function CampusAidStatus() {
               </p>
             )}
           </div>
-        )}
       </Panel>
+      )}
 
       {logOpen && <LogHoursDialog jobs={hired} onClose={() => setLogOpen(false)} onLogged={reload} />}
     </div>

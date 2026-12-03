@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Bell, CheckCheck, Trash2, Sliders, Search, CheckCircle2, DollarSign, Clock, Info, Moon, Mail, MessageSquare } from 'lucide-react';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getSystemNotifications, saveSystemNotifications, mergeNotifications } from '../utils/systemNotifications';
 import { markAllNotificationsRead, markNotificationRead, getMyNotifications } from '../api/notifications';
@@ -8,17 +9,16 @@ import type { AppNotification } from '../types';
 import { Card, CardHeader, CardContent } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
-import { NotificationDetailModal } from '../components/notifications/NotificationDetailModal';
 import { formatDate } from '../utils/cn';
 
 export const NotificationsPage: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState<AppNotification[]>(() => getSystemNotifications(user));
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [readFilter, setReadFilter] = useState<'all' | 'unread' | 'read'>('all');
   
-  const [selectedNotif, setSelectedNotif] = useState<AppNotification | null>(null);
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
@@ -76,11 +76,8 @@ export const NotificationsPage: React.FC = () => {
     }
   };
 
-  const handleSelectNotification = async (item: AppNotification) => {
-    if (!item.read) {
-      await handleToggleRead(item.id);
-    }
-    setSelectedNotif(item);
+  const handleSelectNotification = (item: AppNotification) => {
+    navigate(`/notifications/${encodeURIComponent(item.id)}`);
   };
 
   const confirmDelete = (id: string) => {
@@ -263,7 +260,7 @@ export const NotificationsPage: React.FC = () => {
                         <span className="text-[var(--ink-soft)] text-[0.72rem]">Official System Notice</span>
                         <span>•</span>
                         <span className="text-[var(--brand)] font-bold group-hover:underline inline-flex items-center gap-1">
-                          Click to view details & open link →
+                          Open notification →
                         </span>
                       </div>
                     </div>
@@ -400,13 +397,6 @@ export const NotificationsPage: React.FC = () => {
           </div>
         </Modal>
       )}
-
-      <NotificationDetailModal
-        notification={selectedNotif}
-        isOpen={Boolean(selectedNotif)}
-        onClose={() => setSelectedNotif(null)}
-        userRole={user?.role}
-      />
     </div>
   );
 };

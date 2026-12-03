@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { getSystemNotifications, saveSystemNotifications, mergeNotifications } from '../../utils/systemNotifications';
-import { markAllNotificationsRead, markNotificationRead, getMyNotifications } from '../../api/notifications';
-import { NotificationDetailModal } from '../notifications/NotificationDetailModal';
+import { markAllNotificationsRead, getMyNotifications } from '../../api/notifications';
 import type { AppNotification } from '../../types';
 import { badgeLabel } from './types';
 
 export default function NotificationBell() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<AppNotification | null>(null);
   const [items, setItems] = useState<AppNotification[]>(() => getSystemNotifications(user));
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -58,18 +57,9 @@ export default function NotificationBell() {
     }
   };
 
-  const openOne = async (n: AppNotification) => {
-    if (!n.read) {
-      const updated = items.map((item) => (item.id === n.id ? { ...item, read: true } : item));
-      setItems(updated);
-      saveSystemNotifications(updated);
-      try {
-        await markNotificationRead(n.id);
-      } catch {
-      }
-    }
-    setSelected(n);
+  const openOne = (n: AppNotification) => {
     setOpen(false);
+    navigate(`/notifications/${encodeURIComponent(n.id)}`);
   };
 
   return (
@@ -121,13 +111,6 @@ export default function NotificationBell() {
           </div>
         </div>
       )}
-
-      <NotificationDetailModal
-        notification={selected}
-        isOpen={Boolean(selected)}
-        onClose={() => setSelected(null)}
-        userRole={user?.role}
-      />
     </div>
   );
 }
