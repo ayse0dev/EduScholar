@@ -507,7 +507,7 @@ export const ScholarProgAvailablePage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/', label: t('nav.eduScholarTitle') }}
+        back={{ to: '/', label: 'Home' }}
         current={t('prog.breadcrumb')}
         title={t('prog.heroTitle')}
         description={t('prog.heroSubtitle')}

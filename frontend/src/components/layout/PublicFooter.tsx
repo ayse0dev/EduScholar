@@ -80,7 +80,7 @@ export const PublicFooter: React.FC = () => {
             </h4>
             <ul className="footer-links">
               {[
-                ['/', L('Education & Scholarship', 'Edukasyon at Iskolarship')],
+                ['/', 'Home'],
                 ['/scholar-prog-available', L('Available programs', 'Mga bukas na programa')],
                 ['/bursary-programs', L('Bursaries & emergency aid', 'Bursary at pang-emergency na tulong')],
                 ['/work-study-programs', L('Work-study opportunities', 'Mga oportunidad sa work-study')],

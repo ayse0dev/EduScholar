@@ -21,7 +21,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { QCSPAlumniModal } from '../../components/public/QCSPAlumniModal';
 import { useAuth } from '../../context/AuthContext';
-import { useLanguage } from '../../context/LanguageContext';
 import {
   saveActiveStudentApplication,
   clearActiveStudentApplication,
@@ -91,7 +90,6 @@ function LockedNote({ children }: { children: React.ReactNode }) {
 export const EScholarPage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { t } = useLanguage();
   const { subscribeToTable } = useWebSocket();
   const location = useLocation();
   const [isAlumniModalOpen, setIsAlumniModalOpen] = useState(false);
@@ -238,7 +236,7 @@ export const EScholarPage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/', label: t('nav.eduScholarTitle') }}
+        back={{ to: '/', label: 'Home' }}
         current={<>E-SCHOLAR Hub</>}
         title={<>E-SCHOLAR: Education & Scholarship Services</>}
         description={<>The Quezon City Local Government Unit (LGU QC) Scholarship Program provides ₱5,000 educational fund grant along with ₱5,000 semestral stipend allowance for eligible Quezon City resident scholars.</>}

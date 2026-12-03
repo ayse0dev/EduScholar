@@ -14,7 +14,6 @@ import {
   Layers,
   HelpCircle,
   CalendarDays,
-  Clock,
   UserCheck,
   BookOpen,
   ShieldAlert,
@@ -41,11 +40,11 @@ type RoleItem = NavItem & { roles: Role[] };
 const ITEMS: RoleItem[] = [
   { to: '/dashboard', label: 'Dashboard', short: 'Home', icon: LayoutDashboard, roles: ALL },
 
-  { to: '/scholarships', label: 'Scholarship programs', short: 'Scholarships', icon: GraduationCap, group: 'Campus aid', roles: ['student'] },
-  { to: '/applications', label: 'My applications', short: 'Applications', icon: CheckSquare, group: 'Campus aid', roles: ['student'] },
-  { to: '/bursaries', label: 'Bursary & need-based aid', short: 'Bursaries', icon: HandCoins, group: 'Campus aid', roles: ['student'] },
-  { to: '/work-study', label: 'Work-study opportunities', short: 'Work-study', icon: Clock, group: 'Campus aid', roles: ['student'] },
-  { to: '/documents', label: 'Document vault', short: 'Documents', icon: FileText, group: 'Campus aid', roles: ['student'] },
+  { to: '/scholarships', label: 'Scholarships', icon: GraduationCap, group: 'Programs', roles: ['student'] },
+  { to: '/bursaries', label: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['student'] },
+  { to: '/work-study', label: 'Work-study', icon: Briefcase, group: 'Programs', roles: ['student'] },
+  { to: '/applications', label: 'My applications', short: 'Applications', icon: CheckSquare, group: 'My records', roles: ['student'] },
+  { to: '/documents', label: 'Document vault', short: 'Documents', icon: FileText, group: 'My records', roles: ['student'] },
 
   { to: '/admin/scholarships', label: 'Scholarship programs', short: 'Programs', icon: GraduationCap, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/bursaries', label: 'Bursary management', short: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['admin', 'system_admin'] },
@@ -91,7 +90,10 @@ const ITEMS: RoleItem[] = [
 
 const TAGALOG: Record<string, string> = {
   Dashboard: 'Dashboard',
-  'Campus aid': 'Tulong pang-campus',
+  Programs: 'Mga programa',
+  Scholarships: 'Mga iskolarship',
+  Bursaries: 'Mga bursary',
+  'My records': 'Aking mga rekord',
   'My applications': 'Aking mga aplikasyon',
   'Document vault': 'Vault ng dokumento',
   'Messages & live support': 'Mga mensahe at suporta',

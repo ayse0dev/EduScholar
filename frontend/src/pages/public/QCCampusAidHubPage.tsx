@@ -21,7 +21,7 @@ export const QCCampusAidHubPage: React.FC = () => {
 
       <main className="flex-1 pb-16">
         <PublicPageHero
-          back={{ to: '/', label: 'Education and Scholarship' }}
+          back={{ to: '/', label: 'Home' }}
           current="QC Campus Aid Hub"
           eyebrow="Quezon City Official LGU Program"
           title="QC Campus Aid Hub - LGU Scholarship Program"

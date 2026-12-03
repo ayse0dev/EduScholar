@@ -33,7 +33,7 @@ export function PublicHeader() {
   }, [isTagalog]);
 
   const NAV: { to: string; label: string; end?: boolean }[] = [
-    { to: '/', label: L('Education & Scholarship', 'Edukasyon at Iskolarship'), end: true },
+    { to: '/', label: 'Home', end: true },
     { to: '/scholar-eguide', label: L('Scholar e-guide', 'Gabay ng iskolar') },
     { to: '/e-scholar', label: 'E-SCHOLAR Hub' },
     { to: '/contact', label: L('Contact', 'Kontak') },

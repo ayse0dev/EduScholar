@@ -157,7 +157,7 @@ export const BursaryProgramsPage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/', label: 'Education & Scholarship' }}
+        back={{ to: '/', label: 'Home' }}
         current="Bursary programs"
         eyebrow="Need-based financial aid"
         title="Bursaries & emergency aid"

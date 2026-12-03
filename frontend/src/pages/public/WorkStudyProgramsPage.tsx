@@ -131,7 +131,7 @@ export const WorkStudyProgramsPage: React.FC = () => {
       <PublicHeader />
 
       <PublicPageHero
-        back={{ to: '/', label: 'Education & Scholarship' }}
+        back={{ to: '/', label: 'Home' }}
         current="Work-study programs"
         eyebrow="Earn while you study"
         title="Work-study opportunities"
