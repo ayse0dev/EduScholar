@@ -97,6 +97,8 @@ app.use(
     credentials: true,
   })
 );
+app.use('/api/documents/verify', express.json({ limit: '15mb' }));
+app.use('/api/applications', express.json({ limit: '40mb' }));
 app.use(express.json());
 
 app.use(async (req, res, next) => {

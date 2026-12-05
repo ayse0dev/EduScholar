@@ -21,6 +21,42 @@ import { toast } from 'sonner';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
 import { ExamSchedulePermitModal } from '../components/common/ExamSchedulePermitModal';
 
+type FileSource = { document_count?: number | string; documents_submitted?: unknown; form_data?: unknown };
+
+function countFiles(app: FileSource): number {
+  const form = typeof app.form_data === 'string' ? (() => { try { return JSON.parse(app.form_data as string); } catch { return {}; } })() : app.form_data || {};
+  const fromColumn = Array.isArray(app.documents_submitted) ? app.documents_submitted.length : 0;
+  const fromForm = Array.isArray((form as { documentsSubmitted?: unknown }).documentsSubmitted) ? ((form as { documentsSubmitted: unknown[] }).documentsSubmitted).length : 0;
+  return Math.max(Number(app.document_count) || 0, fromColumn, fromForm);
+}
+
+const DocumentsBox: React.FC<{ files: number; required: number }> = ({ files, required }) => {
+  const done = required > 0 ? Math.min(files, required) : files;
+  const pct = required > 0 ? Math.round((done / required) * 100) : 0;
+  return (
+    <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+      <span className="text-[var(--ink-soft)] font-semibold block">Documents submitted</span>
+      {required > 0 ? (
+        <>
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-[var(--ink)]">
+              {done} of {required} required
+            </span>
+            <span className={`text-[11px] font-semibold ${done >= required ? 'text-[var(--ok)]' : 'text-[var(--danger)]'}`}>{pct}%</span>
+          </div>
+          <div className="w-full bg-[var(--surface-3)] h-1.5 rounded-full overflow-hidden">
+            <div className={`h-full rounded-full ${done >= required ? 'bg-[var(--ok)]' : 'bg-[var(--danger)]'}`} style={{ width: `${pct}%` }} />
+          </div>
+        </>
+      ) : (
+        <p className="m-0 font-bold text-[var(--ink)]">
+          {files === 0 ? 'No files uploaded' : `${files} ${files === 1 ? 'file' : 'files'} on record`}
+        </p>
+      )}
+    </div>
+  );
+};
+
 const CountdownTimer: React.FC<{ submissionDate?: string }> = ({ submissionDate }) => {
   const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number; expired: boolean }>({
     days: 4,
@@ -111,8 +147,8 @@ export const ApplicationsPage: React.FC = () => {
         amount: app.amount ?? 10000,
         status: (app.status === 'Approved' ? 'approved' : app.status === 'Paid' ? 'approved' : app.status === 'Rejected' ? 'rejected' : app.status === 'Needs Revision' ? 'action_required' : app.status === 'Under Review' ? 'pending' : (app.status || 'pending')) as any,
         submissionDate: app.submissionDate ?? app.submitted_at?.split('T')[0] ?? new Date().toISOString().split('T')[0],
-        requirementsCount: app.requirementsCount ?? 5,
-        completedRequirements: app.completedRequirements ?? 5,
+        requirementsCount: app.requirementsCount ?? 0,
+        fileCount: app.completedRequirements ?? 0,
         notes: app.notes ?? 'All requirements attached & verified. In review by QCYDO evaluation desk.',
       }));
 
@@ -137,8 +173,9 @@ export const ApplicationsPage: React.FC = () => {
             amount: app.amount ?? 0,
             status: mappedStatus,
             submissionDate: app.submission_date ?? app.submitted_at ?? app.created_at ?? new Date().toISOString().split('T')[0],
-            requirementsCount: app.requirements_count ?? 4,
-            completedRequirements: app.completed_requirements ?? 4,
+            requirementsCount: String(app.type || 'Scholarship').toLowerCase() === 'scholarship' ? Number(app.requirements_count ?? 4) : 0,
+            fileCount: countFiles(app),
+            type: app.type || 'Scholarship',
             notes: app.notes ?? '',
           };
         });
@@ -341,10 +378,12 @@ export const ApplicationsPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="text-left sm:text-right">
-                    <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Award Amount</span>
-                    <span className="font-heading font-bold text-xl text-primary ">{formatCurrency(app.amount)}</span>
-                  </div>
+                  {String(app.type).toLowerCase() !== 'work-study' && (
+                    <div className="text-left sm:text-right">
+                      <span className="text-[0.72rem] text-[var(--ink-soft)] uppercase tracking-wider block">Award Amount</span>
+                      <span className="font-heading font-bold text-xl text-primary ">{formatCurrency(app.amount)}</span>
+                    </div>
+                  )}
                 </div>
 
                 {app.status === 'action_required' && (
@@ -469,28 +508,12 @@ export const ApplicationsPage: React.FC = () => {
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                  <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
-                    <span className="text-[var(--ink-soft)] font-semibold block">Requirements Completed</span>
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-[var(--ink)] ">
-                        {app.completedRequirements ?? 4} / {app.requirementsCount ?? 4}
-                      </span>
-                      <span className="text-[11px] text-[var(--brand)] font-semibold">
-                        {Math.round(((app.completedRequirements ?? 4) / (app.requirementsCount ?? 4)) * 100)}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                      <div
-                        className="bg-primary h-full rounded-full"
-                        style={{ width: `${Math.min(100, Math.round(((app.completedRequirements ?? 4) / (app.requirementsCount ?? 4)) * 100))}%` }}
-                      />
-                    </div>
-                  </div>
+                  <DocumentsBox files={app.fileCount ?? 0} required={app.requirementsCount ?? 0} />
 
                   <div className="p-3 rounded-[var(--gs-radius-sm)] bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
                     <span className="text-[var(--ink-soft)] font-semibold block">Disbursement Channel</span>
                     <p className="font-bold text-[var(--ink)] ">
-                      Direct Tuition / Landbank ATM Payroll
+                      {String(app.type).toLowerCase() === 'work-study' ? 'Paid per approved hour through payroll' : 'Direct Tuition / Landbank ATM Payroll'}
                     </p>
                   </div>
 

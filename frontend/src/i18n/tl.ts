@@ -2585,7 +2585,10 @@ const tl: TranslationDictionary = {
   "The review office needs a corrected or missing document.": "Kailangan ng review office ang naitamang dokumento o ang kulang na dokumento.",
   "Needs revision": "Kailangang ayusin",
   "Needs Revision": "Kailangang ayusin",
-  "Action needed from you": "May kailangan kang gawin"
+  "Action needed from you": "May kailangan kang gawin",
+  "Documents submitted": "Mga naisumiteng dokumento",
+  "No files uploaded": "Walang na-upload na file",
+  "Paid per approved hour through payroll": "Binabayaran bawat naaprubahang oras sa payroll"
  },
  "patterns": [
   [
@@ -2963,6 +2966,18 @@ const tl: TranslationDictionary = {
   [
    "{0}, your application needs a fix",
    "{0}, may kailangang ayusin sa iyong aplikasyon"
+  ],
+  [
+   "{0} of {1} required",
+   "{0} sa {1} na kailangan"
+  ],
+  [
+   "{0} files on record",
+   "{0} file na nakatala"
+  ],
+  [
+   "{0} file on record",
+   "{0} file na nakatala"
   ]
  ]
 };

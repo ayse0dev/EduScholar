@@ -13,6 +13,6 @@ export interface AssistantReply {
 }
 
 export const askAssistant = async (message: string, history: AssistantTurn[], language: 'en' | 'tl') => {
-  const res = await api.post<AssistantReply>('/assistant/chat', { message, history, language }, { timeout: 12000 });
+  const res = await api.post<AssistantReply>('/assistant/chat', { message, history, language }, { timeout: 20000 });
   return res.data;
 };

@@ -27,6 +27,9 @@ import {
   clearActiveStudentApplication,
 } from '../utils/scholarshipPrograms';
 import { toast } from 'sonner';
+import { useDocumentVerification, isBlocking } from '../hooks/useDocumentVerification';
+import { DocumentVerifyStatus } from '../components/student/DocumentVerifyStatus';
+import type { ApplicantFacts } from '../utils/documentCheck';
 
 interface RequiredDocItem {
   id: string;
@@ -147,6 +150,23 @@ export const ScholarshipApplyPage: React.FC = () => {
     else return (bytes / 1048576).toFixed(1) + ' MB';
   };
 
+  const docVerify = useDocumentVerification();
+
+  const applicantFacts = (): ApplicantFacts => {
+    const gwa = Number(profile?.gpa || user?.gpa);
+    return {
+      name: user?.name || '',
+      school: profile?.department || user?.department || '',
+      gwa: Number.isFinite(gwa) && gwa > 0 ? gwa : null,
+      barangay: '',
+    };
+  };
+
+  const slotFor = (docId: string) => {
+    const doc = MANDATORY_DOCS.find((d) => d.id === docId);
+    return { id: docId, label: doc?.label || docId, description: doc?.description || '' };
+  };
+
   const handleFileUpload = (docId: string, file: File | undefined, docLabel: string) => {
     if (!file) return;
 
@@ -179,12 +199,14 @@ export const ScholarshipApplyPage: React.FC = () => {
         delete copy[docId];
         return copy;
       });
-      toast.success(`${docLabel} uploaded successfully!`);
+      docVerify.check(slotFor(docId), meta, applicantFacts());
+      toast.success(`${docLabel} attached`);
     };
     reader.readAsDataURL(file);
   };
 
   const handleRemoveFile = (docId: string) => {
+    docVerify.clear(docId);
     setUploadedFiles((prev) => {
       const copy = { ...prev };
       delete copy[docId];
@@ -224,6 +246,18 @@ export const ScholarshipApplyPage: React.FC = () => {
       return;
     }
 
+    if (docVerify.anyChecking) {
+      toast.info('Still checking your documents. Please wait a few seconds, then submit.');
+      return;
+    }
+    const blocked = MANDATORY_DOCS.filter((doc) => isBlocking(docVerify.checks[doc.id]));
+    if (blocked.length) {
+      toast.error('Some files are not the right documents', {
+        description: blocked.map((d) => d.label).join(', '),
+      });
+      return;
+    }
+
     setIsLoading(true);
     try {
       const documentsSubmitted = Object.entries(uploadedFiles).map(([docId, meta]) => ({
@@ -234,6 +268,8 @@ export const ScholarshipApplyPage: React.FC = () => {
         dataUrl: meta.dataUrl,
         filePath: `/uploads/${meta.name}`,
         category: docId,
+        mimeType: meta.type,
+        ...docVerify.submissionFields(docId),
       }));
 
       const res = await createApplication({
@@ -593,7 +629,9 @@ export const ScholarshipApplyPage: React.FC = () => {
           <CardContent className="space-y-3.5">
             {MANDATORY_DOCS.map((doc) => {
               const uploaded = uploadedFiles[doc.id];
-              const error = uploadErrors[doc.id];
+              const docCheck = docVerify.checks[doc.id];
+              const wrongFile = isBlocking(docCheck);
+              const error = uploadErrors[doc.id] || (wrongFile ? ' ' : '');
 
               return (
                 <div
@@ -612,11 +650,19 @@ export const ScholarshipApplyPage: React.FC = () => {
                         <span className="font-bold text-xs text-[var(--ink)] ">
                           {doc.label} <span className="text-[var(--danger)]">*</span>
                         </span>
-                        {uploaded && (
+                        {uploaded && wrongFile ? (
+                          <Badge variant="destructive" size="sm" className="text-[0.72rem] py-0 px-2">
+                            Wrong file
+                          </Badge>
+                        ) : uploaded && docCheck?.state === 'checking' ? (
+                          <Badge variant="outline" size="sm" className="text-[0.72rem] py-0 px-2">
+                            Checking…
+                          </Badge>
+                        ) : uploaded ? (
                           <Badge variant="success" size="sm" className="text-[0.72rem] py-0 px-2">
                             <CheckCircle2 className="h-3 w-3 mr-1" /> Attached
                           </Badge>
-                        )}
+                        ) : null}
                       </div>
                       <p className="text-[11px] text-[var(--ink-soft)] ">{doc.description}</p>
                     </div>
@@ -678,9 +724,18 @@ export const ScholarshipApplyPage: React.FC = () => {
                     </div>
                   )}
 
-                  {error && (
+                  {uploaded && (
+                    <DocumentVerifyStatus
+                      check={docCheck}
+                      onReplace={() => fileInputRefs.current[doc.id]?.click()}
+                      onOverride={() => docVerify.override(doc.id)}
+                      onRetry={() => docVerify.check(slotFor(doc.id), uploaded, applicantFacts())}
+                    />
+                  )}
+
+                  {uploadErrors[doc.id] && (
                     <p className="text-[var(--danger)] text-[11px] font-bold flex items-center gap-1">
-                      <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {error}
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {uploadErrors[doc.id]}
                     </p>
                   )}
                 </div>

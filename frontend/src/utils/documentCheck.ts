@@ -2,8 +2,8 @@ export const DOC_CHECK_VERSION = 1;
 
 export type DocKind = 'enrollment' | 'grades' | 'enrollment_grades' | 'residency' | 'indigency' | 'general';
 export type CheckStatus = 'pass' | 'warn' | 'fail' | 'info';
-export type ReadMethod = 'pdf-text' | 'ocr' | 'none';
-export type DocOutcome = 'clear' | 'review' | 'unreadable' | 'unsupported' | 'error';
+export type ReadMethod = 'pdf-text' | 'ocr' | 'ai' | 'none';
+export type DocOutcome = 'clear' | 'review' | 'unreadable' | 'unsupported' | 'error' | 'wrong_document';
 
 export interface DocCheckItem {
   key: string;
@@ -21,6 +21,9 @@ export interface DocCheckResult {
   confidence: number | null;
   outcome: DocOutcome;
   items: DocCheckItem[];
+  detectedType?: string;
+  checkedBy?: string | number;
+  studentOverride?: boolean;
   found: {
     gwa: number | null;
     schoolYears: string[];

@@ -64,7 +64,10 @@ const findByUser = async (userId, filters = {}) => {
 
     const where = clauses.join(' AND ');
     const result = await pool.query(
-      `SELECT * FROM applications WHERE ${where} ORDER BY submission_date DESC, id DESC`,
+      `SELECT applications.*,
+              (SELECT COUNT(*)::int FROM documents d
+                WHERE d.application_id = applications.id AND d.category <> 'award_certificate') AS document_count
+       FROM applications WHERE ${where} ORDER BY submission_date DESC, id DESC`,
       values
     );
     return result.rows;
@@ -137,8 +140,8 @@ const create = async (data) => {
         data.submission_date || new Date().toISOString().split('T')[0],
         data.disbursement_date || null,
         data.progress || 50,
-        data.requirements_count || 4,
-        data.completed_requirements || 4,
+        data.requirements_count ?? 4,
+        data.completed_requirements ?? 0,
         data.job_id || null,
         data.notes || null,
         JSON.stringify(data.form_data || {}),

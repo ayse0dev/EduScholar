@@ -1,5 +1,20 @@
 const applicationModel = require('../models/applicationModel');
+const documentVerifyService = require('../services/documentVerifyService');
 const { pool } = require('../config/db');
+
+const applicantFactsFrom = (formData, user) => {
+  const f = formData || {};
+  const name = f.firstName && f.lastName
+    ? [f.firstName, f.middleName, f.lastName, f.suffix && f.suffix !== 'NA' ? f.suffix : ''].filter(Boolean).join(' ')
+    : (user && user.name) || '';
+  const gwa = f.gwa ?? f.gpa;
+  return {
+    name,
+    school: f.school || f.department || '',
+    gwa: gwa === '' || gwa === undefined || gwa === null ? null : Number(gwa),
+    barangay: f.barangay || '',
+  };
+};
 
 const resolveScholarship = async (...keys) => {
   for (const key of keys) {
@@ -336,14 +351,18 @@ const createApplication = async (req, res) => {
       status: 'Under Review',
       submission_date: new Date().toISOString().split('T')[0],
       progress: progress || 50,
-      requirements_count: requirementsCount || 4,
-      completed_requirements: completedRequirements || 4,
+      requirements_count: Number.isFinite(Number(requirementsCount)) && requirementsCount !== null && requirementsCount !== undefined
+        ? Number(requirementsCount)
+        : (appType === 'Scholarship' ? 4 : 0),
+      completed_requirements: Array.isArray(documentsSubmitted) ? documentsSubmitted.length : 0,
       job_id: resolvedJobId,
       district: req.body.district || formData?.district || null,
       barangay: req.body.barangay || formData?.barangay || null,
       address: req.body.address || formData?.address || null,
       form_data: formData || req.body,
-      documents_submitted: documentsSubmitted || [],
+      documents_submitted: Array.isArray(documentsSubmitted)
+        ? documentsSubmitted.map(({ aiCheck, ...doc }) => doc)
+        : [],
       remarks: remarks || 'Application submitted via student portal. Verification in progress.',
     });
 
@@ -400,7 +419,7 @@ const createApplication = async (req, res) => {
 
           await pool.query(
             `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, file_data, mime_type)
-             VALUES ($1, $2, $3, $4, CURRENT_DATE, 'verified', $5, $6, $7, $8)
+             VALUES ($1, $2, $3, $4, CURRENT_DATE, 'pending', $5, $6, $7, $8)
              ON CONFLICT DO NOTHING`,
             [
               req.user.id,
@@ -416,6 +435,35 @@ const createApplication = async (req, res) => {
         }
       } catch (docErr) {
         console.warn('[applicationController] Documents insert note:', docErr.message);
+      }
+    }
+
+    if (Array.isArray(documentsSubmitted) && req.user && req.user.id) {
+      try {
+        const applicant = applicantFactsFrom(formData, req.user);
+        const checks = {};
+        for (const doc of documentsSubmitted) {
+          if (!doc || !doc.aiCheck || !doc.id) continue;
+          const fileData = doc.fileData || doc.dataUrl;
+          const result = documentVerifyService.readSignedCheck(doc.aiCheck, {
+            userId: req.user.id,
+            docId: doc.id,
+            fileData,
+            applicant,
+          });
+          const cleaned = result && cleanDocumentCheck(doc.id, result);
+          if (cleaned) {
+            checks[clip(doc.id, 80)] = {
+              ...cleaned,
+              checkedAt: clip(result.checkedAt, 40) || cleaned.checkedAt,
+              checkedBy: 'ai-at-upload',
+              studentOverride: doc.aiOverride === true && ['wrong_document', 'unreadable'].includes(cleaned.outcome),
+            };
+          }
+        }
+        if (Object.keys(checks).length) await applicationModel.saveDocumentChecks(application.id, checks);
+      } catch (checkErr) {
+        console.warn('[applicationController] Document check save note:', checkErr.message);
       }
     }
 
@@ -767,8 +815,8 @@ const sendSchoolVerificationNotice = async (req, res) => {
 };
 
 const CHECK_STATUSES = new Set(['pass', 'warn', 'fail', 'info']);
-const CHECK_OUTCOMES = new Set(['clear', 'review', 'unreadable', 'unsupported', 'error']);
-const CHECK_METHODS = new Set(['pdf-text', 'ocr', 'none']);
+const CHECK_OUTCOMES = new Set(['clear', 'review', 'unreadable', 'unsupported', 'error', 'wrong_document']);
+const CHECK_METHODS = new Set(['pdf-text', 'ocr', 'ai', 'none']);
 
 const clip = (value, max) => String(value ?? '').slice(0, max);
 
@@ -790,6 +838,7 @@ const cleanDocumentCheck = (docId, raw) => {
     items: items
       .filter((it) => it && CHECK_STATUSES.has(it.status))
       .map((it) => ({ key: clip(it.key, 30), label: clip(it.label, 60), status: it.status, detail: clip(it.detail, 300) })),
+    detectedType: raw.detectedType ? clip(raw.detectedType, 80) : undefined,
     found: {
       gwa: found.gwa === null || !Number.isFinite(gwa) ? null : gwa,
       schoolYears: Array.isArray(found.schoolYears) ? found.schoolYears.slice(0, 6).map((y) => clip(y, 12)) : [],

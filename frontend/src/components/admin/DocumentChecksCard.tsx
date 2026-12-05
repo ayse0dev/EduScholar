@@ -14,6 +14,7 @@ import {
   type DocOutcome,
 } from '../../utils/documentCheck';
 import { readDocument, readableKind } from '../../utils/documentReader';
+import { verifyDocument } from '../../api/documentVerify';
 
 export interface CheckableDoc {
   id: string;
@@ -49,6 +50,7 @@ const OUTCOME_UI: Record<DocOutcome | 'waiting' | 'reading' | 'unchecked', { lab
   unreadable: { label: 'Can’t read', tone: 'bg-[var(--danger-soft)] text-[var(--danger)]' },
   unsupported: { label: 'Not checkable', tone: 'bg-[var(--surface-3)] text-[var(--ink-soft)]' },
   error: { label: 'Failed', tone: 'bg-[var(--danger-soft)] text-[var(--danger)]' },
+  wrong_document: { label: 'Wrong document', tone: 'bg-[var(--danger-soft)] text-[var(--danger)]' },
   waiting: { label: 'Waiting', tone: 'bg-[var(--surface-3)] text-[var(--ink-soft)]' },
   reading: { label: 'Reading…', tone: 'bg-[var(--brand-soft)] text-[var(--brand)]' },
 };
@@ -73,6 +75,10 @@ function isFresh(doc: CheckableDoc, saved?: DocCheckResult): boolean {
 }
 
 function methodText(r: DocCheckResult): string {
+  if (r.method === 'ai') {
+    const when = r.checkedBy === 'ai-at-upload' ? 'Read by AI at upload' : 'Read by AI';
+    return r.studentOverride ? `${when} · student kept it anyway` : when;
+  }
   if (r.method === 'pdf-text') return 'Digital PDF';
   if (r.method === 'ocr') return `Scanned${r.confidence !== null ? `, ${Math.round(r.confidence)}% confidence` : ''}`;
   return '';
@@ -97,6 +103,14 @@ async function checkDocument(doc: CheckableDoc, applicant: ApplicantFacts): Prom
   if (readableKind(doc.mimeType, doc.fileData, doc.name) === 'unsupported') {
     return baseResult(doc, 'unsupported', 'Only PDFs and images (JPG, PNG) can be read. Open this file to review it.');
   }
+  const ai = await verifyDocument({
+    fileData: doc.fileData,
+    mimeType: doc.mimeType,
+    name: doc.name,
+    slot: { id: doc.id, label: labelFor(doc) },
+    applicant,
+  });
+  if (ai.success && ai.result.outcome !== 'unsupported') return ai.result;
   try {
     const read = await readDocument(doc.fileData, doc.mimeType, doc.name);
     const analysis = analyseText(read, doc.id, applicant);
@@ -184,7 +198,7 @@ export const DocumentChecksCard: React.FC<DocumentChecksCardProps> = ({ applicat
   const unchecked = documents.length - done;
   const flagged = documents.filter((d) => {
     const o = results[d.id]?.outcome;
-    return o === 'review' || o === 'unreadable' || o === 'error';
+    return o === 'review' || o === 'unreadable' || o === 'error' || o === 'wrong_document';
   }).length;
 
   let summary: { text: string; tone: string };
@@ -219,7 +233,7 @@ export const DocumentChecksCard: React.FC<DocumentChecksCardProps> = ({ applicat
           </div>
         </div>
         <p className="mt-2 text-[0.75rem] leading-relaxed text-[var(--ink-soft)]">
-          Read on this computer. The files are not sent to any outside service. These checks point out what to look at; you make the decision.
+          Read by AI (Google Gemini) when it is available, otherwise on this computer. These checks point out what to look at; you make the decision.
         </p>
       </CardHeader>
       <CardContent className="pt-3">

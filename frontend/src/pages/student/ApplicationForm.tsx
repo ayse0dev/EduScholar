@@ -53,6 +53,9 @@ import {
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
+import { useDocumentVerification, isBlocking } from '../../hooks/useDocumentVerification';
+import { DocumentVerifyStatus } from '../../components/student/DocumentVerifyStatus';
+import type { ApplicantFacts } from '../../utils/documentCheck';
 export const QC_SCHOOLS = [
   'Bestlink College of the Philippines (BCP)',
   'Quezon City University (QCU)',
@@ -272,6 +275,7 @@ export const ApplicationForm: React.FC = () => {
     watch,
     reset,
     setValue,
+    getValues,
     clearErrors,
     formState: { errors },
   } = useForm<ApplicationFormData>({
@@ -362,6 +366,9 @@ export const ApplicationForm: React.FC = () => {
       }
       if (pendingDraft.uploadedDocs) {
         setUploadedDocs(pendingDraft.uploadedDocs);
+        Object.entries(pendingDraft.uploadedDocs as Record<string, UploadedDocMeta | null>).forEach(([docId, meta]) => {
+          if (meta) checkUploadedDoc(docId, meta, pendingDraft.formData || getValues());
+        });
       }
       if (pendingDraft.videoUrl) {
         setVideoUrl(pendingDraft.videoUrl);
@@ -540,6 +547,31 @@ export const ApplicationForm: React.FC = () => {
     else return (bytes / 1048576).toFixed(1) + ' MB';
   };
 
+  const docVerify = useDocumentVerification();
+
+  const applicantFactsFrom = (values: Partial<ApplicationFormData>): ApplicantFacts => {
+    const v = values as Partial<Record<'firstName' | 'middleName' | 'lastName' | 'suffix' | 'school' | 'department' | 'barangay', string>> & { gwa?: unknown };
+    const gwa = v.gwa === '' || v.gwa === undefined || v.gwa === null ? null : Number(v.gwa);
+    return {
+      name: [v.firstName, v.middleName, v.lastName, v.suffix && v.suffix !== 'NA' ? v.suffix : '']
+        .filter(Boolean)
+        .join(' '),
+      school: v.school || v.department || '',
+      gwa: Number.isFinite(gwa) ? gwa : null,
+      barangay: v.barangay || '',
+    };
+  };
+
+  const slotFor = (docId: string) => {
+    const spec = activeRequiredDocs.find((d) => d.id === docId);
+    return { id: docId, label: spec?.label || docId, description: spec?.description || '' };
+  };
+
+  const checkUploadedDoc = (docId: string, meta: UploadedDocMeta, values: Partial<ApplicationFormData> = getValues()) => {
+    if (docId === 'voc_video_doc') return;
+    docVerify.check(slotFor(docId), meta, applicantFactsFrom(values));
+  };
+
   const handleFileUpload = (
     docId: string,
     file: File | undefined,
@@ -569,7 +601,8 @@ export const ApplicationForm: React.FC = () => {
         delete copy[docId];
         return copy;
       });
-      toast.success(`${docLabel} attached successfully!`, {
+      checkUploadedDoc(docId, meta);
+      toast.success(`${docLabel.replace('*', '').trim()} attached`, {
         description: `${file.name} (${formatFileSize(file.size)})`,
       });
     };
@@ -577,6 +610,7 @@ export const ApplicationForm: React.FC = () => {
   };
 
   const handleRemoveDoc = (docId: string) => {
+    docVerify.clear(docId);
     setUploadedDocs((prev) => {
       const copy = { ...prev };
       delete copy[docId];
@@ -623,6 +657,31 @@ export const ApplicationForm: React.FC = () => {
   };
 
   const onSubmit = async (data: ApplicationFormData) => {
+    if (docVerify.anyChecking) {
+      toast.info('Still checking your documents. Please wait a few seconds, then submit.');
+      return;
+    }
+    const latestChecks = await docVerify.refreshStale(
+      Object.entries(uploadedDocs)
+        .filter(([docId, meta]) => meta && docId !== 'voc_video_doc')
+        .map(([docId, meta]) => ({ slot: slotFor(docId), file: meta as UploadedDocMeta })),
+      applicantFactsFrom(data),
+    );
+    const blocked = activeRequiredDocs.filter((doc) => uploadedDocs[doc.id] && isBlocking(latestChecks[doc.id]));
+    if (blocked.length) {
+      setUploadErrors((prev) => {
+        const copy = { ...prev };
+        blocked.forEach((doc) => {
+          copy[doc.id] = 'This file does not look like the required document. Upload the correct file, or confirm it is right.';
+        });
+        return copy;
+      });
+      toast.error('Some files are not the right documents', {
+        description: blocked.map((d) => d.label.replace('*', '').trim()).join(', '),
+      });
+      return;
+    }
+
     const errorsMap: Record<string, string> = {};
     activeRequiredDocs.forEach((doc) => {
       if (doc.isRequired) {
@@ -672,6 +731,7 @@ export const ApplicationForm: React.FC = () => {
             uploadedAt: docMeta?.uploadedAt,
             fileData: docMeta?.dataUrl,
             mimeType: docMeta?.type,
+            ...docVerify.submissionFields(docId),
           })),
           notes: `Submitted for ${selectedProgram.title}. All ${activeRequiredDocs.length} required documents submitted. Documents queued for administrative verification.`,
           remarks: 'Application submitted via student portal. Documents and credentials queued for initial secretariat review.',
@@ -750,7 +810,7 @@ export const ApplicationForm: React.FC = () => {
           name: docMeta?.name || 'Attached_Document.pdf',
           category: selectedProgram.categoryTitle,
           uploadDate: new Date().toISOString().split('T')[0],
-          status: 'verified',
+          status: 'pending',
           size: docMeta?.size || '1.2 MB',
         }));
         localStorage.setItem('vault_uploaded_documents', JSON.stringify([...newVaultItems, ...currentVaultDocs]));
@@ -1778,7 +1838,9 @@ export const ApplicationForm: React.FC = () => {
                 {activeRequiredDocs.map((docSpec) => {
                   const isUploaded = Boolean(uploadedDocs[docSpec.id]);
                   const uploadedMeta = uploadedDocs[docSpec.id];
-                  const hasError = Boolean(uploadErrors[docSpec.id]);
+                  const docCheck = docVerify.checks[docSpec.id];
+                  const wrongFile = isBlocking(docCheck);
+                  const hasError = Boolean(uploadErrors[docSpec.id]) || wrongFile;
 
                   if (docSpec.id === 'voc_video_doc') {
                     const isVideoAttached = videoMode === 'link' ? Boolean(videoUrl.trim()) : Boolean(uploadedMeta);
@@ -1920,7 +1982,15 @@ export const ApplicationForm: React.FC = () => {
                         <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
                           <FileText className="h-4 w-4 text-[var(--brand)]" /> {docSpec.label}
                         </span>
-                        {isUploaded ? (
+                        {isUploaded && wrongFile ? (
+                          <Badge variant="destructive" className="text-[0.7rem] bg-[var(--danger-soft)] text-[var(--danger)] border-none font-bold">
+                            Wrong file
+                          </Badge>
+                        ) : isUploaded && docCheck?.state === 'checking' ? (
+                          <Badge variant="outline" className="text-[0.7rem] font-bold">
+                            Checking…
+                          </Badge>
+                        ) : isUploaded ? (
                           <Badge variant="success" className="text-[0.7rem] bg-[var(--ok-soft)] text-[var(--ok)] border-[color-mix(in_srgb,var(--ok)_30%,transparent)] font-bold">
                             ✓ Attached
                           </Badge>
@@ -1994,7 +2064,23 @@ export const ApplicationForm: React.FC = () => {
                         </div>
                       )}
 
-                      {hasError && (
+                      {isUploaded && uploadedMeta && (
+                        <DocumentVerifyStatus
+                          check={docCheck}
+                          onReplace={() => fileInputRefs.current[docSpec.id]?.click()}
+                          onOverride={() => {
+                            docVerify.override(docSpec.id);
+                            setUploadErrors((prev) => {
+                              const copy = { ...prev };
+                              delete copy[docSpec.id];
+                              return copy;
+                            });
+                          }}
+                          onRetry={() => checkUploadedDoc(docSpec.id, uploadedMeta)}
+                        />
+                      )}
+
+                      {uploadErrors[docSpec.id] && (
                         <p className="text-[var(--danger)] text-[11px] font-bold flex items-center gap-1">
                           <AlertCircle className="h-3.5 w-3.5" /> {uploadErrors[docSpec.id]}
                         </p>
