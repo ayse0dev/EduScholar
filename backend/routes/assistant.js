@@ -1,5 +1,8 @@
 const express = require('express');
+const jwt = require('jsonwebtoken');
 const assistantService = require('../services/assistantService');
+const { pool } = require('../config/db');
+const { JWT_SECRET } = require('../config/jwt');
 
 const router = express.Router();
 
@@ -31,6 +34,63 @@ function assistantLimiter(req, res, next) {
   return next();
 }
 
+function signedInStudentId(req) {
+  const header = req.headers.authorization || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  if (!token) return null;
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    return decoded && decoded.id && String(decoded.role || '').toLowerCase() === 'student' ? decoded.id : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+const clean = (value, max = 80) => {
+  const text = String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
+  return text ? text.slice(0, max) : null;
+};
+
+async function loadStudentSummary(userId) {
+  try {
+    const userRes = await pool.query(
+      'SELECT name, department, major, gpa, city, district FROM users WHERE id = $1 AND LOWER(role) = $2',
+      [userId, 'student']
+    );
+    const user = userRes.rows[0];
+    if (!user) return null;
+    const appsRes = await pool.query(
+      `SELECT type, COALESCE(program_name, title) AS program, status, submission_date, form_data
+       FROM applications
+       WHERE user_id = $1 AND LOWER(COALESCE(status, '')) NOT IN ('rejected', 'cancelled', 'withdrawn')
+       ORDER BY submission_date DESC NULLS LAST, id DESC
+       LIMIT 3`,
+      [userId]
+    );
+    const form = (appsRes.rows[0] && appsRes.rows[0].form_data) || {};
+    const parsedForm = typeof form === 'string' ? (() => { try { return JSON.parse(form); } catch (_) { return {}; } })() : form;
+    const gwa = Number(user.gpa ?? parsedForm.gwa);
+    return {
+      firstName: clean(String(user.name || '').split(/\s+/)[0], 40),
+      school: clean(user.department || parsedForm.school),
+      course: clean(user.major || parsedForm.course),
+      yearLevel: clean(parsedForm.yearLevel, 30),
+      gwa: Number.isFinite(gwa) && gwa > 0 ? gwa : null,
+      city: clean(user.city || parsedForm.city, 40),
+      district: clean(user.district || parsedForm.district, 40),
+      applications: appsRes.rows.map((a) => ({
+        type: clean(a.type, 30) || 'Application',
+        program: clean(a.program) || 'Unnamed program',
+        status: clean(a.status, 40) || 'Unknown',
+        submitted: a.submission_date ? new Date(a.submission_date).toISOString().slice(0, 10) : null,
+      })),
+    };
+  } catch (err) {
+    console.warn('[assistant] could not load student summary:', err.message);
+    return null;
+  }
+}
+
 router.get('/status', (req, res) => {
   res.json({ success: true, enabled: assistantService.isEnabled() });
 });
@@ -53,10 +113,13 @@ router.post('/chat', assistantLimiter, async (req, res) => {
   while (cleanHistory.length && cleanHistory[0].sender !== 'user') cleanHistory.shift();
 
   try {
+    const studentId = signedInStudentId(req);
+    const student = studentId ? await loadStudentSummary(studentId) : null;
     const reply = await assistantService.chat({
       message: message.trim(),
       history: cleanHistory,
       language: language === 'tl' ? 'tl' : 'en',
+      student,
     });
     return res.json({ success: true, reply });
   } catch (err) {
