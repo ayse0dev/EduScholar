@@ -14,6 +14,12 @@ const REJECTED = ['rejected', 'disapproved', 'denied', 'cancelled'];
 
 export const HIRED_STATUSES = [...APPROVED, ...RELEASED];
 
+const REVISION = ['needs revision', 'incomplete', 'action_required', 'action required'];
+
+export function needsRevision(status: string | undefined | null): boolean {
+  return REVISION.includes(String(status || '').toLowerCase().trim());
+}
+
 export const STEPS: Record<AidKind, string[]> = {
   Bursary: ['Submitted', 'Under review', 'Approved', 'Aid released'],
   'Work-Study': ['Submitted', 'Under review', 'Hired'],
@@ -25,6 +31,7 @@ export function aidStage(status: string | undefined, kind: AidKind): AidStage {
   if (REJECTED.includes(s)) return { step: kind === 'Bursary' ? 3 : last, label: kind === 'Bursary' ? 'Not approved' : 'Not selected', tone: 'bad', rejected: true };
   if (RELEASED.includes(s)) return { step: last, label: kind === 'Bursary' ? 'Aid released' : 'Hired', tone: 'ok', rejected: false };
   if (APPROVED.includes(s)) return { step: kind === 'Bursary' ? 3 : last, label: kind === 'Bursary' ? 'Approved' : 'Hired', tone: 'ok', rejected: false };
+  if (needsRevision(s)) return { step: 2, label: 'Needs revision', tone: 'bad', rejected: false };
   if (s && !['pending', 'submitted', 'new', 'draft'].includes(s)) return { step: 2, label: 'Under review', tone: 'warn', rejected: false };
   return { step: 1, label: 'Submitted', tone: 'info', rejected: false };
 }

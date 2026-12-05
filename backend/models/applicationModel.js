@@ -350,6 +350,24 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       }
     }
 
+    if (updatedApp && updatedApp.user_id && (statusLower === 'needs revision' || statusLower === 'incomplete')) {
+      try {
+        const programName = updatedApp.program_name || updatedApp.title || 'your application';
+        const reasonText = notes || remarks || 'The review office needs a corrected or missing document.';
+        await pool.query(
+          `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
+           VALUES ($1, $2, $3, 'warning', false, 'application_status', '/applications')`,
+          [
+            updatedApp.user_id,
+            `Action needed: ${programName}`,
+            `${reasonText}\n\nOpen My applications and use "Resubmit Missing Document" to send the corrected file.`,
+          ]
+        );
+      } catch (revisionErr) {
+        console.warn('[applicationModel] Revision notification note:', revisionErr.message);
+      }
+    }
+
     if (updatedApp && (statusLower === 'rejected' || statusLower === 'disapproved' || statusLower === 'denied')) {
       try {
         const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [updatedApp.user_id]);

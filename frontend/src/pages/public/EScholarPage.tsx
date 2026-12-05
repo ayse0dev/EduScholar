@@ -26,6 +26,7 @@ import {
   clearActiveStudentApplication,
 } from '../../utils/scholarshipPrograms';
 import { getMyApplications } from '../../api/applications';
+import { needsRevision } from '../../components/student/aidStatus';
 import { useWebSocket } from '../../context/WebSocketContext';
 
 import { PublicHeader } from '../../components/public/PublicHeader';
@@ -34,6 +35,31 @@ import { PublicFooter } from '../../components/layout/PublicFooter';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
 import { AIChatWidget } from '../../components/layout/AIChatWidget';
+
+type AppLike = {
+  id?: number | string;
+  type?: string;
+  status?: string;
+  notes?: string;
+  title?: string;
+  program_name?: string;
+  reference_id?: string;
+  application_code?: string;
+  submission_date?: string;
+};
+
+const isActiveScholarship = (a: AppLike) =>
+  String(a.type || 'Scholarship').toLowerCase() === 'scholarship' && !['rejected', 'cancelled'].includes(String(a.status || '').toLowerCase());
+
+const toUnified = (a: AppLike) => ({
+  id: a.reference_id || a.application_code || a.id,
+  program_name: a.program_name || a.title,
+  scholarshipTitle: a.program_name || a.title,
+  status: a.status,
+  submissionDate: a.submission_date,
+  notes: a.notes,
+  type: a.type || 'Scholarship',
+});
 
 const CARD = 'rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)]';
 const PRIMARY_BTN = 'w-full font-bold text-sm text-[color:var(--on-brand)] bg-[var(--brand)] hover:bg-[var(--brand-dark)] cursor-pointer disabled:opacity-70';
@@ -107,20 +133,11 @@ export const EScholarPage: React.FC = () => {
     try {
       const res = await getMyApplications();
       const apps = Array.isArray(res.data) ? res.data : [];
-      const active = apps.find((a: any) => {
-        const s = String(a.status || '').toLowerCase();
-        return s !== 'rejected' && s !== 'cancelled';
-      });
+      const active = apps.find((a: any) => needsRevision(a.status)) || apps.find(isActiveScholarship);
 
       if (active) {
-        const unified = {
-          id: active.reference_id || active.application_code || active.id,
-          program_name: active.program_name || active.title,
-          scholarshipTitle: active.program_name || active.title,
-          status: active.status,
-          submissionDate: active.submission_date,
-        };
-        saveActiveStudentApplication(unified);
+        const unified = toUnified(active);
+        if (isActiveScholarship(active)) saveActiveStudentApplication(unified);
         setActiveApp(unified);
       } else {
         clearActiveStudentApplication(user.email);
@@ -162,21 +179,12 @@ export const EScholarPage: React.FC = () => {
 
     setIsCheckingApp(true);
     try {
-      const res = await getMyApplications();
+      const res = await getMyApplications({ type: 'Scholarship' });
       const apps = Array.isArray(res.data) ? res.data : [];
-      const active = apps.find((a: any) => {
-        const s = String(a.status || '').toLowerCase();
-        return s !== 'rejected' && s !== 'cancelled';
-      });
+      const active = apps.find(isActiveScholarship);
 
       if (active) {
-        const unified = {
-          id: active.reference_id || active.application_code || active.id,
-          program_name: active.program_name || active.title,
-          scholarshipTitle: active.program_name || active.title,
-          status: active.status,
-          submissionDate: active.submission_date,
-        };
+        const unified = toUnified(active);
         saveActiveStudentApplication(unified);
         setActiveApp(unified);
         setBlockedModalOpen(true);
@@ -188,7 +196,7 @@ export const EScholarPage: React.FC = () => {
       navigate('/scholar-prog-available');
     } catch (err) {
       console.warn('[EScholarPage] Network check error, checking cached state:', err);
-      if (activeApp) {
+      if (activeApp && isActiveScholarship(activeApp)) {
         setBlockedModalOpen(true);
       } else {
         navigate('/scholar-prog-available');
@@ -267,6 +275,27 @@ export const EScholarPage: React.FC = () => {
               </Link>
             </div>
           </section>
+        ) : activeApp && needsRevision(activeApp.status) ? (
+          <section className={`${CARD} p-5 sm:p-6 flex flex-col md:flex-row md:items-center gap-5 border-[color-mix(in_srgb,var(--danger)_35%,var(--line))]`}>
+            <span className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] text-[var(--danger)] flex items-center justify-center shrink-0">
+              <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div className="flex-1 min-w-0">
+              <p className="m-0 text-sm font-bold text-[var(--danger)]">{firstName ? `${firstName}, your application needs a fix` : 'Your application needs a fix'}</p>
+              <h2 className="m-0 mt-0.5 font-heading font-bold text-lg text-[var(--heading)] leading-snug">
+                {activeApp.program_name || activeApp.scholarshipTitle || 'Quezon City Scholarship Program (QCSP)'}
+              </h2>
+              <p className="m-0 mt-2 text-sm text-[var(--ink)] leading-relaxed">
+                {activeApp.notes || 'The review office needs a corrected or missing document. Open your application to see the details.'}
+              </p>
+              {activeApp.id && <p className="m-0 mt-1.5 text-xs text-[var(--ink-soft)]">Reference {activeApp.id}</p>}
+            </div>
+            <Link to="/applications" className="no-underline shrink-0">
+              <Button variant="primary" size="md" className="font-bold text-[color:var(--on-brand)] bg-[var(--brand)] hover:bg-[var(--brand-dark)]" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                Fix my application
+              </Button>
+            </Link>
+          </section>
         ) : activeApp ? (
           <section className={`${CARD} p-5 sm:p-6 flex flex-col md:flex-row md:items-center gap-5 border-[color-mix(in_srgb,var(--brand)_30%,var(--line))]`}>
             <span className="h-12 w-12 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
@@ -320,7 +349,7 @@ export const EScholarPage: React.FC = () => {
               title="New Application"
               desc="Start a fresh scholarship application for Academic Year 2026-2027. Fill out personal details and COR."
             >
-              {activeApp ? (
+              {activeApp && isActiveScholarship(activeApp) ? (
                 <LockedNote>
                   You already have an active application. Only one application can be in process at a time.
                 </LockedNote>

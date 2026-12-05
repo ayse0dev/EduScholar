@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { CheckCircle2, Clock, XCircle, ShieldCheck, RefreshCw } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, XCircle, ShieldCheck, RefreshCw } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { useAuth } from '../../context/AuthContext';
 import { getMyApplications } from '../../api/applications';
+import { Link } from 'react-router-dom';
+import { needsRevision } from './aidStatus';
 import { clearActiveStudentApplication } from '../../utils/scholarshipPrograms';
 import { useWebSocket } from '../../context/WebSocketContext';
 
@@ -15,7 +17,7 @@ export interface StudentApplicationItem {
   semester: string;
   statusStage: number;
   statusLabel: string;
-  statusType: 'in_progress' | 'approved' | 'rejected';
+  statusType: 'in_progress' | 'approved' | 'rejected' | 'revision';
   validationRemark: string;
   progressPercent: number;
 }
@@ -32,7 +34,7 @@ const MILESTONES = [
 function resolveApplicationStage(app: any): {
   stage: number;
   label: string;
-  type: 'in_progress' | 'approved' | 'rejected';
+  type: 'in_progress' | 'approved' | 'rejected' | 'revision';
   remark: string;
   progress: number;
 } {
@@ -73,6 +75,16 @@ function resolveApplicationStage(app: any): {
       type: 'rejected',
       remark: remarks || 'Application disapproved due to non-fulfillment of GWA minimum threshold or incomplete requirements.',
       progress: 83,
+    };
+  }
+
+  if (needsRevision(status)) {
+    return {
+      stage: 2,
+      label: 'Needs Revision',
+      type: 'revision',
+      remark: remarks || 'The review office needs a corrected or missing document before your application can move forward.',
+      progress: 33,
     };
   }
 
@@ -282,10 +294,10 @@ export const ApplicationProgressTracker: React.FC = () => {
               <div className="flex items-center gap-2 bg-slate-800/90 px-3.5 py-2 rounded-[var(--gs-radius)] border border-slate-700/80 shadow-xs">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
- appData.statusType === 'rejected' ? 'bg-rose-400' : 'bg-emerald-400'
+ appData.statusType === 'rejected' || appData.statusType === 'revision' ? 'bg-rose-400' : 'bg-emerald-400'
                   }`} />
                   <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
- appData.statusType === 'rejected' ? 'bg-rose-500' : 'bg-[var(--ok)]'
+ appData.statusType === 'rejected' || appData.statusType === 'revision' ? 'bg-rose-500' : 'bg-[var(--ok)]'
                   }`} />
                 </span>
                 <div className="flex flex-col">
@@ -335,7 +347,7 @@ export const ApplicationProgressTracker: React.FC = () => {
               const isDisbursed = progressPercent === 100 || appData.statusLabel === 'Confirmed & Disbursed';
               const isPassed = isDisbursed ? true : currentStage > m.step;
               const isCurrent = !isDisbursed && currentStage === m.step;
-              const isRejected = isCurrent && appData.statusType === 'rejected';
+              const isRejected = isCurrent && (appData.statusType === 'rejected' || appData.statusType === 'revision');
 
               return (
                 <div
@@ -405,6 +417,16 @@ export const ApplicationProgressTracker: React.FC = () => {
                       ? 'Grant Disbursed & Released by City Treasury'
                       : 'Officially Approved — Queued for Treasury Remittance'}
                   </Badge>
+                </div>
+              ) : appData.statusType === 'revision' ? (
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--danger)] font-bold">
+                    <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)]" />
+                    <span>Action needed from you</span>
+                  </div>
+                  <Link to="/applications" className="text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)]">
+                    Fix my application
+                  </Link>
                 </div>
               ) : appData.statusType === 'rejected' ? (
                 <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">

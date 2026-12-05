@@ -220,6 +220,9 @@ export const getNotificationDestination = (
 
   if (notif.link && notif.link.startsWith('/')) {
     let actionLabel = 'Go to Associated Page →';
+    if (notif.link.includes('/applications') && /^action needed/i.test(notif.title || '')) {
+      return { link: notif.link, actionLabel: 'Fix my application →', contextHint: 'My applications' };
+    }
     if (notif.link.includes('/applications')) actionLabel = 'Open Application Tracker →';
     else if (notif.link.includes('/support') || notif.link.includes('/ticket')) actionLabel = 'Open Support Ticket →';
     else if (notif.link.includes('/review')) actionLabel = 'Open Review Queue →';

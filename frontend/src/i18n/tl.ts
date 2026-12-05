@@ -2577,7 +2577,15 @@ const tl: TranslationDictionary = {
   ". Log each shift after you work it.": ". Itala ang bawat shift pagkatapos mong magtrabaho.",
   "Settings": "Mga setting",
   "Choose how the portal looks, keep your account secure, and pick which alerts you get.": "Piliin ang itsura ng portal, panatilihing ligtas ang iyong account, at piliin kung aling mga alerto ang matatanggap mo.",
-  "Customize UI & colors": "I-customize ang UI at kulay"
+  "Customize UI & colors": "I-customize ang UI at kulay",
+  "Your application needs a fix": "May kailangang ayusin sa iyong aplikasyon",
+  "The review office needs a corrected or missing document. Open your application to see the details.": "Kailangan ng review office ang naitamang dokumento o ang kulang na dokumento. Buksan ang iyong aplikasyon para makita ang detalye.",
+  "Fix my application": "Ayusin ang aking aplikasyon",
+  "What you need to fix": "Ang kailangan mong ayusin",
+  "The review office needs a corrected or missing document.": "Kailangan ng review office ang naitamang dokumento o ang kulang na dokumento.",
+  "Needs revision": "Kailangang ayusin",
+  "Needs Revision": "Kailangang ayusin",
+  "Action needed from you": "May kailangan kang gawin"
  },
  "patterns": [
   [
@@ -2951,6 +2959,10 @@ const tl: TranslationDictionary = {
   [
    "You work as {0}. Log each shift after you work it.",
    "Nagtatrabaho ka bilang {0}. Itala ang bawat shift pagkatapos mong magtrabaho."
+  ],
+  [
+   "{0}, your application needs a fix",
+   "{0}, may kailangang ayusin sa iyong aplikasyon"
   ]
  ]
 };

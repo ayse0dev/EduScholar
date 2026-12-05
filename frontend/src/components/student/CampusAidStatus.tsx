@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Briefcase, HandCoins, type LucideIcon } from 'lucide-react';
 import { getMyApplications } from '../../api/applications';
 import { formatCurrency, formatDate } from '../../utils/cn';
-import { aidStage, HIRED_STATUSES, STEPS, TONE_CLASS, type AidKind } from './aidStatus';
+import { aidStage, HIRED_STATUSES, needsRevision, STEPS, TONE_CLASS, type AidKind } from './aidStatus';
 
 interface AppRow {
   id: number | string;
@@ -17,6 +17,7 @@ interface AppRow {
   created_at?: string;
   job_id?: number | string | null;
   amount?: number | string;
+  notes?: string;
 }
 
 type Load = 'loading' | 'ready' | 'error';
@@ -63,6 +64,15 @@ function AppSummary({ app, kind }: { app: AppRow; kind: AidKind }) {
         <span className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ${TONE_CLASS[stage.tone]}`}>{stage.label}</span>
       </div>
       <Stepper kind={kind} status={app.status} />
+      {needsRevision(app.status) && (
+        <div className="rounded-[var(--gs-radius-sm)] border border-[color-mix(in_srgb,var(--danger)_30%,var(--line))] bg-[var(--danger-soft)] p-3">
+          <p className="m-0 text-xs font-bold text-[var(--danger)]">What you need to fix</p>
+          <p className="m-0 mt-1 text-sm text-[var(--ink)] leading-relaxed">{app.notes || 'The review office needs a corrected or missing document.'}</p>
+          <Link to="/applications" className="inline-block mt-2 text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)]">
+            Fix my application
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
