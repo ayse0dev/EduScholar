@@ -25,6 +25,7 @@ export interface LiveChatSession {
   message_count?: number;
   last_message_at: string;
   last_user_activity_at: string;
+  ticket_code?: string | null;
   closed_at?: string | null;
   created_at: string;
   messages?: LiveChatMessage[];

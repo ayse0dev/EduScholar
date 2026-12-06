@@ -17,6 +17,7 @@ import { ScholarProgAvailablePage } from './pages/public/ScholarProgAvailablePag
 import { BursaryProgramsPage } from './pages/public/BursaryProgramsPage';
 import { WorkStudyProgramsPage } from './pages/public/WorkStudyProgramsPage';
 import { ContactPage } from './pages/public/ContactPage';
+import { AnnouncementsPage } from './pages/public/AnnouncementsPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
@@ -125,6 +126,8 @@ export function App() {
           <Route path="/student/application-form" element={<ApplicationForm />} />
           <Route path="/application-form" element={<ApplicationForm />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/announcements" element={<AnnouncementsPage />} />
+          <Route path="/news" element={<Navigate to="/announcements" replace />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsConditionsPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />

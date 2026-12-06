@@ -19,7 +19,7 @@ import {
   Send,
   type LucideIcon,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { useAuth } from '../../context/AuthContext';
@@ -122,9 +122,19 @@ export const ContactPage: React.FC = () => {
 
   const isStaff = !!user?.role && user.role !== 'student';
 
+  // /contact?ticket=TKT-… (e.g. after a live chat expired and was saved as a ticket):
+  // show My tickets with that ticket highlighted.
+  const [searchParams] = useSearchParams();
+  const focusTicket = searchParams.get('ticket');
+
   const [activeDeskTab, setActiveDeskTab] = useState<'new-ticket' | 'my-tickets' | 'ticket-chat'>(
-    isStaff ? 'my-tickets' : 'new-ticket'
+    isStaff || focusTicket ? 'my-tickets' : 'new-ticket'
   );
+  const [seenFocusTicket, setSeenFocusTicket] = useState(focusTicket);
+  if (focusTicket !== seenFocusTicket) {
+    setSeenFocusTicket(focusTicket);
+    if (focusTicket) setActiveDeskTab('my-tickets');
+  }
 
   useEffect(() => {
     if (isStaff && activeDeskTab === 'new-ticket') {
@@ -159,6 +169,14 @@ export const ContactPage: React.FC = () => {
   useEffect(() => {
     loadUserTickets();
   }, [user]);
+
+  useEffect(() => {
+    if (!focusTicket || !myTickets.some((t) => t.ticket_code === focusTicket)) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`ticket-${focusTicket}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusTicket, myTickets]);
 
   useEffect(() => {
     if (!selectedTicket || selectedTicket.status === 'Closed' || selectedTicket.status === 'Resolved') {
@@ -401,11 +419,14 @@ export const ContactPage: React.FC = () => {
                 ) : (
                   <ul className="m-0 p-0 list-none divide-y divide-[var(--line-soft)]">
                     {myTickets.map((tkt) => (
-                      <li key={tkt.id}>
+                      <li key={tkt.id} id={`ticket-${tkt.ticket_code}`} className="scroll-mt-24">
                         <button
                           type="button"
                           onClick={() => handleSelectTicketToChat(tkt)}
-                          className="w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                          aria-current={tkt.ticket_code === focusTicket ? 'true' : undefined}
+                          className={`w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-[var(--surface-2)] transition-colors cursor-pointer ${
+                            tkt.ticket_code === focusTicket ? 'bg-[var(--brand-soft)] shadow-[inset_4px_0_0_var(--brand)]' : ''
+                          }`}
                         >
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">

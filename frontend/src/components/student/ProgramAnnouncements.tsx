@@ -52,7 +52,7 @@ function Card({ a }: { a: AnnouncementItem }) {
             {formatDate(a.created_at)}
           </time>
         </div>
-        <h4 className="m-0 mt-2.5 font-heading font-bold text-base text-[var(--heading)] leading-snug">{a.title}</h4>
+        <h3 className="m-0 mt-2.5 font-heading font-bold text-base text-[var(--heading)] leading-snug">{a.title}</h3>
         <p className={`m-0 mt-1.5 text-sm text-[var(--ink-soft)] leading-relaxed whitespace-pre-line ${open ? '' : 'line-clamp-3'}`}>{a.message}</p>
         {long && (
           <button type="button" onClick={() => setOpen((v) => !v)} className="self-start mt-2 text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] cursor-pointer" aria-expanded={open}>
@@ -65,7 +65,10 @@ function Card({ a }: { a: AnnouncementItem }) {
   );
 }
 
-export function ProgramAnnouncements() {
+export function ProgramAnnouncements({
+  heading = 'Announcements',
+  description = 'News from the scholarship office about your programs.',
+}: { heading?: string; description?: string } = {}) {
   const [items, setItems] = useState<AnnouncementItem[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -96,9 +99,9 @@ export function ProgramAnnouncements() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="announcements-title" className="m-0 font-heading font-bold text-lg text-[var(--heading)]">
-            Announcements
+            {heading}
           </h2>
-          <p className="m-0 mt-0.5 text-sm text-[var(--ink-soft)]">News from the scholarship office about your programs.</p>
+          <p className="m-0 mt-0.5 text-sm text-[var(--ink-soft)]">{description}</p>
         </div>
         {state === 'ready' && items.length > 0 && (
           <div role="group" aria-label="Filter announcements" className="flex flex-wrap gap-1.5">

@@ -299,6 +299,7 @@ async function ensureTablesForPool(targetPool, label) {
         ALTER TABLE users ADD COLUMN IF NOT EXISTS district VARCHAR(100);
         ALTER TABLE applications ADD COLUMN IF NOT EXISTS district VARCHAR(100);
         ALTER TABLE announcements ADD COLUMN IF NOT EXISTS program VARCHAR(30) DEFAULT 'General';
+        ALTER TABLE live_chat_sessions ADD COLUMN IF NOT EXISTS ticket_code VARCHAR(50);
         ALTER TABLE applications ADD COLUMN IF NOT EXISTS barangay VARCHAR(100);
         ALTER TABLE applications ADD COLUMN IF NOT EXISTS address TEXT;
         ALTER TABLE student_registry ADD COLUMN IF NOT EXISTS district VARCHAR(100);

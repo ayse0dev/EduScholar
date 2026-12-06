@@ -3,7 +3,7 @@ const router = express.Router();
 const liveChatModel = require('../models/liveChatModel');
 const authMiddleware = require('../middleware/auth');
 
-router.post('/start', async (req, res) => {
+router.post('/start', authMiddleware.optional, async (req, res) => {
   try {
     const { name, complete_name, guest_name, email, guest_email, category, initial_message, message } = req.body;
     
@@ -27,7 +27,8 @@ router.post('/start', async (req, res) => {
       guest_email: email || guest_email || null,
       category,
       initial_message: finalMessage.trim(),
-      user_id: req.user?.id || null,
+      // Link the chat to a signed-in student so an expired chat becomes a ticket in their account.
+      user_id: String(req.user?.role || '').toLowerCase() === 'student' ? req.user.id : null,
     });
 
     res.status(201).json({

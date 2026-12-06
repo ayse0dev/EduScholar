@@ -303,18 +303,83 @@ const updateSessionStatus = async (sessionId, status, adminUser = null, remarks 
   }
 };
 
+// Turns an expired chat into a help-desk ticket so the question is not lost.
+// The ticket carries the whole transcript; staff answer it from the inquiry desk.
+const createFollowUpTicket = async (session) => {
+  const ticketModel = require('./ticketModel');
+  const messagesRes = await pool.query(
+    `SELECT sender_type, sender_name, message, created_at FROM live_chat_messages
+     WHERE session_id = $1 AND sender_type <> 'system' ORDER BY created_at ASC`,
+    [session.id]
+  );
+  const transcript = messagesRes.rows
+    .map((m) => {
+      const time = new Date(m.created_at).toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit' });
+      return `[${time}] ${m.sender_name || m.sender_type}: ${m.message}`;
+    })
+    .join('\n');
+  const description = [
+    `This ticket was opened automatically because live chat ${session.session_code} closed after 2 minutes without a reply from the applicant.`,
+    '',
+    `Original concern: ${session.initial_message}`,
+    transcript ? `\nChat transcript:\n${transcript}` : '',
+  ].join('\n');
+
+  const ticket = await ticketModel.create(
+    {
+      subject: `Live chat follow-up: ${session.category}`.slice(0, 255),
+      category: session.category || 'General Inquiry',
+      priority: 'Medium',
+      description,
+      conversation_id: `conv_livechat_${String(session.session_code).toLowerCase()}`,
+    },
+    {
+      id: session.user_id || null,
+      name: session.guest_name,
+      email: session.guest_email || null,
+      role: session.user_id ? 'student' : 'guest',
+    }
+  );
+
+  await pool.query('UPDATE live_chat_sessions SET ticket_code = $2 WHERE id = $1', [session.id, ticket.ticket_code]);
+  await pool.query(
+    `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
+     VALUES ($1, 'system', NULL, 'System Desk', $2)`,
+    [
+      session.id,
+      `🎫 Your concern was saved as support ticket #${ticket.ticket_code}. The help desk will follow up${session.user_id ? ' in My tickets on the Contact page' : session.guest_email ? ` at ${session.guest_email}` : ''}.`,
+    ]
+  );
+  return ticket;
+};
+
 const autoCloseInactiveSessions = async () => {
   try {
+    // Expire and return the sessions in one statement, so two requests at the same
+    // moment cannot both expire the same chat (and open two tickets for it).
     const inactiveRes = await pool.query(`
-      SELECT id, session_code, guest_name 
-      FROM live_chat_sessions
+      UPDATE live_chat_sessions
+      SET status = 'Expired', closed_at = NOW(), updated_at = NOW()
       WHERE status IN ('Waiting', 'Active')
         AND last_user_activity_at < NOW() - INTERVAL '2 minutes'
+      RETURNING *
     `);
 
     for (const session of inactiveRes.rows) {
-      await updateSessionStatus(session.id, 'Expired');
+      await pool.query(
+        `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
+         VALUES ($1, 'system', NULL, 'System Desk', $2)`,
+        [session.id, '🔴 Chat session auto-closed due to 2 minutes of user inactivity. Closed conversations are archived for administrative reference.']
+      );
+      broadcast({ type: 'LIVE_CHAT_EVENT', action: 'STATUS_UPDATED', session, timestamp: new Date().toISOString() });
       console.log(`[liveChatModel.autoCloseInactiveSessions] Auto-closed inactive session #${session.session_code}`);
+      if (session.ticket_code) continue;
+      try {
+        const ticket = await createFollowUpTicket(session);
+        console.log(`[liveChatModel.autoCloseInactiveSessions] Session #${session.session_code} saved as ticket #${ticket.ticket_code}`);
+      } catch (ticketErr) {
+        console.error('[liveChatModel.autoCloseInactiveSessions] Could not create follow-up ticket:', ticketErr.message);
+      }
     }
 
     return inactiveRes.rows.length;

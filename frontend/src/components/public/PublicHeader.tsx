@@ -35,6 +35,7 @@ export function PublicHeader() {
   const NAV: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'Home', end: true },
     { to: '/scholar-eguide', label: L('Scholar e-guide', 'Gabay ng iskolar') },
+    { to: '/announcements', label: L('Announcements', 'Mga anunsyo') },
     { to: '/e-scholar', label: 'E-SCHOLAR Hub' },
     { to: '/contact', label: L('Contact', 'Kontak') },
   ];

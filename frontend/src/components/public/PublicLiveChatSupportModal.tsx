@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MessageSquare, X, Send, Clock, Bot, AlertCircle } from 'lucide-react';
+import { MessageSquare, X, Send, Clock, Bot, AlertCircle, Ticket } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Button } from '../ui/Button';
 import { useAuth } from '../../context/AuthContext';
@@ -12,6 +13,8 @@ import {
   type LiveChatMessage,
 } from '../../api/liveChat';
 
+const INACTIVITY_SECONDS = 120;
+
 interface PublicLiveChatSupportModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -19,6 +22,11 @@ interface PublicLiveChatSupportModalProps {
 
 export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProps> = ({ isOpen, onClose }) => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const isOpenRef = useRef(isOpen);
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   const [activeSession, setActiveSession] = useState<LiveChatSession | null>(null);
   const [messages, setMessages] = useState<LiveChatMessage[]>([]);
@@ -30,9 +38,10 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
   const [initialConcern, setInitialConcern] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [secondsRemaining, setSecondsRemaining] = useState<number>(120);
+  const [secondsRemaining, setSecondsRemaining] = useState<number>(INACTIVITY_SECONDS);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const lastStatusRef = useRef<LiveChatSession['status'] | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -49,15 +58,49 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     }
   }, []);
 
+  // A chat that expires is saved on the server as a help-desk ticket. Signed-in students
+  // are taken to it on the Contact page; guests get the ticket number (they cannot sign in to view it).
+  const announceExpired = (sess: LiveChatSession) => {
+    const code = sess.ticket_code;
+    if (!code) {
+      toast.error('Chat session auto-closed due to 2 minutes of user inactivity.', { id: 'live-chat-expired' });
+      return;
+    }
+    const href = `/contact?ticket=${encodeURIComponent(code)}`;
+    if (sess.user_id) {
+      toast.info(`Chat closed after 2 minutes of inactivity. Your concern was saved as ticket #${code}.`, {
+        id: 'live-chat-expired',
+        action: { label: 'View ticket', onClick: () => navigate(href) },
+      });
+      if (isOpenRef.current) {
+        onClose();
+        navigate(href);
+      }
+    } else {
+      toast.info(
+        `Chat closed after 2 minutes of inactivity. Your concern was saved as ticket #${code}${sess.guest_email ? '; the help desk will reply by email' : ''}.`,
+        { id: 'live-chat-expired', duration: 10000 }
+      );
+    }
+  };
+
   const fetchSession = async (sessionId: number) => {
     try {
       const res = await getLiveChatSession(sessionId);
       if (res.data?.data) {
         const sess = res.data.data;
+        const wasLive = lastStatusRef.current === 'Active' || lastStatusRef.current === 'Waiting';
+        lastStatusRef.current = sess.status;
         setActiveSession(sess);
         setMessages(sess.messages || []);
+        if (sess.status === 'Active' || sess.status === 'Waiting') {
+          // Keep the countdown in step with the server, which decides when the chat expires.
+          const idle = Math.floor((Date.now() - new Date(sess.last_user_activity_at).getTime()) / 1000);
+          if (Number.isFinite(idle)) setSecondsRemaining(Math.min(INACTIVITY_SECONDS, Math.max(5, INACTIVITY_SECONDS - idle)));
+        }
         if (sess.status === 'Expired' || sess.status === 'Closed' || sess.status === 'Resolved') {
           localStorage.removeItem('eduscholar_live_chat_session_id');
+          if (wasLive && sess.status === 'Expired') announceExpired(sess);
         }
       }
     } catch (err) {
@@ -76,23 +119,24 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     return () => clearInterval(interval);
   }, [isOpen, activeSession]);
 
+  const sessionId = activeSession?.id ?? null;
+  const sessionLive = activeSession?.status === 'Active' || activeSession?.status === 'Waiting';
+
+  // Tick the countdown once per second while the chat is live. It never shows a toast itself:
+  // the toast appears only when the server confirms the chat expired (see fetchSession).
   useEffect(() => {
-    if (!activeSession || (activeSession.status !== 'Active' && activeSession.status !== 'Waiting')) return;
-
-    const timer = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          fetchSession(activeSession.id);
-          toast.error('Chat session auto-closed due to 2 minutes of user inactivity.');
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
+    if (!sessionId || !sessionLive) return;
+    const timer = setInterval(() => setSecondsRemaining((prev) => Math.max(0, prev - 1)), 1000);
     return () => clearInterval(timer);
-  }, [activeSession]);
+  }, [sessionId, sessionLive]);
+
+  // When the countdown runs out, ask the server once. If the chat is still live there,
+  // fetchSession resets the countdown and this runs again only when it next reaches 0.
+  const countdownDone = secondsRemaining === 0;
+  useEffect(() => {
+    if (countdownDone && sessionId && sessionLive) fetchSession(sessionId);
+
+  }, [countdownDone, sessionId, sessionLive]);
 
   const handleStartChat = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,6 +160,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
       if (res.data?.data) {
         const sess = res.data.data;
+        lastStatusRef.current = sess.status;
         setActiveSession(sess);
         setMessages([
           {
@@ -128,7 +173,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
           },
         ]);
         localStorage.setItem('eduscholar_live_chat_session_id', String(sess.id));
-        setSecondsRemaining(120);
+        setSecondsRemaining(INACTIVITY_SECONDS);
         toast.success(`Live chat started! You are #${sess.queue_position || 1} in queue.`);
       }
     } catch (err: any) {
@@ -147,7 +192,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
     const textToSend = inputMessage.trim();
     setInputMessage('');
-    setSecondsRemaining(120);
+    setSecondsRemaining(INACTIVITY_SECONDS);
 
     try {
       const res = await sendLiveChatMessage(activeSession.id, {
@@ -300,6 +345,28 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
               </div>
             )}
           </div>
+
+          {activeSession.status === 'Expired' && activeSession.ticket_code && (
+            <div className="p-3 bg-[var(--brand-soft)] text-[var(--ink)] border-b border-[var(--line)] text-[11px] font-medium flex items-center gap-2">
+              <Ticket className="h-4 w-4 text-[var(--brand)] shrink-0" aria-hidden="true" />
+              <span className="flex-1">
+                Saved as ticket <strong>#{activeSession.ticket_code}</strong>.{' '}
+                {activeSession.user_id ? 'The help desk will reply there.' : activeSession.guest_email ? 'The help desk will reply by email.' : 'Quote this number when you contact the help desk.'}
+              </span>
+              {activeSession.user_id && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    navigate(`/contact?ticket=${encodeURIComponent(activeSession.ticket_code || '')}`);
+                  }}
+                  className="font-bold text-[var(--brand)] hover:text-[var(--brand-dark)] cursor-pointer whitespace-nowrap"
+                >
+                  View ticket
+                </button>
+              )}
+            </div>
+          )}
 
           {activeSession.status === 'Waiting' && (
             <div className="p-3 bg-[var(--warn-soft)] text-[var(--ink)] border-b border-[color-mix(in_srgb,var(--warn)_30%,transparent)] text-[11px] font-medium flex items-center gap-2">
