@@ -63,8 +63,19 @@ ${line('First name', student.firstName)}${line('School', student.school)}${line(
 ${apps}` : ' none'}`;
 }
 
+const REPLY_LANGUAGES = {
+  en: 'English',
+  tl: 'Tagalog (Filipino)',
+  ceb: 'Cebuano (Bisaya)',
+  ilo: 'Ilocano',
+  hil: 'Hiligaynon (Ilonggo)',
+  war: 'Waray',
+  pam: 'Kapampangan',
+  bik: 'Central Bikol',
+};
+
 function systemInstruction(language, student) {
-  const lang = language === 'tl' ? 'Tagalog (Filipino)' : 'English';
+  const lang = REPLY_LANGUAGES[language] || 'English';
   const accountRule = student
     ? `- You can see only the STUDENT summary below. Use it to personalise answers: greet them by first name once, compare their declared GWA, course and residency with the track rules in KNOWLEDGE, and answer status questions from their active applications. When you discuss eligibility, add once that QCYDO makes the final decision. If they ask about something the summary does not cover (documents, payout amounts and dates, messages), tell them which portal page to check.`
     : `- You cannot see the user's account, application or payout records. For personal status questions, tell them to sign in and where in the portal to check.`;
@@ -170,4 +181,4 @@ async function chatWithModel(model, contents, language, student) {
   }
 }
 
-module.exports = { chat, isEnabled, GEMINI_CHAT_MODEL };
+module.exports = { chat, isEnabled, GEMINI_CHAT_MODEL, REPLY_LANGUAGES };

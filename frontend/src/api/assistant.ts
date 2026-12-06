@@ -1,4 +1,5 @@
 import api from './axios';
+import type { Language } from '../i18n/languages';
 
 export interface AssistantTurn {
   sender: 'user' | 'assistant';
@@ -12,7 +13,7 @@ export interface AssistantReply {
   message?: string;
 }
 
-export const askAssistant = async (message: string, history: AssistantTurn[], language: 'en' | 'tl') => {
+export const askAssistant = async (message: string, history: AssistantTurn[], language: Language) => {
   const res = await api.post<AssistantReply>('/assistant/chat', { message, history, language }, { timeout: 20000 });
   return res.data;
 };

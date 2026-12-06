@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { isLanguage, languageInfo, MACHINE_NOTE, type Language } from '../i18n/languages';
 
-export type Language = 'en' | 'tl';
+export type { Language };
 
 interface LanguageContextType {
   language: Language;
@@ -11,7 +12,7 @@ interface LanguageContextType {
   isTagalog: boolean;
 }
 
-export const DICTIONARY: Record<Language, Record<string, string>> = {
+export const DICTIONARY: Partial<Record<Language, Record<string, string>>> & Record<'en' | 'tl', Record<string, string>> = {
   en: {
     'nav.home': 'HOME',
     'nav.eservices': 'eSERVICES',
@@ -227,20 +228,21 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
-    const saved = localStorage.getItem('edu_scholar_lang') as Language | null;
-    return saved === 'tl' ? 'tl' : 'en';
+    const saved = localStorage.getItem('edu_scholar_lang');
+    return isLanguage(saved) ? saved : 'en';
   });
 
   useEffect(() => {
     localStorage.setItem('edu_scholar_lang', language);
-    document.documentElement.lang = language === 'tl' ? 'tl-PH' : 'en';
+    const info = languageInfo(language);
+    document.documentElement.lang = info.htmlLang;
     let cancelled = false;
-    if (language === 'tl') {
-      Promise.all([import('../i18n/domTranslator'), import('../i18n/tl')])
+    if (info.load) {
+      Promise.all([import('../i18n/domTranslator'), info.load()])
         .then(([translator, dict]) => {
           if (!cancelled) translator.startTranslating(dict.default);
         })
-        .catch((err) => console.warn('[i18n] Tagalog dictionary failed to load:', err));
+        .catch((err) => console.warn(`[i18n] ${info.name} dictionary failed to load:`, err));
     } else {
       import('../i18n/domTranslator').then((translator) => translator.stopTranslating());
     }
@@ -252,11 +254,16 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     toast.dismiss();
-    toast.info(lang === 'tl' ? DICTIONARY.tl['lang.switchedToast'] : DICTIONARY.en['lang.switchedToast']);
+    const info = languageInfo(lang);
+    if (info.machine) {
+      toast.info(`Language: ${info.name} (${info.native})`, { description: MACHINE_NOTE, duration: 7000 });
+    } else {
+      toast.info(DICTIONARY[lang]?.['lang.switchedToast'] ?? info.switchedToast ?? DICTIONARY.en['lang.switchedToast']);
+    }
   };
 
   const toggleLanguage = () => {
-    const nextLang = language === 'en' ? 'tl' : 'en';
+    const nextLang: Language = language === 'en' ? 'tl' : 'en';
     setLanguage(nextLang);
   };
 

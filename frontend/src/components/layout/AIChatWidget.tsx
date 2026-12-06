@@ -273,7 +273,7 @@ export const AIChatWidget: React.FC = () => {
     let replyText: string | null = null;
     if (aiEnabledRef.current) {
       try {
-        const res = await askAssistant(text, history, lang);
+        const res = await askAssistant(text, history, language);
         if (res.success && res.reply) {
           replyText = res.reply;
           setAiUsed(true);
@@ -343,7 +343,7 @@ export const AIChatWidget: React.FC = () => {
               aria-label={t.lang}
               className="h-8 px-2.5 rounded-full border border-[var(--line)] text-xs font-bold text-[var(--ink-soft)] hover:text-[var(--brand-dark)] hover:border-[var(--brand)] transition-colors cursor-pointer"
             >
-              {lang === 'en' ? 'EN' : 'TL'}
+              {language.toUpperCase()}
             </button>
             <button
               type="button"

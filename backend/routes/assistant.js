@@ -118,7 +118,7 @@ router.post('/chat', assistantLimiter, async (req, res) => {
     const reply = await assistantService.chat({
       message: message.trim(),
       history: cleanHistory,
-      language: language === 'tl' ? 'tl' : 'en',
+      language: Object.prototype.hasOwnProperty.call(assistantService.REPLY_LANGUAGES, language) ? language : 'en',
       student,
     });
     return res.json({ success: true, reply });
