@@ -9,17 +9,16 @@ import {
   ArrowLeft,
   Building2,
 } from 'lucide-react';
-import { getMyApplications, resubmitApplicationDocument } from '../api/applications';
+import { getMyApplications } from '../api/applications';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { Modal } from '../components/ui/Modal';
 import { formatCurrency, formatDate } from '../utils/cn';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { toast } from 'sonner';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
 import { ExamSchedulePermitModal } from '../components/common/ExamSchedulePermitModal';
+import { ResubmitDocumentsModal } from '../components/student/ResubmitDocumentsModal';
 
 type FileSource = { document_count?: number | string; documents_submitted?: unknown; form_data?: unknown };
 
@@ -128,9 +127,6 @@ export const ApplicationsPage: React.FC = () => {
   const [examPermitApp, setExamPermitApp] = useState<any | null>(null);
 
   const [resubmitModalApp, setResubmitModalApp] = useState<any | null>(null);
-  const [resubmitFile, setResubmitFile] = useState<File | null>(null);
-  const [resubmitCategory, setResubmitCategory] = useState('Proof of Income / Indigency');
-  const [isSubmittingDoc, setIsSubmittingDoc] = useState(false);
 
   const isCertificateRoute = location.pathname.includes('/certificate');
 
@@ -192,58 +188,6 @@ export const ApplicationsPage: React.FC = () => {
   useEffect(() => {
     load();
   }, []);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const f = e.target.files[0];
-      if (f.size > 10 * 1024 * 1024) {
-        toast.error('File size exceeds 10MB limit');
-        return;
-      }
-      setResubmitFile(f);
-    }
-  };
-
-  const handleExecuteResubmission = async () => {
-    if (!resubmitModalApp || !resubmitFile) {
-      toast.error('Please choose a file to upload');
-      return;
-    }
-
-    try {
-      setIsSubmittingDoc(true);
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const fileData = reader.result as string;
-          await resubmitApplicationDocument(resubmitModalApp.id, {
-            documentId: resubmitCategory.toLowerCase().replace(/\s+/g, '_'),
-            name: resubmitFile.name,
-            size: `${(resubmitFile.size / (1024 * 1024)).toFixed(2)} MB`,
-            fileData,
-            category: resubmitCategory,
-          });
-
-          toast.success('Document Resubmitted Successfully!', {
-            description: `Your ${resubmitCategory} has been re-uploaded. Application status returned to "Under Review".`,
-            duration: 8000,
-          });
-
-          setResubmitModalApp(null);
-          setResubmitFile(null);
-          load();
-        } catch (apiErr: any) {
-          toast.error(apiErr.response?.data?.message || 'Failed to submit document. Please try again.');
-        } finally {
-          setIsSubmittingDoc(false);
-        }
-      };
-      reader.readAsDataURL(resubmitFile);
-    } catch (err: any) {
-      toast.error('File reading failed: ' + err.message);
-      setIsSubmittingDoc(false);
-    }
-  };
 
   const isStaffOrCoordinator = user?.role === 'school_coordinator' || user?.role === 'admin' || user?.role === 'system_admin' || user?.role === 'supervisor';
   const partnerSchoolRoute = user?.role === 'school_coordinator' ? '/school/partner-schools' : '/admin/partner-schools';
@@ -410,12 +354,11 @@ export const ApplicationsPage: React.FC = () => {
                       size="sm"
                       onClick={() => {
                         setResubmitModalApp(app);
-                        setResubmitFile(null);
                       }}
                       className="bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white font-bold text-xs shrink-0 shadow-xs flex items-center gap-1.5"
                     >
                       <UploadCloud className="h-4 w-4" />
-                      Resubmit Missing Document
+                      Resubmit Missing Documents
                     </Button>
                   </div>
                 )}
@@ -529,69 +472,15 @@ export const ApplicationsPage: React.FC = () => {
       </div>
 
       {resubmitModalApp && (
-        <Modal
-          isOpen={!!resubmitModalApp}
+        <ResubmitDocumentsModal
+          app={resubmitModalApp}
           onClose={() => setResubmitModalApp(null)}
-          title="Dedicated Correction Dashboard (Phase 4 Sub-Flow)"
-          description={`Application Code: ${resubmitModalApp.id} • Retains all prior entries; upload replacement only`}
-          footer={
-            <div className="flex items-center justify-end gap-2 w-full pt-2">
-              <Button variant="outline" size="sm" onClick={() => setResubmitModalApp(null)} disabled={isSubmittingDoc}>
-                Cancel
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleExecuteResubmission}
-                disabled={isSubmittingDoc || !resubmitFile}
-                className="bg-[var(--warn)] hover:bg-[color-mix(in_srgb,var(--warn)_85%,black)] text-white font-bold"
-              >
-                {isSubmittingDoc ? 'Uploading & Verifying...' : 'Submit Replacement Document'}
-              </Button>
-            </div>
-          }
-        >
-          <div className="space-y-4 text-xs">
-            <div className="p-3 bg-[var(--warn-soft)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] rounded-[var(--gs-radius-sm)] text-[var(--ink)] ">
-              <p className="font-bold">Evaluator Request:</p>
-              <p className="text-[11px] mt-0.5">
-                {resubmitModalApp.notes || 'Please upload a clearer, certified copy of the requested document to proceed with evaluation.'}
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-bold text-[var(--ink)] ">Requirement Category *</label>
-              <select
-                value={resubmitCategory}
-                onChange={(e) => setResubmitCategory(e.target.value)}
-                className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs font-semibold outline-none focus:ring-2 focus:ring-amber-500"
-              >
-                <option value="Proof of Income / Indigency">Proof of Income / Indigency (ITR or Barangay Certificate)</option>
-                <option value="Academic Transcript / Certified Grades">Academic Transcript / Certified Grades (COG / Form 137)</option>
-                <option value="Valid School ID / QC Resident ID">Valid School ID / QC Resident ID</option>
-                <option value="Barangay Certificate of Residency">Barangay Certificate of Residency</option>
-                <option value="Certificate of Enrollment">Certificate of Enrollment (Unlisted School)</option>
-              </select>
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-bold text-[var(--ink)] ">Select Replacement File (PDF, PNG, JPG - Max 10MB) *</label>
-              <input
-                type="file"
-                accept=".pdf,.png,.jpg,.jpeg"
-                onChange={handleFileChange}
-                className="w-full p-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface)] text-xs outline-none cursor-pointer"
-              />
-              {resubmitFile && (
-                <p className="text-[11px] text-[var(--ok)] font-bold mt-1">
-                  Selected: {resubmitFile.name} ({(resubmitFile.size / (1024 * 1024)).toFixed(2)} MB)
-                </p>
-              )}
-            </div>
-          </div>
-        </Modal>
+          onDone={() => {
+            setResubmitModalApp(null);
+            load();
+          }}
+        />
       )}
-
 
       {examPermitApp && (
         <ExamSchedulePermitModal

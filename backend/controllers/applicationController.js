@@ -658,7 +658,11 @@ const sendAwardCertificate = async (req, res) => {
 const resubmitDocument = async (req, res) => {
   try {
     const { pool } = require('../config/db');
-    const { documentId, name, size, fileData, category } = req.body;
+    // A correction can need several files. The client sends them one per request (to stay
+    // under the host's request size limit) with finalize: false, and finalize: true (or
+    // omitted) on the last one. Only the last one re-queues the application and notifies staff.
+    const { documentId, name, size, fileData, category, finalize, batchNames } = req.body;
+    const isFinal = finalize !== false;
     const appId = req.params.id;
 
     const appRes = await pool.query('SELECT * FROM applications WHERE id = $1', [appId]);
@@ -694,7 +698,12 @@ const resubmitDocument = async (req, res) => {
       ]
     );
 
-    const updatedNotes = `Document [${docName}] resubmitted on ${new Date().toLocaleDateString('en-US')}. Re-queued for QCYDO Committee evaluation.`;
+    if (!isFinal) {
+      return res.json({ success: true, message: `Document "${docName}" uploaded.`, applicationId: appId, newStatus: application.status });
+    }
+
+    const names = Array.isArray(batchNames) && batchNames.length > 0 ? batchNames.map(String) : [docName];
+    const updatedNotes = `${names.length === 1 ? 'Document' : 'Documents'} [${names.join(', ')}] resubmitted on ${new Date().toLocaleDateString('en-US')}. Re-queued for QCYDO Committee evaluation.`;
     await pool.query(
       `UPDATE applications
        SET status = 'Under Review',
@@ -713,7 +722,7 @@ const resubmitDocument = async (req, res) => {
           [
             admin.id,
             `📄 Amended Document Uploaded: ${application.title || application.program_name}`,
-            `Applicant ${req.user.name || 'Student'} resubmitted ${docName} for Application #${application.id}.`
+            `Applicant ${req.user.name || 'Student'} resubmitted ${names.join(', ')} for Application #${application.id}.`
           ]
         );
       }
@@ -723,7 +732,8 @@ const resubmitDocument = async (req, res) => {
 
     res.json({
       success: true,
-      message: `Document "${docName}" successfully resubmitted! Your application status has been returned to "Under Review".`,
+      message: `${names.length === 1 ? `Document "${docName}"` : `${names.length} documents`} successfully resubmitted! Your application status has been returned to "Under Review".`,
+      newStatus: 'Under Review',
       applicationId: appId,
     });
   } catch (error) {

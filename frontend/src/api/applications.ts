@@ -63,7 +63,17 @@ export const updateApplicationStatus = async (
 
 export const resubmitApplicationDocument = (
   id: string | number,
-  payload: { documentId: string; name: string; size?: string; fileData?: string; category?: string }
+  payload: {
+    documentId: string;
+    name: string;
+    size?: string;
+    fileData?: string;
+    category?: string;
+    /** false for every file of a multi-file correction except the last. */
+    finalize?: boolean;
+    /** On the last file: every file name in the correction, for the reviewer note. */
+    batchNames?: string[];
+  }
 ) => {
   return api.post<{ success: boolean; message: string; newStatus: string }>(`/applications/${id}/resubmit-document`, payload);
 };
