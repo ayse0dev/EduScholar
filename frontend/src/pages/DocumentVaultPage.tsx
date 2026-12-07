@@ -12,6 +12,17 @@ import { formatDate } from '../utils/cn';
 import { useAuth } from '../context/AuthContext';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
 
+// Same rule as backend/utils/documentStatus.js: files attached to an application are
+// only verified once staff move the application past document review.
+const STILL_IN_REVIEW = ['draft', 'submitted', 'encoded', 'pending', 'under review', 'in review', 'reviewing', 'document review', 'action_required', 'action required', 'resubmitted', 'withdrawn', 'cancelled'];
+const REJECTED = ['rejected', 'disapproved', 'denied', 'not eligible', 'ineligible'];
+const statusFromApplication = (appStatus: unknown): VaultDocument['status'] => {
+  const s = String(appStatus || '').toLowerCase().trim();
+  if (REJECTED.includes(s)) return 'rejected';
+  if (!s || STILL_IN_REVIEW.includes(s)) return 'pending';
+  return 'verified';
+};
+
 export const DocumentVaultPage: React.FC = () => {
   const { user } = useAuth();
   const [documents, setDocuments] = useState<VaultDocument[]>([]);
@@ -56,7 +67,7 @@ export const DocumentVaultPage: React.FC = () => {
                   name: d.name || `${d.category || 'Attachment'}.pdf`,
                   category: d.category || 'Application Requirement',
                   uploadDate: d.uploadedAt || app.submission_date || app.created_at?.split('T')[0] || new Date().toISOString().split('T')[0],
-                  status: (app.status === 'approved' ? 'verified' : app.status === 'rejected' ? 'rejected' : 'verified') as VaultDocument['status'],
+                  status: statusFromApplication(app.status),
                   size: d.size || '1.8 MB',
                 });
               });
@@ -289,7 +300,13 @@ export const DocumentVaultPage: React.FC = () => {
               <p className="font-heading font-bold text-2xl text-[var(--ok)] mt-0.5">
                 {documents.filter((d) => d.status === 'verified').length} / {documents.length} Verified
               </p>
-              <p className="text-[11px] text-[var(--ok)] font-semibold mt-1">Reviewed by Financial Aid</p>
+              {documents.some((d) => d.status === 'pending') ? (
+                <p className="text-[11px] text-[var(--warn)] font-semibold mt-1">
+                  {documents.filter((d) => d.status === 'pending').length} waiting for review by the scholarship office
+                </p>
+              ) : (
+                <p className="text-[11px] text-[var(--ok)] font-semibold mt-1">Reviewed by the scholarship office</p>
+              )}
             </div>
             <div className="h-10 w-10 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center border border-[color-mix(in_srgb,var(--ok)_30%,transparent)] ">
               <CheckCircle2 className="h-5 w-5" />

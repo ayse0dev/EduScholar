@@ -83,7 +83,7 @@ const create = async (data) => {
         data.name || 'Attachment.pdf',
         data.category || 'general',
         data.upload_date || new Date().toISOString().split('T')[0],
-        data.status || 'verified',
+        data.status || 'pending',
         data.size || '1.2 MB',
         data.file_path || null,
         data.file_data || null,

@@ -590,6 +590,24 @@ async function ensureTablesForPool(targetPool, label) {
       console.log(`[db] Accredited partner schools catalog synchronized on ${label}.`);
     }
 
+    // Uploads used to be saved as 'verified' straight away. Put documents of applications
+    // that staff have not decided on yet back to 'pending' (see utils/documentStatus.js).
+    try {
+      const { STILL_IN_REVIEW } = require('../utils/documentStatus');
+      const reset = await targetPool.query(
+        `UPDATE documents d SET status = 'pending'
+           FROM applications a
+          WHERE d.application_id = a.id
+            AND d.status = 'verified'
+            AND d.category <> 'award_certificate'
+            AND lower(trim(a.status)) = ANY($1::text[])`,
+        [STILL_IN_REVIEW]
+      );
+      if (reset.rowCount) console.log(`[db] ${reset.rowCount} unreviewed document(s) set back to pending on ${label}.`);
+    } catch (docErr) {
+      console.warn(`[db] Document status reset (${label}) warning:`, docErr.message);
+    }
+
     // Keep realtime notifications under Postgres's 8000-byte NOTIFY limit (see db/realtimeNotify.js).
     try {
       await require('../db/realtimeNotify').migrateRealtimeNotify(targetPool);

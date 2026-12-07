@@ -544,6 +544,14 @@ const updateStatus = async (req, res) => {
     });
     if (!application) return res.status(404).json({ message: 'Application not found' });
 
+    // The staff decision on the application is what verifies (or rejects) its documents.
+    try {
+      const { pool } = require('../config/db');
+      await require('../utils/documentStatus').syncDocumentsWithApplication(pool, application.id, status);
+    } catch (docErr) {
+      console.warn('[applicationController] Document status sync note:', docErr.message);
+    }
+
     try {
       const { broadcast } = require('../realtime/socketServer');
       broadcast({
@@ -685,7 +693,7 @@ const resubmitDocument = async (req, res) => {
 
     await pool.query(
       `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, file_data, mime_type)
-       VALUES ($1, $2, $3, $4, CURRENT_DATE, 'verified', $5, $6, $7, $8)`,
+       VALUES ($1, $2, $3, $4, CURRENT_DATE, 'pending', $5, $6, $7, $8)`,
       [
         req.user.id,
         appId,
