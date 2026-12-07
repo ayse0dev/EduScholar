@@ -26,6 +26,8 @@ import { InteractiveBackground } from '../../components/public/InteractiveBackgr
 import { ScrollMotion } from '../../components/public/ScrollMotion';
 import { AIChatWidget } from '../../components/layout/AIChatWidget';
 import { CampusAidPreview } from '../../components/public/CampusAidPreview';
+import { ProjectsShowcase } from '../../components/public/ProjectsShowcase';
+import { useLanguage } from '../../context/LanguageContext';
 import api from '../../services/api';
 
 const FALLBACK_STATS = { totalScholars: '50,000+', maxGrant: '₱160,000', digitalProcessing: '100%', activeProgramsCount: 12 };
@@ -110,6 +112,8 @@ const CHANNELS = [
 
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
+  const { isTagalog } = useLanguage();
+  const L = (en: string, tl: string) => (isTagalog ? tl : en);
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState(FALLBACK_STATS);
@@ -407,7 +411,33 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="landing-section landing-section-alt landing-section-gsap">
+        <section id="projects" className="landing-section landing-section-alt landing-section-gsap">
+          <div className="gs-container">
+            <div className="landing-section-heading">
+              <span className="section-eyebrow">{L('EduScholar in action', 'EduScholar sa aksyon')}</span>
+              <h2>{L('Out in the community, for students', 'Nasa komunidad, para sa mga estudyante')}</h2>
+              <p>
+                {L(
+                  'We go to campuses and city events to explain the programs, help with requirements and answer questions face to face, so no qualified student misses out.',
+                  'Pumupunta kami sa mga kampus at event ng lungsod para ipaliwanag ang mga programa, tumulong sa requirements at sumagot ng tanong nang harapan, para walang kwalipikadong estudyanteng maiwan.'
+                )}
+              </p>
+            </div>
+            <ProjectsShowcase />
+            <p className="mt-5 text-center text-sm text-[var(--ink-soft)]">
+              {L('Want us at your school or barangay event?', 'Gusto mo ba kaming imbitahan sa event ng paaralan o barangay ninyo?')}{' '}
+              <Link to="/contact" className="font-bold text-[var(--brand)] hover:text-[var(--brand-dark)]">
+                {L('Send us a request', 'Magpadala ng request')}
+              </Link>
+              {' · '}
+              <Link to="/announcements" className="font-bold text-[var(--brand)] hover:text-[var(--brand-dark)]">
+                {L('See announcements', 'Tingnan ang mga anunsyo')}
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="cta-band landing-cta">
               <div>
