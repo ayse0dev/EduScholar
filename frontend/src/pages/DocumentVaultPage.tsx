@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { UploadCloud, FileText, Trash2, Download, Eye, Search, HardDrive, CheckCircle2, AlertCircle } from 'lucide-react';
+import { UploadCloud, FileText, Trash2, Eye, Search, HardDrive, CheckCircle2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { getMyDocuments, createDocument, deleteDocument } from '../api/documents';
 import { getMyApplications } from '../api/applications';
@@ -11,8 +11,8 @@ import { Modal } from '../components/ui/Modal';
 import { formatDate } from '../utils/cn';
 import { useAuth } from '../context/AuthContext';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
-import { VaultDocumentPreview } from '../components/student/VaultDocumentPreview';
-import { downloadVaultDocument } from '../utils/vaultFiles';
+import { useNavigate } from 'react-router-dom';
+import { canOpenFile } from '../utils/vaultFiles';
 
 const readAsDataUrl = (file: File) =>
   new Promise<string>((resolve, reject) => {
@@ -58,7 +58,7 @@ export const DocumentVaultPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
   
-  const [previewDoc, setPreviewDoc] = useState<VaultDocument | null>(null);
+  const navigate = useNavigate();
   const [showAwardCertModal, setShowAwardCertModal] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
@@ -209,8 +209,12 @@ export const DocumentVaultPage: React.FC = () => {
     setDeleteTargetId(null);
   };
 
-  const handleDownload = (doc: VaultDocument) => {
-    void downloadVaultDocument(doc);
+  const openDocument = (doc: VaultDocument) => {
+    if (!canOpenFile(doc)) {
+      toast.info('Only the details of this attachment were saved with your application, not the file itself, so it can’t be previewed.');
+      return;
+    }
+    navigate(`/documents/${doc.id}/view`);
   };
 
   const filteredDocs = documents.filter((doc) => {
@@ -417,20 +421,13 @@ export const DocumentVaultPage: React.FC = () => {
                             if (doc.category === 'award_certificate' || doc.name.toLowerCase().includes('official_scholar_award_certificate') || doc.name.toLowerCase().includes('scholar_award')) {
                               setShowAwardCertModal(true);
                             } else {
-                              setPreviewDoc(doc);
+                              openDocument(doc);
                             }
                           }}
                           title="Preview Document"
                           className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--brand)] hover:bg-[var(--brand-soft)] transition-colors cursor-pointer"
                         >
                           <Eye className="h-4 w-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDownload(doc)}
-                          title="Download Document"
-                          className="p-1.5 rounded-lg text-[var(--ink-soft)] hover:text-[var(--ok)] hover:bg-[var(--ok-soft)] transition-colors cursor-pointer"
-                        >
-                          <Download className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => setDeleteTargetId(doc.id)}
@@ -524,8 +521,6 @@ export const DocumentVaultPage: React.FC = () => {
           </form>
         </Modal>
       )}
-
-      {previewDoc && <VaultDocumentPreview key={previewDoc.id} doc={previewDoc} onClose={() => setPreviewDoc(null)} />}
 
       {deleteTargetId && (
         <Modal

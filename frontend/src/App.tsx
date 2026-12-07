@@ -29,6 +29,7 @@ import { KeepQueryRedirect } from './components/auth/KeepQueryRedirect';
 import { ScholarshipApplyPage } from './pages/ScholarshipApplyPage';
 import { ApplicationsPage } from './pages/ApplicationsPage';
 import { DocumentVaultPage } from './pages/DocumentVaultPage';
+import { DocumentViewerPage } from './pages/DocumentViewerPage';
 import { MessagesPage } from './pages/MessagesPage';
 import { CalendarPage } from './pages/CalendarPage';
 import { NotificationsPage } from './pages/NotificationsPage';
@@ -146,6 +147,10 @@ export function App() {
           <Route path="/student/renewal" element={<OneClickRenewalPage />} />
 
           <Route element={<ProtectedRoute />}>
+            {/* Full-page file viewer, outside the portal layout so the file gets the whole screen. */}
+            <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+              <Route path="/documents/:id/view" element={<SessionTimeoutWrapper><DocumentViewerPage /></SessionTimeoutWrapper>} />
+            </Route>
             <Route element={<SessionTimeoutWrapper><AppLayout /></SessionTimeoutWrapper>}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/admin/dashboard" element={<DashboardPage />} />
