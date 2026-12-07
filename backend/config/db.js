@@ -589,6 +589,13 @@ async function ensureTablesForPool(targetPool, label) {
       }
       console.log(`[db] Accredited partner schools catalog synchronized on ${label}.`);
     }
+
+    // Keep realtime notifications under Postgres's 8000-byte NOTIFY limit (see db/realtimeNotify.js).
+    try {
+      await require('../db/realtimeNotify').migrateRealtimeNotify(targetPool);
+    } catch (notifyErr) {
+      console.warn(`[db] Realtime notify function update (${label}) warning:`, notifyErr.message);
+    }
   } catch (err) {
     console.warn(`[db] ensureTablesForPool (${label}) warning:`, err.message);
   }

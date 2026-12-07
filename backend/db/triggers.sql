@@ -1,19 +1,38 @@
 CREATE OR REPLACE FUNCTION notify_eduscholar_event()
 RETURNS trigger AS $$
 DECLARE
-  payload JSONB;
+  rec JSONB;
+  payload TEXT;
 BEGIN
-  payload = jsonb_build_object(
+  IF TG_OP = 'DELETE' THEN
+    rec := to_jsonb(OLD);
+  ELSE
+    rec := to_jsonb(NEW);
+  END IF;
+  rec := rec - 'file_data' - 'password' - 'password_hash';
+
+  payload := jsonb_build_object(
     'table', TG_TABLE_NAME,
     'action', TG_OP,
-    'timestamp', CURRENT_TIMESTAMP,
-    'record', CASE 
-      WHEN TG_OP = 'DELETE' THEN row_to_json(OLD)
-      ELSE row_to_json(NEW)
-    END
-  );
+    'record', rec,
+    'timestamp', CURRENT_TIMESTAMP
+  )::text;
 
-  PERFORM pg_notify('eduscholar_events', payload::text);
+  IF octet_length(payload) > 7900 THEN
+    payload := jsonb_build_object(
+      'table', TG_TABLE_NAME,
+      'action', TG_OP,
+      'record', jsonb_build_object('id', rec -> 'id'),
+      'truncated', true,
+      'timestamp', CURRENT_TIMESTAMP
+    )::text;
+  END IF;
+
+  PERFORM pg_notify('eduscholar_events', payload);
+
+  IF TG_OP = 'DELETE' THEN
+    RETURN OLD;
+  END IF;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
