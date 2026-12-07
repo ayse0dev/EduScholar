@@ -48,6 +48,25 @@ const findByUser = async (userId) => {
   }
 };
 
+// The student's vault list: every column except the file itself (which can be megabytes
+// per row), plus has_file so the page knows whether a preview is possible.
+const findSummaryByUser = async (userId) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, user_id, application_id, name, category, upload_date, status, size, file_path, mime_type,
+              expiry_date, created_at, (file_data IS NOT NULL AND file_data <> '') AS has_file
+         FROM documents
+        WHERE user_id = $1
+        ORDER BY upload_date DESC, id DESC`,
+      [userId]
+    );
+    return result.rows;
+  } catch (err) {
+    console.error('[documentModel] findSummaryByUser error:', err.message);
+    return [];
+  }
+};
+
 const findByApplication = async (applicationId) => {
   try {
     const result = await pool.query(
@@ -108,4 +127,4 @@ const remove = async (id) => {
   }
 };
 
-module.exports = { findAll, findByUser, findByApplication, findById, create, remove };
+module.exports = { findAll, findByUser, findSummaryByUser, findByApplication, findById, create, remove };

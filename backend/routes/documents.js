@@ -71,6 +71,7 @@ router.post('/verify', authMiddleware, verifyLimiter, async (req, res) => {
 
 router.get('/', authMiddleware, documentController.getMyDocuments);
 router.post('/', authMiddleware, documentController.createDocument);
+router.get('/:id/file', authMiddleware, documentController.getDocumentFile);
 router.delete('/:id', authMiddleware, documentController.deleteDocument);
 
 module.exports = router;

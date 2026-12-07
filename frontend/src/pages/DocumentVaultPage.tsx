@@ -11,6 +11,30 @@ import { Modal } from '../components/ui/Modal';
 import { formatDate } from '../utils/cn';
 import { useAuth } from '../context/AuthContext';
 import { ScholarshipAwardCertificateModal } from '../components/common/ScholarshipAwardCertificateModal';
+import { VaultDocumentPreview } from '../components/student/VaultDocumentPreview';
+import { downloadVaultDocument } from '../utils/vaultFiles';
+
+const readAsDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(reader.error ?? new Error('Could not read the file'));
+    reader.readAsDataURL(file);
+  });
+
+const fileSizeLabel = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+
+const mapApiDocument = (d: any): VaultDocument => ({
+  id: String(d.id ?? `doc-${Math.random()}`),
+  name: d.name ?? d.file_name ?? 'document.pdf',
+  category: d.category ?? 'Academic Attachment',
+  uploadDate: d.upload_date ?? d.uploaded_at ?? d.created_at ?? new Date().toISOString().split('T')[0],
+  status: (d.status === 'verified' ? 'verified' : d.status === 'rejected' ? 'rejected' : 'pending') as VaultDocument['status'],
+  size: d.size ?? '1.4 MB',
+  expiryDate: d.expiry_date,
+  hasFile: d.has_file ?? Boolean(d.file_data),
+  mimeType: d.mime_type,
+});
 
 // Same rule as backend/utils/documentStatus.js: files attached to an application are
 // only verified once staff move the application past document review.
@@ -68,6 +92,7 @@ export const DocumentVaultPage: React.FC = () => {
                   category: d.category || 'Application Requirement',
                   uploadDate: d.uploadedAt || app.submission_date || app.created_at?.split('T')[0] || new Date().toISOString().split('T')[0],
                   status: statusFromApplication(app.status),
+                  hasFile: false,
                   size: d.size || '1.8 MB',
                 });
               });
@@ -75,15 +100,7 @@ export const DocumentVaultPage: React.FC = () => {
           });
         }
 
-        const apiMapped: VaultDocument[] = apiData.map((d: any) => ({
-          id: d.id ?? `doc-${Math.random()}`,
-          name: d.name ?? d.file_name ?? 'document.pdf',
-          category: d.category ?? 'Academic Attachment',
-          uploadDate: d.upload_date ?? d.uploaded_at ?? d.created_at ?? new Date().toISOString().split('T')[0],
-          status: (d.status === 'verified' ? 'verified' : d.status === 'rejected' ? 'rejected' : 'pending') as VaultDocument['status'],
-          size: d.size ?? '1.4 MB',
-          expiryDate: d.expiry_date,
-        }));
+        const apiMapped: VaultDocument[] = apiData.map(mapApiDocument);
 
         let combined = [...apiMapped, ...appDocs];
 
@@ -131,67 +148,69 @@ export const DocumentVaultPage: React.FC = () => {
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newDocName) {
+    if (!selectedFile) {
+      toast.error('Please choose the file to upload');
+      return;
+    }
+    if (selectedFile.size > 10 * 1024 * 1024) {
+      toast.error('The file is larger than 10 MB');
+      return;
+    }
+    if (!newDocName.trim()) {
       toast.error('Please specify a document name');
       return;
     }
 
+    // Keep the real file extension so the file opens correctly later.
+    const ext = selectedFile.name.includes('.') ? selectedFile.name.slice(selectedFile.name.lastIndexOf('.')) : '';
+    const name = ext && !newDocName.toLowerCase().endsWith(ext.toLowerCase()) ? `${newDocName.trim()}${ext}` : newDocName.trim();
+
     setIsUploading(true);
-    setUploadProgress(15);
-
-    const interval = setInterval(() => {
-      setUploadProgress((prev) => {
-        if (prev >= 90) {
-          clearInterval(interval);
-          return 90;
-        }
-        return prev + 25;
-      });
-    }, 200);
-
-    setTimeout(async () => {
-      clearInterval(interval);
-      setUploadProgress(100);
-
-      const fileSizeStr = selectedFile ? `${(selectedFile.size / (1024 * 1024)).toFixed(1)} MB` : '1.8 MB';
-      const tempDoc: VaultDocument = {
-        id: `doc-${Date.now()}`,
-        name: newDocName.toLowerCase().endsWith('.pdf') || newDocName.toLowerCase().endsWith('.png') ? newDocName : `${newDocName}.pdf`,
+    setUploadProgress(25);
+    try {
+      const fileData = await readAsDataUrl(selectedFile);
+      setUploadProgress(60);
+      const res = await createDocument({
+        name,
         category: newCategory,
-        uploadDate: new Date().toISOString().split('T')[0],
-        status: 'pending',
-        size: fileSizeStr,
-      };
-
-      try {
-        await createDocument({ name: tempDoc.name, category: tempDoc.category });
-      } catch {
-      }
-
-      setDocuments([tempDoc, ...documents]);
-      setIsUploading(false);
-      setUploadProgress(0);
+        size: fileSizeLabel(selectedFile.size),
+        fileData,
+        mimeType: selectedFile.type || undefined,
+      });
+      setUploadProgress(100);
+      setDocuments((prev) => [{ ...mapApiDocument(res.data), hasFile: true }, ...prev]);
       setShowUploadModal(false);
       setNewDocName('');
       setSelectedFile(null);
-      toast.success('Document uploaded successfully and queued for verification!');
-    }, 1000);
+      toast.success('Document uploaded. It will show as Pending review until the scholarship office checks it.');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Upload failed. Please try again.');
+    } finally {
+      setIsUploading(false);
+      setUploadProgress(0);
+    }
   };
 
   const confirmDelete = async () => {
     if (!deleteTargetId) return;
     const target = documents.find((d) => d.id === deleteTargetId);
-    setDocuments(documents.filter((d) => d.id !== deleteTargetId));
-    try {
-      await deleteDocument(deleteTargetId);
-    } catch {
+    // Application form attachments are not rows of their own, so there is nothing to delete on the server.
+    if (/^\d+$/.test(deleteTargetId)) {
+      try {
+        await deleteDocument(deleteTargetId);
+      } catch (err: any) {
+        toast.error(err?.response?.data?.message || 'Could not delete the document. Please try again.');
+        setDeleteTargetId(null);
+        return;
+      }
     }
+    setDocuments((prev) => prev.filter((d) => d.id !== deleteTargetId));
     toast.success(`Deleted ${target?.name ?? 'document'}`);
     setDeleteTargetId(null);
   };
 
   const handleDownload = (doc: VaultDocument) => {
-    toast.info(`Downloading ${doc.name}...`);
+    void downloadVaultDocument(doc);
   };
 
   const filteredDocs = documents.filter((doc) => {
@@ -506,33 +525,7 @@ export const DocumentVaultPage: React.FC = () => {
         </Modal>
       )}
 
-      {previewDoc && (
-        <Modal
-          isOpen={!!previewDoc}
-          onClose={() => setPreviewDoc(null)}
-          title={`Document Preview: ${previewDoc.name}`}
-          description={`Category: ${previewDoc.category} | Uploaded: ${formatDate(previewDoc.uploadDate)}`}
-        >
-          <div className="space-y-4 text-xs">
-            <div className="bg-slate-900 text-slate-100 p-6 rounded-[var(--gs-radius)] flex flex-col items-center justify-center space-y-3 min-h-[220px]">
-              <FileText className="h-12 w-12 text-blue-400" />
-              <p className="font-bold text-sm">{previewDoc.name}</p>
-              <p className="text-[var(--ink-soft)] text-[11px]">AES-256 Encrypted PDF Preview Container</p>
-              <Badge variant={previewDoc.status === 'verified' ? 'success' : 'warning'}>
-                {previewDoc.status.toUpperCase()}
-              </Badge>
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <Button variant="outline" size="sm" onClick={() => setPreviewDoc(null)}>
-                Close
-              </Button>
-              <Button variant="primary" size="sm" onClick={() => handleDownload(previewDoc)} leftIcon={<Download className="h-3.5 w-3.5" />}>
-                Download File
-              </Button>
-            </div>
-          </div>
-        </Modal>
-      )}
+      {previewDoc && <VaultDocumentPreview key={previewDoc.id} doc={previewDoc} onClose={() => setPreviewDoc(null)} />}
 
       {deleteTargetId && (
         <Modal

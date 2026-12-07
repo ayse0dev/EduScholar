@@ -174,6 +174,9 @@ export interface VaultDocument {
   size: string;
   file_path?: string;
   expiryDate?: string;
+  /** True when the uploaded file itself is stored and can be previewed or downloaded. */
+  hasFile?: boolean;
+  mimeType?: string;
 }
 
 export interface AppNotification {

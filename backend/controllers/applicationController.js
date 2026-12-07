@@ -685,7 +685,9 @@ const resubmitDocument = async (req, res) => {
 
     let mimeType = 'application/pdf';
     const docName = name || 'Resubmitted_Document.pdf';
-    if (docName.endsWith('.jfif') || docName.endsWith('.jpg') || docName.endsWith('.jpeg') || docName.endsWith('.png')) {
+    if (docName.toLowerCase().endsWith('.png')) {
+      mimeType = 'image/png';
+    } else if (/\.(jfif|jpe?g)$/i.test(docName)) {
       mimeType = 'image/jpeg';
     } else if (docName.endsWith('.json')) {
       mimeType = 'application/json';

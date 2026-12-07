@@ -15,7 +15,7 @@ const getMyDocuments = async (req, res) => {
       return res.json(allDocs);
     }
 
-    const documents = await documentModel.findByUser(req.user.id);
+    const documents = await documentModel.findSummaryByUser(req.user.id);
     res.json(documents);
   } catch (error) {
     console.error('[documentController] getMyDocuments error:', error);
@@ -44,8 +44,44 @@ const createDocument = async (req, res) => {
   }
 };
 
+const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator', 'supervisor'];
+const canAccess = (user, doc) => doc && (Number(doc.user_id) === Number(user.id) || STAFF_ROLES.includes(user.role));
+
+const MIME_BY_EXT = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', jfif: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+
+// Sends the stored file itself, for the vault's preview and download.
+// file_data holds a data URL ("data:<type>;base64,<data>") or, for older rows, bare base64.
+const getDocumentFile = async (req, res) => {
+  try {
+    const doc = await documentModel.findById(req.params.id);
+    if (!doc) return res.status(404).json({ message: 'Document not found' });
+    if (!canAccess(req.user, doc)) return res.status(403).json({ message: 'You cannot open this document' });
+
+    const raw = String(doc.file_data || '');
+    if (!raw) return res.status(404).json({ message: 'No file was stored for this document', code: 'NO_FILE' });
+    const match = raw.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
+    const ext = String(doc.name || '').split('.').pop().toLowerCase();
+    const type = (match && match[1]) || MIME_BY_EXT[ext] || doc.mime_type || 'application/octet-stream';
+    const body = match ? (match[2] ? Buffer.from(match[3], 'base64') : Buffer.from(decodeURIComponent(match[3]))) : Buffer.from(raw, 'base64');
+
+    const safeName = String(doc.name || 'document').replace(/["\r\n]/g, '');
+    res.setHeader('Content-Type', type);
+    res.setHeader('Content-Length', body.length);
+    res.setHeader('Content-Disposition', `${req.query.download ? 'attachment' : 'inline'}; filename="${safeName}"`);
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.send(body);
+  } catch (error) {
+    console.error('[documentController] getDocumentFile error:', error);
+    res.status(500).json({ message: 'Server error opening document' });
+  }
+};
+
 const deleteDocument = async (req, res) => {
   try {
+    const doc = await documentModel.findById(req.params.id);
+    if (!doc) return res.status(404).json({ message: 'Document not found' });
+    if (!canAccess(req.user, doc)) return res.status(403).json({ message: 'You cannot delete this document' });
     const removed = await documentModel.remove(req.params.id);
     if (!removed) return res.status(404).json({ message: 'Document not found' });
     res.json({ message: 'Document deleted', id: removed.id });
@@ -55,4 +91,4 @@ const deleteDocument = async (req, res) => {
   }
 };
 
-module.exports = { getMyDocuments, createDocument, deleteDocument };
+module.exports = { getMyDocuments, createDocument, deleteDocument, getDocumentFile };
