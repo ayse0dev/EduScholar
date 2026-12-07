@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Expand, MapPin, Pause, Play, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 // Photos from EduScholar outreach activities. The originals are kept in the
@@ -15,6 +15,8 @@ interface ProjectPhoto {
 }
 
 type Lang = (en: string, tl: string) => string;
+
+const SLIDE_MS = 5000;
 
 const photos = (L: Lang): ProjectPhoto[] => [
   {
@@ -59,55 +61,31 @@ const photos = (L: Lang): ProjectPhoto[] => [
   },
 ];
 
-function PhotoCard({
-  photo,
-  large = false,
-  openLabel,
-  onOpen,
-}: {
-  photo: ProjectPhoto;
-  large?: boolean;
-  openLabel: string;
-  onOpen: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className={`group relative block w-full overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] text-left shadow-[var(--shadow-sm)] cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] ${
-        large ? 'lg:h-full' : ''
-      }`}
-      aria-label={`${photo.title}. ${openLabel}`}
-    >
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        loading="lazy"
-        decoding="async"
-        className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${large ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[4/3]'}`}
-      />
-      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-4 pt-14 text-white">
-        <span className="block font-heading font-bold leading-snug text-base sm:text-lg">{photo.title}</span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-white/85">
-          <span className="inline-flex items-center gap-1">
-            <MapPin size={12} aria-hidden="true" /> {photo.place}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <CalendarDays size={12} aria-hidden="true" /> {photo.date}
-          </span>
-        </span>
-        {large && <span className="mt-2 hidden text-sm leading-relaxed text-white/90 sm:block">{photo.body}</span>}
-      </span>
-    </button>
-  );
-}
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function ProjectsShowcase() {
   const { isTagalog } = useLanguage();
   const L: Lang = (en, tl) => (isTagalog ? tl : en);
   const PHOTOS = photos(L);
+  const count = PHOTOS.length;
+
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [hovering, setHovering] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchX = useRef<number | null>(null);
+
+  const go = (i: number) => setIndex(((i % count) + count) % count);
+
+  // Auto-advance. Waits while the pointer is over the slider, while the viewer is open,
+  // or when the visitor paused it. Restarts the wait whenever the slide changes.
+  useEffect(() => {
+    if (!playing || hovering || open !== null) return;
+    const t = window.setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
+    return () => window.clearTimeout(t);
+  }, [index, playing, hovering, open, count]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -116,19 +94,113 @@ export function ProjectsShowcase() {
     if (open === null && dialog.open) dialog.close();
   }, [open]);
 
-  const step = (delta: number) => setOpen((i) => (i === null ? i : (i + delta + PHOTOS.length) % PHOTOS.length));
+  const step = (delta: number) => setOpen((i) => (i === null ? i : (i + delta + count) % count));
   const current = open === null ? null : PHOTOS[open];
-  const [featured, ...rest] = PHOTOS;
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-        <div className="sm:col-span-2 lg:row-span-2">
-          <PhotoCard photo={featured} large openLabel={L('Open photo', 'Buksan ang larawan')} onOpen={() => setOpen(0)} />
+      <div
+        className="relative overflow-hidden border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={L('EduScholar activity photos', 'Mga larawan ng aktibidad ng EduScholar')}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        }}
+      >
+        <div
+          className="flex h-[clamp(300px,58vw,680px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {PHOTOS.map((photo, i) => (
+            <div
+              key={photo.src}
+              className="relative h-full w-full shrink-0"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} / ${count}: ${photo.title}`}
+              inert={i !== index}
+            >
+              {/* Blurred copy fills the frame so the whole photo shows without black bars. */}
+              <img src={photo.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
+              <button
+                type="button"
+                onClick={() => setOpen(i)}
+                className="group relative block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                aria-label={`${photo.title}. ${L('Open photo', 'Buksan ang larawan')}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
+                <span className="absolute right-3 top-3 hidden h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100 sm:grid">
+                  <Expand size={16} aria-hidden="true" />
+                </span>
+              </button>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-5 pb-12 pt-20 text-white sm:px-8 sm:pb-14">
+                <p className="m-0 font-heading text-xl font-bold leading-snug sm:text-3xl">{photo.title}</p>
+                <p className="m-0 mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-white/85 sm:text-sm">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={14} aria-hidden="true" /> {photo.place}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CalendarDays size={14} aria-hidden="true" /> {photo.date}
+                  </span>
+                </p>
+                <p className="m-0 mt-2 hidden max-w-3xl text-sm leading-relaxed text-white/90 sm:block sm:text-base">{photo.body}</p>
+              </div>
+            </div>
+          ))}
         </div>
-        {rest.map((photo, i) => (
-          <PhotoCard key={photo.src} photo={photo} openLabel={L('Open photo', 'Buksan ang larawan')} onOpen={() => setOpen(i + 1)} />
-        ))}
+
+        <button
+          type="button"
+          onClick={() => go(index - 1)}
+          className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
+          aria-label={L('Previous photo', 'Nakaraang larawan')}
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          type="button"
+          onClick={() => go(index + 1)}
+          className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
+          aria-label={L('Next photo', 'Susunod na larawan')}
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-2">
+          {PHOTOS.map((photo, i) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => go(i)}
+              className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${i === index ? 'w-8 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
+              aria-label={`${L('Show photo', 'Ipakita ang larawan')} ${i + 1}: ${photo.title}`}
+              aria-current={i === index}
+            />
+          ))}
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            className="ml-2 grid h-7 w-7 place-items-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
+            aria-label={playing ? L('Pause slideshow', 'I-pause ang slideshow') : L('Play slideshow', 'I-play ang slideshow')}
+          >
+            {playing ? <Pause size={13} /> : <Play size={13} />}
+          </button>
+        </div>
       </div>
 
       <dialog
@@ -142,7 +214,7 @@ export function ProjectsShowcase() {
           if (e.key === 'ArrowLeft') step(-1);
         }}
         aria-label={current ? current.title : undefined}
-        className="m-auto w-[min(1100px,calc(100vw-1.5rem))] max-h-[calc(100vh-1.5rem)] overflow-auto rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] p-0 text-[var(--ink)] shadow-2xl backdrop:bg-black/75"
+        className="m-auto w-[min(1100px,calc(100vw-1.5rem))] max-h-[calc(100vh-1.5rem)] overflow-auto rounded-none border border-[var(--line)] bg-[var(--surface)] p-0 text-[var(--ink)] shadow-2xl backdrop:bg-black/75"
       >
         {current && (
           <figure className="m-0">
@@ -183,7 +255,7 @@ export function ProjectsShowcase() {
                   <CalendarDays size={13} aria-hidden="true" /> {current.date}
                 </span>
                 <span>
-                  {open! + 1} / {PHOTOS.length}
+                  {open! + 1} / {count}
                 </span>
               </p>
               <p className="m-0 mt-3 text-sm leading-relaxed">{current.body}</p>
