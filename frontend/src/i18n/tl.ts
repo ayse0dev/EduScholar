@@ -2665,6 +2665,18 @@ const tl: TranslationDictionary = {
  },
  "patterns": [
   [
+   "Applicants ({0} to review · {1} waitlisted)",
+   "Mga aplikante ({0} susuriin · {1} nasa waitlist)"
+  ],
+  [
+   "{0} waitlisted",
+   "{0} nasa waitlist"
+  ],
+  [
+   " · {0} waitlisted",
+   " · {0} nasa waitlist"
+  ],
+  [
    "Documents on file ({0})",
    "Mga dokumentong nakatala ({0})"
   ],

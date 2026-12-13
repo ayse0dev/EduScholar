@@ -143,6 +143,11 @@ export const WorkStudyManagementPage: React.FC = () => {
     return `Waiting for ${j.supervisor_name || 'the supervisor'}`;
   };
   const unassigned = jobs.filter((j) => !j.supervisor_user_id);
+  const toReviewTotal = jobs.reduce((n, j) => n + Number(j.to_review || 0), 0);
+  const waitlistedTotal = jobs.reduce((n, j) => n + Number(j.waitlisted || 0), 0);
+  const applicantsLabel = waitlistedTotal > 0
+    ? `Applicants (${toReviewTotal} to review · ${waitlistedTotal} waitlisted)`
+    : `Applicants (${toReviewTotal} to review)`;
 
   const poolTotal = pools.reduce((n, p) => n + Number(p.total_budget || 0), 0);
   const poolCommitted = pools.reduce((n, p) => n + Number(p.committed_amount || 0), 0);
@@ -185,7 +190,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       </div>
 
       <div className="flex gap-2 border-b border-[var(--line)] ">
-        {([['jobs', 'Jobs'], ['applicants', `Applicants (${jobs.reduce((n, j) => n + Number(j.to_review || 0), 0)} to review)`], ['hours', `Hours waiting (${logs.length})`]] as const).map(([k, label]) => (
+        {([['jobs', 'Jobs'], ['applicants', applicantsLabel], ['hours', `Hours waiting (${logs.length})`]] as const).map(([k, label]) => (
           <button
             key={k}
             onClick={() => setTab(k)}
@@ -258,6 +263,9 @@ export const WorkStudyManagementPage: React.FC = () => {
                       <td>
                         <div>{j.applicants} total</div>
                         <div className="text-[0.72rem] text-[var(--ink-soft)]">{j.to_review} to review</div>
+                        {Number(j.waitlisted || 0) > 0 && (
+                          <div className="text-[0.72rem] font-semibold text-[var(--warn)]">{j.waitlisted} waitlisted</div>
+                        )}
                       </td>
                       <td>
                         <div>{j.pending_logs} to approve</div>

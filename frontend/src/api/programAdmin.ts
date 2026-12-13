@@ -51,6 +51,7 @@ export interface AdminWorkStudyJob {
   status: 'Open' | 'Closed' | 'Filled';
   applicants: string;
   to_review: string;
+  waitlisted?: string;
   awarded_count: string;
   pending_logs: string;
   unpaid_hours: string;

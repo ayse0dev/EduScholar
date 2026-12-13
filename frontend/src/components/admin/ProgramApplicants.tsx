@@ -75,7 +75,7 @@ export function ProgramApplicants({
   const [rows, setRows] = useState<Row[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
-  const [bucket, setBucket] = useState<Bucket>('review');
+  const [picked, setBucket] = useState<Bucket | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
 
   const work = kind === 'Work-Study';
@@ -105,6 +105,8 @@ export function ProgramApplicants({
   };
   const scoped = rows.filter(inFocus);
   const count = (b: Bucket) => (b === 'all' ? scoped.length : scoped.filter((r) => bucketOf(r.status) === b).length);
+  const fallback: Bucket = count('review') > 0 ? 'review' : (['waitlisted', 'awarded', 'declined'] as Bucket[]).find((b) => count(b) > 0) || 'review';
+  const bucket: Bucket = picked ?? fallback;
   const shown = bucket === 'all' ? scoped : scoped.filter((r) => bucketOf(r.status) === bucket);
 
   const decide = async (r: Row, status: 'Approved' | 'Waitlisted' | 'Rejected') => {

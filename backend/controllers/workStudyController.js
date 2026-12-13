@@ -163,6 +163,7 @@ const getOverview = async (req, res) => {
       `SELECT j.*,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) NOT IN ('draft','cancelled')) AS applicants,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) IN ('under review','pending','submitted','pending review')) AS to_review,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = 'waitlisted') AS waitlisted,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = ANY($1::text[])) AS awarded_count,
          (SELECT COUNT(*) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Pending Approval') AS pending_logs,
          (SELECT COALESCE(SUM(l.hours_logged), 0) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Approved' AND l.disbursement_id IS NULL) AS unpaid_hours
@@ -296,6 +297,7 @@ const getSupervisorOverview = async (req, res) => {
       `SELECT j.*,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) NOT IN ('draft','cancelled')) AS applicants,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) IN ('under review','pending','submitted','pending review')) AS to_review,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = 'waitlisted') AS waitlisted,
          (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = ANY($2::text[])) AS awarded_count,
          (SELECT COUNT(*) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Pending Approval') AS pending_logs
        FROM work_study_jobs j WHERE j.supervisor_user_id = $1 ORDER BY j.id ASC`,

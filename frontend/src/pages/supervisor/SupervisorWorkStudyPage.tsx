@@ -85,6 +85,10 @@ export const SupervisorWorkStudyPage: React.FC = () => {
   };
 
   const toReview = jobs.reduce((n, j) => n + Number(j.to_review || 0), 0);
+  const waitlistedTotal = jobs.reduce((n, j) => n + Number(j.waitlisted || 0), 0);
+  const applicantsLabel = waitlistedTotal > 0
+    ? `Applicants (${toReview} to review · ${waitlistedTotal} waitlisted)`
+    : `Applicants (${toReview} to review)`;
 
   return (
     <div className="space-y-6">
@@ -118,6 +122,7 @@ export const SupervisorWorkStudyPage: React.FC = () => {
                   </div>
                   <div className="text-xs text-[var(--ink)]">
                     {j.awarded_count} of {j.slots_available} hired · {open} open · {formatCurrency(Number(j.hourly_rate))}/hr
+                    {Number(j.waitlisted || 0) > 0 && <span className="font-semibold text-[var(--warn)]">{` · ${j.waitlisted} waitlisted`}</span>}
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     <Button size="sm" variant="outline" onClick={() => { setFocus({ id: String(j.id), label: j.title }); setTab('applicants'); }}>
@@ -133,7 +138,7 @@ export const SupervisorWorkStudyPage: React.FC = () => {
           </div>
 
           <div className="flex gap-2 border-b border-[var(--line)]" role="tablist">
-            {([['applicants', `Applicants (${toReview} to review)`], ['hours', `Hours to approve (${logs.length})`]] as const).map(([k, label]) => (
+            {([['applicants', applicantsLabel], ['hours', `Hours to approve (${logs.length})`]] as const).map(([k, label]) => (
               <button
                 key={k}
                 role="tab"
