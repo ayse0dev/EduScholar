@@ -281,7 +281,52 @@ const getSupervisorOverview = async (req, res) => {
   }
 };
 
+const getApplicantReview = async (req, res) => {
+  try {
+    if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Application not found' });
+    const appRes = await pool.query(
+      `SELECT a.id, a.user_id, a.type, a.status, a.title, a.program_name, a.job_id, a.notes, a.form_data,
+              a.submission_date, a.created_at, a.updated_at,
+              j.title AS job_title, j.department AS job_department, j.hourly_rate, j.max_hours_per_week,
+              j.slots_available, j.supervisor_name, j.supervisor_user_id
+         FROM applications a
+         LEFT JOIN work_study_jobs j ON j.id = a.job_id
+        WHERE a.id = $1 AND LOWER(a.type) = 'work-study'`,
+      [req.params.id]
+    );
+    const app = appRes.rows[0];
+    if (!app) return res.status(404).json({ message: 'Application not found' });
+    const isAdmin = ['admin', 'system_admin'].includes(req.user.role);
+    const isJobSupervisor = req.user.role === 'supervisor' && Number(app.supervisor_user_id) === Number(req.user.id);
+    if (!isAdmin && !isJobSupervisor) return res.status(403).json({ message: 'You can only review applicants for jobs you supervise.' });
+
+    const student = (await pool.query(
+      `SELECT id, name, email, student_id, department, major, gpa, phone, barangay, district, city
+         FROM users WHERE id = $1`,
+      [app.user_id]
+    )).rows[0] || null;
+    const documents = (await pool.query(
+      `SELECT id, name, category, status, upload_date, size, mime_type,
+              (file_data IS NOT NULL AND file_data <> '') AS has_file
+         FROM documents
+        WHERE user_id = $1 AND category <> 'award_certificate'
+        ORDER BY upload_date DESC, id DESC`,
+      [app.user_id]
+    )).rows;
+    const hired = (await pool.query(
+      `SELECT COUNT(*)::int AS n FROM applications WHERE job_id = $1 AND LOWER(type) = 'work-study' AND LOWER(status) = ANY($2::text[])`,
+      [app.job_id, AWARDED]
+    )).rows[0].n;
+
+    res.json({ application: { ...app, hired_count: hired }, student, documents, canDecide: isJobSupervisor });
+  } catch (error) {
+    console.error('[workStudyController] applicant review error:', error);
+    res.status(500).json({ message: 'Failed to load this application' });
+  }
+};
+
 module.exports = {
+  getApplicantReview,
   getSupervisorAccounts,
   getSupervisorOverview,
   notifyUser,

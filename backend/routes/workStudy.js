@@ -6,6 +6,7 @@ const { requireRole, ROLES } = authMiddleware;
 
 router.get('/admin/overview', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.getOverview);
 router.get('/admin/supervisors', authMiddleware, requireRole(ROLES.ADMINS), workStudyController.getSupervisorAccounts);
+router.get('/applicants/:id', authMiddleware, requireRole(['supervisor', 'admin']), workStudyController.getApplicantReview);
 router.get('/supervisor/overview', authMiddleware, requireRole(['supervisor']), workStudyController.getSupervisorOverview);
 router.get('/jobs', authMiddleware.optional, workStudyController.getJobs);
 router.get('/jobs/:id', authMiddleware.optional, workStudyController.getJobById);

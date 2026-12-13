@@ -335,7 +335,7 @@ export const WorkStudyProgramsPage: React.FC = () => {
           subtitle="From applying to getting paid, it all runs through your EduScholar student account."
           steps={[
             { icon: UserRound, title: 'Sign in as a student', body: 'Create a free account or sign in, then pick a position that fits your schedule.' },
-            { icon: PenLine, title: 'Apply with a short note', body: 'Tell the supervisor why you are a good fit. They review your application and let you know.' },
+            { icon: PenLine, title: 'Apply with your schedule', body: 'Pick the days and times you are free and add any skills. The supervisor reviews your application and lets you know.' },
             { icon: Clock, title: 'Log your hours', body: 'After you start, record each shift in the portal with your time in, time out and tasks done.' },
             { icon: CheckCircle2, title: 'Get paid for approved hours', body: 'Your supervisor approves your logs, and approved hours are paid at the job’s hourly rate.' },
           ]}

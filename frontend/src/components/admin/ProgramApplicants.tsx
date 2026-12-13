@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { X } from 'lucide-react';
 import { getMyApplications, updateApplicationStatus } from '../../api/applications';
 import { Button } from '../ui/Button';
 import { formatCurrency, formatDate } from '../../utils/cn';
+import { availabilityLine, parseFormData, readWorkStudyAnswers, NOT_SELECTED_NOTE_JOB, WAITLIST_NOTE_BURSARY, WAITLIST_NOTE_JOB } from '../../utils/workStudyApplication';
 
 type Kind = 'Bursary' | 'Work-Study';
 type Bucket = 'review' | 'awarded' | 'waitlisted' | 'declined' | 'all';
@@ -41,16 +43,7 @@ const bucketOf = (status?: string): Exclude<Bucket, 'all'> => {
   return 'review';
 };
 
-const formOf = (r: Row): Record<string, unknown> => {
-  if (typeof r.form_data === 'string') {
-    try {
-      return JSON.parse(r.form_data);
-    } catch {
-      return {};
-    }
-  }
-  return (r.form_data as Record<string, unknown>) || {};
-};
+const formOf = (r: Row): Record<string, unknown> => parseFormData(r.form_data);
 
 const serverMessage = (err: unknown): string | undefined =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
@@ -119,10 +112,10 @@ export function ProgramApplicants({
     if (status === 'Rejected') {
       const reason = window.prompt(`Reason for "${words.decline}" (the student will see it):`);
       if (reason === null) return;
-      note = reason.trim() || (work ? 'Thank you for applying. The supervisor chose other applicants for this job.' : undefined);
+      note = reason.trim() || (work ? NOT_SELECTED_NOTE_JOB : undefined);
     }
     if (status === 'Waitlisted') {
-      note = work ? 'You are on the waitlist for this job. We will let you know if a slot opens.' : 'You are on the waitlist for this bursary. We will let you know if funds open up.';
+      note = work ? WAITLIST_NOTE_JOB : WAITLIST_NOTE_BURSARY;
     }
     setBusy(r.id);
     try {
@@ -193,6 +186,7 @@ export function ProgramApplicants({
             const statement = typeof f.statement === 'string' ? f.statement : '';
             const income = Number(f.householdMonthlyIncome);
             const open = b === 'review' || b === 'waitlisted';
+            const avail = work ? availabilityLine(readWorkStudyAnswers(r.form_data)) : '';
             return (
               <li key={r.id} className="py-4 flex flex-col lg:flex-row lg:items-start gap-4">
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -210,6 +204,11 @@ export function ProgramApplicants({
                     {!work && Number(r.amount) > 0 && <> · {formatCurrency(Number(r.amount))}</>}
                     {!work && Number.isFinite(income) && income > 0 && <> · Household income {formatCurrency(income)}/month</>}
                   </p>
+                  {work && (
+                    <p className="m-0 text-xs text-[var(--ink)]">
+                      <span className="font-bold">Available:</span> {avail || <span className="text-[var(--ink-soft)]">not given</span>}
+                    </p>
+                  )}
                   {statement ? (
                     <p className="m-0 text-sm text-[var(--ink)] whitespace-pre-line bg-[var(--surface-2)] border border-[var(--line)] rounded-[var(--gs-radius-sm)] p-3">{statement}</p>
                   ) : (
@@ -217,7 +216,15 @@ export function ProgramApplicants({
                   )}
                   {!open && r.notes && <p className="m-0 text-xs text-[var(--ink-soft)]">Note sent: {r.notes}</p>}
                 </div>
-                <div className="flex flex-wrap gap-1.5 lg:justify-end shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 lg:justify-end shrink-0">
+                  {work && (
+                    <Link
+                      to={`/work-study/applicants/${r.id}`}
+                      className="inline-flex items-center h-8 px-3 rounded-[var(--gs-radius-sm)] border border-[var(--brand)] text-xs font-bold text-[var(--brand)] hover:bg-[var(--brand-soft)]"
+                    >
+                      Review
+                    </Link>
+                  )}
                   {readOnly ? (
                     <span className="text-xs text-[var(--ink-soft)] text-right max-w-[16rem]">
                       {open ? (waitingNote ? waitingNote(r) : 'Waiting for the supervisor') : 'Decided by the supervisor'}

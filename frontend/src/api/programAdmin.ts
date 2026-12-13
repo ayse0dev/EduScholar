@@ -103,3 +103,48 @@ export const getPendingLogs = () =>
   api.get<PendingLog[]>('/work-study/logs', { params: { status: 'Pending Approval' } });
 export const decideLog = (id: number, status: 'Approved' | 'Rejected', supervisor_remarks?: string) =>
   api.put(`/work-study/logs/${id}/status`, { status, supervisor_remarks });
+
+export interface ApplicantReview {
+  application: {
+    id: number;
+    status: string;
+    title?: string;
+    program_name?: string;
+    job_id: number | null;
+    notes?: string | null;
+    form_data?: unknown;
+    submission_date?: string;
+    created_at?: string;
+    job_title?: string | null;
+    job_department?: string | null;
+    hourly_rate?: number | string | null;
+    max_hours_per_week?: number | null;
+    slots_available?: number | null;
+    supervisor_name?: string | null;
+    hired_count: number;
+  };
+  student: {
+    id: number;
+    name: string;
+    email: string;
+    student_id?: string | null;
+    department?: string | null;
+    major?: string | null;
+    gpa?: number | string | null;
+    phone?: string | null;
+    barangay?: string | null;
+    district?: string | null;
+    city?: string | null;
+  } | null;
+  documents: {
+    id: number;
+    name: string;
+    category?: string | null;
+    status?: string | null;
+    upload_date?: string | null;
+    size?: string | null;
+    has_file: boolean;
+  }[];
+  canDecide: boolean;
+}
+export const getApplicantReview = (id: string | number) => api.get<ApplicantReview>(`/work-study/applicants/${id}`);

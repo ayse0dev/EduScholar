@@ -2626,9 +2626,56 @@ const tl: TranslationDictionary = {
   "You don't supervise any work-study jobs yet.": "Wala ka pang pinangangasiwaang work-study na trabaho.",
   "The scholarship office assigns a supervisor when it posts a job. Jobs assigned to you will show up here.": "Nagtatalaga ng supervisor ang scholarship office kapag nagpo-post ito ng trabaho. Lalabas dito ang mga trabahong itinalaga sa iyo.",
   "No hours are waiting for your approval.": "Walang oras na naghihintay ng iyong pag-apruba.",
-  "Supervision": "Pangangasiwa"
+  "Supervision": "Pangangasiwa",
+  "Apply with your schedule": "Mag-apply gamit ang iyong iskedyul",
+  "Pick the days and times you are free and add any skills. The supervisor reviews your application and lets you know.": "Piliin ang mga araw at oras na bakante ka at idagdag ang iyong mga kasanayan. Susuriin ng supervisor ang iyong aplikasyon at ipapaalam sa iyo.",
+  "Days you can work": "Mga araw na puwede kang magtrabaho",
+  "Times you are free": "Mga oras na bakante ka",
+  "Skills or experience": "Kasanayan o karanasan",
+  "Pick at least one day you can work.": "Pumili ng kahit isang araw na puwede kang magtrabaho.",
+  "Tell the supervisor what times you are free.": "Sabihin sa supervisor kung anong oras ka bakante.",
+  "Why you want this job, or anything else the supervisor should know.": "Bakit mo gusto ang trabahong ito, o anumang dapat malaman ng supervisor.",
+  "Your name, course, GWA and contact details are sent from your student profile, and the supervisor can see the documents in your Document Vault. Once you are hired, you log your shifts on this page.": "Ipinapadala mula sa iyong student profile ang pangalan, kurso, GWA at contact details mo, at makikita ng supervisor ang mga dokumento sa iyong Document Vault. Kapag natanggap ka na, itatala mo ang iyong mga shift sa pahinang ito.",
+  "Review": "Suriin",
+  "Available:": "Bakante:",
+  "not given": "hindi ibinigay",
+  "Back to applicants": "Bumalik sa mga aplikante",
+  "Loading application…": "Nilo-load ang aplikasyon…",
+  "Availability": "Oras na bakante",
+  "No days given.": "Walang ibinigay na araw.",
+  "No times given.": "Walang ibinigay na oras.",
+  "None given.": "Walang ibinigay.",
+  "No note.": "Walang mensahe.",
+  "This student has no documents in their Document Vault.": "Walang dokumento ang mag-aaral na ito sa kanyang Document Vault.",
+  "No file stored": "Walang naka-imbak na file",
+  "Opening…": "Binubuksan…",
+  "View": "Tingnan",
+  "School / department": "Paaralan / departamento",
+  "Course": "Kurso",
+  "GWA": "GWA",
+  "Email": "Email",
+  "Phone": "Telepono",
+  "Lives in": "Nakatira sa",
+  "Not given": "Hindi ibinigay",
+  "Decision": "Pasya",
+  "Decided by the supervisor.": "Napagpasyahan ng supervisor.",
+  "No supervisor is assigned to this job yet.": "Wala pang supervisor na nakatalaga sa trabahong ito.",
+  "This application could not be loaded.": "Hindi ma-load ang aplikasyong ito.",
+  "This file could not be opened.": "Hindi mabuksan ang file na ito."
  },
  "patterns": [
+  [
+   "Documents on file ({0})",
+   "Mga dokumentong nakatala ({0})"
+  ],
+  [
+   "Waiting for {0} to decide.",
+   "Naghihintay ng pasya ni {0}."
+  ],
+  [
+   "You already decided on this application. Note sent: {0}",
+   "Napagpasyahan mo na ang aplikasyong ito. Ipinadalang paalala: {0}"
+  ],
   [
    "Hours waiting ({0})",
    "Mga oras na naghihintay ({0})"
