@@ -28,6 +28,15 @@ async function main() {
   const host = new URL(process.env.DATABASE_URL).hostname;
   console.log(`Database host: ${host}${DRY_RUN ? ' (dry run, nothing is written)' : ''}`);
 
+  const col = await pool.query(
+    "SELECT 1 FROM information_schema.columns WHERE table_name = 'work_study_jobs' AND column_name = 'supervisor_user_id'"
+  );
+  if (!col.rows.length) {
+    console.log('This database does not have the job supervisor field yet. Deploy the latest backend, open the live site once so it starts up, then run this again.');
+    await pool.end();
+    return;
+  }
+
   const jobs = (await pool.query('SELECT id, title, department, supervisor_name, supervisor_user_id FROM work_study_jobs ORDER BY id')).rows;
   const byDept = new Map();
   for (const j of jobs) {
