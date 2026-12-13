@@ -496,6 +496,8 @@ const createApplication = async (req, res) => {
       }
 
       const staffUsers = await pool.query("SELECT id, role FROM users WHERE role IN ('system_admin', 'admin')");
+      const typeKey = String(application.type || appType).toLowerCase();
+      const staffLink = typeKey === 'work-study' ? '/admin/work-study' : typeKey === 'bursary' ? '/admin/bursaries' : '/admin/review-queue';
 
       for (const staff of staffUsers.rows) {
         const applicantDisplayName = formData?.firstName
@@ -503,13 +505,25 @@ const createApplication = async (req, res) => {
           : req.user.name || 'Student';
         const notifTitle = `New Application Submitted: ${application.title || application.program_name}`;
         const notifMsg = `Applicant ${applicantDisplayName} (${req.user.email || 'student@qc.gov.ph'}) submitted an application for ${application.program_name} (Ref: ${application.application_code || application.reference_id || 'QCSP'}).`;
-        const notifLink = '/admin/review-queue';
+        const notifLink = staffLink;
 
         await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
            VALUES ($1, $2, $3, 'info', false, 'application_status', $4)`,
           [staff.id, notifTitle, notifMsg, notifLink]
         );
+      }
+
+      if (typeKey === 'work-study' && resolvedJobId) {
+        const sup = await pool.query('SELECT supervisor_user_id, title FROM work_study_jobs WHERE id = $1', [resolvedJobId]);
+        if (sup.rows[0]?.supervisor_user_id) {
+          await require('./workStudyController').notifyUser(
+            sup.rows[0].supervisor_user_id,
+            `New applicant: ${sup.rows[0].title}`,
+            `${req.user.name || 'A student'} applied for ${sup.rows[0].title}. Review the application on your work-study page.`,
+            '/supervisor/work-study'
+          );
+        }
       }
 
       try {
@@ -544,6 +558,22 @@ const createApplication = async (req, res) => {
 const updateStatus = async (req, res) => {
   try {
     const { status, notes, remarks, assignedProgramId, assignedProgramName, assignedAmount } = req.body;
+
+    const target = await applicationModel.findById(req.params.id);
+    if (!target) return res.status(404).json({ message: 'Application not found' });
+    if (String(target.type || '').toLowerCase() === 'work-study') {
+      const job = target.job_id
+        ? (await pool.query('SELECT supervisor_user_id FROM work_study_jobs WHERE id = $1', [target.job_id])).rows[0]
+        : null;
+      const isJobSupervisor = req.user.role === 'supervisor' && job && Number(job.supervisor_user_id) === Number(req.user.id);
+      if (!isJobSupervisor) {
+        return res.status(403).json({
+          message: job && job.supervisor_user_id
+            ? "Hiring for this job is done by its supervisor."
+            : 'This job has no supervisor yet. An admin must assign one before applicants can be reviewed.',
+        });
+      }
+    }
 
     if (AWARD_STATUSES.includes(String(status || '').toLowerCase())) {
       const capacityMessage = await checkAwardCapacity(req.params.id, { assignedProgramId, assignedAmount });

@@ -35,7 +35,7 @@ export const StudentEvaluationsPage: React.FC = () => {
   const loadEvaluations = async () => {
     try {
       const res = await getMyApplications();
-      const apps = Array.isArray(res?.data) ? res.data : [];
+      const apps = (Array.isArray(res?.data) ? res.data : []).filter((a: { type?: string }) => String(a.type || '').toLowerCase() !== 'work-study');
       if (apps.length > 0) {
         const liveEvaluations: StudentEvaluation[] = apps.map((app: any) => {
           const formData = typeof app.form_data === 'string' ? JSON.parse(app.form_data) : (app.form_data || {});

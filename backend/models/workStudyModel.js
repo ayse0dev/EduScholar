@@ -111,8 +111,8 @@ const createJob = async (jobData) => {
     const jobCode = jobData.job_code || `WS-QC-${Date.now().toString().slice(-4)}`;
     const result = await pool.query(
       `INSERT INTO work_study_jobs 
-       (job_code, title, department, location, hourly_rate, max_hours_per_week, slots_available, slots_filled, supervisor_name, supervisor_email, description, requirements, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+       (job_code, title, department, location, hourly_rate, max_hours_per_week, slots_available, slots_filled, supervisor_name, supervisor_email, description, requirements, status, supervisor_user_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
        RETURNING *`,
       [
         jobCode,
@@ -128,6 +128,7 @@ const createJob = async (jobData) => {
         jobData.description,
         JSON.stringify(jobData.requirements || []),
         jobData.status || 'Open',
+        jobData.supervisor_user_id || null,
       ]
     );
     return result.rows[0];
@@ -138,7 +139,7 @@ const createJob = async (jobData) => {
 };
 
 const JOB_FIELDS = ['title', 'department', 'location', 'hourly_rate', 'max_hours_per_week', 'slots_available',
-  'supervisor_name', 'supervisor_email', 'description', 'status'];
+  'supervisor_name', 'supervisor_email', 'supervisor_user_id', 'description', 'status'];
 
 const updateJob = async (id, data) => {
   const sets = [];
@@ -202,6 +203,10 @@ const getLogs = async (filters = {}) => {
       clauses.push(`l.job_id = $${i++}`);
       values.push(filters.job_id);
     }
+    if (filters.supervisor_user_id) {
+      clauses.push(`j.supervisor_user_id = $${i++}`);
+      values.push(filters.supervisor_user_id);
+    }
     if (filters.status && filters.status !== 'All') {
       clauses.push(`l.status = $${i++}`);
       values.push(filters.status);
@@ -210,7 +215,7 @@ const getLogs = async (filters = {}) => {
     const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
     const result = await pool.query(
       `SELECT l.*, u.name as student_name, u.email as student_email, u.student_id,
-              j.title as job_title, j.department as job_department, j.hourly_rate
+              j.title as job_title, j.department as job_department, j.hourly_rate, j.supervisor_name, j.supervisor_user_id
        FROM work_study_logs l
        LEFT JOIN users u ON l.user_id = u.id
        LEFT JOIN work_study_jobs j ON l.job_id = j.id

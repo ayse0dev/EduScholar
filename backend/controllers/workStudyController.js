@@ -25,6 +25,33 @@ const validateJob = (j, partial = false) => {
   return null;
 };
 
+const applySupervisor = async (body) => {
+  if (body.supervisor_user_id === undefined) return null;
+  if (body.supervisor_user_id === null || body.supervisor_user_id === '') {
+    body.supervisor_user_id = null;
+    return null;
+  }
+  const found = await pool.query("SELECT id, name, email FROM users WHERE id = $1 AND role = 'supervisor'", [Number(body.supervisor_user_id) || 0]);
+  if (!found.rows[0]) return 'Choose a supervisor account for this job.';
+  body.supervisor_user_id = found.rows[0].id;
+  body.supervisor_name = found.rows[0].name;
+  body.supervisor_email = found.rows[0].email;
+  return null;
+};
+
+const notifyUser = async (userId, title, message, link) => {
+  if (!userId) return;
+  try {
+    await pool.query(
+      `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
+       VALUES ($1, $2, $3, 'info', false, 'work_study', $4)`,
+      [userId, title, message, link]
+    );
+  } catch (err) {
+    console.warn('[workStudyController] notification note:', err.message);
+  }
+};
+
 const forViewer = (req, job) => {
   if (req.user) return job;
   const { supervisor_email, ...rest } = job;
@@ -60,7 +87,7 @@ const getJobById = async (req, res) => {
 
 const createJob = async (req, res) => {
   try {
-    const problem = validateJob(req.body);
+    const problem = validateJob(req.body) || await applySupervisor(req.body);
     if (problem) return res.status(400).json({ message: problem });
     const job = await workStudyModel.createJob(req.body);
     res.status(201).json(job);
@@ -73,7 +100,7 @@ const createJob = async (req, res) => {
 const updateJob = async (req, res) => {
   try {
     if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Work-study opportunity not found' });
-    const problem = validateJob(req.body, true);
+    const problem = validateJob(req.body, true) || await applySupervisor(req.body);
     if (problem) return res.status(400).json({ message: problem });
     const existing = await pool.query('SELECT id, slots_filled FROM work_study_jobs WHERE id = $1', [req.params.id]);
     if (!existing.rows[0]) return res.status(404).json({ message: 'Work-study opportunity not found' });
@@ -152,6 +179,15 @@ const logHours = async (req, res) => {
       hours_logged: hours,
       tasks_completed,
     });
+    const job = await pool.query('SELECT title, supervisor_user_id FROM work_study_jobs WHERE id = $1', [job_id]).catch(() => ({ rows: [] }));
+    if (job.rows[0]?.supervisor_user_id) {
+      await notifyUser(
+        job.rows[0].supervisor_user_id,
+        `Hours to approve: ${job.rows[0].title}`,
+        `${req.user?.name || 'A student'} logged ${hours} hour${hours === 1 ? '' : 's'} for ${job.rows[0].title}. Approve or reject them on your work-study page.`,
+        '/supervisor/work-study?tab=hours'
+      );
+    }
     res.status(201).json(newLog);
   } catch (error) {
     console.error('[workStudyController] logHours error:', error);
@@ -169,6 +205,9 @@ const getLogs = async (req, res) => {
     if (req.user && req.user.role === 'student') {
       filters.user_id = req.user.id;
     }
+    if (req.user && req.user.role === 'supervisor') {
+      filters.supervisor_user_id = req.user.id;
+    }
     const logs = await workStudyModel.getLogs(filters);
     res.json(logs);
   } catch (error) {
@@ -184,6 +223,15 @@ const updateLogStatus = async (req, res) => {
       return res.status(400).json({ message: 'Invalid status provided.' });
     }
 
+    const owner = await pool.query(
+      `SELECT j.supervisor_user_id FROM work_study_logs l JOIN work_study_jobs j ON j.id = l.job_id WHERE l.id = $1`,
+      [req.params.id]
+    );
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Time log entry not found.' });
+    if (req.user?.role !== 'supervisor' || Number(owner.rows[0].supervisor_user_id) !== Number(req.user.id)) {
+      return res.status(403).json({ message: "Only this job's supervisor can approve or reject its hours." });
+    }
+
     const approvedBy = req.user ? req.user.id : null;
     const updatedLog = await workStudyModel.updateLogStatus(req.params.id, status, supervisor_remarks, approvedBy);
     if (!updatedLog) return res.status(404).json({ message: 'Time log entry not found.' });
@@ -195,7 +243,48 @@ const updateLogStatus = async (req, res) => {
   }
 };
 
+const getSupervisorAccounts = async (req, res) => {
+  try {
+    const result = await pool.query("SELECT id, name, email FROM users WHERE role = 'supervisor' ORDER BY name");
+    res.json(result.rows);
+  } catch (error) {
+    console.error('[workStudyController] supervisors error:', error);
+    res.status(500).json({ message: 'Failed to load supervisor accounts' });
+  }
+};
+
+const getSupervisorOverview = async (req, res) => {
+  try {
+    const jobs = await pool.query(
+      `SELECT j.*,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) NOT IN ('draft','cancelled')) AS applicants,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) IN ('under review','pending','submitted','pending review')) AS to_review,
+         (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id AND LOWER(a.status) = ANY($2::text[])) AS awarded_count,
+         (SELECT COUNT(*) FROM work_study_logs l WHERE l.job_id = j.id AND l.status = 'Pending Approval') AS pending_logs
+       FROM work_study_jobs j WHERE j.supervisor_user_id = $1 ORDER BY j.id ASC`,
+      [req.user.id, AWARDED]
+    );
+    const ids = jobs.rows.map((j) => j.id);
+    const applicants = ids.length
+      ? await pool.query(
+          `SELECT a.*, u.name AS applicant_name, u.email AS applicant_email, u.student_id
+           FROM applications a LEFT JOIN users u ON u.id = a.user_id
+           WHERE LOWER(a.type) = 'work-study' AND a.job_id = ANY($1::int[]) AND LOWER(a.status) NOT IN ('draft','cancelled')
+           ORDER BY a.created_at DESC`,
+          [ids]
+        )
+      : { rows: [] };
+    res.json({ jobs: jobs.rows, applicants: applicants.rows });
+  } catch (error) {
+    console.error('[workStudyController] supervisor overview error:', error);
+    res.status(500).json({ message: 'Failed to load your work-study jobs' });
+  }
+};
+
 module.exports = {
+  getSupervisorAccounts,
+  getSupervisorOverview,
+  notifyUser,
   getJobs,
   getJobById,
   createJob,

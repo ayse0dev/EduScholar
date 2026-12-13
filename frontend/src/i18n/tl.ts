@@ -2606,9 +2606,41 @@ const tl: TranslationDictionary = {
   "Review applicants →": "Suriin ang mga aplikante →",
   "Jobs": "Mga trabaho",
   "Create and manage need-based aid programs. Students apply from the Bursary page; review their applications in the Applicants tab. Closing a program stops new applications but keeps its history.": "Gumawa at pamahalaan ang mga programang tulong batay sa pangangailangan. Nag-a-apply ang mga mag-aaral sa Bursary page; suriin ang kanilang aplikasyon sa tab na Mga aplikante. Ang pagsasara ng programa ay humihinto sa mga bagong aplikasyon pero nananatili ang kasaysayan nito.",
-  "Post jobs, set pay and slots, hire applicants, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate).": "Mag-post ng trabaho, itakda ang sahod at slot, tumanggap ng aplikante, at aprubahan ang mga oras na itinala ng mag-aaral. Binabayaran ang mga naaprubahang oras mula sa Treasury Payout Ledger (oras × hourly rate ng trabaho)."
+  "Post jobs, set pay and slots, hire applicants, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate).": "Mag-post ng trabaho, itakda ang sahod at slot, tumanggap ng aplikante, at aprubahan ang mga oras na itinala ng mag-aaral. Binabayaran ang mga naaprubahang oras mula sa Treasury Payout Ledger (oras × hourly rate ng trabaho).",
+  "Post jobs, set pay and slots, and assign each job a supervisor. The supervisor hires applicants and approves the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate).": "Mag-post ng trabaho, itakda ang sahod at slot, at magtalaga ng supervisor sa bawat trabaho. Ang supervisor ang tumatanggap ng aplikante at nag-aapruba ng mga oras na itinala ng mag-aaral. Binabayaran ang mga naaprubahang oras mula sa Treasury Payout Ledger (oras × hourly rate ng trabaho).",
+  "See hours →": "Tingnan ang mga oras →",
+  "Assign a supervisor so applicants can be reviewed.": "Magtalaga ng supervisor para masuri ang mga aplikante.",
+  "Hiring and hour approval are done by each job's supervisor. This list is view-only.": "Ang supervisor ng bawat trabaho ang tumatanggap ng aplikante at nag-aapruba ng oras. Pang-view lamang ang listahang ito.",
+  "No supervisor assigned": "Walang nakatalagang supervisor",
+  "No supervisor assigned yet": "Wala pang nakatalagang supervisor",
+  "No hours are waiting for a supervisor.": "Walang oras na naghihintay sa supervisor.",
+  "Supervisor (hires applicants and approves hours)": "Supervisor (tumatanggap ng aplikante at nag-aapruba ng oras)",
+  "No supervisor yet": "Wala pang supervisor",
+  "No supervisor accounts exist yet. Create one in User management first.": "Wala pang supervisor account. Gumawa muna ng isa sa User management.",
+  "Waiting for the supervisor": "Naghihintay sa supervisor",
+  "Decided by the supervisor": "Napagpasyahan ng supervisor",
+  "My work-study jobs": "Aking mga work-study na trabaho",
+  "My Work-Study Jobs": "Aking mga Work-Study na Trabaho",
+  "Hire applicants and approve logged hours": "Tumanggap ng aplikante at aprubahan ang mga naitalang oras",
+  "Choose who to hire for the jobs you supervise, and approve the hours your student workers log. The scholarship office posts the jobs and sets pay and slots.": "Piliin kung sino ang tatanggapin sa mga trabahong pinangangasiwaan mo, at aprubahan ang mga oras na itinala ng iyong mga student worker. Ang scholarship office ang nagpo-post ng trabaho at nagtatakda ng sahod at slot.",
+  "You don't supervise any work-study jobs yet.": "Wala ka pang pinangangasiwaang work-study na trabaho.",
+  "The scholarship office assigns a supervisor when it posts a job. Jobs assigned to you will show up here.": "Nagtatalaga ng supervisor ang scholarship office kapag nagpo-post ito ng trabaho. Lalabas dito ang mga trabahong itinalaga sa iyo.",
+  "No hours are waiting for your approval.": "Walang oras na naghihintay ng iyong pag-apruba.",
+  "Supervision": "Pangangasiwa"
  },
  "patterns": [
+  [
+   "Hours waiting ({0})",
+   "Mga oras na naghihintay ({0})"
+  ],
+  [
+   "Waiting for {0}",
+   "Naghihintay kay {0}"
+  ],
+  [
+   "Hours ({0})",
+   "Mga oras ({0})"
+  ],
   [
    "Applicants ({0} to review)",
    "Mga aplikante ({0} susuriin)"

@@ -52,6 +52,7 @@ const ITEMS: RoleItem[] = [
   { to: '/admin/partner-schools', label: 'Partner schools', short: 'Schools', icon: Building2, group: 'Records', roles: ['admin', 'system_admin'] },
   { to: '/admin/education-reports', label: 'Education monitoring reports', short: 'Reports', icon: BarChart3, group: 'Records', roles: ['admin', 'system_admin'] },
 
+  { to: '/supervisor/work-study', label: 'My work-study jobs', short: 'Work-study', icon: Briefcase, group: 'Supervision', roles: ['supervisor'] },
   { to: '/supervisor/evaluations', label: 'Evaluations', icon: Star, group: 'Supervision', roles: ['supervisor'] },
   { to: '/supervisor/enrollment-verification', label: 'Enrollment verification', short: 'Enrollment', icon: UserCheck, group: 'Supervision', roles: ['supervisor'] },
   { to: '/supervisor/assigned-students', label: 'My assigned students', short: 'Students', icon: Users, group: 'Supervision', roles: ['supervisor'] },

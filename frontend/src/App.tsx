@@ -45,6 +45,7 @@ import { ApplicationReviewQueuePage } from './pages/admin/ApplicationReviewQueue
 import { StudentEvaluationsPage } from './pages/supervisor/StudentEvaluationsPage';
 import { EnrollmentVerificationPage } from './pages/supervisor/EnrollmentVerificationPage';
 import { MyAssignedStudentsPage } from './pages/supervisor/MyAssignedStudentsPage';
+import { SupervisorWorkStudyPage } from './pages/supervisor/SupervisorWorkStudyPage';
 
 import { AcademicMonitoringPage } from './pages/school/AcademicMonitoringPage';
 import { BudgetPage } from './pages/treasury/BudgetPage';
@@ -215,6 +216,7 @@ export function App() {
 
               <Route element={<ProtectedRoute allowedRoles={['supervisor', 'admin', 'system_admin']} />}>
                 <Route path="/supervisor/evaluations" element={<StudentEvaluationsPage />} />
+                <Route path="/supervisor/work-study" element={<SupervisorWorkStudyPage />} />
                 <Route path="/supervisor/enrollment-verification" element={<EnrollmentVerificationPage />} />
                 <Route path="/supervisor/enrollment" element={<EnrollmentVerificationPage />} />
                 <Route path="/supervisor/assigned-students" element={<MyAssignedStudentsPage />} />

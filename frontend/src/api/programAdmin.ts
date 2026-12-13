@@ -45,6 +45,7 @@ export interface AdminWorkStudyJob {
   slots_filled: number;
   supervisor_name?: string | null;
   supervisor_email?: string | null;
+  supervisor_user_id?: number | null;
   description: string;
   requirements: string[] | string | null;
   status: 'Open' | 'Closed' | 'Filled';
@@ -61,7 +62,19 @@ export type WorkStudyJobInput = Partial<Pick<AdminWorkStudyJob,
   max_hours_per_week?: number;
   slots_available?: number;
   requirements?: string[];
+  supervisor_user_id?: number | null;
 };
+
+export interface SupervisorAccount {
+  id: number;
+  name: string;
+  email: string;
+}
+export const getSupervisorAccounts = () => api.get<SupervisorAccount[]>('/work-study/admin/supervisors');
+
+export type SupervisorJob = Omit<AdminWorkStudyJob, 'unpaid_hours'>;
+export const getSupervisorWorkStudy = () =>
+  api.get<{ jobs: SupervisorJob[]; applicants: Record<string, unknown>[] }>('/work-study/supervisor/overview');
 
 export const getBursaryOverview = () =>
   api.get<{ bursaries: AdminBursary[]; fundPools: FundPoolSummary[] }>('/bursaries/admin/overview');
@@ -83,6 +96,8 @@ export interface PendingLog {
   student_id?: string | null;
   job_title?: string | null;
   hourly_rate?: number | string | null;
+  supervisor_name?: string | null;
+  supervisor_user_id?: number | null;
 }
 export const getPendingLogs = () =>
   api.get<PendingLog[]>('/work-study/logs', { params: { status: 'Pending Approval' } });

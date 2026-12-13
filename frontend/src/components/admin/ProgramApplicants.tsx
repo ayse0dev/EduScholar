@@ -62,7 +62,23 @@ const TONE: Record<Exclude<Bucket, 'all'>, string> = {
   declined: 'bg-[var(--danger-soft)] text-[var(--danger)]',
 };
 
-export function ProgramApplicants({ kind, focus, onClearFocus, onChanged }: { kind: Kind; focus: ApplicantFocus | null; onClearFocus: () => void; onChanged: () => void }) {
+export function ProgramApplicants({
+  kind,
+  focus,
+  onClearFocus,
+  onChanged,
+  loader,
+  readOnly,
+  waitingNote,
+}: {
+  kind: Kind;
+  focus: ApplicantFocus | null;
+  onClearFocus: () => void;
+  onChanged: () => void;
+  loader?: () => Promise<unknown[]>;
+  readOnly?: boolean;
+  waitingNote?: (row: { job_id?: number | string | null }) => string;
+}) {
   const [rows, setRows] = useState<Row[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -76,10 +92,10 @@ export function ProgramApplicants({ kind, focus, onClearFocus, onChanged }: { ki
 
   useEffect(() => {
     let alive = true;
-    getMyApplications({ type: kind })
-      .then((res) => {
+    (loader ? loader() : getMyApplications({ type: kind }).then((res) => (Array.isArray(res.data) ? res.data : []) as unknown[]))
+      .then((list) => {
         if (!alive) return;
-        setRows((Array.isArray(res.data) ? res.data : []) as unknown as Row[]);
+        setRows(list as Row[]);
         setState('ready');
       })
       .catch(() => {
@@ -88,7 +104,7 @@ export function ProgramApplicants({ kind, focus, onClearFocus, onChanged }: { ki
     return () => {
       alive = false;
     };
-  }, [kind, attempt]);
+  }, [kind, attempt, loader]);
 
   const inFocus = (r: Row) => {
     if (!focus) return true;
@@ -202,7 +218,11 @@ export function ProgramApplicants({ kind, focus, onClearFocus, onChanged }: { ki
                   {!open && r.notes && <p className="m-0 text-xs text-[var(--ink-soft)]">Note sent: {r.notes}</p>}
                 </div>
                 <div className="flex flex-wrap gap-1.5 lg:justify-end shrink-0">
-                  {open ? (
+                  {readOnly ? (
+                    <span className="text-xs text-[var(--ink-soft)] text-right max-w-[16rem]">
+                      {open ? (waitingNote ? waitingNote(r) : 'Waiting for the supervisor') : 'Decided by the supervisor'}
+                    </span>
+                  ) : open ? (
                     <>
                       <Button size="sm" variant="primary" disabled={busy === r.id} onClick={() => decide(r, 'Approved')}>{words.award}</Button>
                       {b !== 'waitlisted' && (

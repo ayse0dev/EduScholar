@@ -211,6 +211,7 @@ async function migrateWorkStudyJobs(targetPool) {
     if (has.has('supervisor')) await targetPool.query('UPDATE work_study_jobs SET supervisor_name = supervisor');
   }
   if (!has.has('supervisor_email')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN supervisor_email VARCHAR(200)');
+  if (!has.has('supervisor_user_id')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN supervisor_user_id INTEGER');
   if (!has.has('requirements')) await targetPool.query("ALTER TABLE work_study_jobs ADD COLUMN requirements JSONB DEFAULT '[]'");
   if (!has.has('created_at')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN created_at TIMESTAMPTZ DEFAULT NOW()');
   if (!has.has('updated_at')) await targetPool.query('ALTER TABLE work_study_jobs ADD COLUMN updated_at TIMESTAMPTZ DEFAULT NOW()');

@@ -14,6 +14,7 @@ import {
   Users,
   RefreshCw,
   ArrowUpRight,
+  Briefcase,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/Card';
@@ -135,7 +136,19 @@ export function DashboardPage() {
       <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
         <DashboardHeroBanner role="supervisor" userName={user?.name} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <Link to="/supervisor/work-study" className="block group">
+            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] ">
+              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
+                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center">
+                  <Briefcase className="h-7 w-7" />
+                </div>
+                <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">My Work-Study Jobs</h3>
+                <p className="text-xs text-[var(--ink-soft)]">Hire applicants and approve logged hours</p>
+              </CardContent>
+            </Card>
+          </Link>
+
           <Link to="/supervisor/evaluations" className="block group">
             <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] ">
               <CardContent className="p-6 flex flex-col items-center text-center gap-3">

@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Briefcase, Plus, RefreshCw, Landmark, X } from 'lucide-react';
+import { Briefcase, Plus, RefreshCw, Landmark, X, AlertTriangle, Info } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/cn';
 import {
-  getWorkStudyOverview, createWorkStudyJob, updateWorkStudyJob, getPendingLogs, decideLog,
+  getWorkStudyOverview, createWorkStudyJob, updateWorkStudyJob, getPendingLogs, getSupervisorAccounts,
 } from '../../api/programAdmin';
-import type { AdminWorkStudyJob, FundPoolSummary, PendingLog, WorkStudyJobInput } from '../../api/programAdmin';
+import type { AdminWorkStudyJob, FundPoolSummary, PendingLog, SupervisorAccount, WorkStudyJobInput } from '../../api/programAdmin';
 import { ProgramApplicants, type ApplicantFocus } from '../../components/admin/ProgramApplicants';
 
 const serverMessage = (err: unknown): string | undefined =>
@@ -27,8 +27,7 @@ interface FormState {
   hourly_rate: string;
   max_hours_per_week: string;
   slots_available: string;
-  supervisor_name: string;
-  supervisor_email: string;
+  supervisor_user_id: string;
   description: string;
   requirements: string;
   status: 'Open' | 'Closed' | 'Filled';
@@ -36,7 +35,7 @@ interface FormState {
 
 const EMPTY: FormState = {
   title: '', department: '', location: '', hourly_rate: '', max_hours_per_week: '15', slots_available: '',
-  supervisor_name: '', supervisor_email: '', description: '', requirements: '', status: 'Open',
+  supervisor_user_id: '', description: '', requirements: '', status: 'Open',
 };
 
 const inputCls =
@@ -60,14 +59,15 @@ export const WorkStudyManagementPage: React.FC = () => {
   const [editing, setEditing] = useState<AdminWorkStudyJob | 'new' | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [saving, setSaving] = useState(false);
-  const [busyLog, setBusyLog] = useState<number | null>(null);
+  const [supervisors, setSupervisors] = useState<SupervisorAccount[]>([]);
 
   const load = useCallback(async () => {
     try {
-      const [ov, lg] = await Promise.all([getWorkStudyOverview(), getPendingLogs()]);
+      const [ov, lg, sv] = await Promise.all([getWorkStudyOverview(), getPendingLogs(), getSupervisorAccounts()]);
       setJobs(ov.data.jobs);
       setPools(ov.data.fundPools);
       setLogs(lg.data);
+      setSupervisors(sv.data);
     } catch (err) {
       toast.error(serverMessage(err) || 'Could not load work-study data.');
     } finally {
@@ -87,8 +87,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       hourly_rate: String(Number(j.hourly_rate) || ''),
       max_hours_per_week: String(j.max_hours_per_week || ''),
       slots_available: String(j.slots_available ?? ''),
-      supervisor_name: j.supervisor_name || '',
-      supervisor_email: j.supervisor_email || '',
+      supervisor_user_id: j.supervisor_user_id ? String(j.supervisor_user_id) : '',
       description: j.description,
       requirements: toList(j.requirements).join('\n'),
       status: j.status,
@@ -105,8 +104,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       hourly_rate: Number(form.hourly_rate),
       max_hours_per_week: Number(form.max_hours_per_week),
       slots_available: Number(form.slots_available),
-      supervisor_name: form.supervisor_name,
-      supervisor_email: form.supervisor_email,
+      supervisor_user_id: form.supervisor_user_id ? Number(form.supervisor_user_id) : null,
       description: form.description.trim(),
       requirements: form.requirements.split('\n').map((s) => s.trim()).filter(Boolean),
       status: form.status,
@@ -139,24 +137,12 @@ export const WorkStudyManagementPage: React.FC = () => {
     }
   };
 
-  const decide = async (l: PendingLog, status: 'Approved' | 'Rejected') => {
-    let remarks: string | undefined;
-    if (status === 'Rejected') {
-      const r = window.prompt('Reason for rejecting these hours (the student will see it):');
-      if (r === null) return;
-      remarks = r.trim() || undefined;
-    }
-    setBusyLog(l.id);
-    try {
-      await decideLog(l.id, status, remarks);
-      toast.success(`Hours ${status.toLowerCase()}.`);
-      await load();
-    } catch (err) {
-      toast.error(serverMessage(err) || 'Could not update the hours.');
-    } finally {
-      setBusyLog(null);
-    }
+  const supervisorOf = (jobId?: number | string | null) => {
+    const j = jobs.find((x) => String(x.id) === String(jobId));
+    if (!j || !j.supervisor_user_id) return 'No supervisor assigned yet';
+    return `Waiting for ${j.supervisor_name || 'the supervisor'}`;
   };
+  const unassigned = jobs.filter((j) => !j.supervisor_user_id);
 
   const poolTotal = pools.reduce((n, p) => n + Number(p.total_budget || 0), 0);
   const poolCommitted = pools.reduce((n, p) => n + Number(p.committed_amount || 0), 0);
@@ -167,7 +153,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       <PageHeader
         eyebrow={<span className="inline-flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5" /> Programs</span>}
         title="Work-Study Management"
-        description="Post jobs, set pay and slots, hire applicants, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate)."
+        description="Post jobs, set pay and slots, and assign each job a supervisor. The supervisor hires applicants and approves the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate)."
         actions={
           <>
             <Button variant="outline" size="sm" onClick={load} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
@@ -189,7 +175,7 @@ export const WorkStudyManagementPage: React.FC = () => {
         <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
           <div className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">Hours waiting for approval</div>
           <div className="font-heading font-bold text-lg text-[var(--ink)] mt-1">{logs.length} log{logs.length === 1 ? '' : 's'}</div>
-          <button className="text-[0.72rem] text-primary font-bold hover:underline" onClick={() => setTab('hours')}>Review hours →</button>
+          <button className="text-[0.72rem] text-primary font-bold hover:underline" onClick={() => setTab('hours')}>See hours →</button>
         </div>
         <div className="bg-[var(--surface)] p-4 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
           <div className="text-[0.72rem] uppercase tracking-wider text-[var(--ink-soft)] font-bold">Approved, not yet paid</div>
@@ -199,7 +185,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       </div>
 
       <div className="flex gap-2 border-b border-[var(--line)] ">
-        {([['jobs', 'Jobs'], ['applicants', `Applicants (${jobs.reduce((n, j) => n + Number(j.to_review || 0), 0)} to review)`], ['hours', `Hours to approve (${logs.length})`]] as const).map(([k, label]) => (
+        {([['jobs', 'Jobs'], ['applicants', `Applicants (${jobs.reduce((n, j) => n + Number(j.to_review || 0), 0)} to review)`], ['hours', `Hours waiting (${logs.length})`]] as const).map(([k, label]) => (
           <button
             key={k}
             onClick={() => setTab(k)}
@@ -210,11 +196,28 @@ export const WorkStudyManagementPage: React.FC = () => {
         ))}
       </div>
 
+      {!loading && unassigned.length > 0 && (
+        <div role="alert" className="flex items-start gap-2 p-3 rounded-[var(--gs-radius-sm)] border border-[var(--warn)] bg-[var(--warn-soft)] text-sm text-[var(--ink)]">
+          <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-[var(--warn)]" />
+          <span>
+            <strong>Assign a supervisor so applicants can be reviewed.</strong>{' '}
+            {unassigned.length === 1 ? 'This job has' : 'These jobs have'} no supervisor yet: {unassigned.map((j) => j.title).join(', ')}.
+          </span>
+        </div>
+      )}
+
+      {tab !== 'jobs' && (
+        <div className="flex items-start gap-2 p-3 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] text-sm text-[var(--ink)]">
+          <Info className="h-4 w-4 mt-0.5 shrink-0 text-[var(--brand)]" />
+          <span>Hiring and hour approval are done by each job's supervisor. This list is view-only.</span>
+        </div>
+      )}
+
       <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         {loading ? (
           <div className="text-sm text-[var(--ink-soft)] py-8 text-center">Loading…</div>
         ) : tab === 'applicants' ? (
-          <ProgramApplicants kind="Work-Study" focus={focus} onClearFocus={() => setFocus(null)} onChanged={load} />
+          <ProgramApplicants kind="Work-Study" readOnly waitingNote={(r) => supervisorOf(r.job_id)} focus={focus} onClearFocus={() => setFocus(null)} onChanged={load} />
         ) : tab === 'jobs' ? (
           jobs.length === 0 ? (
             <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No jobs yet. Click “Post a job”.</div>
@@ -238,7 +241,11 @@ export const WorkStudyManagementPage: React.FC = () => {
                       <td className="py-3 pr-3">
                         <div className="font-semibold text-[var(--ink)] ">{j.title}</div>
                         <div className="text-[0.72rem] text-[var(--ink-soft)]">{j.job_code} · {j.department}</div>
-                        <div className="text-[0.72rem] text-[var(--ink-soft)]">Supervisor: {j.supervisor_name || '—'}</div>
+                        {j.supervisor_user_id ? (
+                          <div className="text-[0.72rem] text-[var(--ink-soft)]">Supervisor: {j.supervisor_name}</div>
+                        ) : (
+                          <div className="text-[0.72rem] font-bold text-[var(--warn)]">No supervisor assigned</div>
+                        )}
                       </td>
                       <td>
                         <div className="font-bold">{formatCurrency(Number(j.hourly_rate))}/hr</div>
@@ -275,7 +282,7 @@ export const WorkStudyManagementPage: React.FC = () => {
             </div>
           )
         ) : logs.length === 0 ? (
-          <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No hours are waiting for approval.</div>
+          <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No hours are waiting for a supervisor.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -286,7 +293,7 @@ export const WorkStudyManagementPage: React.FC = () => {
                   <th>Date</th>
                   <th>Hours</th>
                   <th>Tasks done</th>
-                  <th className="text-right">Decision</th>
+                  <th className="text-right">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--line-soft)] ">
@@ -305,12 +312,7 @@ export const WorkStudyManagementPage: React.FC = () => {
                       )}
                     </td>
                     <td className="max-w-xs text-[var(--ink-soft)] ">{l.tasks_completed}</td>
-                    <td className="text-right">
-                      <div className="flex gap-1 justify-end">
-                        <Button size="sm" variant="primary" disabled={busyLog === l.id} onClick={() => decide(l, 'Approved')}>Approve</Button>
-                        <Button size="sm" variant="outline" disabled={busyLog === l.id} onClick={() => decide(l, 'Rejected')}>Reject</Button>
-                      </div>
-                    </td>
+                    <td className="text-right text-[var(--ink-soft)]">{l.supervisor_user_id ? `Waiting for ${l.supervisor_name || 'the supervisor'}` : 'No supervisor assigned yet'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -356,13 +358,18 @@ export const WorkStudyManagementPage: React.FC = () => {
                   <option value="Closed">Closed</option>
                 </select>
               </label>
-              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Supervisor name
-                <input className={inputCls} value={form.supervisor_name} onChange={(e) => setForm({ ...form, supervisor_name: e.target.value })} />
-              </label>
-              <label className="block text-xs font-bold text-[var(--ink-soft)] ">Supervisor email
-                <input className={inputCls} type="email" value={form.supervisor_email} onChange={(e) => setForm({ ...form, supervisor_email: e.target.value })} />
-              </label>
             </div>
+            <label className="block text-xs font-bold text-[var(--ink-soft)] ">Supervisor (hires applicants and approves hours)
+              <select className={inputCls} value={form.supervisor_user_id} onChange={(e) => setForm({ ...form, supervisor_user_id: e.target.value })}>
+                <option value="">No supervisor yet</option>
+                {supervisors.map((s) => (
+                  <option key={s.id} value={String(s.id)}>{s.name} ({s.email})</option>
+                ))}
+              </select>
+              {supervisors.length === 0 && (
+                <span className="block mt-1 font-normal">No supervisor accounts exist yet. Create one in User management first.</span>
+              )}
+            </label>
             <label className="block text-xs font-bold text-[var(--ink-soft)] ">Description
               <textarea className={inputCls} rows={3} required value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </label>
