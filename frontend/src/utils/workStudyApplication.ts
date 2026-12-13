@@ -32,6 +32,5 @@ export const readWorkStudyAnswers = (raw: unknown): WorkStudyAnswers => {
 export const availabilityLine = (a: WorkStudyAnswers): string =>
   [a.days.join(', '), a.hours].filter(Boolean).join(' · ');
 
-export const WAITLIST_NOTE_JOB = 'You are on the waitlist for this job. We will let you know if a slot opens.';
 export const WAITLIST_NOTE_BURSARY = 'You are on the waitlist for this bursary. We will let you know if funds open up.';
 export const NOT_SELECTED_NOTE_JOB = 'Thank you for applying. The supervisor chose other applicants for this job.';

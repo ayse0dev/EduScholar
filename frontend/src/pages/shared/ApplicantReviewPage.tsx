@@ -8,7 +8,7 @@ import { updateApplicationStatus } from '../../api/applications';
 import { getDocumentFile } from '../../api/documents';
 import { useAuth } from '../../context/AuthContext';
 import { formatCurrency, formatDate } from '../../utils/cn';
-import { readWorkStudyAnswers, NOT_SELECTED_NOTE_JOB, WAITLIST_NOTE_JOB } from '../../utils/workStudyApplication';
+import { readWorkStudyAnswers, NOT_SELECTED_NOTE_JOB } from '../../utils/workStudyApplication';
 
 const AWARDED = ['approved', 'granted', 'awarded', 'paid', 'disbursed', 'released'];
 const DECLINED = ['rejected', 'disapproved', 'denied', 'cancelled'];
@@ -80,7 +80,6 @@ export const ApplicantReviewPage: React.FC = () => {
       if (reason === null) return;
       note = reason.trim() || NOT_SELECTED_NOTE_JOB;
     }
-    if (status === 'Waitlisted') note = WAITLIST_NOTE_JOB;
     setBusy(true);
     try {
       await updateApplicationStatus(data.application.id, status, note, note);

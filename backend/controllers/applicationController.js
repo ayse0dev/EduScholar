@@ -575,6 +575,32 @@ const updateStatus = async (req, res) => {
       }
     }
 
+    let wsWaitlist = null;
+    if (String(target.type || '').toLowerCase() === 'work-study' && String(status || '').toLowerCase() === 'waitlisted' && target.job_id) {
+      const slotRes = await pool.query(
+        `SELECT j.title, j.slots_available,
+                (SELECT COUNT(*)::int FROM applications a
+                  WHERE a.job_id = j.id AND a.id <> $2 AND LOWER(a.type) = 'work-study' AND LOWER(a.status) = ANY($3::text[])) AS hired
+           FROM work_study_jobs j WHERE j.id = $1`,
+        [target.job_id, target.id, AWARDED_STATUSES]
+      );
+      const job = slotRes.rows[0];
+      if (job) {
+        const open = Number(job.slots_available || 0) - Number(job.hired || 0);
+        wsWaitlist = open > 0
+          ? {
+              title: `Still under consideration: ${job.title}`,
+              message: `The supervisor for "${job.title}" is still considering your application and will decide soon. You do not need to do anything.`,
+            }
+          : {
+              title: 'You are on the waitlist',
+              message: `All slots for "${job.title}" are filled right now. You are on the waitlist and will be notified if a slot opens.`,
+            };
+      }
+    }
+    const finalNotes = wsWaitlist && !String(notes || '').trim() ? wsWaitlist.message : notes;
+    const finalRemarks = wsWaitlist && !String(remarks || '').trim() ? wsWaitlist.message : remarks;
+
     if (AWARD_STATUSES.includes(String(status || '').toLowerCase())) {
       const capacityMessage = await checkAwardCapacity(req.params.id, { assignedProgramId, assignedAmount });
       if (capacityMessage) {
@@ -582,7 +608,7 @@ const updateStatus = async (req, res) => {
       }
     }
 
-    const application = await applicationModel.updateStatus(req.params.id, status, notes, remarks, {
+    const application = await applicationModel.updateStatus(req.params.id, status, finalNotes, finalRemarks, {
       assignedProgramId,
       assignedProgramName,
       assignedAmount,
@@ -623,8 +649,10 @@ const updateStatus = async (req, res) => {
            VALUES ($1, $2, $3, 'info', false, 'application_status', '/applications')`,
           [
             application.user_id,
-            'You are on the waitlist',
-            `Your application for "${application.program_name || application.title}" is qualified but all slots or funds are currently allocated. You will be notified if a slot opens.`,
+            wsWaitlist ? wsWaitlist.title : 'You are on the waitlist',
+            wsWaitlist
+              ? wsWaitlist.message
+              : `Your application for "${application.program_name || application.title}" is qualified but all slots or funds are currently allocated. You will be notified if a slot opens.`,
           ]
         );
       } catch (notifErr) {

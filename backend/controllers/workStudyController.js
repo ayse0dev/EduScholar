@@ -52,6 +52,39 @@ const notifyUser = async (userId, title, message, link) => {
   }
 };
 
+const announceOpenSlots = async (job) => {
+  try {
+    const counts = (await pool.query(
+      `SELECT
+         (SELECT COUNT(*)::int FROM applications WHERE job_id = $1 AND LOWER(type) = 'work-study' AND LOWER(status) = ANY($2::text[])) AS hired,
+         (SELECT COUNT(*)::int FROM applications WHERE job_id = $1 AND LOWER(type) = 'work-study' AND LOWER(status) = 'waitlisted') AS waitlisted`,
+      [job.id, AWARDED]
+    )).rows[0];
+    const open = Number(job.slots_available || 0) - counts.hired;
+    if (open <= 0 || counts.waitlisted === 0 || job.status !== 'Open') return;
+    await notifyUser(
+      job.supervisor_user_id,
+      `A slot opened: ${job.title}`,
+      `${job.title} now has ${open} open slot${open === 1 ? '' : 's'}, and ${counts.waitlisted} applicant${counts.waitlisted === 1 ? ' is' : 's are'} on the waitlist. Review them on your work-study page.`,
+      '/supervisor/work-study'
+    );
+    const waiting = await pool.query(
+      `SELECT user_id FROM applications WHERE job_id = $1 AND LOWER(type) = 'work-study' AND LOWER(status) = 'waitlisted'`,
+      [job.id]
+    );
+    for (const row of waiting.rows) {
+      await notifyUser(
+        row.user_id,
+        `A slot opened: ${job.title}`,
+        `A slot opened in ${job.title}. The supervisor will review the waitlist and let you know.`,
+        '/applications'
+      );
+    }
+  } catch (err) {
+    console.warn('[workStudyController] open slot notice:', err.message);
+  }
+};
+
 const forViewer = (req, job) => {
   if (req.user) return job;
   const { supervisor_email, ...rest } = job;
@@ -102,7 +135,7 @@ const updateJob = async (req, res) => {
     if (!/^\d+$/.test(String(req.params.id))) return res.status(404).json({ message: 'Work-study opportunity not found' });
     const problem = validateJob(req.body, true) || await applySupervisor(req.body);
     if (problem) return res.status(400).json({ message: problem });
-    const existing = await pool.query('SELECT id, slots_filled FROM work_study_jobs WHERE id = $1', [req.params.id]);
+    const existing = await pool.query('SELECT id, slots_filled, slots_available, status FROM work_study_jobs WHERE id = $1', [req.params.id]);
     if (!existing.rows[0]) return res.status(404).json({ message: 'Work-study opportunity not found' });
     const filled = await pool.query(
       `SELECT COUNT(*)::int AS n FROM applications
@@ -113,6 +146,10 @@ const updateJob = async (req, res) => {
       return res.status(409).json({ message: `${filled.rows[0].n} student(s) are already awarded this job, so slots cannot go below ${filled.rows[0].n}.` });
     }
     const updated = await workStudyModel.updateJob(req.params.id, req.body);
+    const before = existing.rows[0];
+    const moreSlots = Number(updated?.slots_available) > Number(before.slots_available);
+    const reopened = before.status !== 'Open' && updated?.status === 'Open';
+    if (updated && (moreSlots || reopened)) await announceOpenSlots(updated);
     res.json(updated);
   } catch (error) {
     console.error('[workStudyController] updateJob error:', error);

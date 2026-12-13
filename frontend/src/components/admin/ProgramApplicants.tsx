@@ -5,7 +5,7 @@ import { X } from 'lucide-react';
 import { getMyApplications, updateApplicationStatus } from '../../api/applications';
 import { Button } from '../ui/Button';
 import { formatCurrency, formatDate } from '../../utils/cn';
-import { availabilityLine, parseFormData, readWorkStudyAnswers, NOT_SELECTED_NOTE_JOB, WAITLIST_NOTE_BURSARY, WAITLIST_NOTE_JOB } from '../../utils/workStudyApplication';
+import { availabilityLine, parseFormData, readWorkStudyAnswers, NOT_SELECTED_NOTE_JOB, WAITLIST_NOTE_BURSARY } from '../../utils/workStudyApplication';
 
 type Kind = 'Bursary' | 'Work-Study';
 type Bucket = 'review' | 'awarded' | 'waitlisted' | 'declined' | 'all';
@@ -115,7 +115,7 @@ export function ProgramApplicants({
       note = reason.trim() || (work ? NOT_SELECTED_NOTE_JOB : undefined);
     }
     if (status === 'Waitlisted') {
-      note = work ? WAITLIST_NOTE_JOB : WAITLIST_NOTE_BURSARY;
+      note = work ? undefined : WAITLIST_NOTE_BURSARY;
     }
     setBusy(r.id);
     try {
