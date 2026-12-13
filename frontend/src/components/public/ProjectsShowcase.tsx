@@ -97,7 +97,7 @@ export function ProjectsShowcase() {
   return (
     <>
       <div
-        className="relative mx-auto max-w-4xl overflow-hidden rounded-[var(--gs-radius-lg)] border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
+        className="relative mx-auto max-w-2xl overflow-hidden rounded-[var(--gs-radius-lg)] border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
         role="region"
         aria-roledescription="carousel"
         aria-label={L('EduScholar activity photos', 'Mga larawan ng aktibidad ng EduScholar')}
@@ -112,7 +112,7 @@ export function ProjectsShowcase() {
         }}
       >
         <div
-          className="flex h-[clamp(220px,42vw,440px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="flex h-[clamp(200px,34vw,340px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {PHOTOS.map((photo, i) => (
@@ -144,7 +144,7 @@ export function ProjectsShowcase() {
                 </span>
               </button>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pb-10 pt-14 text-white sm:px-6 sm:pb-11">
-                <p className="m-0 font-heading text-lg font-bold leading-snug sm:text-2xl">{photo.title}</p>
+                <p className="m-0 font-heading text-base font-bold leading-snug sm:text-xl">{photo.title}</p>
                 <p className="m-0 mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-white/85">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={14} aria-hidden="true" /> {photo.place}
@@ -153,7 +153,7 @@ export function ProjectsShowcase() {
                     <CalendarDays size={14} aria-hidden="true" /> {photo.date}
                   </span>
                 </p>
-                <p className="m-0 mt-1.5 hidden max-w-2xl text-sm leading-relaxed text-white/90 line-clamp-2 sm:block">{photo.body}</p>
+                <p className="m-0 mt-1 hidden max-w-xl text-xs leading-relaxed text-white/90 line-clamp-2 sm:block">{photo.body}</p>
               </div>
             </div>
           ))}
