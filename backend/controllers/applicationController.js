@@ -180,6 +180,21 @@ const checkAwardCapacity = async (id, { assignedProgramId, assignedAmount }) => 
     return checkPoolBudget('bursary', 'Bursary', amount, 'bursary');
   }
 
+  if (type === 'Work-Study' && existing.job_id) {
+    const job = await pool.query('SELECT title, slots_available FROM work_study_jobs WHERE id = $1', [existing.job_id]);
+    const slots = Number(job.rows[0]?.slots_available);
+    if (job.rows[0] && Number.isFinite(slots)) {
+      const hired = await pool.query(
+        `SELECT COUNT(*)::int AS cnt FROM applications
+         WHERE LOWER(type) = 'work-study' AND job_id = $1 AND LOWER(status) = ANY($2::text[])`,
+        [existing.job_id, AWARDED_STATUSES]
+      );
+      if (hired.rows[0].cnt >= slots) {
+        return `All ${slots} slots for "${job.rows[0].title}" are filled. Waitlist this applicant instead, or add a slot to the job first.`;
+      }
+    }
+  }
+
   return null;
 };
 

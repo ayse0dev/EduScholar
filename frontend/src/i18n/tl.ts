@@ -2588,9 +2588,39 @@ const tl: TranslationDictionary = {
   "Action needed from you": "May kailangan kang gawin",
   "Documents submitted": "Mga naisumiteng dokumento",
   "No files uploaded": "Walang na-upload na file",
-  "Paid per approved hour through payroll": "Binabayaran bawat naaprubahang oras sa payroll"
+  "Paid per approved hour through payroll": "Binabayaran bawat naaprubahang oras sa payroll",
+  "Applicants": "Mga aplikante",
+  "To review": "Susuriin",
+  "Hire": "Tanggapin",
+  "Waitlist": "Ilagay sa waitlist",
+  "Waitlisted": "Nasa waitlist",
+  "Approve": "Aprubahan",
+  "Reject": "Tanggihan",
+  "Decided": "Napagpasyahan na",
+  "Loading applicants…": "Nilo-load ang mga aplikante…",
+  "Applicants could not be loaded.": "Hindi ma-load ang mga aplikante.",
+  "No applicants in this list.": "Walang aplikante sa listahang ito.",
+  "No note to the supervisor.": "Walang mensahe para sa supervisor.",
+  "No statement given.": "Walang ibinigay na pahayag.",
+  "Applied for": "Nag-apply para sa",
+  "Review applicants →": "Suriin ang mga aplikante →",
+  "Jobs": "Mga trabaho",
+  "Create and manage need-based aid programs. Students apply from the Bursary page; review their applications in the Applicants tab. Closing a program stops new applications but keeps its history.": "Gumawa at pamahalaan ang mga programang tulong batay sa pangangailangan. Nag-a-apply ang mga mag-aaral sa Bursary page; suriin ang kanilang aplikasyon sa tab na Mga aplikante. Ang pagsasara ng programa ay humihinto sa mga bagong aplikasyon pero nananatili ang kasaysayan nito.",
+  "Post jobs, set pay and slots, hire applicants, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate).": "Mag-post ng trabaho, itakda ang sahod at slot, tumanggap ng aplikante, at aprubahan ang mga oras na itinala ng mag-aaral. Binabayaran ang mga naaprubahang oras mula sa Treasury Payout Ledger (oras × hourly rate ng trabaho)."
  },
  "patterns": [
+  [
+   "Applicants ({0} to review)",
+   "Mga aplikante ({0} susuriin)"
+  ],
+  [
+   "Hours to approve ({0})",
+   "Mga oras na aaprubahan ({0})"
+  ],
+  [
+   "Note sent: {0}",
+   "Ipinadalang paalala: {0}"
+  ],
   [
    "Academic Retention Approved in Database for {0}!",
    "Naaprubahan sa Database ang Academic Retention para kay {0}!"

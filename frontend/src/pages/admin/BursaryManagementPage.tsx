@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { HandCoins, Plus, RefreshCw, Landmark, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -8,6 +7,7 @@ import { Badge } from '../../components/ui/Badge';
 import { formatCurrency } from '../../utils/cn';
 import { getBursaryOverview, createBursary, updateBursary } from '../../api/programAdmin';
 import type { AdminBursary, FundPoolSummary, BursaryInput } from '../../api/programAdmin';
+import { ProgramApplicants, type ApplicantFocus } from '../../components/admin/ProgramApplicants';
 
 const serverMessage = (err: unknown): string | undefined =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
@@ -39,7 +39,8 @@ const inputCls =
   'w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)]  bg-[var(--surface)]  px-3 py-2 text-sm text-[var(--ink)]  focus:outline-none focus:ring-2 focus:ring-primary/40';
 
 export const BursaryManagementPage: React.FC = () => {
-  const navigate = useNavigate();
+  const [tab, setTab] = useState<'programs' | 'applicants'>('programs');
+  const [focus, setFocus] = useState<ApplicantFocus | null>(null);
   const [items, setItems] = useState<AdminBursary[]>([]);
   const [pools, setPools] = useState<FundPoolSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -128,7 +129,7 @@ export const BursaryManagementPage: React.FC = () => {
       <PageHeader
         eyebrow={<span className="inline-flex items-center gap-1.5"><HandCoins className="h-3.5 w-3.5" /> Programs</span>}
         title="Bursary Management"
-        description="Create and manage need-based aid programs. Students apply from the Bursary page; applications are reviewed in the Review Queue. Closing a program stops new applications but keeps its history."
+        description="Create and manage need-based aid programs. Students apply from the Bursary page; review their applications in the Applicants tab. Closing a program stops new applications but keeps its history."
         actions={
           <>
             <Button variant="outline" size="sm" onClick={load} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
@@ -161,14 +162,28 @@ export const BursaryManagementPage: React.FC = () => {
           <div className="font-heading font-bold text-lg text-[var(--ink)] mt-1">
             {items.reduce((n, b) => n + Number(b.to_review || 0), 0)}
           </div>
-          <button className="text-[0.72rem] text-primary font-bold hover:underline" onClick={() => navigate('/admin/review-queue')}>
-            Open Review Queue →
+          <button className="text-[0.72rem] text-primary font-bold hover:underline" onClick={() => { setFocus(null); setTab('applicants'); }}>
+            Review applicants →
           </button>
         </div>
       </div>
 
+      <div className="flex gap-2 border-b border-[var(--line)] ">
+        {([['programs', 'Programs'], ['applicants', `Applicants (${items.reduce((n, b) => n + Number(b.to_review || 0), 0)} to review)`]] as const).map(([k, label]) => (
+          <button
+            key={k}
+            onClick={() => setTab(k)}
+            className={`px-4 py-2 text-sm font-bold border-b-2 -mb-px ${tab === k ? 'border-primary text-primary' : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
-        {loading ? (
+        {tab === 'applicants' ? (
+          <ProgramApplicants kind="Bursary" focus={focus} onClearFocus={() => setFocus(null)} onChanged={load} />
+        ) : loading ? (
           <div className="text-sm text-[var(--ink-soft)] py-8 text-center">Loading…</div>
         ) : items.length === 0 ? (
           <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No bursary programs yet. Click “New program”.</div>
@@ -214,6 +229,7 @@ export const BursaryManagementPage: React.FC = () => {
                       <td className="text-right">
                         <div className="flex flex-wrap gap-1 justify-end">
                           <Button size="sm" variant="outline" onClick={() => openEdit(b)}>Edit</Button>
+                          <Button size="sm" variant="outline" onClick={() => { setFocus({ id: String(b.id), label: b.title }); setTab('applicants'); }}>Applicants</Button>
                           {b.status === 'Closed' ? (
                             <Button size="sm" variant="primary" onClick={() => setStatus(b, 'Ongoing')}>Reopen</Button>
                           ) : (

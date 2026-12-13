@@ -253,6 +253,8 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
     ]);
 
     const updatedApp = result.rows[0];
+    const appType = String(updatedApp?.type || 'Scholarship').toLowerCase();
+    const isScholarshipApp = appType === 'scholarship' || appType === 'renewal';
 
     if (updatedApp && statusLower.includes('endorse')) {
       try {
@@ -273,7 +275,28 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       }
     }
 
-    if (updatedApp && (statusLower === 'approved' || statusLower === 'granted')) {
+    if (updatedApp && updatedApp.user_id && !isScholarshipApp && (statusLower === 'approved' || statusLower === 'granted')) {
+      try {
+        const programName = updatedApp.program_name || updatedApp.title || 'your application';
+        const hired = appType === 'work-study';
+        await pool.query(
+          `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
+           VALUES ($1, $2, $3, 'success', false, 'application_status', $4)`,
+          [
+            updatedApp.user_id,
+            hired ? `You're hired: ${programName}` : `Bursary approved: ${programName}`,
+            hired
+              ? `Congratulations! You were hired for "${programName}". Log each shift you work on the Work-study page so your supervisor can approve your hours.`
+              : `Your bursary application for "${programName}" was approved${Number(updatedApp.amount) > 0 ? ` for ₱${Number(updatedApp.amount).toLocaleString()}` : ''}. The scholarship office will tell you when the aid is released.`,
+            hired ? '/work-study-programs' : '/applications',
+          ]
+        );
+      } catch (notifErr) {
+        console.warn('[applicationModel] Award notification note:', notifErr.message);
+      }
+    }
+
+    if (updatedApp && isScholarshipApp && (statusLower === 'approved' || statusLower === 'granted')) {
       try {
         const userRes = await pool.query('SELECT * FROM users WHERE id = $1', [updatedApp.user_id]);
         const user = userRes.rows[0];
@@ -385,12 +408,15 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
              VALUES ($1, $2, $3, 'error', false, 'application_status', '/applications')`,
             [
               user.id,
-              `Scholarship Application Status: ${programName}`,
-              `Your application for ${programName} (${appCode}) was evaluated and not approved. Remarks: ${reasonText}`
+              isScholarshipApp ? `Scholarship Application Status: ${programName}` : `Application update: ${programName}`,
+              appType === 'work-study'
+                ? `You were not selected for ${programName} (${appCode}). Remarks: ${reasonText}`
+                : `Your application for ${programName} (${appCode}) was evaluated and not approved. Remarks: ${reasonText}`
             ]
           );
 
-          try {
+          if (isScholarshipApp) {
+            try {
             await emailService.sendScholarshipRejectionEmail({
               to: user.email,
               name: user.name,
@@ -401,6 +427,7 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             });
           } catch (emailErr) {
             console.warn('[applicationModel] Rejection email dispatch note:', emailErr.message);
+          }
           }
         }
       } catch (rejectErr) {

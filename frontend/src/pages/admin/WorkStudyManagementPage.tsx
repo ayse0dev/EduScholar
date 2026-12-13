@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Briefcase, Plus, RefreshCw, Landmark, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageHeader } from '../../components/ui/PageHeader';
@@ -10,6 +9,7 @@ import {
   getWorkStudyOverview, createWorkStudyJob, updateWorkStudyJob, getPendingLogs, decideLog,
 } from '../../api/programAdmin';
 import type { AdminWorkStudyJob, FundPoolSummary, PendingLog, WorkStudyJobInput } from '../../api/programAdmin';
+import { ProgramApplicants, type ApplicantFocus } from '../../components/admin/ProgramApplicants';
 
 const serverMessage = (err: unknown): string | undefined =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
@@ -51,8 +51,8 @@ const toList = (r: AdminWorkStudyJob['requirements']): string[] => {
 };
 
 export const WorkStudyManagementPage: React.FC = () => {
-  const navigate = useNavigate();
-  const [tab, setTab] = useState<'jobs' | 'hours'>('jobs');
+  const [tab, setTab] = useState<'jobs' | 'applicants' | 'hours'>('jobs');
+  const [focus, setFocus] = useState<ApplicantFocus | null>(null);
   const [jobs, setJobs] = useState<AdminWorkStudyJob[]>([]);
   const [pools, setPools] = useState<FundPoolSummary[]>([]);
   const [logs, setLogs] = useState<PendingLog[]>([]);
@@ -167,7 +167,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       <PageHeader
         eyebrow={<span className="inline-flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5" /> Programs</span>}
         title="Work-Study Management"
-        description="Post jobs, set pay and slots, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate)."
+        description="Post jobs, set pay and slots, hire applicants, and approve the hours students log. Approved hours are paid out from the Treasury Payout Ledger (hours × the job’s hourly rate)."
         actions={
           <>
             <Button variant="outline" size="sm" onClick={load} leftIcon={<RefreshCw className="h-4 w-4" />}>Refresh</Button>
@@ -199,7 +199,7 @@ export const WorkStudyManagementPage: React.FC = () => {
       </div>
 
       <div className="flex gap-2 border-b border-[var(--line)] ">
-        {([['jobs', 'Jobs'], ['hours', `Hours to approve (${logs.length})`]] as const).map(([k, label]) => (
+        {([['jobs', 'Jobs'], ['applicants', `Applicants (${jobs.reduce((n, j) => n + Number(j.to_review || 0), 0)} to review)`], ['hours', `Hours to approve (${logs.length})`]] as const).map(([k, label]) => (
           <button
             key={k}
             onClick={() => setTab(k)}
@@ -213,6 +213,8 @@ export const WorkStudyManagementPage: React.FC = () => {
       <div className="bg-[var(--surface)] p-5 rounded-[var(--gs-radius)] border border-[var(--line)] shadow-[var(--shadow-sm)]">
         {loading ? (
           <div className="text-sm text-[var(--ink-soft)] py-8 text-center">Loading…</div>
+        ) : tab === 'applicants' ? (
+          <ProgramApplicants kind="Work-Study" focus={focus} onClearFocus={() => setFocus(null)} onChanged={load} />
         ) : tab === 'jobs' ? (
           jobs.length === 0 ? (
             <div className="text-sm text-[var(--ink-soft)] py-8 text-center">No jobs yet. Click “Post a job”.</div>
@@ -258,7 +260,7 @@ export const WorkStudyManagementPage: React.FC = () => {
                       <td className="text-right">
                         <div className="flex flex-wrap gap-1 justify-end">
                           <Button size="sm" variant="outline" onClick={() => openEdit(j)}>Edit</Button>
-                          <Button size="sm" variant="outline" onClick={() => navigate('/admin/review-queue')}>Applicants</Button>
+                          <Button size="sm" variant="outline" onClick={() => { setFocus({ id: String(j.id), label: j.title }); setTab('applicants'); }}>Applicants</Button>
                           {j.status === 'Open' ? (
                             <Button size="sm" variant="outline" onClick={() => setStatus(j, 'Closed')}>Close</Button>
                           ) : (
