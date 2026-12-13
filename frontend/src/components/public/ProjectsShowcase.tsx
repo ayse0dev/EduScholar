@@ -16,7 +16,7 @@ interface ProjectPhoto {
 
 type Lang = (en: string, tl: string) => string;
 
-const SLIDE_MS = 5000;
+const SLIDE_MS = 4000;
 
 const photos = (L: Lang): ProjectPhoto[] => [
   {
@@ -72,20 +72,17 @@ export function ProjectsShowcase() {
 
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const [hovering, setHovering] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
 
   const go = (i: number) => setIndex(((i % count) + count) % count);
 
-  // Auto-advance. Waits while the pointer is over the slider, while the viewer is open,
-  // or when the visitor paused it. Restarts the wait whenever the slide changes.
   useEffect(() => {
-    if (!playing || hovering || open !== null) return;
+    if (!playing || open !== null) return;
     const t = window.setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
     return () => window.clearTimeout(t);
-  }, [index, playing, hovering, open, count]);
+  }, [index, playing, open, count]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -100,12 +97,10 @@ export function ProjectsShowcase() {
   return (
     <>
       <div
-        className="relative overflow-hidden border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
+        className="relative mx-auto max-w-4xl overflow-hidden rounded-[var(--gs-radius-lg)] border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
         role="region"
         aria-roledescription="carousel"
         aria-label={L('EduScholar activity photos', 'Mga larawan ng aktibidad ng EduScholar')}
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -117,7 +112,7 @@ export function ProjectsShowcase() {
         }}
       >
         <div
-          className="flex h-[clamp(300px,58vw,680px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="flex h-[clamp(220px,42vw,440px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {PHOTOS.map((photo, i) => (
@@ -148,9 +143,9 @@ export function ProjectsShowcase() {
                   <Expand size={16} aria-hidden="true" />
                 </span>
               </button>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-5 pb-12 pt-20 text-white sm:px-8 sm:pb-14">
-                <p className="m-0 font-heading text-xl font-bold leading-snug sm:text-3xl">{photo.title}</p>
-                <p className="m-0 mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-white/85 sm:text-sm">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pb-10 pt-14 text-white sm:px-6 sm:pb-11">
+                <p className="m-0 font-heading text-lg font-bold leading-snug sm:text-2xl">{photo.title}</p>
+                <p className="m-0 mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-white/85">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={14} aria-hidden="true" /> {photo.place}
                   </span>
@@ -158,7 +153,7 @@ export function ProjectsShowcase() {
                     <CalendarDays size={14} aria-hidden="true" /> {photo.date}
                   </span>
                 </p>
-                <p className="m-0 mt-2 hidden max-w-3xl text-sm leading-relaxed text-white/90 sm:block sm:text-base">{photo.body}</p>
+                <p className="m-0 mt-1.5 hidden max-w-2xl text-sm leading-relaxed text-white/90 line-clamp-2 sm:block">{photo.body}</p>
               </div>
             </div>
           ))}
@@ -167,27 +162,27 @@ export function ProjectsShowcase() {
         <button
           type="button"
           onClick={() => go(index - 1)}
-          className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
+          className="absolute left-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
           aria-label={L('Previous photo', 'Nakaraang larawan')}
         >
-          <ChevronLeft size={24} />
+          <ChevronLeft size={20} />
         </button>
         <button
           type="button"
           onClick={() => go(index + 1)}
-          className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
+          className="absolute right-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
           aria-label={L('Next photo', 'Susunod na larawan')}
         >
-          <ChevronRight size={24} />
+          <ChevronRight size={20} />
         </button>
 
-        <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-2">
+        <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5">
           {PHOTOS.map((photo, i) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${i === index ? 'w-8 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'}`}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === index ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}`}
               aria-label={`${L('Show photo', 'Ipakita ang larawan')} ${i + 1}: ${photo.title}`}
               aria-current={i === index}
             />
