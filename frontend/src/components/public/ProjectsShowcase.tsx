@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight, Expand, MapPin, Pause, Play, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 // Photos from EduScholar outreach activities. The originals are kept in the
@@ -15,8 +15,6 @@ interface ProjectPhoto {
 }
 
 type Lang = (en: string, tl: string) => string;
-
-const SLIDE_MS = 4000;
 
 const photos = (L: Lang): ProjectPhoto[] => [
   {
@@ -61,28 +59,14 @@ const photos = (L: Lang): ProjectPhoto[] => [
   },
 ];
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export function ProjectsShowcase() {
   const { isTagalog } = useLanguage();
   const L: Lang = (en, tl) => (isTagalog ? tl : en);
   const PHOTOS = photos(L);
   const count = PHOTOS.length;
 
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   const [open, setOpen] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const touchX = useRef<number | null>(null);
-
-  const go = (i: number) => setIndex(((i % count) + count) % count);
-
-  useEffect(() => {
-    if (!playing || open !== null) return;
-    const t = window.setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS);
-    return () => window.clearTimeout(t);
-  }, [index, playing, open, count]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -96,106 +80,36 @@ export function ProjectsShowcase() {
 
   return (
     <>
-      <div
-        className="relative mx-auto max-w-2xl overflow-hidden rounded-[var(--gs-radius-lg)] border border-[var(--line)] bg-black shadow-[var(--shadow-sm)]"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label={L('EduScholar activity photos', 'Mga larawan ng aktibidad ng EduScholar')}
-        onTouchStart={(e) => {
-          touchX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
-          touchX.current = null;
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-        }}
-      >
-        <div
-          className="flex h-[clamp(200px,34vw,340px)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {PHOTOS.map((photo, i) => (
-            <div
-              key={photo.src}
-              className="relative h-full w-full shrink-0"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} / ${count}: ${photo.title}`}
-              inert={i !== index}
-            >
-              {/* Blurred copy fills the frame so the whole photo shows without black bars. */}
-              <img src={photo.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
-              <button
-                type="button"
-                onClick={() => setOpen(i)}
-                className="group relative block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
-                aria-label={`${photo.title}. ${L('Open photo', 'Buksan ang larawan')}`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-                <span className="absolute right-3 top-3 hidden h-9 w-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100 sm:grid">
-                  <Expand size={16} aria-hidden="true" />
-                </span>
-              </button>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pb-10 pt-14 text-white sm:px-6 sm:pb-11">
-                <p className="m-0 font-heading text-base font-bold leading-snug sm:text-xl">{photo.title}</p>
-                <p className="m-0 mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-white/85">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin size={14} aria-hidden="true" /> {photo.place}
+      <div className="projects-marquee" aria-label={L('EduScholar activity photos', 'Mga larawan ng aktibidad ng EduScholar')} role="region">
+        <ul className="projects-marquee-track">
+          {[0, 1, 2].map((copy) =>
+            PHOTOS.map((photo, i) => (
+              <li key={`${copy}-${photo.src}`} className="projects-marquee-item" aria-hidden={copy > 0 ? true : undefined}>
+                <button
+                  type="button"
+                  tabIndex={copy > 0 ? -1 : undefined}
+                  onClick={() => setOpen(i)}
+                  className="group relative block h-full w-full overflow-hidden rounded-none border border-[var(--line)] bg-black text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)]"
+                  aria-label={`${photo.title}. ${L('Open photo', 'Buksan ang larawan')}`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={copy > 0 ? '' : photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pb-3 pt-12 text-white">
+                    <span className="block font-heading text-sm font-bold leading-snug sm:text-base">{photo.title}</span>
+                    <span className="mt-0.5 flex items-center gap-1 text-[0.72rem] text-white/80">
+                      <MapPin size={12} aria-hidden="true" /> <span className="truncate">{photo.place}</span>
+                    </span>
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarDays size={14} aria-hidden="true" /> {photo.date}
-                  </span>
-                </p>
-                <p className="m-0 mt-1 hidden max-w-xl text-xs leading-relaxed text-white/90 line-clamp-2 sm:block">{photo.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          className="absolute left-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
-          aria-label={L('Previous photo', 'Nakaraang larawan')}
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(index + 1)}
-          className="absolute right-2.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/75 cursor-pointer"
-          aria-label={L('Next photo', 'Susunod na larawan')}
-        >
-          <ChevronRight size={20} />
-        </button>
-
-        <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5">
-          {PHOTOS.map((photo, i) => (
-            <button
-              key={photo.src}
-              type="button"
-              onClick={() => go(i)}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === index ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}`}
-              aria-label={`${L('Show photo', 'Ipakita ang larawan')} ${i + 1}: ${photo.title}`}
-              aria-current={i === index}
-            />
-          ))}
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            className="ml-2 grid h-7 w-7 place-items-center rounded-full bg-black/50 text-white hover:bg-black/75 cursor-pointer"
-            aria-label={playing ? L('Pause slideshow', 'I-pause ang slideshow') : L('Play slideshow', 'I-play ang slideshow')}
-          >
-            {playing ? <Pause size={13} /> : <Play size={13} />}
-          </button>
-        </div>
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
       </div>
 
       <dialog
