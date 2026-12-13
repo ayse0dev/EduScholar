@@ -227,3 +227,100 @@ a.landing-feature-card:hover .landing-feature-line, .landing-feature-card.is-int
 
 .landing-hero { background: var(--surface); }
 .landing-hero .landing-orb { display: none; }
+
+/* Hero showcase: tilted glass device with a bezel, a sphere and a ring. Light glass in light mode, dark glass in dark mode. */
+.landing-hero .landing-hero-visual {
+  --pc-ink: #1e293b; --pc-strong: #0f1f3d; --pc-soft: #5b6b82; --pc-line: rgba(15, 31, 61, .09);
+  --pc-blue: #1d6fe0; --pc-blue-tile: rgba(29, 111, 224, .1); --pc-gold: #b7791f; --pc-gold-tile: rgba(234, 179, 8, .16);
+  --pc-ok: #15803d; --pc-ok-dot: #22c55e;
+  --pc-bg: linear-gradient(155deg, rgba(255, 255, 255, .96) 0%, rgba(246, 249, 253, .94) 45%, rgba(234, 240, 248, .95) 100%);
+  --pc-border: rgba(15, 31, 61, .1);
+  --pc-bezel: rgba(186, 198, 216, .32); --pc-bezel-edge: rgba(255, 255, 255, .95);
+  --pc-shadow: 0 44px 80px -34px rgba(15, 44, 89, .38);
+  --pc-sheen: linear-gradient(118deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, .15) 26%, transparent 48%);
+  --pc-hover: rgba(29, 111, 224, .06);
+  --pc-float-bg: rgba(255, 255, 255, .9); --pc-float-border: rgba(15, 31, 61, .12);
+  --pc-float-shadow: 0 20px 44px -20px rgba(15, 44, 89, .35);
+  --pc-sphere: radial-gradient(circle at 30% 26%, #ffffff 0%, #e3e9f2 36%, #b3c0d3 72%, #8796ad 100%);
+  --pc-ring: rgba(170, 184, 206, .45);
+}
+:root[data-theme="dark"] .landing-hero .landing-hero-visual {
+  --pc-ink: #e8edf5; --pc-strong: #ffffff; --pc-soft: #9aa6b8; --pc-line: rgba(255, 255, 255, .08);
+  --pc-blue: #60a5fa; --pc-blue-tile: rgba(59, 130, 246, .14); --pc-gold: #eab308; --pc-gold-tile: rgba(234, 179, 8, .14);
+  --pc-ok: #4ade80; --pc-ok-dot: #22c55e;
+  --pc-bg: linear-gradient(155deg, rgba(64, 70, 84, .95) 0%, rgba(30, 34, 44, .97) 42%, rgba(15, 18, 26, .98) 100%);
+  --pc-border: rgba(255, 255, 255, .16);
+  --pc-bezel: rgba(198, 207, 222, .2); --pc-bezel-edge: rgba(255, 255, 255, .35);
+  --pc-shadow: 0 44px 80px -30px rgba(0, 0, 0, .7);
+  --pc-sheen: linear-gradient(118deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 26%, transparent 48%);
+  --pc-hover: rgba(255, 255, 255, .05);
+  --pc-float-bg: rgba(15, 19, 28, .94); --pc-float-border: rgba(255, 255, 255, .55);
+  --pc-float-shadow: 0 20px 44px -18px rgba(0, 0, 0, .6);
+  --pc-sphere: radial-gradient(circle at 30% 26%, #f6f8fc 0%, #d4dbe6 34%, #97a4b8 70%, #5f6c82 100%);
+  --pc-ring: rgba(206, 214, 227, .4);
+}
+.landing-hero .landing-hero-visual .landing-orb { display: block; filter: none; opacity: 1; }
+.landing-hero .landing-hero-visual .landing-orb-one {
+  width: 300px; height: 300px; top: -2%; right: -6%; background: var(--pc-sphere);
+  box-shadow: inset -20px -24px 44px rgba(20, 30, 50, .25), 0 30px 60px -30px rgba(10, 20, 40, .4);
+  opacity: .9;
+}
+.landing-hero .landing-hero-visual .landing-orb-two {
+  width: 150px; height: 150px; bottom: 0; left: -2%;
+  background: transparent; border: 14px solid var(--pc-ring);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, .35), 0 12px 30px -12px rgba(10, 20, 40, .3);
+}
+.landing-hero .landing-hero-visual .landing-preview-card {
+  width: min(440px, 100%); padding: 1.3rem 1.45rem 1.1rem; border-radius: 22px;
+  color: var(--pc-ink); background: var(--pc-bg); border: 1px solid var(--pc-border);
+  box-shadow: 0 0 0 10px var(--pc-bezel), 0 0 0 11px var(--pc-bezel-edge), var(--pc-shadow);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  transform: rotateY(-16deg) rotateX(7deg) rotateZ(-2deg);
+}
+.landing-hero .landing-hero-visual .landing-preview-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: var(--pc-sheen);
+}
+.landing-hero .landing-hero-visual:hover .landing-preview-card,
+.landing-hero .landing-hero-visual .landing-preview-card:focus-within {
+  transform: rotateY(-5deg) rotateX(2deg) rotateZ(-.5deg) translateY(-4px);
+}
+.landing-hero .landing-preview-topline { padding-bottom: .85rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--pc-line); }
+.landing-hero .landing-preview-status { background: transparent; padding: 0; color: var(--pc-ok); letter-spacing: 0; text-transform: none; font-size: .8rem; }
+.landing-hero .landing-preview-status > span { width: 8px; height: 8px; background: var(--pc-ok-dot); box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+.landing-hero .landing-preview-caption { color: var(--pc-soft); }
+.landing-hero .landing-preview-title { gap: 1rem; margin-bottom: 1rem; }
+.landing-hero .landing-preview-title .portal-tab-icon {
+  width: 52px; height: 52px; border-radius: 14px; background: var(--pc-blue-tile); color: var(--pc-blue); border: 1px solid var(--pc-line);
+}
+.landing-hero .landing-preview-title .small.muted { color: var(--pc-soft); font-size: .95rem; }
+.landing-hero .landing-preview-title strong { color: var(--pc-strong); font-size: 1.2rem; letter-spacing: -.01em; }
+.landing-hero .landing-preview-list { gap: .2rem; }
+.landing-hero .landing-preview-list a {
+  padding: .95rem .55rem; background: transparent; border: 0; border-radius: 12px; color: var(--pc-ink); font-size: .98rem;
+}
+.landing-hero .landing-preview-list a:hover { background: var(--pc-hover); color: var(--pc-strong); transform: translateX(4px); }
+.landing-hero .landing-preview-list a svg,
+.landing-hero .landing-preview-list a:hover svg { color: var(--pc-blue); }
+.landing-hero .landing-preview-number { color: var(--pc-blue); }
+.landing-hero .landing-preview-footer { border-top-color: var(--pc-line); color: var(--pc-soft); }
+.landing-hero .landing-preview-seal {
+  width: 34px; height: 34px; background: var(--pc-gold-tile); color: var(--pc-gold); border: 1px solid rgba(234, 179, 8, .35);
+}
+.landing-hero .landing-hero-visual .landing-float-card {
+  padding: .85rem 1.05rem; gap: .8rem; border-radius: 14px; max-width: 250px;
+  background: var(--pc-float-bg); border: 1px solid var(--pc-float-border); box-shadow: var(--pc-float-shadow);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.landing-hero .landing-float-card strong { color: var(--pc-strong); font-size: .88rem; }
+.landing-hero .landing-float-card small { color: var(--pc-soft); font-size: .76rem; }
+.landing-hero .landing-float-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--pc-blue-tile); color: var(--pc-blue); }
+.landing-hero .landing-float-icon.is-gold { background: var(--pc-gold-tile); color: var(--pc-gold); }
+.landing-hero .landing-float-card-top { top: -1.4rem; right: -3%; }
+.landing-hero .landing-float-card-bottom { bottom: -.4rem; left: -6%; right: auto; }
+@media (max-width: 880px) {
+  .landing-hero .landing-hero-visual .landing-preview-card,
+  .landing-hero .landing-hero-visual:hover .landing-preview-card { transform: none; }
+  .landing-hero .landing-float-card-top { right: 0; top: -1.6rem; }
+  .landing-hero .landing-float-card-bottom { left: 0; bottom: -.6rem; }
+  .landing-hero .landing-hero-visual .landing-orb-one { width: 220px; height: 220px; right: -8%; }
+}
