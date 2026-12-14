@@ -1,4 +1,4 @@
-.ad-dash { display: grid; gap: 1.5rem; max-width: 1280px; margin: 0 auto; }
+.ad-dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 1280px; margin: 0 auto; }
 
 .ad-hero {
   position: relative; overflow: hidden; color: var(--rail-ink);
@@ -154,3 +154,12 @@
   .ad-kpi, .ad-program, .ad-task, .ad-chip { transition: none; }
   .ad-kpi:hover, .ad-program:hover, .ad-task:hover, .ad-chip:hover, .ad-kpi:hover .ad-kpi-icon, .ad-program:hover .ad-kpi-icon { transform: none; }
 }
+
+.ad-events { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.ad-events li { display: flex; align-items: center; gap: .8rem; padding: .6rem .75rem; border-radius: var(--gs-radius-sm); border: 1px solid var(--line-soft); }
+.ad-event-date {
+  width: 44px; flex: 0 0 auto; display: grid; place-items: center; padding: .3rem 0; border-radius: var(--gs-radius-sm);
+  background: var(--brand-soft); color: var(--brand-dark); line-height: 1.05;
+}
+.ad-event-date small { font-size: .62rem; font-weight: var(--font-weight-bold); letter-spacing: .06em; text-transform: uppercase; }
+.ad-event-date b { font-size: 1.1rem; font-weight: var(--font-weight-extrabold); }
