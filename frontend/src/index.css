@@ -346,7 +346,9 @@
 .parrot-alive .parrot-tail,
 .parrot-alive .parrot-wing,
 .parrot-alive .parrot-head,
-.parrot-alive .parrot-eye {
+.parrot-alive .parrot-eye,
+.parrot-alive .parrot-beak-lower,
+.parrot-alive .parrot-beak-upper {
   transform-box: view-box;
 }
 .parrot-alive .parrot-bird { transform-origin: 31px 52px; animation: parrot-bob 2.6s ease-in-out infinite; }
@@ -360,6 +362,17 @@
 .parrot-launcher:hover .parrot-alive .parrot-bird,
 .parrot-launcher:focus-visible .parrot-alive .parrot-bird { animation: parrot-hop 0.7s ease-in-out infinite; }
 .parrot-launcher[data-dragging="true"] .parrot-alive .parrot-wing { animation: parrot-flap 0.18s ease-in-out infinite; }
+
+.parrot-alive .parrot-beak-lower { transform-origin: 46.5px 24px; }
+.parrot-alive .parrot-beak-upper { transform-origin: 47px 18px; }
+.parrot-alive.parrot-talking .parrot-beak-lower { animation: parrot-jaw 0.22s ease-in-out infinite; }
+.parrot-alive.parrot-talking .parrot-beak-upper { animation: parrot-upper 0.22s ease-in-out infinite; }
+.parrot-alive.parrot-talking .parrot-head { animation: parrot-chatter 0.9s ease-in-out infinite; }
+@keyframes parrot-jaw { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
+@keyframes parrot-upper { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+@keyframes parrot-chatter { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(4deg); } }
+.parrot-caret { display: inline-block; width: 0.45em; animation: parrot-caret 0.8s steps(1) infinite; }
+@keyframes parrot-caret { 50% { opacity: 0; } }
 
 @keyframes parrot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
 @keyframes parrot-hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(-4deg); } }
@@ -377,5 +390,8 @@
   .parrot-alive .parrot-wing,
   .parrot-alive .parrot-head,
   .parrot-alive .parrot-eye,
+  .parrot-alive .parrot-beak-lower,
+  .parrot-alive .parrot-beak-upper,
+  .parrot-caret,
   .parrot-bubble { animation: none !important; }
 }

@@ -1,6 +1,6 @@
-export function ParrotIcon({ className, alive = false }: { className?: string; alive?: boolean }) {
+export function ParrotIcon({ className, alive = false, talking = false }: { className?: string; alive?: boolean; talking?: boolean }) {
   return (
-    <svg viewBox="10 5 48 59" className={`${alive ? 'parrot-alive ' : ''}${className ?? ''}`} aria-hidden="true" focusable="false" overflow="visible">
+    <svg viewBox="10 5 48 59" className={`${alive ? 'parrot-alive ' : ''}${talking ? 'parrot-talking ' : ''}${className ?? ''}`} aria-hidden="true" focusable="false" overflow="visible">
       <g className="parrot-bird">
         <g className="parrot-tail">
           <path d="M24 44 L13 60 L21 58.5 L26.5 50 Z" fill="#2563eb" />
@@ -20,8 +20,12 @@ export function ParrotIcon({ className, alive = false }: { className?: string; a
             <circle cx="42" cy="17.5" r="2.4" fill="#111827" />
             <circle cx="42.8" cy="16.6" r="0.8" fill="#ffffff" />
           </g>
-          <path d="M46.5 16 C53.5 15.5 56.5 21.5 52.8 28 C51.8 24.8 49.5 23.6 46 23.6 Z" fill="#f59e0b" />
-          <path d="M46 23.6 C48.4 23.6 50.4 24.6 51 26.8 C48.8 26.9 47.1 26.2 46 25 Z" fill="#374151" />
+          <g className="parrot-beak-lower">
+            <path d="M46 23.6 C48.4 23.6 50.4 24.6 51 26.8 C48.8 26.9 47.1 26.2 46 25 Z" fill="#374151" />
+          </g>
+          <g className="parrot-beak-upper">
+            <path d="M46.5 16 C53.5 15.5 56.5 21.5 52.8 28 C51.8 24.8 49.5 23.6 46 23.6 Z" fill="#f59e0b" />
+          </g>
         </g>
       </g>
       <path d="M28.5 50 V54.5 M33.5 49 V53.5" stroke="#f59e0b" strokeWidth="2.6" strokeLinecap="round" />

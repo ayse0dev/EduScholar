@@ -15,6 +15,45 @@ const LAUNCHER = 96;
 const EDGE = 8;
 const GAP = 12;
 const POS_KEY = 'eduscholar_assistant_position';
+const HUSH_KEY = 'eduscholar_assistant_hushed';
+const CHATTER_FIRST = 4000;
+const CHATTER_SHOW = 7000;
+const CHATTER_GAP = 16000;
+
+const readHushed = () => {
+  try {
+    return sessionStorage.getItem(HUSH_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+function TypedText({ text, onDone }: { text: string; onDone?: () => void }) {
+  const [count, setCount] = useState(0);
+  const doneRef = useRef(onDone);
+  useEffect(() => {
+    doneRef.current = onDone;
+  });
+  useEffect(() => {
+    let n = 0;
+    const id = window.setInterval(() => {
+      n += 1;
+      setCount(n);
+      if (n >= text.length) {
+        window.clearInterval(id);
+        doneRef.current?.();
+      }
+    }, 32);
+    return () => window.clearInterval(id);
+  }, [text]);
+  return (
+    <>
+      <span aria-hidden="true">{text.slice(0, count)}</span>
+      {count < text.length && <span className="parrot-caret" aria-hidden="true">▍</span>}
+      <span className="sr-only">{text}</span>
+    </>
+  );
+}
 
 const readSavedPosition = (): Point | null => {
   try {
@@ -71,6 +110,16 @@ const UI = {
     dragHint: 'Drag to move',
     greetTitle: 'Hi there! I am Kiko.',
     greetBody: 'Need help with scholarships? Click me to chat.',
+    hush: 'Quiet, Kiko',
+    chatter: [
+      'Psst! Got scholarship questions? Ask me!',
+      'Squawk! I know which documents you need.',
+      'Did you know? College scholars renew every semester.',
+      'Looking for a part-time job? Try work-study!',
+      'Bursaries help with emergencies. Want to know more?',
+      'No need to fall in line. Track your application online!',
+      'I can answer in Tagalog too. Just switch the language!',
+    ],
     lang: 'Switch to Tagalog',
     typing: 'Assistant is typing',
     you: 'You',
@@ -90,6 +139,16 @@ const UI = {
     dragHint: 'I-drag para ilipat',
     greetTitle: 'Kumusta! Ako si Kiko.',
     greetBody: 'May tanong sa iskolarship? I-click ako para makipag-chat.',
+    hush: 'Tahimik muna, Kiko',
+    chatter: [
+      'Psst! May tanong ka sa iskolarship? Itanong mo sa akin!',
+      'Squawk! Alam ko kung anong dokumento ang kailangan mo.',
+      'Alam mo ba? Bawat semestre nagre-renew ang mga college scholar.',
+      'Naghahanap ng part-time na trabaho? Subukan ang work-study!',
+      'May bursary para sa mga emergency. Gusto mong malaman?',
+      'Hindi na kailangang pumila. I-track online ang aplikasyon mo!',
+      'Marunong din ako mag-English. Palitan lang ang wika!',
+    ],
     lang: 'Switch to English',
     typing: 'Nagta-type ang assistant',
     you: 'Ikaw',
@@ -243,6 +302,10 @@ export const AIChatWidget: React.FC = () => {
   const [vp, setVp] = useState(viewport);
   const [dragging, setDragging] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [chatter, setChatter] = useState<number | null>(null);
+  const [talking, setTalking] = useState(false);
+  const [hushed, setHushed] = useState(readHushed);
+  const chatterIndex = useRef(0);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const dragRef = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
   const justDragged = useRef(false);
@@ -295,11 +358,46 @@ export const AIChatWidget: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  useEffect(() => {
+    if (hushed || isOpen) return;
+    let timer = 0;
+    const speak = () => {
+      const r = launcherRef.current?.getBoundingClientRect();
+      if (r) setAnchor({ x: r.left, y: r.top });
+      setVp(viewport());
+      setChatter(chatterIndex.current);
+      setTalking(true);
+      chatterIndex.current += 1;
+      timer = window.setTimeout(() => {
+        setChatter(null);
+        setTalking(false);
+        timer = window.setTimeout(speak, CHATTER_GAP);
+      }, CHATTER_SHOW);
+    };
+    timer = window.setTimeout(speak, CHATTER_FIRST);
+    return () => {
+      window.clearTimeout(timer);
+      setChatter(null);
+    };
+  }, [hushed, isOpen]);
+
+  const hush = () => {
+    setHushed(true);
+    setChatter(null);
+    try {
+      sessionStorage.setItem(HUSH_KEY, '1');
+    } catch (err) {
+      console.warn('[AIChatWidget] could not save quiet setting', err);
+    }
+  };
+
   const placed = position ? clampToViewport(position, vp) : null;
   const panelAnchor = placed ?? anchor;
 
   const facesLeft = panelAnchor ? panelAnchor.x + LAUNCHER / 2 > vp.w / 2 : true;
   const showGreeting = hovered && !isOpen && !dragging;
+  const showChatter = chatter !== null && !showGreeting && !isOpen && !dragging;
+  const chatterLine = chatter !== null ? t.chatter[chatter % t.chatter.length] : '';
   const greetAbove = panelAnchor ? panelAnchor.y > 110 : true;
   const greetingStyle: React.CSSProperties | undefined = panelAnchor
     ? {
@@ -350,6 +448,7 @@ export const AIChatWidget: React.FC = () => {
       if (e.pointerType === 'mouse' && !hovered) {
         measureLauncher();
         setHovered(true);
+        setTalking(true);
       }
       return;
     }
@@ -467,11 +566,13 @@ export const AIChatWidget: React.FC = () => {
           if (e.pointerType !== 'mouse') return;
           measureLauncher();
           setHovered(true);
+          setTalking(true);
         }}
         onPointerLeave={() => setHovered(false)}
         onFocus={() => {
           measureLauncher();
           setHovered(true);
+          setTalking(true);
         }}
         onBlur={() => setHovered(false)}
         aria-label={isOpen ? t.close : t.open}
@@ -486,6 +587,7 @@ export const AIChatWidget: React.FC = () => {
         <span className="block h-[96px] w-[96px]" style={{ transform: facesLeft ? 'scaleX(-1)' : undefined }}>
           <ParrotIcon
             alive
+            talking={(showGreeting || showChatter) && talking}
             className={`h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.28)] transition-transform duration-200 ${dragging ? 'scale-110 -rotate-12' : ''}`}
           />
         </span>
@@ -498,8 +600,39 @@ export const AIChatWidget: React.FC = () => {
           style={greetingStyle}
           className="parrot-bubble fixed z-[44] pointer-events-none w-max max-w-[15rem] rounded-2xl bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-[var(--shadow-lg)] px-3.5 py-2.5"
         >
-          <p className="m-0 text-sm font-bold text-[var(--heading)]">{t.greetTitle}</p>
+          <p className="m-0 text-sm font-bold text-[var(--heading)]">
+            <TypedText key={`g-${lang}`} text={t.greetTitle} onDone={() => setTalking(false)} />
+          </p>
           <p className="m-0 mt-0.5 text-xs leading-snug text-[var(--ink-soft)]">{t.greetBody}</p>
+          <span
+            aria-hidden="true"
+            className="absolute h-3 w-3 rotate-45 bg-[var(--surface)] border-[var(--line)]"
+            style={greetingTail}
+          />
+        </div>
+      )}
+
+      {showChatter && greetingStyle && (
+        <div
+          style={greetingStyle}
+          className="parrot-bubble parrot-chatter fixed z-[44] w-[16rem] max-w-[calc(100vw-1rem)] rounded-2xl bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-[var(--shadow-lg)] pl-3.5 pr-8 py-2.5"
+        >
+          <button
+            type="button"
+            onClick={onLauncherClick}
+            className="block text-left bg-transparent border-0 p-0 m-0 text-sm leading-snug text-[var(--ink)] cursor-pointer hover:text-[var(--brand)]"
+          >
+            <TypedText key={`${lang}-${chatter}`} text={chatterLine} onDone={() => setTalking(false)} />
+          </button>
+          <button
+            type="button"
+            onClick={hush}
+            aria-label={t.hush}
+            title={t.hush}
+            className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full flex items-center justify-center bg-transparent border-0 text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
           <span
             aria-hidden="true"
             className="absolute h-3 w-3 rotate-45 bg-[var(--surface)] border-[var(--line)]"
