@@ -101,6 +101,7 @@ app.use('/api/documents/verify', express.json({ limit: '15mb' }));
 // Vault uploads and resubmissions carry the file as base64 in the JSON body.
 app.use('/api/documents', express.json({ limit: '15mb' }));
 app.use('/api/applications', express.json({ limit: '40mb' }));
+app.use('/api/newsroom', express.json({ limit: '10mb' }));
 app.use(express.json());
 
 app.use(async (req, res, next) => {
@@ -163,6 +164,7 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/distributions', distributionRoutes);
 app.use('/api/registry', registryRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/staff-dashboard', require('./routes/staffDashboard'));
 app.use('/api/qcid', qcidRoutes);
 app.use('/api/schools-sync', schoolSyncRoutes);
 app.use('/api/funds', fundRoutes);
@@ -174,6 +176,8 @@ app.use('/api/portal-settings', portalSettingsRoutes);
 app.use('/api/live-chat', liveChatRoutes);
 app.use('/api/interop', interopRoutes);
 app.use('/api/assistant', assistantRoutes);
+app.use('/api/wallets', require('./routes/wallets'));
+app.use('/api/newsroom', require('./routes/newsroom'));
 
 app.get(['/api/health', '/health'], async (req, res) => {
   const db = await checkDatabase();

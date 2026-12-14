@@ -137,19 +137,7 @@ router.get('/stats', authMiddleware, requireRole(ROLES.ADMINS), async (req, res)
   }
 });
 
-const REVIEW_STATUSES = ['submitted', 'under review', 'pending', 'for review', 'resubmitted'];
-const AWARDED_STATUSES = ['approved', 'awarded', 'disbursed', 'active', 'hired', 'completed'];
-const QUIET_AUDIT_ACTIONS = ['USER_LOGIN_SUCCESS', 'USER_LOGIN_FAILED', 'USER_LOGOUT', 'TOKEN_REFRESH'];
-
-const safeRows = async (sql, params = []) => {
-  try {
-    return (await pool.query(sql, params)).rows;
-  } catch (error) {
-    console.warn('[admin] dashboard query skipped:', error.message);
-    return [];
-  }
-};
-const safeCount = async (sql, params = []) => Number((await safeRows(sql, params))[0]?.count || 0);
+const { REVIEW_STATUSES, AWARDED_STATUSES, QUIET_AUDIT_ACTIONS, safeRows, safeCount } = require('../utils/dashboardQueries');
 
 router.get('/dashboard', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   const [
@@ -170,7 +158,7 @@ router.get('/dashboard', authMiddleware, requireRole(ROLES.ADMINS), async (req, 
     safeCount("SELECT COUNT(*)::int AS count FROM live_chat_sessions WHERE status = 'Waiting'"),
     safeCount('SELECT COUNT(*)::int AS count FROM student_registry'),
     safeCount("SELECT COUNT(*)::int AS count FROM work_study_logs WHERE status = 'Pending Approval'"),
-    safeCount("SELECT COUNT(*)::int AS count FROM treasury_drawdown_requests WHERE status ILIKE 'Pending%'"),
+    safeCount("SELECT COUNT(*)::int AS count FROM treasury_drawdown_requests WHERE status NOT IN ('Transferred & Credited', 'Rejected')"),
     safeCount("SELECT COUNT(*)::int AS count FROM support_tickets WHERE LOWER(status) IN ('open', 'pending', 'in progress')"),
     safeCount('SELECT COUNT(*)::int AS count FROM partner_schools'),
     safeRows(

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { formatNum, type NumKind } from './dashHelpers';
 
 export const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,13 +16,13 @@ export function onEachEntry(el: Element, run: () => void, threshold = 0.35) {
   return () => io.disconnect();
 }
 
-export function useCountUp(value: number, delay = 0) {
+export function useCountUp(value: number, delay = 0, kind: NumKind = 'number') {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const show = (n: number) => {
-      el.textContent = Math.round(n).toLocaleString('en-US');
+      el.textContent = formatNum(n, kind);
     };
     show(value);
     if (reducedMotion() || value === 0) return;
@@ -37,7 +38,7 @@ export function useCountUp(value: number, delay = 0) {
       tween?.kill();
       show(value);
     };
-  }, [value, delay]);
+  }, [value, delay, kind]);
   return ref;
 }
 
