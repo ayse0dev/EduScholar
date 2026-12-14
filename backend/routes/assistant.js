@@ -115,13 +115,13 @@ async function answerQuestion(req, { message, history, language }) {
   try {
     const studentId = signedInStudentId(req);
     const student = studentId ? await loadStudentSummary(studentId) : null;
-    const reply = await assistantService.chat({
+    const { text: reply, language: detected } = await assistantService.chat({
       message: message.trim(),
       history: cleanHistory,
       language: Object.prototype.hasOwnProperty.call(assistantService.REPLY_LANGUAGES, language) ? language : 'en',
       student,
     });
-    return { reply };
+    return { reply, detected };
   } catch (err) {
     if (err.code !== 'AI_DISABLED') {
       console.error('[assistant] chat failed:', err.message, err.detail || '');
@@ -135,7 +135,7 @@ router.post('/chat', assistantLimiter, async (req, res) => {
   const result = await answerQuestion(req, { message, history, language });
   if (result.error) return res.status(result.error.status).json(result.error.body);
   if (result.failed) return res.json({ success: false, code: result.failed });
-  return res.json({ success: true, reply: result.reply });
+  return res.json({ success: true, reply: result.reply, language: result.detected || undefined });
 });
 
 // ---- Mobile app contract -------------------------------------------------------------

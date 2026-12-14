@@ -9,6 +9,7 @@ export interface AssistantTurn {
 export interface AssistantReply {
   success: boolean;
   reply?: string;
+  language?: string;
   code?: 'AI_DISABLED' | 'AI_ERROR' | 'RATE_LIMITED' | 'BAD_REQUEST';
   message?: string;
 }

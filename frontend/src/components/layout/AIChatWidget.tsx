@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Headphones, RotateCcw, Send, X } from 'lucide-react';
 import { ParrotIcon } from './ParrotIcon';
+import { PARROT_VOICES, isParrotLang, parrotLine, type ParrotLang } from './parrotLines';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { PublicLiveChatSupportModal } from '../public/PublicLiveChatSupportModal';
@@ -16,6 +17,16 @@ const EDGE = 8;
 const GAP = 12;
 const POS_KEY = 'eduscholar_assistant_position';
 const HUSH_KEY = 'eduscholar_assistant_hushed';
+const CHAT_LANG_KEY = 'eduscholar_assistant_chat_lang';
+
+const readChatLang = (): ParrotLang | null => {
+  try {
+    const v = sessionStorage.getItem(CHAT_LANG_KEY);
+    return isParrotLang(v) ? v : null;
+  } catch {
+    return null;
+  }
+};
 const CHATTER_FIRST = 4000;
 const CHATTER_SHOW = 7000;
 const CHATTER_GAP = 16000;
@@ -108,18 +119,7 @@ const UI = {
     close: 'Close assistant',
     open: 'Open the EduScholar Assistant',
     dragHint: 'Drag to move',
-    greetTitle: 'Hi there! I am Kiko.',
-    greetBody: 'Need help with scholarships? Click me to chat.',
     hush: 'Quiet, Kiko',
-    chatter: [
-      'Psst! Got scholarship questions? Ask me!',
-      'Squawk! I know which documents you need.',
-      'Did you know? College scholars renew every semester.',
-      'Looking for a part-time job? Try work-study!',
-      'Bursaries help with emergencies. Want to know more?',
-      'No need to fall in line. Track your application online!',
-      'I can answer in Tagalog too. Just switch the language!',
-    ],
     lang: 'Switch to Tagalog',
     typing: 'Assistant is typing',
     you: 'You',
@@ -137,18 +137,7 @@ const UI = {
     close: 'Isara ang assistant',
     open: 'Buksan ang EduScholar Assistant',
     dragHint: 'I-drag para ilipat',
-    greetTitle: 'Kumusta! Ako si Kiko.',
-    greetBody: 'May tanong sa iskolarship? I-click ako para makipag-chat.',
     hush: 'Tahimik muna, Kiko',
-    chatter: [
-      'Psst! May tanong ka sa iskolarship? Itanong mo sa akin!',
-      'Squawk! Alam ko kung anong dokumento ang kailangan mo.',
-      'Alam mo ba? Bawat semestre nagre-renew ang mga college scholar.',
-      'Naghahanap ng part-time na trabaho? Subukan ang work-study!',
-      'May bursary para sa mga emergency. Gusto mong malaman?',
-      'Hindi na kailangang pumila. I-track online ang aplikasyon mo!',
-      'Marunong din ako mag-English. Palitan lang ang wika!',
-    ],
     lang: 'Switch to English',
     typing: 'Nagta-type ang assistant',
     you: 'Ikaw',
@@ -272,6 +261,18 @@ const TOPICS: Topic[] = [
 
 const WELCOME_SUGGESTIONS = ['programs', 'bursary', 'workstudy', 'documents', 'status'];
 
+const TAGALOG_WORDS = ['ako', 'ko', 'mo', 'ka', 'po', 'opo', 'ng', 'mga', 'ang', 'sa', 'ano', 'anong', 'paano', 'saan', 'kailan', 'sino', 'bakit', 'magkano', 'pwede', 'puwede', 'kailangan', 'yung', 'naman', 'lang', 'ba', 'kasi', 'hindi', 'wala', 'meron', 'may', 'gusto', 'kumusta', 'salamat', 'ito', 'iyan', 'nasaan', 'pano', 'pa', 'na', 'din', 'rin'];
+const ENGLISH_WORDS = ['the', 'is', 'are', 'what', 'how', 'when', 'where', 'who', 'can', 'do', 'does', 'my', 'i', 'you', 'for', 'to', 'of', 'and', 'need', 'apply', 'please'];
+
+const replyLangFor = (text: string, fallback: Lang): Lang => {
+  const words = text.toLowerCase().match(/[a-zñ']+/g) || [];
+  const tl = words.filter((w) => TAGALOG_WORDS.includes(w)).length;
+  const en = words.filter((w) => ENGLISH_WORDS.includes(w)).length;
+  if (tl >= 2 && tl >= en) return 'tl';
+  if (en >= 2 && en > tl) return 'en';
+  return fallback;
+};
+
 function matchTopic(text: string): Topic | null {
   const q = ` ${text.toLowerCase()} `;
   let best: Topic | null = null;
@@ -306,6 +307,7 @@ export const AIChatWidget: React.FC = () => {
   const [talking, setTalking] = useState(false);
   const [hushed, setHushed] = useState(readHushed);
   const chatterIndex = useRef(0);
+  const [chatLang, setChatLang] = useState<ParrotLang | null>(readChatLang);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const dragRef = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
   const justDragged = useRef(false);
@@ -397,7 +399,17 @@ export const AIChatWidget: React.FC = () => {
   const facesLeft = panelAnchor ? panelAnchor.x + LAUNCHER / 2 > vp.w / 2 : true;
   const showGreeting = hovered && !isOpen && !dragging;
   const showChatter = chatter !== null && !showGreeting && !isOpen && !dragging;
-  const chatterLine = chatter !== null ? t.chatter[chatter % t.chatter.length] : '';
+  const spoken = chatter !== null ? parrotLine(chatter, lang, chatLang) : null;
+  const greetVoice = PARROT_VOICES[chatLang ?? lang];
+
+  const rememberChatLang = (next: ParrotLang) => {
+    setChatLang(next);
+    try {
+      sessionStorage.setItem(CHAT_LANG_KEY, next);
+    } catch (err) {
+      console.warn('[AIChatWidget] could not save chat language', err);
+    }
+  };
   const greetAbove = panelAnchor ? panelAnchor.y > 110 : true;
   const greetingStyle: React.CSSProperties | undefined = panelAnchor
     ? {
@@ -507,10 +519,11 @@ export const AIChatWidget: React.FC = () => {
     const conversation = conversationRef.current;
 
     const topic = matchTopic(text);
-    const action = topic?.action?.[lang];
+    const replyLang = replyLangFor(text, lang);
+    const action = topic?.action?.[replyLang];
     const extras = {
       action: action && (!action.studentOnly || isStudent) ? action : undefined,
-      suggestions: (topic ? topic.followUps : ['programs', 'grants', 'contact']).map((id) => QUESTIONS[id][lang]),
+      suggestions: (topic ? topic.followUps : ['programs', 'grants', 'contact']).map((id) => QUESTIONS[id][replyLang]),
     };
 
     let replyText: string | null = null;
@@ -520,6 +533,7 @@ export const AIChatWidget: React.FC = () => {
         if (res.success && res.reply) {
           replyText = res.reply;
           setAiUsed(true);
+          if (isParrotLang(res.language)) rememberChatLang(res.language);
         } else if (res.code === 'AI_DISABLED') {
           aiEnabledRef.current = false;
         }
@@ -534,12 +548,13 @@ export const AIChatWidget: React.FC = () => {
     }
 
     if (conversation !== conversationRef.current) return;
+    if (replyText === null && replyLang !== lang) rememberChatLang(replyLang);
     setMessages((prev) => [
       ...prev,
       {
         id: `a-${Date.now()}`,
         sender: 'assistant',
-        text: replyText ?? (topic ? topic.answer[lang] : t.fallback),
+        text: replyText ?? (topic ? topic.answer[replyLang] : UI[replyLang].fallback),
         time: now(),
         ...extras,
       },
@@ -601,9 +616,9 @@ export const AIChatWidget: React.FC = () => {
           className="parrot-bubble fixed z-[44] pointer-events-none w-max max-w-[15rem] rounded-2xl bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-[var(--shadow-lg)] px-3.5 py-2.5"
         >
           <p className="m-0 text-sm font-bold text-[var(--heading)]">
-            <TypedText key={`g-${lang}`} text={t.greetTitle} onDone={() => setTalking(false)} />
+            <TypedText key={`g-${chatLang ?? lang}`} text={greetVoice.greetTitle} onDone={() => setTalking(false)} />
           </p>
-          <p className="m-0 mt-0.5 text-xs leading-snug text-[var(--ink-soft)]">{t.greetBody}</p>
+          <p className="m-0 mt-0.5 text-xs leading-snug text-[var(--ink-soft)]">{greetVoice.greetBody}</p>
           <span
             aria-hidden="true"
             className="absolute h-3 w-3 rotate-45 bg-[var(--surface)] border-[var(--line)]"
@@ -622,7 +637,10 @@ export const AIChatWidget: React.FC = () => {
             onClick={onLauncherClick}
             className="block text-left bg-transparent border-0 p-0 m-0 text-sm leading-snug text-[var(--ink)] cursor-pointer hover:text-[var(--brand)]"
           >
-            <TypedText key={`${lang}-${chatter}`} text={chatterLine} onDone={() => setTalking(false)} />
+            <TypedText key={`${spoken?.lang}-${chatter}`} text={spoken?.text ?? ''} onDone={() => setTalking(false)} />
+            {spoken && spoken.lang !== lang && (
+              <span className="mt-1 block text-[0.68rem] font-bold uppercase tracking-wider text-[var(--brand)]">{PARROT_VOICES[spoken.lang].name}</span>
+            )}
           </button>
           <button
             type="button"
