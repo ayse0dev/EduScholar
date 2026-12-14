@@ -61,7 +61,7 @@ const updateProfile = async (id, fields) => {
   let i = 1;
   const allowed = [
     'name', 'student_id', 'department', 'major', 'gpa', 'financial_aid_year',
-    'avatar', 'phone', 'address', 'barangay', 'city', 'province', 'zip_code',
+    'phone', 'address', 'barangay', 'city', 'province', 'zip_code',
     'is_pwd', 'is_solo_parent', 'is_indigenous', 'is_4ps', 'is_kasambahay_or_toda', 'status'
   ];
 
@@ -88,7 +88,20 @@ const updatePassword = async (email, hashedPassword) => {
      RETURNING id, name, email, role, status`,
     [hashedPassword, email.toLowerCase().trim()]
   );
-  return result.rows[0];
+  const user = result.rows[0];
+  if (user) {
+    // ...and also drops fingerprint sign-in devices and passkeys, so a password reset locks out
+    // anyone who had enrolled their own phone on a compromised account.
+    await pool.query(
+      `UPDATE trusted_student_devices SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL`,
+      [user.id]
+    );
+    await pool.query(
+      `UPDATE user_passkeys SET revoked_at = NOW() WHERE user_id = $1 AND revoked_at IS NULL`,
+      [user.id]
+    );
+  }
+  return user;
 };
 
 const saveFcmToken = async (userId, token) => {

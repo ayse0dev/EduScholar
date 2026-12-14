@@ -7,7 +7,6 @@ import {
   Bell,
   CheckCircle2,
   Sparkles,
-  Camera,
   RefreshCw,
   Sun,
   Moon,
@@ -36,15 +35,6 @@ import { toast } from 'sonner';
 import { useSearchParams, useLocation, Link, Navigate } from 'react-router-dom';
 
 const SETTINGS_TABS = ['appearance', 'security', 'notifications'] as const;
-
-const AVATAR_PRESETS = [
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80',
-  'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=250&q=80',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80',
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=250&q=80',
-  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=250&q=80',
-  'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=250&q=80',
-];
 
 function StaffInfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value?: string | null }) {
   return (
@@ -95,8 +85,6 @@ export const ProfileManagementPage: React.FC = () => {
   const [address, setAddress] = useState(user?.address || '123 Katipunan Ave');
   const [barangay, setBarangay] = useState(user?.barangay || 'Barangay Batasan Hills, Quezon City');
   const [department, setDepartment] = useState(user?.department || (user?.role === 'student' ? 'College of Computer Studies' : 'Quezon City Youth Development Office'));
-  const [avatar, setAvatar] = useState(user?.avatar || AVATAR_PRESETS[0]);
-  const [bio, setBio] = useState('Passionate Quezon City Scholar pursuing academic excellence and community development.');
 
   const [currentPwd, setCurrentPwd] = useState('');
   const [newPwd, setNewPwd] = useState('');
@@ -123,7 +111,6 @@ export const ProfileManagementPage: React.FC = () => {
       address,
       barangay,
       department,
-      avatar,
     });
   };
 
@@ -223,37 +210,19 @@ export const ProfileManagementPage: React.FC = () => {
 
         <div className="px-6 pb-6 pt-0 relative flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-14 sm:-mt-16 z-20">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-            {isStaff ? (
-              user?.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt={user.name || 'Profile photo'}
-                  className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] object-cover border-4 border-white shadow-[var(--shadow)] bg-[var(--surface-3)]"
-                />
-              ) : (
-                <span
-                  className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] border-4 border-white shadow-[var(--shadow)] bg-[var(--brand)] text-white flex items-center justify-center text-3xl font-bold"
-                  aria-label={`${user?.name || 'Staff'} profile`}
-                >
-                  {initialsOf(user?.name)}
-                </span>
-              )
-            ) : (
-            <div className="relative group">
+            {user?.avatar ? (
               <img
-                src={avatar}
-                alt={user?.name || 'User Profile Avatar'}
-                className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] object-cover border-4 border-white shadow-[var(--shadow)] bg-[var(--surface-3)] "
+                src={user.avatar}
+                alt={user.name || 'Profile photo'}
+                className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] object-cover border-4 border-white shadow-[var(--shadow)] bg-[var(--surface-3)]"
               />
-              <button
-                type="button"
-                onClick={() => handleTabChange('profile')}
-                className="absolute bottom-1 right-1 p-2 rounded-[var(--gs-radius-sm)] bg-[var(--brand)] text-white shadow-[var(--shadow-sm)] hover:bg-[var(--brand-dark)] transition-all cursor-pointer"
-                title="Change Avatar"
+            ) : (
+              <span
+                className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] border-4 border-white shadow-[var(--shadow)] bg-[var(--brand)] text-white flex items-center justify-center text-3xl font-bold"
+                aria-label={`${user?.name || 'Your'} profile`}
               >
-                <Camera className="h-4 w-4" />
-              </button>
-            </div>
+                {initialsOf(user?.name)}
+              </span>
             )}
 
             <div className="space-y-1 sm:pt-[4.6rem]">
@@ -352,7 +321,7 @@ export const ProfileManagementPage: React.FC = () => {
                   <UserIcon className="h-5 w-5 text-[var(--brand)]" /> Personal & Account Information
                 </CardTitle>
                 <CardDescription className="text-[var(--ink-soft)] ">
-                  Update your contact details, address, and profile photo used across GovServe services.
+                  Update your contact details and address. Your profile photo comes from the QC Citizen Registry.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -457,19 +426,6 @@ export const ProfileManagementPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-[var(--ink)] mb-1">
-                      Bio / Short Introduction
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={bio}
-                      onChange={(e) => setBio(e.target.value)}
-                      className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-3 text-xs font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-                      placeholder="Share a short bio or statement..."
-                    />
-                  </div>
-
                   <div className="pt-2 flex justify-end">
                     <Button type="submit" variant="primary" size="md">
                       Save Profile Updates
@@ -481,64 +437,6 @@ export const ProfileManagementPage: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-[var(--surface)] border-[var(--line)] ">
-              <CardHeader>
-                <CardTitle className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
-                  <Camera className="h-4 w-4 text-[var(--brand)]" /> Profile Picture & Swatches
-                </CardTitle>
-                <CardDescription className="text-xs text-[var(--ink-soft)]">
-                  Select a high-resolution avatar swatch or paste a custom image URL.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-center py-2">
-                  <img
-                    src={avatar}
-                    alt="Current Avatar"
-                    className="h-24 w-24 rounded-[var(--gs-radius)] object-cover border-2 border-[var(--brand)] shadow-[var(--shadow-sm)]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold uppercase text-[var(--ink-soft)] mb-2">
-                    Preset Avatar Swatches
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {AVATAR_PRESETS.map((preset, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setAvatar(preset)}
-                        className={`relative rounded-[var(--gs-radius-sm)] overflow-hidden border-2 transition-all p-0.5 cursor-pointer ${
- avatar === preset ? 'border-[var(--brand)] scale-105 shadow-[var(--shadow-sm)]' : 'border-transparent opacity-70 hover:opacity-100'
-                        }`}
-                      >
-                        <img src={preset} alt={`Avatar Preset ${idx + 1}`} className="h-14 w-full object-cover rounded-lg" />
-                        {avatar === preset && (
-                          <span className="absolute top-1 right-1 bg-[var(--brand)] text-white rounded-full p-0.5 shadow-xs">
-                            <Check className="h-3 w-3" />
-                          </span>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[var(--ink)] mb-1">
-                    Custom Image URL
-                  </label>
-                  <input
-                    type="url"
-                    value={avatar}
-                    onChange={(e) => setAvatar(e.target.value)}
-                    className="w-full rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-2.5 text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-blue-500/30"
-                    placeholder="https://example.com/avatar.jpg"
-                  />
-                </div>
-              </CardContent>
-            </Card>
-
             <Card className="bg-[linear-gradient(135deg,var(--navy),var(--brand-dark))] text-white border-transparent">
               <CardContent className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
