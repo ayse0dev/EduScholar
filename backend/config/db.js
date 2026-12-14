@@ -258,6 +258,36 @@ async function migratePayouts(targetPool) {
   }
 }
 
+// Columns and tables the student mobile app relies on: reviewer feedback and the resubmission chain
+// on documents, and the custom calendar events table that calendarService already reads and writes.
+async function migrateMobileSupport(targetPool) {
+  await targetPool.query(`
+    ALTER TABLE documents ADD COLUMN IF NOT EXISTS reviewer_feedback TEXT;
+    ALTER TABLE documents ADD COLUMN IF NOT EXISTS reviewed_by INTEGER REFERENCES users(id) ON DELETE SET NULL;
+    ALTER TABLE documents ADD COLUMN IF NOT EXISTS reviewer_name VARCHAR(150);
+    ALTER TABLE documents ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ;
+    ALTER TABLE documents ADD COLUMN IF NOT EXISTS resubmission_of_id INTEGER REFERENCES documents(id) ON DELETE SET NULL;
+    CREATE INDEX IF NOT EXISTS idx_documents_resubmission_of ON documents(resubmission_of_id);
+
+    CREATE TABLE IF NOT EXISTS calendar_events (
+      id SERIAL PRIMARY KEY,
+      event_code VARCHAR(50) UNIQUE NOT NULL,
+      title VARCHAR(255) NOT NULL,
+      event_date DATE NOT NULL,
+      event_time VARCHAR(30) DEFAULT '08:00 AM',
+      category VARCHAR(50) NOT NULL DEFAULT 'General',
+      target_audience VARCHAR(100) DEFAULT 'All Students',
+      description TEXT,
+      priority VARCHAR(20) DEFAULT 'Normal',
+      send_notification BOOLEAN DEFAULT FALSE,
+      is_official_lgu BOOLEAN DEFAULT TRUE,
+      created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_calendar_events_date ON calendar_events(event_date);
+  `);
+}
+
 async function ensureTablesForPool(targetPool, label) {
   try {
     const check = await targetPool.query(
@@ -487,6 +517,7 @@ async function ensureTablesForPool(targetPool, label) {
 
       await migrateBudgetRealism(targetPool);
       await migratePayouts(targetPool);
+      await migrateMobileSupport(targetPool);
 
       await require('../db/seed').seedFundPools(targetPool);
 
@@ -682,5 +713,5 @@ async function checkDatabase(timeoutMs = 6000) {
   }
 }
 
-module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb, migrateWorkStudyJobs, migrateBudgetRealism, migratePayouts, checkDatabase };
+module.exports = { pool, adminPool, localPool, cloudPool, initDb, ensureDatabaseExists, getDb, migrateWorkStudyJobs, migrateBudgetRealism, migratePayouts, migrateMobileSupport, checkDatabase };
 

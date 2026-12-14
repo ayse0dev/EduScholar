@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const documentController = require('../controllers/documentController');
 const authMiddleware = require('../middleware/auth');
+const { requireRole, ROLES } = authMiddleware;
 const documentVerifyService = require('../services/documentVerifyService');
 
 const VERIFY_WINDOW_MS = 60 * 1000;
@@ -72,6 +73,11 @@ router.post('/verify', authMiddleware, verifyLimiter, async (req, res) => {
 router.get('/', authMiddleware, documentController.getMyDocuments);
 router.post('/', authMiddleware, documentController.createDocument);
 router.get('/:id/file', authMiddleware, documentController.getDocumentFile);
+router.get('/:id/history', authMiddleware, documentController.getDocumentHistory);
+router.get('/:id', authMiddleware, documentController.getDocumentById);
+router.patch('/:id/category', authMiddleware, documentController.updateDocumentCategory);
+router.patch('/:id/feedback', authMiddleware, requireRole(ROLES.STAFF), documentController.reviewDocumentFeedback);
+router.post('/:id/resubmit', authMiddleware, documentController.resubmitVaultDocument);
 router.delete('/:id', authMiddleware, documentController.deleteDocument);
 
 module.exports = router;

@@ -54,7 +54,8 @@ const findSummaryByUser = async (userId) => {
   try {
     const result = await pool.query(
       `SELECT id, user_id, application_id, name, category, upload_date, status, size, file_path, mime_type,
-              expiry_date, created_at, (file_data IS NOT NULL AND file_data <> '') AS has_file
+              expiry_date, created_at, reviewer_feedback, reviewer_name, reviewed_at, resubmission_of_id,
+              (file_data IS NOT NULL AND file_data <> '') AS has_file
          FROM documents
         WHERE user_id = $1
         ORDER BY upload_date DESC, id DESC`,
@@ -93,8 +94,8 @@ const findById = async (id) => {
 const create = async (data) => {
   try {
     const result = await pool.query(
-      `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, file_data, mime_type, expiry_date)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+      `INSERT INTO documents (user_id, application_id, name, category, upload_date, status, size, file_path, file_data, mime_type, expiry_date, resubmission_of_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
        RETURNING *`,
       [
         data.user_id,
@@ -108,6 +109,7 @@ const create = async (data) => {
         data.file_data || null,
         data.mime_type || 'application/pdf',
         data.expiry_date || null,
+        data.resubmission_of_id || null,
       ]
     );
     return result.rows[0];
@@ -115,6 +117,30 @@ const create = async (data) => {
     console.error('[documentModel] create error:', err.message);
     throw err;
   }
+};
+
+// Every column except the file itself, for responses that only need the record.
+const SUMMARY_COLUMNS = `id, user_id, application_id, name, category, upload_date, status, size, file_path, mime_type,
+  expiry_date, created_at, reviewer_feedback, reviewed_by, reviewer_name, reviewed_at, resubmission_of_id,
+  (file_data IS NOT NULL AND file_data <> '') AS has_file`;
+
+const updateCategory = async (id, category) => {
+  const result = await pool.query(
+    `UPDATE documents SET category = $2 WHERE id = $1 RETURNING ${SUMMARY_COLUMNS}`,
+    [id, category]
+  );
+  return result.rows[0];
+};
+
+const updateReview = async (id, { status, reviewerFeedback, reviewedBy, reviewerName }) => {
+  const result = await pool.query(
+    `UPDATE documents
+        SET status = $2, reviewer_feedback = $3, reviewed_by = $4, reviewer_name = $5, reviewed_at = NOW()
+      WHERE id = $1
+      RETURNING ${SUMMARY_COLUMNS}`,
+    [id, status, reviewerFeedback, reviewedBy, reviewerName]
+  );
+  return result.rows[0];
 };
 
 const remove = async (id) => {
@@ -127,4 +153,4 @@ const remove = async (id) => {
   }
 };
 
-module.exports = { findAll, findByUser, findSummaryByUser, findByApplication, findById, create, remove };
+module.exports = { findAll, findByUser, findSummaryByUser, findByApplication, findById, create, remove, updateCategory, updateReview };

@@ -1,5 +1,6 @@
 BEGIN;
 
+DROP TABLE IF EXISTS calendar_events CASCADE;
 DROP TABLE IF EXISTS system_logs CASCADE;
 DROP TABLE IF EXISTS treasury_budgets CASCADE;
 DROP TABLE IF EXISTS payment_history CASCADE;
@@ -192,6 +193,28 @@ CREATE TABLE documents (
   file_path TEXT,
   mime_type VARCHAR(100) DEFAULT 'application/pdf',
   expiry_date DATE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  file_data TEXT,
+  reviewer_feedback TEXT,
+  reviewed_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  reviewer_name VARCHAR(150),
+  reviewed_at TIMESTAMPTZ,
+  resubmission_of_id INTEGER REFERENCES documents(id) ON DELETE SET NULL
+);
+
+CREATE TABLE calendar_events (
+  id SERIAL PRIMARY KEY,
+  event_code VARCHAR(50) UNIQUE NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  event_date DATE NOT NULL,
+  event_time VARCHAR(30) DEFAULT '08:00 AM',
+  category VARCHAR(50) NOT NULL DEFAULT 'General',
+  target_audience VARCHAR(100) DEFAULT 'All Students',
+  description TEXT,
+  priority VARCHAR(20) DEFAULT 'Normal',
+  send_notification BOOLEAN DEFAULT FALSE,
+  is_official_lgu BOOLEAN DEFAULT TRUE,
+  created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

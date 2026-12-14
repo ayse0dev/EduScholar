@@ -965,7 +965,221 @@ const saveDocumentChecks = async (req, res) => {
   }
 };
 
+// The student's full record for the mobile history screen: first-time applications, renewals,
+// the audit trail on them, and their registry entry if they are an active scholar.
+const getApplicationHistory = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const userEmail = req.user.email || '';
+
+    const appsRes = await pool.query(
+      'SELECT * FROM applications WHERE user_id = $1 ORDER BY created_at DESC, id DESC',
+      [userId]
+    );
+    const allApps = appsRes.rows;
+    const entityKeys = [...new Set(allApps.flatMap((a) => [a.id, a.application_code, a.reference_id]).filter(Boolean).map(String))];
+
+    let timeline = [];
+    try {
+      const auditRes = await pool.query(
+        `SELECT id, actor_role, action, previous_state, new_state, entity_type, entity_id, rationale, timestamp
+           FROM audit_logs
+          WHERE (entity_type IN ('application', 'renewal') AND entity_id = ANY($1::text[]))
+             OR (LOWER(actor_id) = LOWER($2) AND entity_type IN ('application', 'renewal', 'document'))
+          ORDER BY timestamp DESC
+          LIMIT 60`,
+        [entityKeys.length ? entityKeys : ['__none__'], userEmail]
+      );
+      timeline = auditRes.rows;
+    } catch (auditErr) {
+      console.warn('[applicationController] history audit note:', auditErr.message);
+    }
+
+    let registryRecord = null;
+    try {
+      const regRes = await pool.query(
+        `SELECT student_id, program_id, program_name, current_term, scholarship_age, gwa, status, grant_amount, disbursement_status, updated_at
+           FROM student_registry
+          WHERE user_id = $1 OR LOWER(email) = LOWER($2)
+          ORDER BY id DESC LIMIT 1`,
+        [userId, userEmail]
+      );
+      registryRecord = regRes.rows[0] || null;
+    } catch (regErr) {
+      console.warn('[applicationController] history registry note:', regErr.message);
+    }
+
+    const isRenewal = (a) => String(a.type || '').toLowerCase() === 'renewal';
+    res.json({
+      success: true,
+      totalRecords: allApps.length,
+      applications: allApps.filter((a) => !isRenewal(a)),
+      renewals: allApps.filter(isRenewal),
+      allRecords: allApps,
+      timeline,
+      registryRecord,
+    });
+  } catch (error) {
+    console.error('[applicationController] getApplicationHistory error:', error);
+    res.status(500).json({ message: 'Server error loading scholarship history' });
+  }
+};
+
+// Semestral renewal for a continuing scholar (Citizen's Charter Service 2). Only students who are
+// in the registry or hold an awarded application can renew, and only one renewal can be open at a time.
+const submitScholarshipRenewal = async (req, res) => {
+  try {
+    if (req.user?.role !== 'student') {
+      return res.status(403).json({ success: false, message: 'Only student accounts can submit scholarship renewals.' });
+    }
+
+    const { targetTerm, currentGwa, unitsEnrolled, school, course, phone, barangay, confirmed, documentsSubmitted } = req.body || {};
+    if (!confirmed) {
+      return res.status(400).json({ success: false, message: 'Please confirm your continuing scholar declaration before submitting.' });
+    }
+
+    const regRes = await pool.query(
+      `SELECT * FROM student_registry WHERE user_id = $1 OR LOWER(email) = LOWER($2) ORDER BY id DESC LIMIT 1`,
+      [req.user.id, req.user.email || '']
+    );
+    const registry = regRes.rows[0] || null;
+
+    const awardedRes = await pool.query(
+      `SELECT * FROM applications
+        WHERE user_id = $1 AND LOWER(COALESCE(type, '')) <> 'renewal' AND LOWER(status) = ANY($2::text[])
+        ORDER BY id DESC LIMIT 1`,
+      [req.user.id, AWARDED_STATUSES]
+    );
+    const awardedApp = awardedRes.rows[0] || null;
+
+    if (!registry && !awardedApp) {
+      return res.status(403).json({
+        success: false,
+        message: 'Scholarship renewal is only for active Quezon City scholars. Please submit a new scholarship application first.',
+      });
+    }
+
+    const openRes = await pool.query(
+      `SELECT id, application_code, status FROM applications
+        WHERE user_id = $1 AND LOWER(COALESCE(type, '')) = 'renewal'
+          AND LOWER(status) NOT IN ('rejected', 'denied', 'cancelled', 'withdrawn')
+          AND NOT (LOWER(status) = ANY($2::text[]))
+        LIMIT 1`,
+      [req.user.id, AWARDED_STATUSES]
+    );
+    if (openRes.rows[0]) {
+      const open = openRes.rows[0];
+      return res.status(409).json({
+        success: false,
+        message: `You already have a renewal in progress (${open.application_code || `#${open.id}`}), currently ${open.status}.`,
+        activeRenewal: open,
+      });
+    }
+
+    const docs = (Array.isArray(documentsSubmitted) ? documentsSubmitted : []).filter((d) => d && d.fileData);
+    if (docs.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please attach your latest Certificate of Registration (COR) and Certificate of Grades (COG).',
+      });
+    }
+
+    const gwa = currentGwa !== undefined && currentGwa !== null && currentGwa !== '' ? Number(currentGwa) : Number(registry?.gwa);
+    if (!Number.isFinite(gwa) || gwa < 1 || gwa > 5) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid GWA between 1.00 and 5.00.' });
+    }
+
+    const programId = registry?.program_id || awardedApp?.program_id || null;
+    const programName = registry?.program_name || awardedApp?.program_name || 'Quezon City Scholarship Program';
+    const termLabel = String(targetTerm || '').trim().slice(0, 80) || 'Next semester';
+    const renewalCode = `REN-${new Date().getFullYear()}-${String(req.user.id).padStart(4, '0')}-${Date.now().toString().slice(-5)}`;
+    const gwaNote = gwa <= 2.5
+      ? `GWA ${gwa.toFixed(2)} meets the retention threshold (2.50 or better).`
+      : `GWA ${gwa.toFixed(2)} is below the retention threshold and needs academic review.`;
+
+    const application = await applicationModel.create({
+      application_code: renewalCode,
+      user_id: req.user.id,
+      type: 'Renewal',
+      program_id: programId,
+      program_name: programName,
+      title: `${programName} - Renewal (${termLabel})`,
+      amount: Number(registry?.grant_amount || awardedApp?.amount || 0),
+      status: 'Under Review',
+      progress: 35,
+      requirements_count: Math.max(2, docs.length),
+      completed_requirements: docs.length,
+      district: registry?.district || awardedApp?.district || null,
+      barangay: barangay || awardedApp?.barangay || null,
+      form_data: {
+        renewal: true,
+        targetTerm: termLabel,
+        previousTerm: registry?.current_term || null,
+        studentId: registry?.student_id || req.user.student_id || null,
+        school: school || registry?.school || null,
+        course: course || null,
+        gwa,
+        unitsEnrolled: unitsEnrolled ? Number(unitsEnrolled) : registry?.units_enrolled || null,
+        phone: phone || null,
+        barangay: barangay || null,
+        renewedFromApplicationId: awardedApp?.id || null,
+        confirmedAt: new Date().toISOString(),
+      },
+      documents_submitted: docs.map((d) => ({ name: d.name, category: d.category, size: d.size, mimeType: d.mimeType, status: 'pending' })),
+      remarks: `Semestral renewal for ${termLabel}. ${gwaNote}`,
+    });
+
+    const documentModel = require('../models/documentModel');
+    for (const d of docs) {
+      await documentModel.create({
+        user_id: req.user.id,
+        application_id: application.id,
+        name: String(d.name || 'Renewal_Document.pdf').slice(0, 240),
+        category: String(d.category || 'Renewal Requirement').slice(0, 95),
+        status: 'pending',
+        size: d.size || null,
+        file_data: d.fileData,
+        mime_type: d.mimeType || 'application/pdf',
+      });
+    }
+
+    try {
+      await require('../models/auditLogModel').recordAuditLog({
+        actorId: req.user.email || String(req.user.id),
+        actorRole: 'student',
+        action: 'SCHOLARSHIP_RENEWAL_SUBMITTED',
+        previousState: registry?.status || 'Active Scholar',
+        newState: 'Under Review',
+        entityType: 'renewal',
+        entityId: String(application.id),
+        rationale: `Renewal submitted for ${termLabel} (GWA ${gwa.toFixed(2)})`,
+        ipAddress: req.ip,
+        userAgent: req.headers['user-agent'],
+      });
+    } catch (auditErr) {
+      console.warn('[applicationController] renewal audit note:', auditErr.message);
+    }
+
+    try {
+      await pool.query(
+        `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
+         VALUES ($1, $2, $3, 'success', false, 'application_status', '/applications')`,
+        [req.user.id, `Renewal submitted: ${termLabel}`, `Your ${programName} renewal (${renewalCode}) is in the review queue.`]
+      );
+    } catch (notifErr) {
+      console.warn('[applicationController] renewal notification note:', notifErr.message);
+    }
+
+    res.status(201).json({ success: true, message: `Scholarship renewal submitted for ${termLabel}.`, application });
+  } catch (error) {
+    console.error('[applicationController] submitScholarshipRenewal error:', error);
+    res.status(500).json({ success: false, message: 'Server error submitting scholarship renewal' });
+  }
+};
+
 module.exports = {
+  getApplicationHistory,
+  submitScholarshipRenewal,
   saveDocumentChecks,
   getMyApplications,
   getApplicationById,

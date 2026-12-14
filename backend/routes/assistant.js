@@ -95,14 +95,14 @@ router.get('/status', (req, res) => {
   res.json({ success: true, enabled: assistantService.isEnabled() });
 });
 
-router.post('/chat', assistantLimiter, async (req, res) => {
-  const { message, history, language } = req.body || {};
-
+// Checks the question and history and asks the model. Returns { reply } or { error: { status, body } }.
+// history items are { sender: 'user' | 'assistant', text }.
+async function answerQuestion(req, { message, history, language }) {
   if (typeof message !== 'string' || !message.trim()) {
-    return res.status(400).json({ success: false, code: 'BAD_REQUEST', message: 'Please type a question.' });
+    return { error: { status: 400, body: { success: false, code: 'BAD_REQUEST', message: 'Please type a question.' } } };
   }
   if (message.length > MAX_MESSAGE_CHARS) {
-    return res.status(400).json({ success: false, code: 'BAD_REQUEST', message: `Please keep questions under ${MAX_MESSAGE_CHARS} characters.` });
+    return { error: { status: 400, body: { success: false, code: 'BAD_REQUEST', message: `Please keep questions under ${MAX_MESSAGE_CHARS} characters.` } } };
   }
 
   const cleanHistory = (Array.isArray(history) ? history : [])
@@ -121,13 +121,68 @@ router.post('/chat', assistantLimiter, async (req, res) => {
       language: Object.prototype.hasOwnProperty.call(assistantService.REPLY_LANGUAGES, language) ? language : 'en',
       student,
     });
-    return res.json({ success: true, reply });
+    return { reply };
   } catch (err) {
     if (err.code !== 'AI_DISABLED') {
       console.error('[assistant] chat failed:', err.message, err.detail || '');
     }
-    return res.json({ success: false, code: err.code || 'AI_ERROR' });
+    return { failed: err.code || 'AI_ERROR' };
   }
+}
+
+router.post('/chat', assistantLimiter, async (req, res) => {
+  const { message, history, language } = req.body || {};
+  const result = await answerQuestion(req, { message, history, language });
+  if (result.error) return res.status(result.error.status).json(result.error.body);
+  if (result.failed) return res.json({ success: false, code: result.failed });
+  return res.json({ success: true, reply: result.reply });
+});
+
+// ---- Mobile app contract -------------------------------------------------------------
+// The student app sends history as { role, content } and expects { reply, actions, suggestions, mode, timestamp }.
+
+const MOBILE_SUGGESTIONS = [
+  'What is my application status?',
+  'What documents am I missing?',
+  'How do I renew my scholarship?',
+  'What scholarships can I apply for?',
+];
+
+router.get('/welcome', async (req, res) => {
+  const studentId = signedInStudentId(req);
+  const student = studentId ? await loadStudentSummary(studentId) : null;
+  const latest = student && student.applications[0];
+  const greeting = latest
+    ? `Hi ${student.firstName || 'Scholar'}! Your ${latest.program} application is currently ${latest.status}. Ask me anything about your scholarship.`
+    : `Hi ${(student && student.firstName) || 'Scholar'}! Ask me about Quezon City scholarships, requirements, your documents, or renewal.`;
+  res.json({ greeting, suggestions: MOBILE_SUGGESTIONS, hasLiveAi: assistantService.isEnabled() });
+});
+
+router.post('/ask', assistantLimiter, async (req, res) => {
+  const { message, history, language } = req.body || {};
+  const converted = (Array.isArray(history) ? history : []).map((h) => ({
+    sender: h && h.role === 'assistant' ? 'assistant' : 'user',
+    text: h && typeof h.content === 'string' ? h.content : '',
+  }));
+  // The app includes the question it is asking as the last history item; drop it so it is not sent twice.
+  const last = converted[converted.length - 1];
+  if (last && last.sender === 'user' && typeof message === 'string' && last.text.trim() === message.trim()) converted.pop();
+
+  const result = await answerQuestion(req, { message, history: converted, language });
+  if (result.error) return res.status(result.error.status).json({ message: result.error.body.message });
+
+  const reply = result.reply
+    || 'The assistant is not available right now. You can check your application in the Tracker, or message the QCYDO help desk.';
+  return res.json({
+    reply,
+    actions: result.reply ? [] : [
+      { label: 'Application Tracker', route: '/tracker' },
+      { label: 'QCYDO Help Desk', route: '/messages' },
+    ],
+    suggestions: MOBILE_SUGGESTIONS,
+    mode: result.reply ? 'gemini-live' : 'live-govserve',
+    timestamp: new Date().toISOString(),
+  });
 });
 
 module.exports = router;

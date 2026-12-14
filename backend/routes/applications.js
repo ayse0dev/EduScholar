@@ -5,6 +5,9 @@ const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
 router.get('/', authMiddleware, applicationController.getMyApplications);
+// These two must stay above '/:id' so "history" and "renewal" are not read as application ids.
+router.get('/history', authMiddleware, applicationController.getApplicationHistory);
+router.post('/renewal', authMiddleware, applicationController.submitScholarshipRenewal);
 router.get('/:id', authMiddleware, applicationController.getApplicationById);
 router.post('/', authMiddleware, applicationController.createApplication);
 router.patch('/:id/status', authMiddleware, requireRole(ROLES.STAFF), applicationController.updateStatus);

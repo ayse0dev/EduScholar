@@ -98,6 +98,8 @@ app.use(
   })
 );
 app.use('/api/documents/verify', express.json({ limit: '15mb' }));
+// Vault uploads and resubmissions carry the file as base64 in the JSON body.
+app.use('/api/documents', express.json({ limit: '15mb' }));
 app.use('/api/applications', express.json({ limit: '40mb' }));
 app.use(express.json());
 
