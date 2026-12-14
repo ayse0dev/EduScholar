@@ -1,6 +1,7 @@
 import { Fragment, useLayoutEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
+import UserMenu from '../navigation/UserMenu';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -78,9 +79,7 @@ export function PublicHeader() {
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           {user ? (
-            <Link className="btn btn-primary btn-sm" to="/dashboard">
-              {L('Open portal', 'Buksan ang portal')} <ArrowRight size={15} />
-            </Link>
+            <UserMenu dashboardLink />
           ) : (
             <Link className="btn btn-primary btn-sm" to="/login">
               {t('nav.signin')}

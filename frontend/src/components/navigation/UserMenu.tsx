@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, ChevronDown, FileText, Home, Lock, LogOut, Palette, Settings, UserRound } from 'lucide-react';
+import { Bell, ChevronDown, FileText, Home, LayoutDashboard, Lock, LogOut, Palette, Settings, UserRound } from 'lucide-react';
 import { HUB_URL } from '../../config/site';
 import { useAuth } from '../../context/AuthContext';
 
@@ -22,7 +22,7 @@ function subtitleFor(user: ReturnType<typeof useAuth>['user']): string {
   return user.role ? user.role.replace('_', ' ') : '';
 }
 
-export default function UserMenu() {
+export default function UserMenu({ dashboardLink = false }: { dashboardLink?: boolean }) {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -60,6 +60,11 @@ export default function UserMenu() {
             <strong>{name}</strong>
             {user?.email && <span className="text-caption">{user.email}</span>}
           </div>
+          {dashboardLink && (
+            <Link role="menuitem" className="gs-pop-link" to="/dashboard" onClick={close}>
+              <LayoutDashboard size={16} /> Go to my dashboard
+            </Link>
+          )}
           <Link role="menuitem" className="gs-pop-link" to="/profile-management" onClick={close}>
             <UserRound size={16} /> My profile & account
           </Link>

@@ -1370,6 +1370,7 @@ const bik: TranslationDictionary = {
   "My Filed Support Tickets": "Sako na mga Isinampang Support Ticket",
   "My Portal": "Sako na Portal",
   "My profile & account": "Sako na profile asin account",
+  "Go to my dashboard": "Magduman sa sakong dashboard",
   "My progress": "Sakong progreso",
   "My records": "Saimong mga rekord",
   "My shifts": "Sakong mga shift",

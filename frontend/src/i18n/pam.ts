@@ -1370,6 +1370,7 @@ const pam: TranslationDictionary = {
   "My Filed Support Tickets": "Ding Kakung Isinampang Support Ticket",
   "My Portal": "Ing Kakung Portal",
   "My profile & account": "Ing kakung profile ampong account",
+  "Go to my dashboard": "Munta king dashboard ku",
   "My progress": "Aking progreso",
   "My records": "Keng rekords ku",
   "My shifts": "Aking alasa",

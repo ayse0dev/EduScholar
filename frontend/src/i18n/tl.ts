@@ -1064,6 +1064,7 @@ const tl: TranslationDictionary = {
   "My Portal": "Aking Portal",
   "My Support Tickets": "Aking mga Support Ticket",
   "My profile & account": "Aking profile at account",
+  "Go to my dashboard": "Pumunta sa aking dashboard",
   "Name:": "Pangalan:",
   "Nationality *": "Nasyonalidad *",
   "Navigate to Batch Verification, download the official .csv template, paste your university registrar matriculation roster, and drag-and-drop the file into the upload zone. The system automatically cross-audits unit loads and semestral GWA.": "Pumunta sa Batch Verification, i-download ang opisyal na .csv template, i-paste ang matriculation roster ng registrar ng iyong unibersidad, at i-drag-and-drop ang file sa upload zone. Awtomatikong susuriin ng sistema ang unit load at semestral na GWA.",

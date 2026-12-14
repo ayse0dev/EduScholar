@@ -1370,6 +1370,7 @@ const ceb: TranslationDictionary = {
   "My Filed Support Tickets": "Akong mga Na-file nga Support Ticket",
   "My Portal": "Akong Portal",
   "My profile & account": "Akong profile ug account",
+  "Go to my dashboard": "Adto sa akong dashboard",
   "My progress": "Akong progreso",
   "My records": "Akong mga record",
   "My shifts": "Akong mga shift",

@@ -1370,6 +1370,7 @@ const war: TranslationDictionary = {
   "My Filed Support Tickets": "Akon mga Ginsumite nga Support Ticket",
   "My Portal": "Akon Portal",
   "My profile & account": "Akon profile & account",
+  "Go to my dashboard": "Kadto ha akon dashboard",
   "My progress": "Akon pag-uswag",
   "My records": "Akon mga records",
   "My shifts": "Akon mga shift",

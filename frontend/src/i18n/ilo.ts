@@ -1370,6 +1370,7 @@ const ilo: TranslationDictionary = {
   "My Filed Support Tickets": "Dagiti Naipatulod Ko a Support Ticket",
   "My Portal": "Portal Ko",
   "My profile & account": "Profile ken account ko",
+  "Go to my dashboard": "Mapan iti dashboard-ko",
   "My progress": "Progrosok",
   "My records": "Dagiti rekordko",
   "My shifts": "Dagiti shift-ko",
