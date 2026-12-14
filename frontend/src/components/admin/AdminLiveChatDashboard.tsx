@@ -49,10 +49,12 @@ export const AdminLiveChatDashboard: React.FC = () => {
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [targetDepartment, setTargetDepartment] = useState('Scholarship Admin');
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messageListRef = useRef<HTMLDivElement>(null);
+  const lastSeenRef = useRef({ session: 0, last: '' });
+  const selectedId = selectedSession?.id;
 
-  const fetchSessionsList = async () => {
-    setIsLoading(true);
+  const fetchSessionsList = async (quiet = false) => {
+    if (!quiet) setIsLoading(true);
     try {
       const res = await getLiveChatSessions({ status: activeTab, search: searchTerm });
       if (res.data?.data) {
@@ -70,7 +72,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
 
   useEffect(() => {
     fetchSessionsList();
-    const interval = setInterval(fetchSessionsList, 5000);
+    const interval = setInterval(() => fetchSessionsList(true), 5000);
     return () => clearInterval(interval);
   }, [activeTab, searchTerm]);
 
@@ -88,10 +90,10 @@ export const AdminLiveChatDashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!selectedSession) return;
+    if (!selectedId) return;
     const interval = setInterval(async () => {
       try {
-        const res = await getLiveChatSession(selectedSession.id);
+        const res = await getLiveChatSession(selectedId);
         if (res.data?.data) {
           setSelectedSession(res.data.data);
           setMessages(res.data.data.messages || []);
@@ -101,11 +103,21 @@ export const AdminLiveChatDashboard: React.FC = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [selectedSession]);
+  }, [selectedId]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    const list = messageListRef.current;
+    if (!list || !selectedId) return;
+    const tail = messages[messages.length - 1];
+    const last = `${messages.length}:${tail?.id ?? ''}`;
+    const seen = lastSeenRef.current;
+    const switched = seen.session !== selectedId;
+    if (!switched && seen.last === last) return;
+    const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
+    lastSeenRef.current = { session: selectedId, last };
+    if (switched) list.scrollTop = list.scrollHeight;
+    else if (nearBottom || tail?.sender_type === 'admin') list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+  }, [messages, selectedId]);
 
   const handleAcceptChat = async (sessionId: number) => {
     try {
@@ -256,7 +268,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
             />
           </div>
           <button
-            onClick={fetchSessionsList}
+            onClick={() => fetchSessionsList()}
             aria-label="Refresh chats"
             title="Refresh"
             className="h-9 w-9 shrink-0 flex items-center justify-center rounded-[var(--gs-radius-sm)] border border-[var(--line)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer"
@@ -396,7 +408,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[var(--surface-2)] text-sm">
+              <div ref={messageListRef} className="flex-1 min-h-0 p-4 overflow-y-auto space-y-3 bg-[var(--surface-2)] text-sm">
                 {messages.map((m) => {
                   const isAdmin = m.sender_type === 'admin';
                   const isSystem = m.sender_type === 'system';
@@ -424,7 +436,6 @@ export const AdminLiveChatDashboard: React.FC = () => {
                     </div>
                   );
                 })}
-                <div ref={messagesEndRef} />
               </div>
 
               <div className="p-3 bg-[var(--surface)] border-t border-[var(--line-soft)] flex items-center gap-2">
