@@ -39,24 +39,42 @@ const readHushed = () => {
   }
 };
 
-function TypedText({ text, onDone }: { text: string; onDone?: () => void }) {
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function TypedText({
+  text,
+  onDone,
+  onTick,
+  step = 1,
+  interval = 32,
+}: {
+  text: string;
+  onDone?: () => void;
+  onTick?: () => void;
+  step?: number;
+  interval?: number;
+}) {
   const [count, setCount] = useState(0);
   const doneRef = useRef(onDone);
+  const tickRef = useRef(onTick);
   useEffect(() => {
     doneRef.current = onDone;
+    tickRef.current = onTick;
   });
   useEffect(() => {
     let n = 0;
+    const instant = prefersReducedMotion();
     const id = window.setInterval(() => {
-      n += 1;
+      n = instant ? text.length : Math.min(text.length, n + step);
       setCount(n);
+      tickRef.current?.();
       if (n >= text.length) {
         window.clearInterval(id);
         doneRef.current?.();
       }
-    }, 32);
+    }, interval);
     return () => window.clearInterval(id);
-  }, [text]);
+  }, [text, step, interval]);
   return (
     <>
       <span aria-hidden="true">{text.slice(0, count)}</span>
@@ -121,7 +139,8 @@ const UI = {
     dragHint: 'Drag to move',
     hush: 'Quiet, Kiko',
     lang: 'Switch to Tagalog',
-    typing: 'Assistant is typing',
+    typing: 'Kiko is thinking…',
+    talking: 'Kiko is replying…',
     you: 'You',
   },
   tl: {
@@ -139,7 +158,8 @@ const UI = {
     dragHint: 'I-drag para ilipat',
     hush: 'Tahimik muna, Kiko',
     lang: 'Switch to English',
-    typing: 'Nagta-type ang assistant',
+    typing: 'Nag-iisip si Kiko…',
+    talking: 'Sumasagot si Kiko…',
     you: 'Ikaw',
   },
 };
@@ -315,10 +335,12 @@ export const AIChatWidget: React.FC = () => {
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState<BotMessage[]>([]);
+  const [typingId, setTypingId] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const replyTimer = useRef<number | undefined>(undefined);
   const conversationRef = useRef(0);
+  const replySeq = useRef(0);
   const aiEnabledRef = useRef(true);
   const [aiUsed, setAiUsed] = useState(false);
 
@@ -506,13 +528,20 @@ export const AIChatWidget: React.FC = () => {
     window.clearTimeout(replyTimer.current);
     conversationRef.current += 1;
     setIsTyping(false);
+    setTypingId(null);
     setMessages([]);
+  };
+
+  const followReply = () => {
+    const el = listRef.current;
+    if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 120) el.scrollTop = el.scrollHeight;
   };
 
   const handleSend = async (textToSend?: string) => {
     const text = (textToSend ?? input).trim();
     if (!text || isTyping) return;
     const history: AssistantTurn[] = messages.map((m) => ({ sender: m.sender, text: m.text }));
+    setTypingId(null);
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, sender: 'user', text, time: now() }]);
     setInput('');
     setIsTyping(true);
@@ -549,10 +578,13 @@ export const AIChatWidget: React.FC = () => {
 
     if (conversation !== conversationRef.current) return;
     if (replyText === null && replyLang !== lang) rememberChatLang(replyLang);
+    replySeq.current += 1;
+    const replyId = `a-${conversation}-${replySeq.current}`;
+    setTypingId(replyId);
     setMessages((prev) => [
       ...prev,
       {
-        id: `a-${Date.now()}`,
+        id: replyId,
         sender: 'assistant',
         text: replyText ?? (topic ? topic.answer[replyLang] : UI[replyLang].fallback),
         time: now(),
@@ -563,6 +595,8 @@ export const AIChatWidget: React.FC = () => {
   };
 
   const lastId = thread[thread.length - 1].id;
+  const lastBotId = [...thread].reverse().find((m) => m.sender === 'assistant')?.id;
+  const speaking = isTyping || typingId !== null;
 
   return (
     <>
@@ -670,12 +704,12 @@ export const AIChatWidget: React.FC = () => {
         >
           <header className="flex items-center gap-3 px-4 py-3 border-b border-[var(--line)]">
             <span className="relative h-10 w-10 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
-              <ParrotIcon className="h-8 w-8" />
+              <ParrotIcon className="h-8 w-8" alive talking={speaking} />
               <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[var(--ok)] border-2 border-[var(--surface)]" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
               <h2 className="m-0 font-heading font-bold text-[0.95rem] text-[var(--heading)] leading-tight">{t.title}</h2>
-              <p className="m-0 text-xs text-[var(--ink-soft)] truncate">{t.subtitle}</p>
+              <p className="m-0 text-xs text-[var(--ink-soft)] truncate">{isTyping ? t.typing : typingId ? t.talking : t.subtitle}</p>
             </div>
             <button
               type="button"
@@ -709,11 +743,12 @@ export const AIChatWidget: React.FC = () => {
           <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[var(--surface-2)] text-sm" aria-live="polite">
             {thread.map((msg) => {
               const mine = msg.sender === 'user';
+              const typingThis = msg.id === typingId;
               return (
-                <div key={msg.id} className={`flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
+                <div key={msg.id} className={`parrot-bubble flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
                   {!mine && (
                     <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                      <ParrotIcon className="h-6 w-6" />
+                      <ParrotIcon className="h-6 w-6" alive={msg.id === lastBotId && !isTyping} talking={typingThis} />
                     </span>
                   )}
                   <div className={`min-w-0 max-w-[85%] space-y-2 ${mine ? 'items-end flex flex-col' : ''}`}>
@@ -725,10 +760,20 @@ export const AIChatWidget: React.FC = () => {
                       }`}
                     >
                       <span className="sr-only">{mine ? `${t.you}: ` : `${t.title}: `}</span>
-                      {msg.text}
+                      {typingThis ? (
+                        <TypedText
+                          text={msg.text}
+                          step={Math.max(2, Math.ceil(msg.text.length / 140))}
+                          interval={22}
+                          onTick={followReply}
+                          onDone={() => setTypingId((id) => (id === msg.id ? null : id))}
+                        />
+                      ) : (
+                        msg.text
+                      )}
                     </div>
 
-                    {msg.action && (
+                    {msg.action && !typingThis && (
                       <button
                         type="button"
                         onClick={() => navigate(msg.action!.to)}
@@ -738,7 +783,7 @@ export const AIChatWidget: React.FC = () => {
                       </button>
                     )}
 
-                    {msg.suggestions && msg.id === lastId && !isTyping && (
+                    {msg.suggestions && msg.id === lastId && !isTyping && !typingThis && (
                       <div className="flex flex-wrap gap-1.5">
                         {msg.suggestions.map((s) => (
                           <button
@@ -760,9 +805,9 @@ export const AIChatWidget: React.FC = () => {
             })}
 
             {isTyping && (
-              <div className="flex gap-2.5 items-center" role="status" aria-label={t.typing}>
+              <div className="parrot-bubble flex gap-2.5 items-center" role="status" aria-label={t.typing}>
                 <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0" aria-hidden="true">
-                  <ParrotIcon className="h-6 w-6" />
+                  <ParrotIcon className="h-6 w-6 parrot-thinking" alive />
                 </span>
                 <span className="inline-flex items-center gap-1 px-3.5 py-3 rounded-[4px_16px_16px_16px] bg-[var(--surface)] border border-[var(--line)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-soft)] animate-bounce [animation-delay:-0.3s]" />

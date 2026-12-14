@@ -371,6 +371,8 @@
 @keyframes parrot-jaw { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
 @keyframes parrot-upper { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
 @keyframes parrot-chatter { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(4deg); } }
+.parrot-alive.parrot-thinking .parrot-head { animation: parrot-think 1.4s ease-in-out infinite; }
+@keyframes parrot-think { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
 .parrot-caret { display: inline-block; width: 0.45em; animation: parrot-caret 0.8s steps(1) infinite; }
 @keyframes parrot-caret { 50% { opacity: 0; } }
 
