@@ -11,7 +11,7 @@ type Lang = 'en' | 'tl';
 
 type Point = { x: number; y: number };
 
-const LAUNCHER = 76;
+const LAUNCHER = 96;
 const EDGE = 8;
 const GAP = 12;
 const POS_KEY = 'eduscholar_assistant_position';
@@ -483,7 +483,7 @@ export const AIChatWidget: React.FC = () => {
           placed ? '' : 'bottom-[var(--ai-dock-bottom,1.5rem)] right-3 sm:right-5'
         } ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
-        <span className="block h-[76px] w-[76px]" style={{ transform: facesLeft ? 'scaleX(-1)' : undefined }}>
+        <span className="block h-[96px] w-[96px]" style={{ transform: facesLeft ? 'scaleX(-1)' : undefined }}>
           <ParrotIcon
             alive
             className={`h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.28)] transition-transform duration-200 ${dragging ? 'scale-110 -rotate-12' : ''}`}
