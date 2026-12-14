@@ -530,6 +530,12 @@ const me = async (req, res) => {
 };
 
 const updateProfile = async (req, res) => {
+  if (req.user?.role !== 'student') {
+    return res.status(403).json({
+      code: 'STAFF_PROFILE_LOCKED',
+      message: 'Staff account details are fixed once the account is created.',
+    });
+  }
   try {
     const updated = await userModel.updateProfile(req.user.id, req.body);
     res.json({
@@ -827,4 +833,7 @@ module.exports = {
   me,
   updateProfile,
   registerFcmToken,
+  // Shared with the QR/fingerprint and passkey sign-in controllers so every session looks the same.
+  generateToken,
+  formatUserResponse,
 };

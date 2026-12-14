@@ -46,6 +46,28 @@ const AVATAR_PRESETS = [
   'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=250&q=80',
 ];
 
+function StaffInfoRow({ icon, label, value }: { icon: React.ReactNode; label: string; value?: string | null }) {
+  return (
+    <div className="flex items-start gap-3 py-3">
+      <span className="mt-0.5 text-[var(--ink-soft)] shrink-0">{icon}</span>
+      <div className="min-w-0">
+        <dt className="text-xs font-bold text-[var(--ink-soft)]">{label}</dt>
+        <dd className={`m-0 mt-0.5 text-sm font-semibold break-words ${value ? 'text-[var(--ink)]' : 'text-[var(--ink-soft)] italic font-normal'}`}>
+          {value || 'Not on file'}
+        </dd>
+      </div>
+    </div>
+  );
+}
+
+const initialsOf = (name?: string) =>
+  (name || '?')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+
 export const ProfileManagementPage: React.FC = () => {
   const { user, updateUserProfile, changePassword } = useAuth();
   const {
@@ -65,6 +87,7 @@ export const ProfileManagementPage: React.FC = () => {
   const tabParam = searchParams.get('tab') || '';
   const settingsTab = (SETTINGS_TABS as readonly string[]).includes(tabParam) ? tabParam : 'appearance';
   const activeTab = isSettings ? settingsTab : 'profile';
+  const isStaff = !!user && user.role !== 'student';
 
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -200,6 +223,22 @@ export const ProfileManagementPage: React.FC = () => {
 
         <div className="px-6 pb-6 pt-0 relative flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-14 sm:-mt-16 z-20">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            {isStaff ? (
+              user?.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt={user.name || 'Profile photo'}
+                  className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] object-cover border-4 border-white shadow-[var(--shadow)] bg-[var(--surface-3)]"
+                />
+              ) : (
+                <span
+                  className="h-24 w-24 sm:h-28 sm:w-28 rounded-[var(--gs-radius)] border-4 border-white shadow-[var(--shadow)] bg-[var(--brand)] text-white flex items-center justify-center text-3xl font-bold"
+                  aria-label={`${user?.name || 'Staff'} profile`}
+                >
+                  {initialsOf(user?.name)}
+                </span>
+              )
+            ) : (
             <div className="relative group">
               <img
                 src={avatar}
@@ -215,6 +254,7 @@ export const ProfileManagementPage: React.FC = () => {
                 <Camera className="h-4 w-4" />
               </button>
             </div>
+            )}
 
             <div className="space-y-1 sm:pt-[4.6rem]">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -229,7 +269,7 @@ export const ProfileManagementPage: React.FC = () => {
                 <ShieldCheck className="h-4 w-4" /> {getRoleLabel()}
               </p>
               <p className="mt-1.5 mb-0 text-[0.95rem] leading-relaxed text-[var(--ink-soft)] max-w-[70ch]">
-                {email || user?.email || 'student@qc.gov.ph'} • {barangay}
+                {isStaff ? [user?.email, user?.barangay].filter(Boolean).join(' • ') : `${email || user?.email || 'student@qc.gov.ph'} • ${barangay}`}
               </p>
             </div>
           </div>
@@ -252,7 +292,58 @@ export const ProfileManagementPage: React.FC = () => {
       </div>
       )}
 
-      {activeTab === 'profile' && (
+      {activeTab === 'profile' && isStaff && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
+          <Card className="lg:col-span-2 bg-[var(--surface)] border-[var(--line)]">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-[var(--ink)]">
+                <UserIcon className="h-5 w-5 text-[var(--brand)]" /> Account information
+              </CardTitle>
+              <CardDescription className="text-[var(--ink-soft)]">
+                Staff account details are set when the account is created and can't be changed here.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <dl className="m-0 grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0 divide-[var(--line-soft)]">
+                <StaffInfoRow icon={<UserIcon className="h-4 w-4" />} label="Full name" value={user?.name} />
+                <StaffInfoRow icon={<Mail className="h-4 w-4" />} label="Email address" value={user?.email} />
+                <StaffInfoRow icon={<ShieldCheck className="h-4 w-4" />} label="Role" value={getRoleLabel()} />
+                <StaffInfoRow icon={<Building2 className="h-4 w-4" />} label="Office / department" value={user?.department} />
+                <StaffInfoRow icon={<Phone className="h-4 w-4" />} label="Mobile number" value={user?.phone} />
+                <StaffInfoRow icon={<MapPin className="h-4 w-4" />} label="Office address" value={user?.address} />
+                <StaffInfoRow icon={<Globe className="h-4 w-4" />} label="Barangay" value={user?.barangay} />
+              </dl>
+              <div className="mt-4 flex items-start gap-2.5 rounded-[var(--gs-radius-sm)] border border-[var(--line)] bg-[var(--surface-2)] p-3 text-xs text-[var(--ink-soft)]">
+                <Lock className="h-4 w-4 shrink-0 mt-0.5 text-[var(--ink-soft)]" aria-hidden="true" />
+                <p className="m-0 leading-relaxed">
+                  These details are fixed. If something is wrong, contact the System Administrator. Your profile photo comes from the QC Citizen Registry. You can still change your password in{' '}
+                  <Link to="/settings?tab=security" className="font-bold text-[var(--brand)]">Settings</Link>.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-[linear-gradient(135deg,var(--navy),var(--brand-dark))] text-white border-transparent self-start">
+            <CardContent className="p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <Badge variant="success" size="sm" className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30">
+                  VERIFIED STAFF
+                </Badge>
+                <ShieldCheck className="h-5 w-5 text-blue-300" />
+              </div>
+              <div>
+                <p className="text-[0.72rem] text-blue-200 uppercase font-mono tracking-wider">Account standing</p>
+                <h4 className="font-heading font-bold text-base text-white">{getRoleLabel()}</h4>
+              </div>
+              <p className="text-xs text-blue-200/80 leading-relaxed">
+                Access is managed by the System Administrator through User management.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {activeTab === 'profile' && !isStaff && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-in fade-in duration-200">
           <div className="lg:col-span-2 space-y-6">
             <Card className="bg-[var(--surface)] border-[var(--line)] ">
