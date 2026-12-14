@@ -1,12 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Bot, Headphones, RotateCcw, Send, X } from 'lucide-react';
+import { ArrowRight, Headphones, RotateCcw, Send, X } from 'lucide-react';
+import { ParrotIcon } from './ParrotIcon';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { PublicLiveChatSupportModal } from '../public/PublicLiveChatSupportModal';
 import { askAssistant, type AssistantTurn } from '../../api/assistant';
 
 type Lang = 'en' | 'tl';
+
+type Point = { x: number; y: number };
+
+const LAUNCHER = 76;
+const EDGE = 8;
+const GAP = 12;
+const POS_KEY = 'eduscholar_assistant_position';
+
+const readSavedPosition = (): Point | null => {
+  try {
+    const v = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+    return v && Number.isFinite(v.x) && Number.isFinite(v.y) ? { x: v.x, y: v.y } : null;
+  } catch {
+    return null;
+  }
+};
+
+const viewport = () => ({ w: window.innerWidth, h: window.innerHeight });
+
+const clampToViewport = (p: Point, vp: { w: number; h: number }): Point => ({
+  x: Math.min(Math.max(EDGE, p.x), Math.max(EDGE, vp.w - LAUNCHER - EDGE)),
+  y: Math.min(Math.max(EDGE, p.y), Math.max(EDGE, vp.h - LAUNCHER - EDGE)),
+});
 
 interface ChatAction {
   label: string;
@@ -44,6 +68,9 @@ const UI = {
     reset: 'Start over',
     close: 'Close assistant',
     open: 'Open the EduScholar Assistant',
+    dragHint: 'Drag to move',
+    greetTitle: 'Hi there! I am Kiko.',
+    greetBody: 'Need help with scholarships? Click me to chat.',
     lang: 'Switch to Tagalog',
     typing: 'Assistant is typing',
     you: 'You',
@@ -60,6 +87,9 @@ const UI = {
     reset: 'Magsimula muli',
     close: 'Isara ang assistant',
     open: 'Buksan ang EduScholar Assistant',
+    dragHint: 'I-drag para ilipat',
+    greetTitle: 'Kumusta! Ako si Kiko.',
+    greetBody: 'May tanong sa iskolarship? I-click ako para makipag-chat.',
     lang: 'Switch to English',
     typing: 'Nagta-type ang assistant',
     you: 'Ikaw',
@@ -208,6 +238,14 @@ export const AIChatWidget: React.FC = () => {
   const isStudent = user?.role === 'student';
 
   const [isOpen, setIsOpen] = useState(false);
+  const [position, setPosition] = useState<Point | null>(readSavedPosition);
+  const [anchor, setAnchor] = useState<Point | null>(null);
+  const [vp, setVp] = useState(viewport);
+  const [dragging, setDragging] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const dragRef = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
+  const justDragged = useRef(false);
   const [isLiveSupportOpen, setIsLiveSupportOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -246,6 +284,112 @@ export const AIChatWidget: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => () => window.clearTimeout(replyTimer.current), []);
+
+  useEffect(() => {
+    const onResize = () => {
+      setVp(viewport());
+      const r = launcherRef.current?.getBoundingClientRect();
+      if (r) setAnchor({ x: r.left, y: r.top });
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const placed = position ? clampToViewport(position, vp) : null;
+  const panelAnchor = placed ?? anchor;
+
+  const facesLeft = panelAnchor ? panelAnchor.x + LAUNCHER / 2 > vp.w / 2 : true;
+  const showGreeting = hovered && !isOpen && !dragging;
+  const greetAbove = panelAnchor ? panelAnchor.y > 110 : true;
+  const greetingStyle: React.CSSProperties | undefined = panelAnchor
+    ? {
+        ...(facesLeft
+          ? { right: Math.max(8, vp.w - panelAnchor.x - LAUNCHER + 10) }
+          : { left: Math.max(8, panelAnchor.x + 10) }),
+        ...(greetAbove
+          ? { bottom: vp.h - panelAnchor.y + 6 }
+          : { top: panelAnchor.y + LAUNCHER + 6 }),
+      }
+    : undefined;
+  const greetingTail: React.CSSProperties = {
+    [facesLeft ? 'right' : 'left']: 26,
+    ...(greetAbove
+      ? { bottom: -6.5, borderRightWidth: 1, borderBottomWidth: 1 }
+      : { top: -6.5, borderLeftWidth: 1, borderTopWidth: 1 }),
+  };
+
+  const panelWidth = Math.min(400, vp.w - 2 * 16);
+  const panelHeight = Math.max(320, Math.min(580, vp.h - LAUNCHER - GAP - 2 * 16));
+  const panelStyle: React.CSSProperties | undefined = panelAnchor
+    ? (() => {
+        const right = panelAnchor.x + LAUNCHER / 2 > vp.w / 2;
+        const below = panelAnchor.y + LAUNCHER / 2 < vp.h / 2;
+        const left = right ? panelAnchor.x + LAUNCHER - panelWidth : panelAnchor.x;
+        const top = below ? panelAnchor.y + LAUNCHER + GAP : panelAnchor.y - panelHeight - GAP;
+        return {
+          position: 'fixed',
+          width: panelWidth,
+          height: panelHeight,
+          left: Math.min(Math.max(16, left), Math.max(16, vp.w - panelWidth - 16)),
+          top: Math.min(Math.max(16, top), Math.max(16, vp.h - panelHeight - 16)),
+          transformOrigin: `${right ? 'right' : 'left'} ${below ? 'top' : 'bottom'}`,
+        };
+      })()
+    : undefined;
+
+  const onLauncherPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    dragRef.current = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onLauncherPointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragRef.current;
+    if (!d) {
+      if (e.pointerType === 'mouse' && !hovered) {
+        measureLauncher();
+        setHovered(true);
+      }
+      return;
+    }
+    if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 5) {
+      d.moved = true;
+      setDragging(true);
+    }
+    if (d.moved) setPosition(clampToViewport({ x: e.clientX - d.dx, y: e.clientY - d.dy }, viewport()));
+  };
+
+  const onLauncherPointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (!d || !d.moved) return;
+    const final = clampToViewport({ x: e.clientX - d.dx, y: e.clientY - d.dy }, viewport());
+    setPosition(final);
+    setDragging(false);
+    justDragged.current = true;
+    try {
+      localStorage.setItem(POS_KEY, JSON.stringify(final));
+    } catch (err) {
+      console.warn('[AIChatWidget] could not save position', err);
+    }
+  };
+
+  const measureLauncher = () => {
+    const r = launcherRef.current?.getBoundingClientRect();
+    if (r) setAnchor({ x: r.left, y: r.top });
+    setVp(viewport());
+  };
+
+  const onLauncherClick = () => {
+    if (justDragged.current) {
+      justDragged.current = false;
+      return;
+    }
+    measureLauncher();
+    setHovered(false);
+    setIsOpen((o) => !o);
+  };
 
   const handleReset = () => {
     window.clearTimeout(replyTimer.current);
@@ -307,29 +451,75 @@ export const AIChatWidget: React.FC = () => {
   const lastId = thread[thread.length - 1].id;
 
   return (
-    <div className="fixed bottom-[var(--ai-dock-bottom,1.5rem)] right-4 sm:right-6 z-[42]">
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label={t.open}
-          title={t.open}
-          className="group relative h-14 w-14 rounded-full bg-[var(--brand)] text-[color:var(--on-brand)] shadow-[var(--shadow-lg)] hover:scale-105 flex items-center justify-center transition-transform duration-200 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+    <>
+      <button
+        ref={launcherRef}
+        type="button"
+        onClick={onLauncherClick}
+        onPointerDown={onLauncherPointerDown}
+        onPointerMove={onLauncherPointerMove}
+        onPointerUp={onLauncherPointerUp}
+        onPointerCancel={() => {
+          dragRef.current = null;
+          setDragging(false);
+        }}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          measureLauncher();
+          setHovered(true);
+        }}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => {
+          measureLauncher();
+          setHovered(true);
+        }}
+        onBlur={() => setHovered(false)}
+        aria-label={isOpen ? t.close : t.open}
+        aria-expanded={isOpen}
+        aria-describedby={showGreeting ? 'parrot-greeting' : undefined}
+        data-dragging={dragging}
+        style={placed ? { left: placed.x, top: placed.y } : undefined}
+        className={`parrot-launcher fixed z-[43] touch-none select-none rounded-2xl bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${
+          placed ? '' : 'bottom-[var(--ai-dock-bottom,1.5rem)] right-3 sm:right-5'
+        } ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      >
+        <span className="block h-[76px] w-[76px]" style={{ transform: facesLeft ? 'scaleX(-1)' : undefined }}>
+          <ParrotIcon
+            alive
+            className={`h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.28)] transition-transform duration-200 ${dragging ? 'scale-110 -rotate-12' : ''}`}
+          />
+        </span>
+      </button>
+
+      {showGreeting && greetingStyle && (
+        <div
+          id="parrot-greeting"
+          role="status"
+          style={greetingStyle}
+          className="parrot-bubble fixed z-[44] pointer-events-none w-max max-w-[15rem] rounded-2xl bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] shadow-[var(--shadow-lg)] px-3.5 py-2.5"
         >
-          <Bot className="h-7 w-7 transition-transform group-hover:-rotate-6" aria-hidden="true" />
-          <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-[var(--ok)] border-2 border-[var(--surface)]" aria-hidden="true" />
-        </button>
+          <p className="m-0 text-sm font-bold text-[var(--heading)]">{t.greetTitle}</p>
+          <p className="m-0 mt-0.5 text-xs leading-snug text-[var(--ink-soft)]">{t.greetBody}</p>
+          <span
+            aria-hidden="true"
+            className="absolute h-3 w-3 rotate-45 bg-[var(--surface)] border-[var(--line)]"
+            style={greetingTail}
+          />
+        </div>
       )}
 
       {isOpen && (
         <section
           role="dialog"
           aria-label={t.title}
-          className="w-[calc(100vw-2rem)] sm:w-[400px] h-[min(580px,calc(100dvh-var(--ai-dock-bottom,1.5rem)-5.5rem))] min-h-[360px] flex flex-col overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-lg)] animate-in zoom-in-95 fade-in duration-200 origin-bottom-right"
+          style={panelStyle}
+          className={`z-[42] flex flex-col overflow-hidden rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-lg)] ${
+            dragging ? '' : 'animate-in zoom-in-95 fade-in duration-200'
+          } ${panelStyle ? '' : 'fixed bottom-[calc(var(--ai-dock-bottom,1.5rem)+4.25rem)] right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(580px,calc(100dvh-var(--ai-dock-bottom,1.5rem)-5.5rem))]'}`}
         >
           <header className="flex items-center gap-3 px-4 py-3 border-b border-[var(--line)]">
             <span className="relative h-10 w-10 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
-              <Bot className="h-5 w-5" aria-hidden="true" />
+              <ParrotIcon className="h-8 w-8" />
               <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[var(--ok)] border-2 border-[var(--surface)]" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -372,7 +562,7 @@ export const AIChatWidget: React.FC = () => {
                 <div key={msg.id} className={`flex gap-2.5 ${mine ? 'justify-end' : 'justify-start'}`}>
                   {!mine && (
                     <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0 mt-0.5" aria-hidden="true">
-                      <Bot className="h-4 w-4" />
+                      <ParrotIcon className="h-6 w-6" />
                     </span>
                   )}
                   <div className={`min-w-0 max-w-[85%] space-y-2 ${mine ? 'items-end flex flex-col' : ''}`}>
@@ -421,7 +611,7 @@ export const AIChatWidget: React.FC = () => {
             {isTyping && (
               <div className="flex gap-2.5 items-center" role="status" aria-label={t.typing}>
                 <span className="h-7 w-7 rounded-full bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0" aria-hidden="true">
-                  <Bot className="h-4 w-4" />
+                  <ParrotIcon className="h-6 w-6" />
                 </span>
                 <span className="inline-flex items-center gap-1 px-3.5 py-3 rounded-[4px_16px_16px_16px] bg-[var(--surface)] border border-[var(--line)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--ink-soft)] animate-bounce [animation-delay:-0.3s]" />
@@ -482,6 +672,6 @@ export const AIChatWidget: React.FC = () => {
       )}
 
       <PublicLiveChatSupportModal isOpen={isLiveSupportOpen} onClose={() => setIsLiveSupportOpen(false)} />
-    </div>
+    </>
   );
 };

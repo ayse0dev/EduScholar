@@ -342,3 +342,40 @@
 .animate-popup-slide-in {
   animation: popupSlideUpIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+.parrot-alive .parrot-bird,
+.parrot-alive .parrot-tail,
+.parrot-alive .parrot-wing,
+.parrot-alive .parrot-head,
+.parrot-alive .parrot-eye {
+  transform-box: view-box;
+}
+.parrot-alive .parrot-bird { transform-origin: 31px 52px; animation: parrot-bob 2.6s ease-in-out infinite; }
+.parrot-alive .parrot-tail { transform-origin: 27px 47px; animation: parrot-tail 1.9s ease-in-out infinite; }
+.parrot-alive .parrot-wing { transform-origin: 25px 32px; animation: parrot-wing 2.6s ease-in-out infinite; }
+.parrot-alive .parrot-head { transform-origin: 36px 27px; animation: parrot-head 5.5s ease-in-out infinite; }
+.parrot-alive .parrot-eye { transform-origin: 41px 17.5px; animation: parrot-blink 4.2s infinite; }
+
+.parrot-launcher:hover .parrot-alive .parrot-wing,
+.parrot-launcher:focus-visible .parrot-alive .parrot-wing { animation: parrot-flap 0.35s ease-in-out infinite; }
+.parrot-launcher:hover .parrot-alive .parrot-bird,
+.parrot-launcher:focus-visible .parrot-alive .parrot-bird { animation: parrot-hop 0.7s ease-in-out infinite; }
+.parrot-launcher[data-dragging="true"] .parrot-alive .parrot-wing { animation: parrot-flap 0.18s ease-in-out infinite; }
+
+@keyframes parrot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes parrot-hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(-4deg); } }
+@keyframes parrot-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes parrot-wing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes parrot-flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
+@keyframes parrot-head { 0%, 30%, 100% { transform: rotate(0); } 38%, 55% { transform: rotate(-10deg); } 63%, 80% { transform: rotate(6deg); } }
+@keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes parrot-bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
+.parrot-bubble { animation: parrot-bubble-in 0.22s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parrot-alive .parrot-bird,
+  .parrot-alive .parrot-tail,
+  .parrot-alive .parrot-wing,
+  .parrot-alive .parrot-head,
+  .parrot-alive .parrot-eye,
+  .parrot-bubble { animation: none !important; }
+}
