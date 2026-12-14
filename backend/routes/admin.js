@@ -137,6 +137,80 @@ router.get('/stats', authMiddleware, requireRole(ROLES.ADMINS), async (req, res)
   }
 });
 
+const REVIEW_STATUSES = ['submitted', 'under review', 'pending', 'for review', 'resubmitted'];
+const AWARDED_STATUSES = ['approved', 'awarded', 'disbursed', 'active', 'hired', 'completed'];
+const QUIET_AUDIT_ACTIONS = ['USER_LOGIN_SUCCESS', 'USER_LOGIN_FAILED', 'USER_LOGOUT', 'TOKEN_REFRESH'];
+
+const safeRows = async (sql, params = []) => {
+  try {
+    return (await pool.query(sql, params)).rows;
+  } catch (error) {
+    console.warn('[admin] dashboard query skipped:', error.message);
+    return [];
+  }
+};
+const safeCount = async (sql, params = []) => Number((await safeRows(sql, params))[0]?.count || 0);
+
+router.get('/dashboard', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
+  const [
+    toReview,
+    docsPending,
+    chatsWaiting,
+    scholars,
+    workLogsPending,
+    drawdownsPending,
+    ticketsOpen,
+    partners,
+    daily,
+    byType,
+    activity,
+  ] = await Promise.all([
+    safeCount('SELECT COUNT(*)::int AS count FROM applications WHERE LOWER(status) = ANY($1)', [REVIEW_STATUSES]),
+    safeCount("SELECT COUNT(*)::int AS count FROM documents WHERE LOWER(status) = 'pending'"),
+    safeCount("SELECT COUNT(*)::int AS count FROM live_chat_sessions WHERE status = 'Waiting'"),
+    safeCount('SELECT COUNT(*)::int AS count FROM student_registry'),
+    safeCount("SELECT COUNT(*)::int AS count FROM work_study_logs WHERE status = 'Pending Approval'"),
+    safeCount("SELECT COUNT(*)::int AS count FROM treasury_drawdown_requests WHERE status ILIKE 'Pending%'"),
+    safeCount("SELECT COUNT(*)::int AS count FROM support_tickets WHERE LOWER(status) IN ('open', 'pending', 'in progress')"),
+    safeCount('SELECT COUNT(*)::int AS count FROM partner_schools'),
+    safeRows(
+      `SELECT to_char(d.day, 'YYYY-MM-DD') AS day, COUNT(a.id)::int AS count
+         FROM generate_series((NOW() AT TIME ZONE 'Asia/Manila')::date - 6, (NOW() AT TIME ZONE 'Asia/Manila')::date, interval '1 day') AS d(day)
+         LEFT JOIN applications a ON (a.created_at AT TIME ZONE 'Asia/Manila')::date = d.day::date
+        GROUP BY d.day ORDER BY d.day`
+    ),
+    safeRows(
+      `SELECT REGEXP_REPLACE(LOWER(COALESCE(type, 'scholarship')), '[[:space:]_]+', '-', 'g') AS type,
+              COUNT(*)::int AS total,
+              COUNT(*) FILTER (WHERE LOWER(status) = ANY($1))::int AS reviewing,
+              COUNT(*) FILTER (WHERE LOWER(status) = ANY($2))::int AS awarded
+         FROM applications GROUP BY 1`,
+      [REVIEW_STATUSES, AWARDED_STATUSES]
+    ),
+    safeRows(
+      `SELECT id, action, rationale, actor_id, actor_role, entity_type, timestamp
+         FROM audit_logs WHERE action <> ALL($1)
+        ORDER BY timestamp DESC LIMIT 6`,
+      [QUIET_AUDIT_ACTIONS]
+    ),
+  ]);
+
+  const programs = { scholarship: null, renewal: null, bursary: null, 'work-study': null };
+  for (const row of byType) {
+    const key = row.type === 'workstudy' ? 'work-study' : row.type;
+    programs[key] = { total: row.total, reviewing: row.reviewing, awarded: row.awarded };
+  }
+
+  res.json({
+    success: true,
+    counts: { toReview, docsPending, chatsWaiting, scholars, workLogsPending, drawdownsPending, ticketsOpen, partners },
+    daily,
+    programs,
+    activity,
+    generatedAt: new Date().toISOString(),
+  });
+});
+
 router.get('/audit-logs', authMiddleware, requireRole(ROLES.ADMINS), async (req, res) => {
   try {
     const { entityType, actorId, limit = 100, offset = 0 } = req.query;

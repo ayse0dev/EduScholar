@@ -1,8 +1,4 @@
 import {
-  DollarSign,
-  GraduationCap,
-  Building2,
-  ShieldCheck,
   BarChart3,
   Calendar,
   HelpCircle,
@@ -21,6 +17,7 @@ import { Card, CardContent } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { useAuth } from '../context/AuthContext';
 import { DashboardHeroBanner } from '../components/dashboard/DashboardHeroBanner';
+import { AdminDashboard } from '../components/dashboard/AdminDashboard';
 import { MyProgress } from '../components/student/MyProgress';
 import { ProgramAnnouncements } from '../components/student/ProgramAnnouncements';
 
@@ -236,97 +233,7 @@ export function DashboardPage() {
   }
 
   if (role === 'admin' || role === 'system_admin') {
-    return (
-      <div className="mx-auto max-w-7xl space-y-6 animate-in fade-in duration-300">
-        <DashboardHeroBanner role={role as any} userName={user?.name} />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <Link to="/admin/scholarships" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] group-hover:border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <GraduationCap className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">Scholarship Application Portal</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Manage applications, renewals, and reviews</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/partner-schools" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--ok)_30%,transparent)] bg-[var(--surface)] group-hover:border-[color-mix(in_srgb,var(--ok)_30%,transparent)] group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--ok-soft)] text-[var(--ok)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <Building2 className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">Partner School Database</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Monitor school compliance and programs</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/school-aid-distribution" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--surface)] group-hover:border-[color-mix(in_srgb,var(--warn)_30%,transparent)] group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--warn-soft)] text-[var(--warn)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DollarSign className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">School Aid Distribution</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Track disbursements and funds</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/student-registry" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] group-hover:border-indigo-300 group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <ShieldCheck className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">Student Registry</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Manage master list of scholars</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/education-reports" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--brand)_28%,var(--line))] bg-[var(--surface)] group-hover:border-purple-300 group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <BarChart3 className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">Education Monitoring Reports</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Analyze data and performance</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to="/admin/funds" className="block group">
-            <Card hoverEffect className="h-full border-[color-mix(in_srgb,var(--danger)_30%,transparent)] bg-[var(--surface)] group-hover:border-rose-300 group-hover:shadow-[var(--shadow-sm)] transition-all">
-              <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-                <div className="h-14 w-14 rounded-[var(--gs-radius)] bg-[var(--danger-soft)] text-[var(--danger)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <WalletCards className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-lg text-[var(--ink)] ">Funder Drawdown Requests</h3>
-                  <p className="text-xs text-[var(--ink-soft)] mt-1">Submit budget drawdown tranches to Treasury</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
-      </div>
-    );
+    return <AdminDashboard />;
   }
 
   return (

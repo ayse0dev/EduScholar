@@ -10,6 +10,7 @@
 @import "./styles/govserve/pages-public.css" layer(components);
 @import "./styles/govserve/eduscholar-bridge.css" layer(components);
 @import "./styles/govserve/eduscholar-landing.css" layer(components);
+@import "./styles/govserve/admin-dashboard.css" layer(components);
 
 @variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 

@@ -59,3 +59,29 @@ export const resetDatabase = () => {
   return api.post<{ success: boolean; message: string }>('/admin/reset-db');
 };
 
+
+export interface ProgramCounts {
+  total: number;
+  reviewing: number;
+  awarded: number;
+}
+
+export interface AdminDashboardData {
+  success: boolean;
+  counts: {
+    toReview: number;
+    docsPending: number;
+    chatsWaiting: number;
+    scholars: number;
+    workLogsPending: number;
+    drawdownsPending: number;
+    ticketsOpen: number;
+    partners: number;
+  };
+  daily: { day: string; count: number }[];
+  programs: Record<'scholarship' | 'renewal' | 'bursary' | 'work-study', ProgramCounts | null>;
+  activity: { id: number; action: string; rationale?: string | null; actor_id?: string | null; actor_role?: string | null; entity_type?: string | null; timestamp: string }[];
+  generatedAt: string;
+}
+
+export const getAdminDashboard = () => api.get<AdminDashboardData>('/admin/dashboard');
