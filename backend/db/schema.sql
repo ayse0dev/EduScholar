@@ -1,5 +1,7 @@
 BEGIN;
 
+DROP TABLE IF EXISTS notification_preferences CASCADE;
+DROP TABLE IF EXISTS device_push_tokens CASCADE;
 DROP TABLE IF EXISTS calendar_events CASCADE;
 DROP TABLE IF EXISTS system_logs CASCADE;
 DROP TABLE IF EXISTS treasury_budgets CASCADE;
@@ -46,7 +48,13 @@ CREATE TABLE users (
   is_email_verified BOOLEAN DEFAULT FALSE,
   status VARCHAR(20) DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'pending', 'suspended')),
   created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  mpin_hash TEXT,
+  mpin_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+  mpin_device_token_hash VARCHAR(64),
+  mpin_failed_attempts INTEGER NOT NULL DEFAULT 0,
+  mpin_locked_until TIMESTAMPTZ,
+  mpin_updated_at TIMESTAMPTZ
 );
 
 CREATE TABLE user_otps (
@@ -216,6 +224,33 @@ CREATE TABLE calendar_events (
   is_official_lgu BOOLEAN DEFAULT TRUE,
   created_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE device_push_tokens (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token TEXT NOT NULL UNIQUE,
+  platform VARCHAR(24) NOT NULL DEFAULT 'android',
+  device_id VARCHAR(120),
+  device_name VARCHAR(160),
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_device_push_tokens_user_active ON device_push_tokens(user_id, is_active);
+
+CREATE TABLE notification_preferences (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  push_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  scholarship_updates BOOLEAN NOT NULL DEFAULT TRUE,
+  application_updates BOOLEAN NOT NULL DEFAULT TRUE,
+  document_reminders BOOLEAN NOT NULL DEFAULT TRUE,
+  announcements BOOLEAN NOT NULL DEFAULT TRUE,
+  support_messages BOOLEAN NOT NULL DEFAULT TRUE,
+  sound_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  vibration_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE notifications (

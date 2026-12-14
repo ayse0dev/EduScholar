@@ -1,5 +1,6 @@
 const { pool } = require('../config/db');
 const emailService = require('../services/emailService');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const findAll = async (filters = {}) => {
   try {
@@ -279,9 +280,10 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       try {
         const programName = updatedApp.program_name || updatedApp.title || 'your application';
         const hired = appType === 'work-study';
-        await pool.query(
+        const notice = await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-           VALUES ($1, $2, $3, 'success', false, 'application_status', $4)`,
+           VALUES ($1, $2, $3, 'success', false, 'application_status', $4)
+           RETURNING id, user_id, title, message, category, link`,
           [
             updatedApp.user_id,
             hired ? `You're hired: ${programName}` : `Bursary approved: ${programName}`,
@@ -291,6 +293,7 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
             hired ? '/work-study-programs' : '/applications',
           ]
         );
+        await pushNotificationRows(notice.rows);
       } catch (notifErr) {
         console.warn('[applicationModel] Award notification note:', notifErr.message);
       }
@@ -358,15 +361,17 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
           }
 
           try {
-            await pool.query(
+            const notice = await pool.query(
               `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-               VALUES ($1, $2, $3, 'success', false, 'scholarship_award', '/applications')`,
+               VALUES ($1, $2, $3, 'success', false, 'scholarship_award', '/applications')
+               RETURNING id, user_id, title, message, category, link`,
               [
                 user.id,
                 `🎓 Congratulations! Official Scholar Award Conferred`,
                 `Your application for ${programName} has been approved. Your Official Certificate of Scholarship Award (${certNumber}) is ready to download.`
               ]
             );
+            await pushNotificationRows(notice.rows);
           } catch (notifErr) {
             console.warn('[applicationModel] Student notification note:', notifErr.message);
           }
@@ -380,15 +385,17 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
       try {
         const programName = updatedApp.program_name || updatedApp.title || 'your application';
         const reasonText = notes || remarks || 'The review office needs a corrected or missing document.';
-        await pool.query(
+        const notice = await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-           VALUES ($1, $2, $3, 'warning', false, 'application_status', '/applications')`,
+           VALUES ($1, $2, $3, 'warning', false, 'application_status', '/applications')
+           RETURNING id, user_id, title, message, category, link`,
           [
             updatedApp.user_id,
             `Action needed: ${programName}`,
             `${reasonText}\n\nOpen My applications and use "Resubmit Missing Document" to send the corrected file.`,
           ]
         );
+        await pushNotificationRows(notice.rows);
       } catch (revisionErr) {
         console.warn('[applicationModel] Revision notification note:', revisionErr.message);
       }
@@ -403,9 +410,10 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
           const appCode = updatedApp.application_code || updatedApp.reference_id || `APP-QC-${updatedApp.id}`;
           const reasonText = remarks || notes || 'Documentary requirements, residency verification, or academic threshold criteria were not met.';
 
-          await pool.query(
+          const notice = await pool.query(
             `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-             VALUES ($1, $2, $3, 'error', false, 'application_status', '/applications')`,
+             VALUES ($1, $2, $3, 'error', false, 'application_status', '/applications')
+             RETURNING id, user_id, title, message, category, link`,
             [
               user.id,
               isScholarshipApp ? `Scholarship Application Status: ${programName}` : `Application update: ${programName}`,
@@ -414,6 +422,7 @@ const updateStatus = async (id, status, notes, remarks, extra = {}) => {
                 : `Your application for ${programName} (${appCode}) was evaluated and not approved. Remarks: ${reasonText}`
             ]
           );
+          await pushNotificationRows(notice.rows);
 
           if (isScholarshipApp) {
             try {

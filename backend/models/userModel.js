@@ -20,6 +20,7 @@ const findById = async (id) => {
     `SELECT u.id, u.name, u.email, u.role, u.student_id, u.department, u.major, u.gpa, u.financial_aid_year,
             u.avatar, u.phone, u.address, u.barangay, u.city, u.province, u.zip_code,
             u.is_pwd, u.is_solo_parent, u.is_indigenous, u.is_4ps, u.is_kasambahay_or_toda, u.is_email_verified, u.status, u.created_at,
+            u.mpin_enabled,
             a.application_code, a.reference_id, a.id as application_id
      FROM users u
      LEFT JOIN (
@@ -79,7 +80,10 @@ const updateProfile = async (id, fields) => {
 const updatePassword = async (email, hashedPassword) => {
   const result = await pool.query(
     `UPDATE users 
-     SET password = $1, updated_at = NOW() 
+     SET password = $1, updated_at = NOW(),
+         -- A password change unpairs MPIN quick unlock on every phone.
+         mpin_hash = NULL, mpin_device_token_hash = NULL, mpin_enabled = FALSE,
+         mpin_failed_attempts = 0, mpin_locked_until = NULL
      WHERE LOWER(email) = LOWER($2) 
      RETURNING id, name, email, role, status`,
     [hashedPassword, email.toLowerCase().trim()]
@@ -109,4 +113,62 @@ const getFcmToken = async (userId) => {
   }
 };
 
-module.exports = { findByEmail, findById, create, verifyEmail, updateProfile, updatePassword, saveFcmToken, getFcmToken };
+// ---- MPIN quick unlock (student mobile app) ----
+// Only hashes are stored: bcrypt for the 4-digit PIN, SHA-256 for the 256-bit device token the phone keeps.
+
+const setMpin = async (userId, { mpinHash, deviceTokenHash }) => {
+  await pool.query(
+    `UPDATE users
+        SET mpin_hash = $1, mpin_device_token_hash = $2, mpin_enabled = TRUE,
+            mpin_failed_attempts = 0, mpin_locked_until = NULL, mpin_updated_at = NOW(), updated_at = NOW()
+      WHERE id = $3`,
+    [mpinHash, deviceTokenHash, userId]
+  );
+};
+
+const clearMpin = async (userId) => {
+  await pool.query(
+    `UPDATE users
+        SET mpin_hash = NULL, mpin_device_token_hash = NULL, mpin_enabled = FALSE,
+            mpin_failed_attempts = 0, mpin_locked_until = NULL, mpin_updated_at = NOW(), updated_at = NOW()
+      WHERE id = $1`,
+    [userId]
+  );
+};
+
+// Counts a wrong PIN. On the last allowed try it locks MPIN for lockMinutes and unpairs the phone,
+// so the student has to sign in with password + OTP and set the PIN up again.
+const recordMpinFailure = async (userId, { maxAttempts, lockMinutes }) => {
+  const result = await pool.query(
+    `UPDATE users
+        SET mpin_failed_attempts = COALESCE(mpin_failed_attempts, 0) + 1,
+            mpin_locked_until = CASE WHEN COALESCE(mpin_failed_attempts, 0) + 1 >= $2
+                                     THEN NOW() + ($3 * INTERVAL '1 minute') ELSE mpin_locked_until END,
+            mpin_device_token_hash = CASE WHEN COALESCE(mpin_failed_attempts, 0) + 1 >= $2
+                                          THEN NULL ELSE mpin_device_token_hash END,
+            updated_at = NOW()
+      WHERE id = $1
+      RETURNING mpin_failed_attempts, mpin_locked_until`,
+    [userId, maxAttempts, lockMinutes]
+  );
+  return result.rows[0];
+};
+
+const resetMpinFailures = async (userId) => {
+  await pool.query('UPDATE users SET mpin_failed_attempts = 0, mpin_locked_until = NULL WHERE id = $1', [userId]);
+};
+
+module.exports = {
+  findByEmail,
+  findById,
+  create,
+  verifyEmail,
+  updateProfile,
+  updatePassword,
+  saveFcmToken,
+  getFcmToken,
+  setMpin,
+  clearMpin,
+  recordMpinFailure,
+  resetMpinFailures,
+};

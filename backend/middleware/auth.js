@@ -3,6 +3,15 @@ const { pool } = require('../config/db');
 
 const { JWT_SECRET } = require('../config/jwt');
 
+// The student mobile app tags every request with this header. Staff and admin accounts are web-only,
+// so any staff sign-in or staff token arriving through the app is refused.
+const STUDENT_APP_HEADER = 'x-eduscholar-client';
+const STUDENT_APP_ONLY_MESSAGE =
+  'The EduScholar mobile app is for student accounts only. Staff and admin accounts must sign in on the web portal.';
+const isStudentAppRequest = (req) =>
+  String(req.headers[STUDENT_APP_HEADER] || '').toLowerCase() === 'student-mobile';
+const isStudentRole = (role) => String(role || '').toLowerCase() === 'student';
+
 const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization;
   
@@ -24,6 +33,9 @@ const authMiddleware = async (req, res, next) => {
           decoded.name = uRes.rows[0].name;
         }
       } catch (_) {}
+    }
+    if (isStudentAppRequest(req) && !isStudentRole(decoded.role)) {
+      return res.status(403).json({ message: STUDENT_APP_ONLY_MESSAGE, webOnlyAccount: true });
     }
     req.user = decoded;
     return next();
@@ -65,7 +77,20 @@ const optionalAuth = (req, res, next) => {
   return next();
 };
 
+// For features that only exist in the student app (push devices, MPIN, notification preferences).
+const requireStudent = (req, res, next) => {
+  if (!req.user) return res.status(401).json({ message: 'Authentication required' });
+  if (!isStudentRole(req.user.role)) {
+    return res.status(403).json({ message: STUDENT_APP_ONLY_MESSAGE, webOnlyAccount: true });
+  }
+  return next();
+};
+
 authMiddleware.requireRole = requireRole;
+authMiddleware.requireStudent = requireStudent;
+authMiddleware.isStudentAppRequest = isStudentAppRequest;
+authMiddleware.isStudentRole = isStudentRole;
+authMiddleware.STUDENT_APP_ONLY_MESSAGE = STUDENT_APP_ONLY_MESSAGE;
 authMiddleware.optional = optionalAuth;
 authMiddleware.ROLES = ROLES;
 

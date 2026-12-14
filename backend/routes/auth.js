@@ -18,4 +18,9 @@ router.get('/me', authMiddleware, authController.me);
 router.put('/profile', authMiddleware, authController.updateProfile);
 router.post('/fcm-token', authMiddleware, authController.registerFcmToken);
 
+// MPIN quick unlock for the student mobile app
+router.post('/mpin/login', authLimiter, authController.loginWithMpin);
+router.post('/mpin/setup', authMiddleware, authMiddleware.requireStudent, authController.setupMpin);
+router.delete('/mpin', authMiddleware, authMiddleware.requireStudent, authController.disableMpin);
+
 module.exports = router;

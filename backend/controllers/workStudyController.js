@@ -1,5 +1,6 @@
 const workStudyModel = require('../models/workStudyModel');
 const { pool } = require('../config/db');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const JOB_STATUSES = ['Open', 'Closed', 'Filled'];
 const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
@@ -42,11 +43,13 @@ const applySupervisor = async (body) => {
 const notifyUser = async (userId, title, message, link) => {
   if (!userId) return;
   try {
-    await pool.query(
+    const notice = await pool.query(
       `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-       VALUES ($1, $2, $3, 'info', false, 'work_study', $4)`,
+       VALUES ($1, $2, $3, 'info', false, 'work_study', $4)
+       RETURNING id, user_id, title, message, category, link`,
       [userId, title, message, link]
     );
+    await pushNotificationRows(notice.rows);
   } catch (err) {
     console.warn('[workStudyController] notification note:', err.message);
   }

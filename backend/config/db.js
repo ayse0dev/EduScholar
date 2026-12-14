@@ -285,6 +285,40 @@ async function migrateMobileSupport(targetPool) {
       created_at TIMESTAMPTZ DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS idx_calendar_events_date ON calendar_events(event_date);
+
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_hash TEXT;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_enabled BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_device_token_hash VARCHAR(64);
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_failed_attempts INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_locked_until TIMESTAMPTZ;
+    ALTER TABLE users ADD COLUMN IF NOT EXISTS mpin_updated_at TIMESTAMPTZ;
+
+    CREATE TABLE IF NOT EXISTS device_push_tokens (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      token TEXT NOT NULL UNIQUE,
+      platform VARCHAR(24) NOT NULL DEFAULT 'android',
+      device_id VARCHAR(120),
+      device_name VARCHAR(160),
+      is_active BOOLEAN NOT NULL DEFAULT TRUE,
+      last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_device_push_tokens_user_active ON device_push_tokens(user_id, is_active);
+
+    CREATE TABLE IF NOT EXISTS notification_preferences (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      push_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      scholarship_updates BOOLEAN NOT NULL DEFAULT TRUE,
+      application_updates BOOLEAN NOT NULL DEFAULT TRUE,
+      document_reminders BOOLEAN NOT NULL DEFAULT TRUE,
+      announcements BOOLEAN NOT NULL DEFAULT TRUE,
+      support_messages BOOLEAN NOT NULL DEFAULT TRUE,
+      sound_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      vibration_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
   `);
 }
 
@@ -518,6 +552,7 @@ async function ensureTablesForPool(targetPool, label) {
       await migrateBudgetRealism(targetPool);
       await migratePayouts(targetPool);
       await migrateMobileSupport(targetPool);
+      await require('../models/newsroomModel').ensureNewsroomTable(targetPool);
 
       await require('../db/seed').seedFundPools(targetPool);
 

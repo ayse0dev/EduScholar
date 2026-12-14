@@ -1,5 +1,6 @@
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const ANNOUNCEMENT_PROGRAMS = ['General', 'Scholarship', 'Bursary', 'Work-Study'];
 
@@ -96,10 +97,12 @@ class CommunicationService {
         let studentQuery = `SELECT id FROM users WHERE role = 'student'`;
         const studentRes = await pool.query(studentQuery);
 
+        const inserted = [];
         for (const student of studentRes.rows) {
-          await pool.query(
+          const notice = await pool.query(
             `INSERT INTO notifications (user_id, title, message, type, is_read, category)
-             VALUES ($1, $2, $3, $4, FALSE, 'announcement')`,
+             VALUES ($1, $2, $3, $4, FALSE, 'announcement')
+             RETURNING id, user_id, title, message, category, link`,
             [
               student.id,
               `📢 ${title}`,
@@ -107,7 +110,9 @@ class CommunicationService {
               priority === 'urgent' ? 'error' : priority === 'high' ? 'warning' : 'info',
             ]
           );
+          inserted.push(notice.rows[0]);
         }
+        await pushNotificationRows(inserted);
       } catch (notifErr) {
         console.warn('[CommunicationService.createAnnouncement] Notification dispatch warning:', notifErr.message);
       }
@@ -752,15 +757,17 @@ class CommunicationService {
           }
 
           if (targetStudentId) {
-            await pool.query(
+            const notice = await pool.query(
               `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-               VALUES ($1, $2, $3, 'success', FALSE, 'chat_response', '/messages')`,
+               VALUES ($1, $2, $3, 'success', FALSE, 'chat_response', '/messages')
+               RETURNING id, user_id, title, message, category, link`,
               [
                 targetStudentId,
                 '📩 New Message from Financial Aid Desk',
                 message.length > 150 ? `${message.substring(0, 147)}...` : message,
               ]
             );
+            await pushNotificationRows(notice.rows);
           }
         }
       } catch (notifErr) {

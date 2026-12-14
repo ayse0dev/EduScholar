@@ -1,4 +1,5 @@
 
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
@@ -8,6 +9,14 @@ const { validateStandardPassword } = require('../utils/passwordValidator');
 
 const { JWT_SECRET } = require('../config/jwt');
 const { resolveClientUrl } = require('../utils/clientUrl');
+const { isStudentAppRequest, isStudentRole, STUDENT_APP_ONLY_MESSAGE } = require('../middleware/auth');
+
+// Staff and admin accounts are web-only: refuse them when the request comes from the student app.
+const refuseStaffOnStudentApp = (req, res, user) => {
+  if (!isStudentAppRequest(req) || isStudentRole(user.role)) return false;
+  res.status(403).json({ message: STUDENT_APP_ONLY_MESSAGE, webOnlyAccount: true });
+  return true;
+};
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -56,6 +65,7 @@ const formatUserResponse = (user) => {
     isKasambahayOrToda: user.is_kasambahay_or_toda,
     status: user.status,
     hasCompletedBasicForm: true,
+    mpinEnabled: Boolean(user.mpin_enabled),
   };
 };
 
@@ -321,6 +331,9 @@ const login = async (req, res) => {
       });
     }
 
+    // Checked after the password so a wrong guess can't reveal which emails are staff.
+    if (refuseStaffOnStudentApp(req, res, user)) return;
+
     if (!user.is_email_verified && user.status !== 'blocked') {
       await userModel.verifyEmail(user.email);
       user.is_email_verified = true;
@@ -394,6 +407,7 @@ const verifyOtp = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: 'User account not found' });
     }
+    if (refuseStaffOnStudentApp(req, res, user)) return;
 
     const verification = await otpModel.verifyOtp({
       email: user.email,
@@ -472,6 +486,7 @@ const resendOtp = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: 'No account associated with this email address' });
     }
+    if (refuseStaffOnStudentApp(req, res, user)) return;
 
     const otp = await otpModel.createOtp({
       email: user.email,
@@ -669,7 +684,137 @@ const registerFcmToken = async (req, res) => {
   }
 };
 
+// ---- MPIN quick unlock (student mobile app) ----
+// Setup gives the phone a random 256-bit device token. Unlocking needs that token AND the 4-digit PIN,
+// so the PIN alone (or the email alone) is useless from another device. Wrong PINs only count once the
+// device token matches, so someone who only knows the email cannot lock the student out.
+
+const WEAK_MPINS = new Set(['0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999', '1234', '4321', '0123', '2580']);
+const MPIN_MAX_ATTEMPTS = 5;
+const MPIN_LOCK_MINUTES = 5;
+
+const hashDeviceToken = (raw) => crypto.createHash('sha256').update(String(raw || '')).digest('hex');
+
+const sameHex = (a, b) => {
+  const bufA = Buffer.from(String(a || ''), 'hex');
+  const bufB = Buffer.from(String(b || ''), 'hex');
+  return bufA.length > 0 && bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+};
+
+const auditMpin = async (req, user, action, rationale) => {
+  try {
+    await require('../models/auditLogModel').recordAuditLog({
+      actorId: user.email,
+      actorRole: user.role || 'student',
+      action,
+      entityType: 'auth',
+      entityId: String(user.id),
+      rationale,
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+    });
+  } catch (err) {
+    console.warn('[authController] MPIN audit note:', err.message);
+  }
+};
+
+const setupMpin = async (req, res) => {
+  try {
+    if (req.user.role !== 'student') {
+      return res.status(403).json({ message: 'MPIN quick unlock is only available for student accounts.' });
+    }
+    const mpin = String(req.body?.mpin ?? '').trim();
+    if (!/^\d{4}$/.test(mpin)) return res.status(400).json({ message: 'MPIN must be exactly 4 digits.' });
+    if (WEAK_MPINS.has(mpin)) {
+      return res.status(400).json({ message: 'Choose a stronger MPIN (avoid repeated or sequential digits like 1234).' });
+    }
+
+    const deviceToken = crypto.randomBytes(32).toString('hex');
+    await userModel.setMpin(req.user.id, { mpinHash: await bcrypt.hash(mpin, 10), deviceTokenHash: hashDeviceToken(deviceToken) });
+    await auditMpin(req, req.user, 'USER_MPIN_CONFIGURED', 'MPIN quick unlock set up on a phone');
+
+    return res.json({
+      success: true,
+      mpinEnabled: true,
+      deviceToken,
+      email: req.user.email,
+      message: 'Your MPIN quick unlock is now active on this phone.',
+    });
+  } catch (error) {
+    console.error('[authController] setupMpin error:', error);
+    return res.status(500).json({ message: 'Could not set up your MPIN.' });
+  }
+};
+
+const disableMpin = async (req, res) => {
+  try {
+    await userModel.clearMpin(req.user.id);
+    await auditMpin(req, req.user, 'USER_MPIN_REMOVED', 'MPIN quick unlock turned off');
+    return res.json({ success: true, mpinEnabled: false, message: 'MPIN quick unlock removed.' });
+  } catch (error) {
+    console.error('[authController] disableMpin error:', error);
+    return res.status(500).json({ message: 'Could not remove your MPIN.' });
+  }
+};
+
+const loginWithMpin = async (req, res) => {
+  try {
+    const email = String(req.body?.email || '').toLowerCase().trim();
+    const mpin = String(req.body?.mpin ?? '').trim();
+    const deviceToken = String(req.body?.deviceToken || '').trim();
+    if (!email || !/^\d{4}$/.test(mpin) || !deviceToken) {
+      return res.status(400).json({ message: 'Email, 4-digit MPIN and the paired device token are required.' });
+    }
+
+    const user = await userModel.findByEmail(email);
+    if (!user || user.role !== 'student' || ['suspended', 'inactive'].includes(user.status)) {
+      return res.status(401).json({ requiresReEnroll: true, message: 'MPIN unlock is not available for this account. Please sign in with your password.' });
+    }
+
+    if (user.mpin_locked_until && new Date(user.mpin_locked_until) > new Date()) {
+      const remainingSeconds = Math.max(1, Math.ceil((new Date(user.mpin_locked_until).getTime() - Date.now()) / 1000));
+      return res.status(423).json({
+        isLocked: true,
+        requiresReEnroll: !user.mpin_device_token_hash,
+        remainingSeconds,
+        message: `Too many wrong MPIN attempts. Wait ${remainingSeconds}s or sign in with your password.`,
+      });
+    }
+
+    if (!user.mpin_enabled || !user.mpin_hash || !sameHex(hashDeviceToken(deviceToken), user.mpin_device_token_hash)) {
+      return res.status(401).json({ requiresReEnroll: true, message: 'This phone is not paired for MPIN. Please sign in with your password first.' });
+    }
+
+    if (!(await bcrypt.compare(mpin, user.mpin_hash).catch(() => false))) {
+      const state = await userModel.recordMpinFailure(user.id, { maxAttempts: MPIN_MAX_ATTEMPTS, lockMinutes: MPIN_LOCK_MINUTES });
+      const attempts = Number(state?.mpin_failed_attempts || 1);
+      if (attempts >= MPIN_MAX_ATTEMPTS) {
+        await auditMpin(req, user, 'USER_MPIN_LOCKED', `MPIN locked after ${MPIN_MAX_ATTEMPTS} wrong attempts; phone unpaired`);
+        return res.status(423).json({
+          isLocked: true,
+          requiresReEnroll: true,
+          remainingAttempts: 0,
+          remainingSeconds: MPIN_LOCK_MINUTES * 60,
+          message: `MPIN locked after ${MPIN_MAX_ATTEMPTS} wrong tries. Sign in with your password and email code.`,
+        });
+      }
+      const left = MPIN_MAX_ATTEMPTS - attempts;
+      return res.status(401).json({ remainingAttempts: left, message: `Incorrect MPIN. ${left} attempt${left === 1 ? '' : 's'} left.` });
+    }
+
+    await userModel.resetMpinFailures(user.id);
+    await auditMpin(req, user, 'USER_MPIN_LOGIN_SUCCESS', 'Signed in with MPIN on a paired phone');
+    return res.json({ success: true, message: 'MPIN verified', token: generateToken(user), user: formatUserResponse(user) });
+  } catch (error) {
+    console.error('[authController] loginWithMpin error:', error);
+    return res.status(500).json({ message: 'Server error verifying your MPIN.' });
+  }
+};
+
 module.exports = {
+  setupMpin,
+  disableMpin,
+  loginWithMpin,
   register,
   verifyEmail,
   resendVerification,

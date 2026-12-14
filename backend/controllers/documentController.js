@@ -1,4 +1,5 @@
 const documentModel = require('../models/documentModel');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const getMyDocuments = async (req, res) => {
   try {
@@ -282,11 +283,13 @@ const reviewDocumentFeedback = async (req, res) => {
       const message = nextStatus === 'rejected'
         ? `Reviewer feedback: ${feedbackText} Open your Document Vault to upload a corrected copy.`
         : feedbackText || `Your ${doc.category} (${doc.name}) was marked ${nextStatus}.`;
-      await pool.query(
+      const notice = await pool.query(
         `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-         VALUES ($1, $2, $3, $4, false, 'document_review', '/vault')`,
+         VALUES ($1, $2, $3, $4, false, 'document_review', '/vault')
+         RETURNING id, user_id, title, message, category, link`,
         [doc.user_id, title, message, nextStatus === 'rejected' ? 'warning' : 'success']
       );
+      await pushNotificationRows(notice.rows);
     } catch (notifErr) {
       console.warn('[documentController] review notification note:', notifErr.message);
     }

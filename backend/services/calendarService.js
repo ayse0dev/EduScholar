@@ -1,5 +1,6 @@
 const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 class CalendarService {
   async getAllCalendarEvents(filters = {}) {
@@ -152,10 +153,12 @@ class CalendarService {
       if (sendNotification) {
         try {
           const students = await pool.query(`SELECT id FROM users WHERE role = 'student'`);
+          const inserted = [];
           for (const s of students.rows) {
-            await pool.query(
+            const notice = await pool.query(
               `INSERT INTO notifications (user_id, title, message, type, is_read, category)
-               VALUES ($1, $2, $3, $4, FALSE, 'calendar_event')`,
+               VALUES ($1, $2, $3, $4, FALSE, 'calendar_event')
+               RETURNING id, user_id, title, message, category, link`,
               [
                 s.id,
                 `📅 Calendar Notice: ${title}`,
@@ -163,7 +166,9 @@ class CalendarService {
                 priority === 'Critical' ? 'error' : priority === 'High' ? 'warning' : 'info',
               ]
             );
+            inserted.push(notice.rows[0]);
           }
+          await pushNotificationRows(inserted);
         } catch (notifErr) {
           console.warn('[CalendarService.createCalendarEvent] Notification dispatch error:', notifErr.message);
         }

@@ -1,4 +1,5 @@
 const { pool } = require('../config/db');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const findAll = async (filters = {}) => {
   try {
@@ -221,9 +222,10 @@ const updateStatus = async (id, { status, adminNotes, resolutionRemarks, adminUs
     if (!ticket) return null;
 
     try {
-      await pool.query(
+      const notice = await pool.query(
         `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-         VALUES ($1, $2, $3, $4, false, 'support_ticket', '/messages')`,
+         VALUES ($1, $2, $3, $4, false, 'support_ticket', '/messages')
+         RETURNING id, user_id, title, message, category, link`,
         [
           ticket.user_id,
           `🎫 Support Ticket Update: ${ticket.ticket_code}`,
@@ -233,6 +235,7 @@ const updateStatus = async (id, { status, adminNotes, resolutionRemarks, adminUs
           isClosed ? 'success' : 'info',
         ]
       );
+      await pushNotificationRows(notice.rows);
     } catch (notifErr) {
       console.warn('[ticketModel.updateStatus] Student notification note:', notifErr.message);
     }

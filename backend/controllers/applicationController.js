@@ -1,6 +1,7 @@
 const applicationModel = require('../models/applicationModel');
 const documentVerifyService = require('../services/documentVerifyService');
 const { pool } = require('../config/db');
+const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const applicantFactsFrom = (formData, user) => {
   const f = formData || {};
@@ -484,15 +485,17 @@ const createApplication = async (req, res) => {
 
     try {
       if (req.user && req.user.id) {
-        await pool.query(
+        const notice = await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-           VALUES ($1, $2, $3, 'success', false, 'application_status', '/applications')`,
+           VALUES ($1, $2, $3, 'success', false, 'application_status', '/applications')
+           RETURNING id, user_id, title, message, category, link`,
           [
             req.user.id,
             `Application Submitted: ${application.title || application.program_name}`,
             `Your application for ${application.program_name} (Ref: ${application.application_code || application.reference_id || 'QCSP'}) has been successfully submitted and queued for verification.`
           ]
         );
+        await pushNotificationRows(notice.rows);
       }
 
       const staffUsers = await pool.query("SELECT id, role FROM users WHERE role IN ('system_admin', 'admin')");
@@ -644,9 +647,10 @@ const updateStatus = async (req, res) => {
 
     if (String(status || '').toLowerCase() === 'waitlisted' && application.user_id) {
       try {
-        await pool.query(
+        const notice = await pool.query(
           `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-           VALUES ($1, $2, $3, 'info', false, 'application_status', '/applications')`,
+           VALUES ($1, $2, $3, 'info', false, 'application_status', '/applications')
+           RETURNING id, user_id, title, message, category, link`,
           [
             application.user_id,
             wsWaitlist ? wsWaitlist.title : 'You are on the waitlist',
@@ -655,6 +659,7 @@ const updateStatus = async (req, res) => {
               : `Your application for "${application.program_name || application.title}" is qualified but all slots or funds are currently allocated. You will be notified if a slot opens.`,
           ]
         );
+        await pushNotificationRows(notice.rows);
       } catch (notifErr) {
         console.warn('[applicationController] waitlist notification note:', notifErr.message);
       }
@@ -1161,11 +1166,13 @@ const submitScholarshipRenewal = async (req, res) => {
     }
 
     try {
-      await pool.query(
+      const notice = await pool.query(
         `INSERT INTO notifications (user_id, title, message, type, is_read, category, link)
-         VALUES ($1, $2, $3, 'success', false, 'application_status', '/applications')`,
+         VALUES ($1, $2, $3, 'success', false, 'application_status', '/applications')
+         RETURNING id, user_id, title, message, category, link`,
         [req.user.id, `Renewal submitted: ${termLabel}`, `Your ${programName} renewal (${renewalCode}) is in the review queue.`]
       );
+      await pushNotificationRows(notice.rows);
     } catch (notifErr) {
       console.warn('[applicationController] renewal notification note:', notifErr.message);
     }
