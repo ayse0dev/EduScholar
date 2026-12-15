@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Building2, ChevronRight, FileCheck2, GraduationCap, Lock, MessageSquareText, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowUp, Building2, ChevronRight, FileCheck2, GraduationCap, Lock, MessageSquareText, Scale, ShieldCheck, Smartphone } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { HUB_URL, IS_HUB, eduHref } from '../../config/site';
+import { HUB_URL, IS_HUB, MOBILE_APP_URL, eduHref } from '../../config/site';
 
 const FooterLink: React.FC<{ to: string; className?: string; children: React.ReactNode }> = ({ to, className, children }) =>
   /^https?:/.test(to) ? (
@@ -84,7 +84,7 @@ export const PublicFooter: React.FC = () => {
                 ['/scholar-prog-available', L('Available programs', 'Mga bukas na programa')],
                 ['/bursary-programs', L('Bursaries & emergency aid', 'Bursary at pang-emergency na tulong')],
                 ['/work-study-programs', L('Work-study opportunities', 'Mga oportunidad sa work-study')],
-                ['/announcements', L('Announcements', 'Mga anunsyo')],
+                ['/newsroom', 'Newsroom'],
                 ['/scholar-eguide', L('Scholar e-guide', 'Gabay ng iskolar')],
                 ['/e-scholar', 'E-SCHOLAR Hub'],
               ].map(([to, label]) => (
@@ -95,6 +95,12 @@ export const PublicFooter: React.FC = () => {
                   </FooterLink>
                 </li>
               ))}
+              <li className="footer-link-item">
+                <a href={MOBILE_APP_URL} target="_blank" rel="noopener noreferrer">
+                  <Smartphone size={13} aria-hidden="true" />
+                  <span>{L('Student app for Android', 'Student app para sa Android')}</span>
+                </a>
+              </li>
             </ul>
           </div>
 

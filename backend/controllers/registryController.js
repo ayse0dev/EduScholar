@@ -211,7 +211,7 @@ const getMyScholarRecord = async (req, res) => {
 
     const result = await pool.query(
       `SELECT sr.*, 
-              u.name as user_full_name, u.email as user_email, u.phone, u.address, u.barangay, u.district, u.school as user_school, u.course as user_course, u.year_level as user_year_level, u.avatar
+              u.name as user_full_name, u.email as user_email, u.phone, u.address, u.barangay, u.district, u.department as user_school, u.department as user_course, NULL::text as user_year_level, u.avatar
        FROM student_registry sr
        LEFT JOIN users u ON (u.id = sr.user_id OR (u.email IS NOT NULL AND u.email = sr.email) OR (u.student_id IS NOT NULL AND u.student_id = sr.student_id))
        WHERE sr.user_id = $1 OR (sr.email = $2 AND $2 IS NOT NULL) OR (sr.student_id = $3 AND $3 IS NOT NULL)

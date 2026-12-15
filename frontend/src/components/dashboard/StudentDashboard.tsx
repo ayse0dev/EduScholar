@@ -11,8 +11,10 @@ import {
   Hourglass,
   MessagesSquare,
   PauseCircle,
+  Smartphone,
   Wallet,
 } from 'lucide-react';
+import { MOBILE_APP_URL } from '../../config/site';
 import { getStudentDashboard, type StudentDashboardData } from '../../api/studentDashboard';
 import { useAuth } from '../../context/AuthContext';
 import { MyProgress } from '../student/MyProgress';
@@ -130,6 +132,7 @@ export function StudentDashboard() {
           { to: '/applications', icon: ClipboardList, label: 'My applications', count: a?.in_progress ?? '–' },
           { to: '/documents', icon: FileText, label: 'Documents to fix', count: docs?.to_fix ?? '–' },
           { to: '/messages', icon: MessagesSquare, label: 'Ask the office' },
+          { href: MOBILE_APP_URL, icon: Smartphone, label: 'Get the Android app' },
         ]}
       />
       <DashLoadError show={failed && !data} />

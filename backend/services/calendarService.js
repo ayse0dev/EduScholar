@@ -2,6 +2,19 @@ const { pool } = require('../config/db');
 const { broadcast } = require('../realtime/socketServer');
 const { pushNotificationRows } = require('../services/pushNotificationService');
 
+function localYmd(value) {
+  if (!value) return '';
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function manilaYmd(value) {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' });
+}
+
 class CalendarService {
   async getAllCalendarEvents(filters = {}) {
     try {
@@ -14,7 +27,7 @@ class CalendarService {
       );
 
       for (const s of scholarshipRes.rows) {
-        const deadlineStr = s.deadline ? new Date(s.deadline).toISOString().split('T')[0] : '2026-09-30';
+        const deadlineStr = s.deadline ? localYmd(s.deadline) : '2026-09-30';
         events.push({
           id: `SYS-DEADLINE-${s.id}`,
           title: `Application Deadline: ${s.title}`,
@@ -38,7 +51,7 @@ class CalendarService {
       );
 
       for (const p of partnerRes.rows) {
-        const endDateStr = p.partnership_end ? new Date(p.partnership_end).toISOString().split('T')[0] : '2028-12-31';
+        const endDateStr = p.partnership_end ? localYmd(p.partnership_end) : '2028-12-31';
         events.push({
           id: `SYS-MOU-${p.school_id}`,
           title: `Partner School MOU Expiry & Renewal: ${p.short_name || p.name}`,
@@ -62,7 +75,7 @@ class CalendarService {
       );
 
       for (const a of annRes.rows) {
-        const createdDateStr = a.created_at ? new Date(a.created_at).toISOString().split('T')[0] : '2026-08-25';
+        const createdDateStr = a.created_at ? manilaYmd(a.created_at) : '2026-08-25';
         events.push({
           id: `SYS-ANC-${a.id}`,
           title: a.title,
@@ -86,7 +99,7 @@ class CalendarService {
       );
 
       for (const c of customRes.rows) {
-        const dateStr = c.event_date ? new Date(c.event_date).toISOString().split('T')[0] : '';
+        const dateStr = localYmd(c.event_date);
         events.push({
           id: c.event_code || `CAL-${c.id}`,
           title: c.title,
@@ -99,7 +112,7 @@ class CalendarService {
           sendNotification: c.send_notification,
           isOfficialLGU: c.is_official_lgu,
           source: 'custom',
-          createdAt: c.created_at ? new Date(c.created_at).toISOString().split('T')[0] : '',
+          createdAt: c.created_at ? manilaYmd(c.created_at) : '',
         });
       }
 
@@ -177,7 +190,7 @@ class CalendarService {
       const eventPayload = {
         id: saved.event_code,
         title: saved.title,
-        date: new Date(saved.event_date).toISOString().split('T')[0],
+        date: localYmd(saved.event_date),
         time: saved.event_time,
         category: saved.category,
         targetAudience: saved.target_audience,
@@ -186,7 +199,7 @@ class CalendarService {
         sendNotification: saved.send_notification,
         isOfficialLGU: saved.is_official_lgu,
         source: 'custom',
-        createdAt: new Date(saved.created_at).toISOString().split('T')[0],
+        createdAt: manilaYmd(saved.created_at),
       };
 
       try {
