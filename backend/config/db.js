@@ -319,6 +319,117 @@ async function migrateMobileSupport(targetPool) {
       vibration_enabled BOOLEAN NOT NULL DEFAULT TRUE,
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    -- Fingerprint sign-in on the student APK: the phone keeps an Ed25519 key behind the biometric prompt.
+    CREATE TABLE IF NOT EXISTS trusted_student_devices (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      device_id VARCHAR(128) NOT NULL UNIQUE,
+      device_name VARCHAR(160) NOT NULL DEFAULT 'Android Device',
+      platform VARCHAR(40) NOT NULL DEFAULT 'android',
+      public_key_hex VARCHAR(64) NOT NULL,
+      biometric_type VARCHAR(60) DEFAULT 'biometric',
+      last_used_at TIMESTAMPTZ,
+      revoked_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_trusted_devices_user ON trusted_student_devices(user_id) WHERE revoked_at IS NULL;
+
+    CREATE TABLE IF NOT EXISTS qr_login_challenges (
+      challenge_id VARCHAR(64) PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      student_id VARCHAR(80) NOT NULL,
+      nonce VARCHAR(128) NOT NULL,
+      verification_method VARCHAR(32) NOT NULL,
+      device_id VARCHAR(128),
+      attempts INTEGER NOT NULL DEFAULT 0,
+      consumed BOOLEAN NOT NULL DEFAULT FALSE,
+      consumed_at TIMESTAMPTZ,
+      expires_at TIMESTAMPTZ NOT NULL,
+      ip_address VARCHAR(80),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_qr_challenges_expires ON qr_login_challenges(expires_at);
+
+    -- Passkeys (WebAuthn) for the student app when it runs in a browser.
+    CREATE TABLE IF NOT EXISTS user_passkeys (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      credential_id TEXT NOT NULL UNIQUE,
+      public_key TEXT NOT NULL,
+      counter BIGINT NOT NULL DEFAULT 0,
+      device_name VARCHAR(160) NOT NULL DEFAULT 'Passkey Device',
+      device_type VARCHAR(40) NOT NULL DEFAULT 'singleDevice',
+      backed_up BOOLEAN NOT NULL DEFAULT FALSE,
+      transports TEXT[],
+      last_used_at TIMESTAMPTZ,
+      revoked_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_user_passkeys_user ON user_passkeys(user_id) WHERE revoked_at IS NULL;
+
+    CREATE TABLE IF NOT EXISTS passkey_challenges (
+      challenge_id VARCHAR(64) PRIMARY KEY,
+      user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+      challenge TEXT NOT NULL,
+      purpose VARCHAR(32) NOT NULL,
+      rp_id VARCHAR(160) NOT NULL,
+      expected_origin VARCHAR(255) NOT NULL,
+      consumed BOOLEAN NOT NULL DEFAULT FALSE,
+      consumed_at TIMESTAMPTZ,
+      expires_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_passkey_challenges_expires ON passkey_challenges(expires_at);
+
+    -- GCash / Maya payout wallets. Numbers, names and provider tokens are stored encrypted.
+    CREATE TABLE IF NOT EXISTS student_payout_wallets (
+      id SERIAL PRIMARY KEY,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      application_id INTEGER,
+      provider VARCHAR(20) NOT NULL CHECK (provider IN ('gcash', 'maya')),
+      linking_method VARCHAR(30) NOT NULL CHECK (linking_method IN ('provider_oauth', 'manual_fallback')),
+      verification_status VARCHAR(30) NOT NULL DEFAULT 'pending'
+        CHECK (verification_status IN ('verified', 'pending', 'identity_mismatch', 'unlinked', 'change_pending_review')),
+      wallet_mobile_encrypted TEXT,
+      wallet_mobile_masked VARCHAR(32),
+      wallet_mobile_hash VARCHAR(64),
+      account_holder_encrypted TEXT,
+      account_holder_masked VARCHAR(160),
+      provider_account_id VARCHAR(120),
+      provider_access_token_encrypted TEXT,
+      provider_refresh_token_encrypted TEXT,
+      identity_match_details JSONB NOT NULL DEFAULT '{}'::jsonb,
+      consent_granted_at TIMESTAMPTZ,
+      verified_at TIMESTAMPTZ,
+      reviewed_by VARCHAR(100),
+      reviewed_at TIMESTAMPTZ,
+      review_notes TEXT,
+      unlinked_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_payout_wallets_user ON student_payout_wallets(user_id, verification_status);
+    -- One active wallet per student.
+    CREATE UNIQUE INDEX IF NOT EXISTS uq_payout_wallets_one_active ON student_payout_wallets(user_id)
+      WHERE verification_status IN ('verified', 'pending', 'change_pending_review');
+
+    CREATE TABLE IF NOT EXISTS wallet_linking_sessions (
+      id SERIAL PRIMARY KEY,
+      session_id VARCHAR(64) UNIQUE NOT NULL,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      application_id INTEGER,
+      provider VARCHAR(20) NOT NULL CHECK (provider IN ('gcash', 'maya')),
+      state_hash VARCHAR(64) UNIQUE NOT NULL,
+      pkce_verifier_encrypted TEXT NOT NULL,
+      redirect_uri TEXT NOT NULL,
+      status VARCHAR(30) NOT NULL DEFAULT 'created'
+        CHECK (status IN ('created', 'completed', 'expired', 'failed', 'cancelled', 'mismatch')),
+      expires_at TIMESTAMPTZ NOT NULL,
+      consumed_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_wallet_sessions_user ON wallet_linking_sessions(user_id, provider, status);
   `);
 }
 
