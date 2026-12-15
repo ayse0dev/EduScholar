@@ -17,7 +17,9 @@ import { ScholarProgAvailablePage } from './pages/public/ScholarProgAvailablePag
 import { BursaryProgramsPage } from './pages/public/BursaryProgramsPage';
 import { WorkStudyProgramsPage } from './pages/public/WorkStudyProgramsPage';
 import { ContactPage } from './pages/public/ContactPage';
-import { AnnouncementsPage } from './pages/public/AnnouncementsPage';
+import { NewsroomPage } from './pages/public/NewsroomPage';
+import { MobileAppPage } from './pages/public/MobileAppPage';
+import { NewsroomAdminPage } from './pages/admin/NewsroomAdminPage';
 import { NotFoundPage } from './pages/public/NotFoundPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
@@ -129,8 +131,12 @@ export function App() {
           <Route path="/student/application-form" element={<ApplicationForm />} />
           <Route path="/application-form" element={<ApplicationForm />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/announcements" element={<AnnouncementsPage />} />
-          <Route path="/news" element={<Navigate to="/announcements" replace />} />
+          <Route path="/newsroom" element={<NewsroomPage />} />
+          <Route path="/mobile-app" element={<MobileAppPage />} />
+          <Route path="/app" element={<Navigate to="/mobile-app" replace />} />
+          <Route path="/download" element={<Navigate to="/mobile-app" replace />} />
+          <Route path="/announcements" element={<Navigate to="/newsroom?tab=announcements" replace />} />
+          <Route path="/news" element={<Navigate to="/newsroom" replace />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsConditionsPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
@@ -264,6 +270,7 @@ export function App() {
                 <Route path="/admin/employers" element={<EmployerManagementPage />} />
                 <Route path="/admin/bursaries" element={<BursaryManagementPage />} />
                 <Route path="/admin/work-study" element={<WorkStudyManagementPage />} />
+                <Route path="/admin/newsroom" element={<NewsroomAdminPage />} />
                 <Route path="/admin/funds" element={<FundPoolsManagementPage />} />
                 <Route path="/admin/fund-pools" element={<FundPoolsManagementPage />} />
                 <Route path="/admin/workflows" element={<SystemWorkflowsPage />} />

@@ -10,8 +10,7 @@ export function Num({ value, delay = 0, kind = 'number' }: { value: number; dela
 }
 
 export interface HeroChip {
-  to?: string;
-  href?: string;
+  to: string;
   icon: LucideIcon;
   label: string;
   count?: number | string;
@@ -27,18 +26,12 @@ export function DashHero({ title, subtitle, chips }: { title: string; subtitle: 
       <p>{subtitle}</p>
       {chips.length > 0 && (
         <div className="ad-actions">
-          {chips.map((c) =>
-            c.href ? (
-              <a key={c.label} className="ad-chip" href={c.href} target="_blank" rel="noopener noreferrer">
-                <c.icon size={16} aria-hidden="true" /> {c.label}
-              </a>
-            ) : (
-              <Link key={c.label} className="ad-chip" to={c.to ?? '/'}>
-                <c.icon size={16} aria-hidden="true" /> {c.label}
-                {c.count !== undefined && <b>{c.count}</b>}
-              </Link>
-            )
-          )}
+          {chips.map((c) => (
+            <Link key={c.label} className="ad-chip" to={c.to}>
+              <c.icon size={16} aria-hidden="true" /> {c.label}
+              {c.count !== undefined && <b>{c.count}</b>}
+            </Link>
+          ))}
         </div>
       )}
     </section>

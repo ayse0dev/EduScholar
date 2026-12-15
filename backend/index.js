@@ -166,6 +166,7 @@ app.use('/api/registry', registryRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/staff-dashboard', require('./routes/staffDashboard'));
 app.use('/api/my-dashboard', require('./routes/studentDashboard'));
+app.use('/api/mobile-app', require('./routes/mobileApp'));
 app.use('/api/qcid', qcidRoutes);
 app.use('/api/schools-sync', schoolSyncRoutes);
 app.use('/api/funds', fundRoutes);

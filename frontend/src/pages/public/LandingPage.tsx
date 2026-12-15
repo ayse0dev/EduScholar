@@ -17,9 +17,7 @@ import {
   ShieldCheck,
   Sparkles,
   WalletCards,
-  Smartphone,
 } from 'lucide-react';
-import { MOBILE_APP_URL } from '../../config/site';
 import { useAuth } from '../../context/AuthContext';
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicFooter } from '../../components/layout/PublicFooter';
@@ -456,9 +454,6 @@ export const LandingPage: React.FC = () => {
                     Sign in
                   </Link>
                 )}
-                <a className="btn btn-ghost btn-lg" href={MOBILE_APP_URL} target="_blank" rel="noopener noreferrer">
-                  <Smartphone size={17} aria-hidden="true" /> Get the Android app
-                </a>
               </div>
             </div>
           </div>
