@@ -35,10 +35,10 @@ export function PublicHeader() {
 
   const NAV: { to: string; label: string; end?: boolean }[] = [
     { to: '/', label: 'Home', end: true },
-    { to: '/scholar-eguide', label: L('Scholar e-guide', 'Gabay ng iskolar') },
-    { to: '/newsroom', label: 'Newsroom' },
     { to: '/e-scholar', label: 'E-SCHOLAR Hub' },
-    { to: '/mobile-app', label: L('Mobile app', 'Mobile app') },
+    { to: '/scholar-eguide', label: L('Guide', 'Gabay') },
+    { to: '/newsroom', label: 'Newsroom' },
+    { to: '/mobile-app', label: 'Mobile App' },
     { to: '/contact', label: L('Contact', 'Kontak') },
   ];
 

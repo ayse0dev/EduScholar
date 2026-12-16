@@ -46,7 +46,7 @@ export default function UserMenu({ dashboardLink = false }: { dashboardLink?: bo
 
   return (
     <div className="topbar-anchor" ref={rootRef}>
-      <button type="button" className="topbar-user" aria-haspopup="menu" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>
+      <button type="button" className="topbar-user" aria-label={`Account menu for ${name}`} title={name} aria-haspopup="menu" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>
         <span className="topbar-user-id">
           <b>{name}</b>
           <small>{sub || user?.email}</small>
