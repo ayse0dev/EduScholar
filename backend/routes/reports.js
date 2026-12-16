@@ -5,7 +5,7 @@ const authMiddleware = require('../middleware/auth');
 const { requireRole, ROLES } = authMiddleware;
 
 
-router.get('/monitoring', authMiddleware, async (req, res) => {
+router.get('/monitoring', authMiddleware, requireRole(ROLES.ALL_STAFF), async (req, res) => {
   try {
     const auditsResult = await pool.query('SELECT * FROM education_monitoring_reports ORDER BY id ASC');
     const statsResult = await pool.query(

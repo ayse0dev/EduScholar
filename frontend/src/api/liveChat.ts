@@ -29,6 +29,8 @@ export interface LiveChatSession {
   closed_at?: string | null;
   created_at: string;
   messages?: LiveChatMessage[];
+  // Returned only when the chat is started. A guest sends it back to open their own chat.
+  access_key?: string;
 }
 
 export interface LiveChatStats {
@@ -61,13 +63,19 @@ export const startLiveChat = (data: {
 export const getLiveChatSessions = (params?: { status?: string; search?: string }) =>
   api.get<{ success: boolean; data: LiveChatSession[]; stats: LiveChatStats }>('/live-chat/sessions', { params });
 
-export const getLiveChatSession = (id: string | number) =>
-  api.get<{ success: boolean; data: LiveChatSession }>(`/live-chat/sessions/${id}`);
+const chatKeyHeaders = (accessKey?: string | null) => (accessKey ? { headers: { 'X-Chat-Key': accessKey } } : undefined);
 
-export const sendLiveChatMessage = (
-  sessionId: number,
-  data: { message: string; sender_name?: string; sender_type?: string }
-) => api.post<{ success: boolean; data: LiveChatMessage }>(`/live-chat/sessions/${sessionId}/messages`, data);
+// Staff and the signed-in student who started a chat are recognised by their login;
+// a guest passes the access key their chat was started with.
+export const getLiveChatSession = (id: string | number, accessKey?: string | null) =>
+  api.get<{ success: boolean; data: LiveChatSession }>(`/live-chat/sessions/${id}`, chatKeyHeaders(accessKey));
+
+export const sendLiveChatMessage = (sessionId: number, data: { message: string }, accessKey?: string | null) =>
+  api.post<{ success: boolean; data: LiveChatMessage }>(
+    `/live-chat/sessions/${sessionId}/messages`,
+    data,
+    chatKeyHeaders(accessKey)
+  );
 
 export const acceptLiveChatSession = (sessionId: number) =>
   api.put<{ success: boolean; message: string; data: LiveChatSession }>(`/live-chat/sessions/${sessionId}/accept`);

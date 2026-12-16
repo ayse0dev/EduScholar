@@ -13,7 +13,6 @@ import { toast } from 'sonner';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
-import { useAuth } from '../../context/AuthContext';
 import {
   getLiveChatSessions,
   getLiveChatSession,
@@ -26,7 +25,6 @@ import {
 } from '../../api/liveChat';
 
 export const AdminLiveChatDashboard: React.FC = () => {
-  const { user } = useAuth();
 
   const [sessions, setSessions] = useState<LiveChatSession[]>([]);
   const [stats, setStats] = useState<LiveChatStats>({
@@ -141,11 +139,7 @@ export const AdminLiveChatDashboard: React.FC = () => {
     setAdminReplyText('');
 
     try {
-      const res = await sendLiveChatMessage(selectedSession.id, {
-        message: textToSend,
-        sender_name: user?.name || 'Officer',
-        sender_type: 'admin',
-      });
+      const res = await sendLiveChatMessage(selectedSession.id, { message: textToSend });
 
       if (res.data?.data) {
         setMessages((prev) => [...prev, res.data.data]);

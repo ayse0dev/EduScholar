@@ -14,6 +14,13 @@ import {
 } from '../../api/liveChat';
 
 const INACTIVITY_SECONDS = 120;
+const SESSION_ID_KEY = 'eduscholar_live_chat_session_id';
+const ACCESS_KEY_KEY = 'eduscholar_live_chat_key';
+
+const forgetSavedChat = () => {
+  localStorage.removeItem(SESSION_ID_KEY);
+  localStorage.removeItem(ACCESS_KEY_KEY);
+};
 
 interface PublicLiveChatSupportModalProps {
   isOpen: boolean;
@@ -52,7 +59,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
   }, [messages]);
 
   useEffect(() => {
-    const savedSessionId = localStorage.getItem('eduscholar_live_chat_session_id');
+    const savedSessionId = localStorage.getItem(SESSION_ID_KEY);
     if (savedSessionId) {
       fetchSession(parseInt(savedSessionId, 10));
     }
@@ -86,7 +93,7 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
 
   const fetchSession = async (sessionId: number) => {
     try {
-      const res = await getLiveChatSession(sessionId);
+      const res = await getLiveChatSession(sessionId, localStorage.getItem(ACCESS_KEY_KEY));
       if (res.data?.data) {
         const sess = res.data.data;
         const wasLive = lastStatusRef.current === 'Active' || lastStatusRef.current === 'Waiting';
@@ -99,13 +106,13 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
           if (Number.isFinite(idle)) setSecondsRemaining(Math.min(INACTIVITY_SECONDS, Math.max(5, INACTIVITY_SECONDS - idle)));
         }
         if (sess.status === 'Expired' || sess.status === 'Closed' || sess.status === 'Resolved') {
-          localStorage.removeItem('eduscholar_live_chat_session_id');
+          forgetSavedChat();
           if (wasLive && sess.status === 'Expired') announceExpired(sess);
         }
       }
     } catch (err) {
       console.warn('Failed to load live chat session:', err);
-      localStorage.removeItem('eduscholar_live_chat_session_id');
+      forgetSavedChat();
     }
   };
 
@@ -172,7 +179,9 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
             created_at: new Date().toISOString(),
           },
         ]);
-        localStorage.setItem('eduscholar_live_chat_session_id', String(sess.id));
+        localStorage.setItem(SESSION_ID_KEY, String(sess.id));
+        if (sess.access_key) localStorage.setItem(ACCESS_KEY_KEY, sess.access_key);
+        else localStorage.removeItem(ACCESS_KEY_KEY);
         setSecondsRemaining(INACTIVITY_SECONDS);
         toast.success(`Live chat started! You are #${sess.queue_position || 1} in queue.`);
       }
@@ -195,11 +204,11 @@ export const PublicLiveChatSupportModal: React.FC<PublicLiveChatSupportModalProp
     setSecondsRemaining(INACTIVITY_SECONDS);
 
     try {
-      const res = await sendLiveChatMessage(activeSession.id, {
-        message: textToSend,
-        sender_name: completeName || user?.name || 'User',
-        sender_type: user ? 'student' : 'guest',
-      });
+      const res = await sendLiveChatMessage(
+        activeSession.id,
+        { message: textToSend },
+        localStorage.getItem(ACCESS_KEY_KEY)
+      );
 
       if (res.data?.data) {
         setMessages((prev) => [...prev, res.data.data]);

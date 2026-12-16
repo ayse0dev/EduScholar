@@ -1,5 +1,21 @@
 const { pool } = require('../config/db');
+const crypto = require('crypto');
 const { broadcast } = require('../realtime/socketServer');
+
+// A chat's access key is given once, to whoever started it, and only its hash is stored.
+// Guests have no login, so the key is what lets them read and post in their own chat.
+const hashAccessKey = (key) => crypto.createHash('sha256').update(String(key)).digest('hex');
+const hideKey = (session) => {
+  if (session) delete session.access_key_hash;
+  return session;
+};
+
+const accessKeyMatches = (session, key) => {
+  if (!session?.access_key_hash || !key) return false;
+  const given = Buffer.from(hashAccessKey(key), 'hex');
+  const stored = Buffer.from(String(session.access_key_hash), 'hex');
+  return given.length === stored.length && crypto.timingSafeEqual(given, stored);
+};
 
 const ALLOWED_CATEGORIES = [
   'Scholarship Application',
@@ -48,18 +64,19 @@ const createSession = async ({ guest_name, guest_email, category, initial_messag
       throw new Error('Queue limit reached: You are restricted to a maximum of 3 active live chat requests in the queue. Please resolve your existing chats first.');
     }
 
-    const sessionCode = `LIVE-${Math.floor(100000 + Math.random() * 900000)}`;
+    const sessionCode = `LIVE-${crypto.randomInt(100000, 1000000)}`;
+    const accessKey = crypto.randomBytes(24).toString('base64url');
     const selectedCategory = ALLOWED_CATEGORIES.includes(category) ? category : 'Other Concern';
 
     const res = await pool.query(
       `INSERT INTO live_chat_sessions 
-         (session_code, guest_name, guest_email, user_id, category, initial_message, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'Waiting')
+         (session_code, guest_name, guest_email, user_id, category, initial_message, status, access_key_hash)
+       VALUES ($1, $2, $3, $4, $5, $6, 'Waiting', $7)
        RETURNING *`,
-      [sessionCode, guest_name, guest_email || null, user_id || null, selectedCategory, initial_message]
+      [sessionCode, guest_name, guest_email || null, user_id || null, selectedCategory, initial_message, hashAccessKey(accessKey)]
     );
 
-    const session = res.rows[0];
+    const session = hideKey(res.rows[0]);
 
     await pool.query(
       `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
@@ -77,7 +94,7 @@ const createSession = async ({ guest_name, guest_email, category, initial_messag
       timestamp: new Date().toISOString(),
     });
 
-    return session;
+    return { ...session, access_key: accessKey };
   } catch (err) {
     console.error('[liveChatModel.createSession] Error:', err.message);
     throw err;
@@ -136,7 +153,7 @@ const getSessions = async (filters = {}) => {
     `);
 
     return {
-      sessions: res.rows,
+      sessions: res.rows.map(hideKey),
       stats: statsRes.rows[0] || { active_count: 0, waiting_count: 0, resolved_count: 0, expired_count: 0, archived_count: 0, total_count: 0 },
     };
   } catch (err) {
@@ -145,7 +162,7 @@ const getSessions = async (filters = {}) => {
   }
 };
 
-const getSessionById = async (idOrCode) => {
+const getSessionById = async (idOrCode, { withAccessKeyHash = false } = {}) => {
   try {
     const isNumeric = !isNaN(Number(idOrCode)) && /^\d+$/.test(String(idOrCode));
     let sessionRes;
@@ -157,6 +174,7 @@ const getSessionById = async (idOrCode) => {
 
     const session = sessionRes.rows[0];
     if (!session) return null;
+    if (!withAccessKeyHash) hideKey(session);
 
     if (session.status === 'Waiting') {
       session.queue_position = await getQueuePosition(session.id);
@@ -233,7 +251,7 @@ const acceptSession = async (sessionId, adminUser) => {
       [sessionId, adminUser.id, adminUser.name || 'Financial Aid Officer']
     );
 
-    const session = res.rows[0];
+    const session = hideKey(res.rows[0]);
     if (!session) return null;
 
     const sysMsg = `🟢 Admin Officer ${adminUser.name || 'Officer'} has joined the chat session. How can we assist you today?`;
@@ -272,7 +290,7 @@ const updateSessionStatus = async (sessionId, status, adminUser = null, remarks 
       [sessionId, status]
     );
 
-    const session = res.rows[0];
+    const session = hideKey(res.rows[0]);
     if (!session) return null;
 
     const officerName = adminUser?.name || 'Administrator';
@@ -365,7 +383,7 @@ const autoCloseInactiveSessions = async () => {
       RETURNING *
     `);
 
-    for (const session of inactiveRes.rows) {
+    for (const session of inactiveRes.rows.map(hideKey)) {
       await pool.query(
         `INSERT INTO live_chat_messages (session_id, sender_type, sender_id, sender_name, message)
          VALUES ($1, 'system', NULL, 'System Desk', $2)`,
@@ -390,6 +408,8 @@ const autoCloseInactiveSessions = async () => {
 };
 
 module.exports = {
+  accessKeyMatches,
+  hideKey,
   ALLOWED_CATEGORIES,
   createSession,
   getSessions,

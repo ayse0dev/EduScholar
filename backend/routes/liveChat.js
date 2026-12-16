@@ -3,6 +3,16 @@ const router = express.Router();
 const liveChatModel = require('../models/liveChatModel');
 const authMiddleware = require('../middleware/auth');
 
+// Who may open a chat: any staff member, the signed-in student who started it, or a
+// guest holding the access key the chat was started with (sent as X-Chat-Key).
+const chatAccess = (session, req) => {
+  const role = String(req.user?.role || '').toLowerCase();
+  if (req.user && role !== 'student') return 'staff';
+  if (req.user && session.user_id && Number(session.user_id) === Number(req.user.id)) return 'owner';
+  if (liveChatModel.accessKeyMatches(session, req.get('X-Chat-Key'))) return 'owner';
+  return null;
+};
+
 router.post('/start', authMiddleware.optional, async (req, res) => {
   try {
     const { name, complete_name, guest_name, email, guest_email, category, initial_message, message } = req.body;
@@ -60,36 +70,42 @@ router.get('/sessions', authMiddleware, async (req, res) => {
   }
 });
 
-router.get('/sessions/:id', async (req, res) => {
+router.get('/sessions/:id', authMiddleware.optional, async (req, res) => {
   try {
     await liveChatModel.autoCloseInactiveSessions();
 
-    const session = await liveChatModel.getSessionById(req.params.id);
-    if (!session) {
+    const session = await liveChatModel.getSessionById(req.params.id, { withAccessKeyHash: true });
+    // A chat the caller may not open gets the same answer as one that does not exist.
+    if (!session || !chatAccess(session, req)) {
       return res.status(404).json({ success: false, message: 'Live chat session not found.' });
     }
 
-    res.json({ success: true, data: session });
+    res.json({ success: true, data: liveChatModel.hideKey(session) });
   } catch (err) {
     console.error('Error fetching session details:', err);
     res.status(500).json({ success: false, message: 'Failed to fetch session details' });
   }
 });
 
-router.post('/sessions/:id/messages', async (req, res) => {
+router.post('/sessions/:id/messages', authMiddleware.optional, async (req, res) => {
   try {
-    const { message, sender_name, sender_type } = req.body;
-    if (!message || !message.trim()) {
+    const message = typeof req.body?.message === 'string' ? req.body.message : '';
+    if (!message.trim()) {
       return res.status(400).json({ success: false, message: 'Message text cannot be empty.' });
     }
 
-    const finalSenderType = sender_type || (req.user?.role === 'admin' ? 'admin' : req.user ? 'student' : 'guest');
-    const finalSenderName = sender_name || req.user?.name || 'User';
+    const session = await liveChatModel.getSessionById(req.params.id, { withAccessKeyHash: true });
+    const access = session ? chatAccess(session, req) : null;
+    if (!access) {
+      return res.status(404).json({ success: false, message: 'Live chat session not found.' });
+    }
 
-    const msg = await liveChatModel.sendMessage(parseInt(req.params.id, 10), {
-      sender_type: finalSenderType,
+    // The sender is decided here, never taken from the request, so nobody can post as staff.
+    const isStaff = access === 'staff';
+    const msg = await liveChatModel.sendMessage(session.id, {
+      sender_type: isStaff ? 'admin' : session.user_id ? 'student' : 'guest',
       sender_id: req.user?.id || null,
-      sender_name: finalSenderName,
+      sender_name: isStaff ? req.user.name || 'Support Officer' : session.guest_name,
       message: message.trim(),
     });
 

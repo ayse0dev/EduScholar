@@ -21,7 +21,8 @@ router.get('/directory', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   }
 });
 
-router.get('/lookup/:idNumber', async (req, res) => {
+// Citizen records are for staff checking an applicant, never for students to browse.
+router.get('/lookup/:idNumber', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   try {
     const resident = await qcIdService.lookupById(req.params.idNumber);
     if (!resident) {
@@ -34,7 +35,7 @@ router.get('/lookup/:idNumber', async (req, res) => {
   }
 });
 
-router.post('/verify', async (req, res) => {
+router.post('/verify', requireRole(ROLES.ALL_STAFF), async (req, res) => {
   try {
     const result = await qcIdService.verifyApplicant(req.body);
     res.json(result);

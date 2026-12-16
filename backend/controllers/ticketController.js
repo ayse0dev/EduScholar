@@ -147,6 +147,14 @@ const closeTicket = async (req, res) => {
 
 const handleInactivityTimeout = async (req, res) => {
   try {
+    // A student may only let their own ticket time out; staff may close any.
+    if (req.user?.role === 'student') {
+      const existing = await ticketModel.findById(req.params.id);
+      if (!existing || Number(existing.user_id) !== Number(req.user.id)) {
+        return res.status(404).json({ success: false, message: 'Ticket not found' });
+      }
+    }
+
     const ticket = await ticketModel.updateStatus(req.params.id, {
       status: 'Closed',
       resolutionRemarks: 'Auto-closed due to applicant inactivity (2-minute session timeout).',

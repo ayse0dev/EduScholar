@@ -538,6 +538,7 @@ async function ensureTablesForPool(targetPool, label) {
           updated_at TIMESTAMPTZ DEFAULT NOW()
         );
         CREATE INDEX IF NOT EXISTS idx_live_chat_sessions_status ON live_chat_sessions(status, created_at);
+        ALTER TABLE live_chat_sessions ADD COLUMN IF NOT EXISTS access_key_hash VARCHAR(64);
 
         CREATE TABLE IF NOT EXISTS live_chat_messages (
           id SERIAL PRIMARY KEY,
