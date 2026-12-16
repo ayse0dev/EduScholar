@@ -40,7 +40,7 @@ function treasuryTasks(c: TreasuryDashboardData['counts']): DashTask[] {
 
 export function TreasuryDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashData(getTreasuryDashboard, 'TreasuryDashboard');
+  const { data, failed, retry } = useDashData(getTreasuryDashboard, 'TreasuryDashboard');
   const c = data?.counts;
   const fundRequests = c ? c.warrants + c.readyDrawdowns : undefined;
 
@@ -65,7 +65,7 @@ export function TreasuryDashboard() {
       </KpiRow>
 
       <div className="ad-split">
-        <TaskPanel tasks={c ? treasuryTasks(c) : []} loading={!data} emptyText="No payouts, fund requests or reconciliations are waiting on you right now." />
+        <TaskPanel tasks={c ? treasuryTasks(c) : []} loading={!data} failed={failed} onRetry={retry} emptyText="No payouts, fund requests or reconciliations are waiting on you right now." />
         <WeekChart
           title="Payouts released, last 7 days"
           series={data?.daily ?? null}
@@ -101,7 +101,7 @@ function supervisorTasks(d: SupervisorDashboardData): DashTask[] {
 
 export function SupervisorDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashData(getSupervisorDashboard, 'SupervisorDashboard');
+  const { data, failed, retry } = useDashData(getSupervisorDashboard, 'SupervisorDashboard');
   const c = data?.counts;
 
   return (
@@ -125,7 +125,7 @@ export function SupervisorDashboard() {
       </KpiRow>
 
       <div className="ad-split">
-        <TaskPanel tasks={data ? supervisorTasks(data) : []} loading={!data} emptyText="No time logs or applicants are waiting on you right now." />
+        <TaskPanel tasks={data ? supervisorTasks(data) : []} loading={!data} failed={failed} onRetry={retry} emptyText="No time logs or applicants are waiting on you right now." />
         <WeekChart
           title="Hours logged, last 7 days"
           series={data?.daily ?? null}
@@ -160,7 +160,7 @@ function schoolTasks(c: SchoolDashboardData['counts']): DashTask[] {
 
 export function SchoolDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashData(getSchoolDashboard, 'SchoolDashboard');
+  const { data, failed, retry } = useDashData(getSchoolDashboard, 'SchoolDashboard');
   const c = data?.counts;
 
   return (
@@ -184,7 +184,7 @@ export function SchoolDashboard() {
       </KpiRow>
 
       <div className="ad-split">
-        <TaskPanel tasks={c ? schoolTasks(c) : []} loading={!data} emptyText="No endorsements or academic holds are waiting on you right now." />
+        <TaskPanel tasks={c ? schoolTasks(c) : []} loading={!data} failed={failed} onRetry={retry} emptyText="No endorsements or academic holds are waiting on you right now." />
         <WeekChart
           title="New scholarship applications, last 7 days"
           series={data?.daily ?? null}

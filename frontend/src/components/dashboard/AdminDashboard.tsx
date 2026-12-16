@@ -30,7 +30,7 @@ const sumPrograms = (...list: (ProgramCounts | null)[]) =>
 
 export function AdminDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashData(getAdminDashboard, 'AdminDashboard');
+  const { data, failed, retry } = useDashData(getAdminDashboard, 'AdminDashboard');
   const c = data?.counts;
   const weekTotal = data ? data.daily.reduce((n, d) => n + d.count, 0) : 0;
   const scholarships = data ? sumPrograms(data.programs.scholarship, data.programs.renewal) : null;
@@ -59,7 +59,7 @@ export function AdminDashboard() {
       </KpiRow>
 
       <div className="ad-split">
-        <TaskPanel tasks={c ? buildTasks(c) : []} loading={!data} emptyText="No applications, documents or chats are waiting on you right now." />
+        <TaskPanel tasks={c ? buildTasks(c) : []} loading={!data} failed={failed} onRetry={retry} emptyText="No applications, documents or chats are waiting on you right now." />
         <WeekChart
           title="New applications, last 7 days"
           series={data?.daily ?? null}

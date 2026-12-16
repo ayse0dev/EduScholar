@@ -18,7 +18,7 @@ import { getStudentDashboard, type StudentDashboardData } from '../../api/studen
 import { useAuth } from '../../context/AuthContext';
 import { MyProgress } from '../student/MyProgress';
 import { ProgramAnnouncements } from '../student/ProgramAnnouncements';
-import { DashHero, DashLoadError, Kpi, KpiRow, ProgramCard, ProgramGrid, TaskPanel } from './DashParts';
+import { DashHero, DashLoadError, Kpi, KpiRow, PanelError, ProgramCard, ProgramGrid, TaskPanel } from './DashParts';
 import { firstName, formatNum, greeting, manilaNow, plural, type DashTask } from './dashHelpers';
 import { useDashData } from './useDashData';
 
@@ -66,7 +66,7 @@ function eventWhen(date: string, time?: string | null) {
   return { day, time: t, month: d.toLocaleDateString('en-PH', { month: 'short' }), date: d.getDate() };
 }
 
-function ComingUp({ events }: { events: StudentDashboardData['events'] | null }) {
+function ComingUp({ events, failed, onRetry }: { events: StudentDashboardData['events'] | null; failed: boolean; onRetry: () => void }) {
   return (
     <section className="ad-panel" aria-labelledby="ad-coming">
       <div className="ad-head">
@@ -76,7 +76,9 @@ function ComingUp({ events }: { events: StudentDashboardData['events'] | null })
         </div>
         <Link to="/calendar">Calendar</Link>
       </div>
-      {!events ? (
+      {!events && failed ? (
+        <PanelError onRetry={onRetry} />
+      ) : !events ? (
         <ul className="ad-tasks" aria-hidden="true">
           {[0, 1].map((i) => (
             <li key={i} className="ad-task-skeleton" />
@@ -115,7 +117,7 @@ function ComingUp({ events }: { events: StudentDashboardData['events'] | null })
 
 export function StudentDashboard() {
   const { user } = useAuth();
-  const { data, failed } = useDashData(getStudentDashboard, 'StudentDashboard');
+  const { data, failed, retry } = useDashData(getStudentDashboard, 'StudentDashboard');
   const a = data?.applications;
   const docs = data?.documents;
   const next = data?.payouts.next;
@@ -169,8 +171,8 @@ export function StudentDashboard() {
       </KpiRow>
 
       <div className="ad-split">
-        <TaskPanel tasks={data ? studentTasks(data) : []} loading={!data} emptyText="Nothing needs your attention right now. We'll notify you when something changes." />
-        <ComingUp events={data?.events ?? null} />
+        <TaskPanel tasks={data ? studentTasks(data) : []} loading={!data} failed={failed} onRetry={retry} emptyText="Nothing needs your attention right now. We'll notify you when something changes." />
+        <ComingUp events={data?.events ?? null} failed={failed} onRetry={retry} />
       </div>
 
       <MyProgress />

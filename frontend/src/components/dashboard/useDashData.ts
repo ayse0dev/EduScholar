@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useDashData<T>(load: () => Promise<{ data: T }>, label: string) {
   const [data, setData] = useState<T | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const loadRef = useRef(load);
 
   useEffect(() => {
@@ -24,7 +25,12 @@ export function useDashData<T>(load: () => Promise<{ data: T }>, label: string) 
       alive = false;
       window.clearInterval(id);
     };
-  }, [label]);
+  }, [label, attempt]);
 
-  return { data, failed };
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
+
+  return { data, failed, retry };
 }

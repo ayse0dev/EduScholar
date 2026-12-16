@@ -85,7 +85,33 @@ export function KpiRow({ loading, children }: { loading: boolean; children: Reac
   );
 }
 
-export function TaskPanel({ tasks, loading, emptyText }: { tasks: DashTask[]; loading: boolean; emptyText: string }) {
+export function PanelError({ onRetry }: { onRetry?: () => void }) {
+  return (
+    <div className="ad-empty" role="status">
+      <b>This couldn't be loaded</b>
+      <span className="text-[0.84rem] text-[var(--ink-soft)] max-w-[36ch]">The server didn't answer. It will try again in a minute.</span>
+      {onRetry && (
+        <button type="button" className="ad-retry" onClick={onRetry}>
+          Try again now
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function TaskPanel({
+  tasks,
+  loading,
+  emptyText,
+  failed = false,
+  onRetry,
+}: {
+  tasks: DashTask[];
+  loading: boolean;
+  emptyText: string;
+  failed?: boolean;
+  onRetry?: () => void;
+}) {
   return (
     <section className="ad-panel" aria-labelledby="ad-todo">
       <div className="ad-head">
@@ -94,7 +120,9 @@ export function TaskPanel({ tasks, loading, emptyText }: { tasks: DashTask[]; lo
           <p>Most urgent first. Open one to act on it.</p>
         </div>
       </div>
-      {loading ? (
+      {loading && failed ? (
+        <PanelError onRetry={onRetry} />
+      ) : loading ? (
         <ul className="ad-tasks" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <li key={i} className="ad-task-skeleton" />
