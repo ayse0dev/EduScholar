@@ -27,9 +27,11 @@ import {
   UserRound,
   MessagesSquare,
   Wallet,
+  WalletCards,
   Scale,
   ReceiptText,
   Settings,
+  Newspaper,
 } from 'lucide-react';
 import type { NavItem } from './types';
 
@@ -47,6 +49,7 @@ const ITEMS: RoleItem[] = [
   { to: '/admin/scholarships', label: 'Scholarship programs', short: 'Programs', icon: GraduationCap, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/bursaries', label: 'Bursary management', short: 'Bursaries', icon: HandCoins, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/work-study', label: 'Work-study management', short: 'Work-study', icon: Briefcase, group: 'Programs', roles: ['admin', 'system_admin'] },
+  { to: '/admin/newsroom', label: 'Newsroom posts', short: 'Newsroom', icon: Newspaper, group: 'Records', roles: ['admin', 'system_admin'] },
   { to: '/admin/school-aid-distribution', label: 'School aid distribution', short: 'Aid', icon: DollarSign, group: 'Programs', roles: ['admin', 'system_admin'] },
   { to: '/admin/student-registry', label: 'Student registry', short: 'Registry', icon: ShieldCheck, group: 'Records', roles: ['admin', 'system_admin'] },
   { to: '/admin/partner-schools', label: 'Partner schools', short: 'Schools', icon: Building2, group: 'Records', roles: ['admin', 'system_admin'] },
@@ -63,6 +66,7 @@ const ITEMS: RoleItem[] = [
   { to: '/admin/partner-schools', label: 'Partner schools', short: 'Schools', icon: Building2, group: 'School portal', roles: ['school_coordinator'] },
 
   { to: '/treasury/payouts', label: 'Payout ledger', short: 'Payouts', icon: Wallet, group: 'Treasury', roles: ['treasury'] },
+  { to: '/treasury/wallets', label: 'Payout wallet review', short: 'Wallets', icon: WalletCards, group: 'Treasury', roles: ['treasury', 'admin', 'system_admin'] },
   { to: '/treasury/payroll', label: 'Payroll authorization', short: 'Payroll', icon: CheckSquare, group: 'Treasury', roles: ['treasury'] },
   { to: '/treasury/budget', label: 'Budget management', short: 'Budget', icon: Scale, group: 'Treasury', roles: ['treasury'] },
   { to: '/treasury/reconciliation', label: 'Reconciliation', short: 'Reconcile', icon: ReceiptText, group: 'Treasury', roles: ['treasury'] },

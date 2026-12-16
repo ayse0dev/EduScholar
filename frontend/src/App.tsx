@@ -55,6 +55,7 @@ import { BudgetPage } from './pages/treasury/BudgetPage';
 import { ReconciliationPage } from './pages/treasury/ReconciliationPage';
 import { PayrollAuthorizationPage } from './pages/treasury/PayrollAuthorizationPage';
 import { PayoutLedgerPage } from './pages/treasury/PayoutLedgerPage';
+import { WalletReviewPage } from './pages/treasury/WalletReviewPage';
 
 import { BasicFormPage } from './pages/student/BasicFormPage';
 import { ApplicationForm } from './pages/student/ApplicationForm';
@@ -252,6 +253,7 @@ export function App() {
                 <Route path="/treasury/authorization" element={<PayrollAuthorizationPage />} />
                 <Route path="/treasury/budget" element={<BudgetPage />} />
                 <Route path="/treasury/payouts" element={<PayoutLedgerPage />} />
+                <Route path="/treasury/wallets" element={<WalletReviewPage />} />
                 <Route path="/treasury/reports" element={<ReportsModulePage />} />
                 <Route path="/treasury/reconciliation" element={<ReconciliationPage />} />
               </Route>
