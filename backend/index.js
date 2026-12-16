@@ -243,11 +243,22 @@ if (fs.existsSync(frontendDist)) {
 
 const { startAutoSync, getSyncStatus, triggerSyncNow } = require('./services/autoSyncService');
 
-app.get('/api/sync/status', (req, res) => {
+const syncAuth = require('./middleware/auth');
+
+app.get('/api/sync/status', syncAuth, syncAuth.requireRole(syncAuth.ROLES.ADMINS), (req, res) => {
   res.json(getSyncStatus());
 });
 
-app.post('/api/sync/trigger', (req, res) => {
+// The browser asks for a sync when it comes back online. It needs a signed-in user,
+// and repeated requests within 30 seconds are ignored so it cannot be used to load the database.
+const SYNC_TRIGGER_GAP_MS = 30 * 1000;
+let lastSyncTriggerAt = 0;
+app.post('/api/sync/trigger', syncAuth, (req, res) => {
+  const now = Date.now();
+  if (now - lastSyncTriggerAt < SYNC_TRIGGER_GAP_MS) {
+    return res.status(202).json({ message: 'A sync was requested recently; it will run on schedule.' });
+  }
+  lastSyncTriggerAt = now;
   triggerSyncNow();
   res.json({ message: 'Sync cycle triggered in background' });
 });

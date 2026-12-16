@@ -5,7 +5,8 @@
 // INSERT/UPDATE that fired the trigger. The old function sent the whole row, so saving
 // a document (whose file_data holds the base64 file) always failed. This version:
 //   - drops columns that must never be broadcast (file data, password hashes);
-//   - falls back to just the row id when the payload is still too large.
+//   - falls back to just the row id (and owner, so the realtime stream can route it)
+//     when the payload is still too large.
 // Listeners that need the full row reload it by id.
 const notifyFunctionSql = (name) => `
 CREATE OR REPLACE FUNCTION ${name}()
@@ -32,7 +33,7 @@ BEGIN
     payload := jsonb_build_object(
       'table', TG_TABLE_NAME,
       'action', TG_OP,
-      'record', jsonb_build_object('id', rec -> 'id'),
+      'record', jsonb_build_object('id', rec -> 'id', 'user_id', rec -> 'user_id'),
       'truncated', true,
       'timestamp', CURRENT_TIMESTAMP
     )::text;

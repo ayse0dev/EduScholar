@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
 import { toast } from 'sonner';
+import { useAuth } from './AuthContext';
 
 export interface DatabaseEvent {
   type: 'DB_EVENT';
@@ -24,6 +25,21 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const subscribersRef = useRef<Map<string, Set<(event: DatabaseEvent) => void>>>(new Map());
   const wsRef = useRef<WebSocket | null>(null);
 
+  // The server sends private events (your notifications, your applications, staff
+  // queues) only to a connection that has signed in with the current login token.
+  const { token } = useAuth();
+  const tokenRef = useRef<string | null>(token);
+  const sendAuth = useCallback(() => {
+    const ws = wsRef.current;
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ type: 'AUTH', token: tokenRef.current }));
+    }
+  }, []);
+  useEffect(() => {
+    tokenRef.current = token;
+    sendAuth();
+  }, [token, sendAuth]);
+
   const connect = useCallback(() => {
     try {
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -35,6 +51,7 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
       ws.onopen = () => {
         setIsConnected(true);
+        sendAuth();
         console.log('[WebSocket] Real-time event stream active');
       };
 
@@ -113,7 +130,7 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
     } catch (e) {
     }
-  }, []);
+  }, [sendAuth]);
 
   useEffect(() => {
     connect();
