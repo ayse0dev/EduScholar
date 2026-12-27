@@ -9,7 +9,6 @@ import {
   PauseCircle,
   ReceiptText,
   Scale,
-  Star,
   Timer,
   TrendingDown,
   UserCheck,
@@ -112,7 +111,6 @@ export function SupervisorDashboard() {
         chips={[
           { to: '/supervisor/work-study', icon: Timer, label: 'Approve hours', count: c?.hoursToApprove ?? '–' },
           { to: '/supervisor/work-study', icon: FileSearch, label: 'Review applicants', count: c?.toReview ?? '–' },
-          { to: '/supervisor/evaluations', icon: Star, label: 'Evaluations' },
         ]}
       />
       <DashLoadError show={failed && !data} />
@@ -120,7 +118,7 @@ export function SupervisorDashboard() {
       <KpiRow loading={!data}>
         <Kpi to="/supervisor/work-study" icon={Timer} tone="warn" value={c?.hoursToApprove ?? 0} label="Time logs to approve" trend="Approve them so assistants get paid on time" />
         <Kpi to="/supervisor/work-study" icon={FileSearch} value={c?.toReview ?? 0} label="Applicants to review" trend={c ? `${plural(c.waitlisted, 'applicant')} on the waitlist` : 'Loading…'} />
-        <Kpi to="/supervisor/assigned-students" icon={Users} tone="ok" value={c?.assistants ?? 0} label="Active student assistants" trend={data ? `In ${plural(data.jobs.open, 'open job')}` : 'Loading…'} />
+        <Kpi to="/supervisor/work-study" icon={Users} tone="ok" value={c?.assistants ?? 0} label="Active student assistants" trend={data ? `In ${plural(data.jobs.open, 'open job')}` : 'Loading…'} />
         <Kpi to="/supervisor/work-study" icon={Clock} kind="hours" value={data?.hoursApprovedThisWeek ?? 0} label="Hours approved this week" trend="Last 7 days" />
       </KpiRow>
 
@@ -140,9 +138,8 @@ export function SupervisorDashboard() {
 
       <ProgramGrid title="Your work" subtitle="Everything you supervise, in one place. Pick one to open it.">
         <ProgramCard to="/supervisor/work-study" icon={Briefcase} title="My work-study jobs" stats={[{ label: 'Open jobs', value: data?.jobs.open ?? 0 }, { label: 'Unfilled slots', value: data?.jobs.open_slots ?? 0 }]} />
-        <ProgramCard to="/supervisor/evaluations" icon={Star} title="Student evaluations" stats={[{ label: 'Assistants', value: c?.assistants ?? 0 }, { label: 'Hours this week', value: data?.hoursApprovedThisWeek ?? 0, kind: 'hours' }]} />
-        <ProgramCard to="/supervisor/enrollment-verification" icon={UserCheck} title="Enrollment verification" stats={[{ label: 'Assistants', value: c?.assistants ?? 0 }, { label: 'Applicants', value: c?.toReview ?? 0 }]} />
-        <ProgramCard to="/supervisor/assigned-students" icon={Users} title="My assigned students" stats={[{ label: 'Active', value: c?.assistants ?? 0 }, { label: 'Waitlisted', value: c?.waitlisted ?? 0 }]} />
+        <ProgramCard to="/supervisor/work-study" icon={FileSearch} title="Applicants" stats={[{ label: 'To review', value: c?.toReview ?? 0 }, { label: 'Waitlisted', value: c?.waitlisted ?? 0 }]} />
+        <ProgramCard to="/supervisor/work-study?tab=hours" icon={Timer} title="Hours to approve" stats={[{ label: 'Waiting', value: c?.hoursToApprove ?? 0 }, { label: 'Approved this week', value: data?.hoursApprovedThisWeek ?? 0, kind: 'hours' }]} />
       </ProgramGrid>
 
       <ActivityPanel items={data?.activity ?? null} emptyText="You haven't done anything in the system yet." />

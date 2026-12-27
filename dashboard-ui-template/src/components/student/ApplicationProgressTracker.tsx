@@ -1,154 +1,458 @@
-import React from 'react';
-import {
-  FileText,
-  Clock,
-  Award,
-  CheckCircle2,
-  Calendar,
-  AlertCircle,
-  ExternalLink,
-} from 'lucide-react';
-import { Card, CardContent } from '../ui/Card';
+import React, { useState, useEffect, useCallback } from 'react';
+import { AlertTriangle, CheckCircle2, Clock, XCircle, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui/Card';
 import { Badge } from '../ui/Badge';
-import { Button } from '../ui/Button';
+import { useAuth } from '../../context/AuthContext';
+import { getMyApplications } from '../../api/applications';
+import { Link } from 'react-router-dom';
+import { needsRevision } from './aidStatus';
+import { clearActiveStudentApplication } from '../../utils/scholarshipPrograms';
+import { useWebSocket } from '../../context/WebSocketContext';
+
+export interface StudentApplicationItem {
+  refNumber: string;
+  dateFiled: string;
+  category: string;
+  yearLevel: string;
+  semester: string;
+  statusStage: number;
+  statusLabel: string;
+  statusType: 'in_progress' | 'approved' | 'rejected' | 'revision';
+  validationRemark: string;
+  progressPercent: number;
+}
+
+const MILESTONES = [
+  { step: 1, name: 'Application', desc: 'Form Filed & Encoded' },
+  { step: 2, name: 'Document Review', desc: 'Document Check' },
+  { step: 3, name: 'Eligibility', desc: 'GWA & Residency Check' },
+  { step: 4, name: 'Assessment', desc: 'QCYDO Board Scoring' },
+  { step: 5, name: 'Approval', desc: 'Board Final Decision' },
+  { step: 6, name: 'Confirmation', desc: 'Stipend Remittance' },
+];
+
+function resolveApplicationStage(app: any): {
+  stage: number;
+  label: string;
+  type: 'in_progress' | 'approved' | 'rejected' | 'revision';
+  remark: string;
+  progress: number;
+} {
+  const status = String(app.status || '').toLowerCase().trim();
+  const remarks = app.remarks || app.notes || '';
+
+  if (
+    status === 'paid' ||
+    status === 'disbursed' ||
+    status === 'completed' ||
+    status === 'released' ||
+    status === 'confirmed & disbursed' ||
+    status === 'transferred & credited'
+  ) {
+    return {
+      stage: 6,
+      label: 'Confirmed & Disbursed',
+      type: 'approved',
+      remark: remarks || 'Educational grant and semestral stipend remitted directly to scholar e-wallet / Landbank card by City Treasury.',
+      progress: 100,
+    };
+  }
+
+  if (status === 'approved' || status === 'granted') {
+    return {
+      stage: 6,
+      label: 'Approved / Granted',
+      type: 'approved',
+      remark: remarks || 'Congratulations! Your scholarship application has been officially approved by the QCYDO Board and advanced to Confirmation & Stipend Remittance.',
+      progress: 90,
+    };
+  }
+
+  if (status === 'rejected' || status === 'disapproved' || status === 'denied') {
+    return {
+      stage: 5,
+      label: 'Disapproved',
+      type: 'rejected',
+      remark: remarks || 'Application disapproved due to non-fulfillment of GWA minimum threshold or incomplete requirements.',
+      progress: 83,
+    };
+  }
+
+  if (needsRevision(status)) {
+    return {
+      stage: 2,
+      label: 'Needs Revision',
+      type: 'revision',
+      remark: remarks || 'The review office needs a corrected or missing document before your application can move forward.',
+      progress: 33,
+    };
+  }
+
+  if (
+    status === 'interview scheduled' ||
+    status === 'assessment' ||
+    status === 'assessment phase' ||
+    status === 'screening' ||
+    status === 'shortlisted' ||
+    status === 'evaluated' ||
+    status.includes('assess') ||
+    status.includes('evaluat') ||
+    status.includes('board scoring')
+  ) {
+    return {
+      stage: 4,
+      label: 'Assessment Phase',
+      type: 'in_progress',
+      remark: remarks || 'QCYDO Evaluation Board and Supervisor assessing financial need scoring and semestral grant allocation.',
+      progress: 66,
+    };
+  }
+
+  if (
+    status === 'eligibility' ||
+    status === 'eligible' ||
+    status === 'eligibility verified' ||
+    status === 'school endorsed' ||
+    status.includes('endorse') ||
+    status.includes('school')
+  ) {
+    return {
+      stage: 3,
+      label: 'Eligibility & School Endorsed',
+      type: 'in_progress',
+      remark: remarks || 'Academic standing, enrolled units, and QC residency officially verified and endorsed by the School Coordinator.',
+      progress: 50,
+    };
+  }
+
+  if (
+    status === 'under review' ||
+    status === 'pending' ||
+    status === 'in review' ||
+    status === 'reviewing' ||
+    status === 'document review'
+  ) {
+    return {
+      stage: 2,
+      label: 'Under Document Review',
+      type: 'in_progress',
+      remark: remarks || 'Application submitted. Documents and uploaded credentials are currently queued for verification by the QCYDO Screening Committee.',
+      progress: 33,
+    };
+  }
+
+  return {
+    stage: 1,
+    label: 'Application Encoded',
+    type: 'in_progress',
+    remark: remarks || 'Application form successfully submitted and encoded into the system database.',
+    progress: 16,
+  };
+}
 
 export const ApplicationProgressTracker: React.FC = () => {
-  const steps = [
-    {
-      id: 1,
-      title: 'Application Submitted',
-      description: 'Documents uploaded and initial submission confirmed.',
-      status: 'completed',
-      date: 'September 5, 2026',
-    },
-    {
-      id: 2,
-      title: 'Biometric & Document Review',
-      description: 'School registrar and QCYDO screening evaluation.',
-      status: 'completed',
-      date: 'September 12, 2026',
-    },
-    {
-      id: 3,
-      title: 'School Endorsement',
-      description: 'Bestlink College of the Philippines officially certified standing.',
-      status: 'completed',
-      date: 'September 15, 2026',
-    },
-    {
-      id: 4,
-      title: 'Award Conferred & Certified',
-      description: 'Conferred Official Government Scholar in Active Good Standing.',
-      status: 'completed',
-      date: 'September 19, 2026',
-    },
-    {
-      id: 5,
-      title: 'Disbursement Settlement',
-      description: 'Scheduled Treasury payout batch settlement.',
-      status: 'current',
-      date: 'Pending Treasury Release',
-    },
-  ];
+  const { user } = useAuth();
+  const { subscribeToTable } = useWebSocket();
+  const [appData, setAppData] = useState<StudentApplicationItem | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [lastSyncTime, setLastSyncTime] = useState<string>('Just now');
+
+  const fetchApplicationData = useCallback(async (showLoading = false) => {
+    if (showLoading) setIsLoading(true);
+    try {
+      const res = await getMyApplications({ type: 'Scholarship' });
+      const apps = Array.isArray(res?.data) ? res.data : [];
+
+      if (apps.length > 0) {
+        const latest = apps[0];
+        const stageInfo = resolveApplicationStage(latest);
+
+        setAppData({
+          refNumber: latest.reference_id || latest.application_code || (latest.id ? `APP-QC-${latest.id}` : 'APP-QC-2026'),
+          dateFiled: latest.submission_date || latest.submissionDate || (latest.created_at ? latest.created_at.split('T')[0] : new Date().toISOString().split('T')[0]),
+          category: latest.program_name || latest.title || 'Quezon City Scholarship Program',
+          yearLevel: user?.basicProfile?.yearLevel || 'Enrolled Student',
+          semester: '1st Semester AY 2026-2027',
+          statusStage: stageInfo.stage,
+          statusLabel: stageInfo.label,
+          statusType: stageInfo.type,
+          validationRemark: stageInfo.remark,
+          progressPercent: stageInfo.progress,
+        });
+        setLastSyncTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        return;
+      }
+
+      clearActiveStudentApplication(user?.email);
+      setAppData(null);
+    } catch (err) {
+      console.warn('[ApplicationProgressTracker] Real-time fetch error:', err);
+      clearActiveStudentApplication(user?.email);
+      setAppData(null);
+    } finally {
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    fetchApplicationData(true);
+  }, [fetchApplicationData]);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToTable('applications', (event) => {
+      console.log('[ApplicationProgressTracker] ⚡ Instant WebSocket application event:', event.action);
+      fetchApplicationData(false);
+    });
+    return () => unsubscribe();
+  }, [subscribeToTable, fetchApplicationData]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') {
+      const channel = new BroadcastChannel('eduscholar_app_sync');
+      channel.onmessage = (e) => {
+        if (e.data?.type === 'APPLICATION_UPDATED') {
+          console.log('[ApplicationProgressTracker] ⚡ Instant BroadcastChannel application update received');
+          fetchApplicationData(false);
+        }
+      };
+      return () => channel.close();
+    }
+  }, [fetchApplicationData]);
+
+  useEffect(() => {
+    const onFocus = () => {
+      fetchApplicationData(false);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        fetchApplicationData(false);
+      }
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [fetchApplicationData]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchApplicationData(false);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [fetchApplicationData]);
+
+  const handleManualRefresh = async () => {
+    setIsRefreshing(true);
+    await fetchApplicationData(false);
+  };
+
+  if (isLoading) {
+    return (
+      <Card className="border border-[var(--line)] p-8 text-center bg-[var(--surface)] shadow-sm rounded-[var(--gs-radius)]">
+        <div className="flex items-center justify-center gap-2 text-[var(--ink-soft)] text-xs font-semibold">
+          <Clock className="h-4 w-4 animate-spin text-[var(--brand)]" />
+          <span>Synchronizing application records in real time...</span>
+        </div>
+      </Card>
+    );
+  }
+
+  if (!appData) {
+    return null;
+  }
+
+  const currentStage = appData.statusStage;
+  const progressPercent = appData.progressPercent;
 
   return (
-    <Card className="overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-      <CardContent className="p-6 sm:p-8 space-y-6">
-        {/* Header Title */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-5">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
-                <FileText className="h-4 w-4" />
-              </span>
-              <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white">
-                Application Status & Qualification Pipeline
-              </h3>
-              <Badge variant="success" size="sm">
-                Approved Tier
-              </Badge>
+    <div id="application-milestones" className="space-y-6 scroll-mt-6">
+      <Card className="border border-[var(--line)] shadow-[var(--shadow-sm)] bg-[var(--surface)] overflow-hidden rounded-[var(--gs-radius)]">
+        <CardHeader className="bg-slate-900 text-white p-5 sm:p-6 border-b border-slate-800">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <Badge variant="primary" className="bg-blue-500/20 text-blue-300 border-blue-400/30 text-[0.72rem] font-bold">
+                  QC LGU Scholarship Pipeline
+                </Badge>
+                <Badge variant="success" className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30 text-[0.72rem] font-bold">
+                  Ref: {appData.refNumber}
+                </Badge>
+              </div>
+              <CardTitle className="text-xl font-bold text-white flex items-center gap-2">
+                <span>Application Progress Milestones</span>
+              </CardTitle>
+              <CardDescription className="text-xs text-slate-300 mt-0.5">
+                Real-time tracking across all 6 official scholarship evaluation stages.
+              </CardDescription>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Economic Scholarship (Need-Based Financial Assistance) • Application No:{' '}
-              <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
-                QCSP-2026-APP-88491
-              </span>
-            </p>
+
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 bg-slate-800/90 px-3.5 py-2 rounded-[var(--gs-radius)] border border-slate-700/80 shadow-xs">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+ appData.statusType === 'rejected' || appData.statusType === 'revision' ? 'bg-rose-400' : 'bg-emerald-400'
+                  }`} />
+                  <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
+ appData.statusType === 'rejected' || appData.statusType === 'revision' ? 'bg-rose-500' : 'bg-[var(--ok)]'
+                  }`} />
+                </span>
+                <div className="flex flex-col">
+                  <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] tracking-wider leading-none">
+                    Live Status
+                  </span>
+                  <span className="text-xs font-bold text-white mt-0.5">
+                    {appData.statusLabel}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleManualRefresh}
+                title={`Last synced: ${lastSyncTime}. Click to re-sync with database.`}
+                className="h-9 w-9 flex items-center justify-center rounded-[var(--gs-radius)] bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer shadow-xs"
+              >
+                <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} />
+              </button>
+            </div>
           </div>
 
-          <Button variant="outline" size="sm" className="font-bold text-xs shrink-0">
-            <span>View Full Details</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Button>
-        </div>
+          <div className="mt-5 space-y-2 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-between text-xs font-bold">
+              <span className="text-slate-300 flex items-center gap-2">
+                <span>Stage {currentStage} of 6:</span>
+                <strong className="text-blue-300 font-bold">
+                  {progressPercent === 100 ? 'Confirmation & Disbursed' : MILESTONES[currentStage - 1]?.name}
+                </strong>
+              </span>
+              <span className="text-emerald-400 font-bold">{progressPercent}% Completed</span>
+            </div>
 
-        {/* Horizontal Pipeline Steps */}
-        <div className="relative">
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
-            {steps.map((step, idx) => {
-              const isCompleted = step.status === 'completed';
-              const isCurrent = step.status === 'current';
+            <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-700">
+              <div
+                className="h-full bg-[linear-gradient(120deg,var(--brand),var(--brand-dark))] rounded-full transition-all duration-500 ease-out shadow-sm"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="p-5 sm:p-6 bg-[var(--surface-2)] ">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {MILESTONES.map(m => {
+              const isDisbursed = progressPercent === 100 || appData.statusLabel === 'Confirmed & Disbursed';
+              const isPassed = isDisbursed ? true : currentStage > m.step;
+              const isCurrent = !isDisbursed && currentStage === m.step;
+              const isRejected = isCurrent && (appData.statusType === 'rejected' || appData.statusType === 'revision');
 
               return (
-                <div key={step.id} className="relative flex flex-col items-start sm:items-center text-left sm:text-center space-y-2 group">
-                  {/* Step Icon Badge */}
-                  <div
-                    className={`h-10 w-10 rounded-2xl flex items-center justify-center font-black text-xs transition-all ${
-                      isCompleted
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : isCurrent
-                        ? 'bg-blue-600 text-white ring-4 ring-blue-100 dark:ring-blue-950 shadow-xs'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
-                    }`}
-                  >
-                    {isCompleted ? (
-                      <CheckCircle2 className="h-5 w-5" />
+                <div
+                  key={m.step}
+                  className={`p-3.5 rounded-[var(--gs-radius)] border transition-all duration-300 hover-lift space-y-1.5 ${
+ isRejected
+ ? 'border-rose-300  bg-[var(--danger-soft)]  shadow-sm ring-2 ring-rose-500/20'
+                      : isCurrent
+                      ? 'border-blue-400  bg-[var(--brand-soft)]  shadow-[var(--shadow-sm)] ring-2 ring-blue-500/20 animate-pulse-glow'
+                      : isPassed
+                      ? 'border-[color-mix(in_srgb,var(--ok)_30%,transparent)]  bg-[var(--ok-soft)] '
+                      : 'border-[var(--line)]  bg-[var(--surface)]  opacity-70'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[0.72rem] font-bold uppercase text-[var(--ink-soft)] font-mono">
+                      0{m.step}
+                    </span>
+                    {isRejected ? (
+                      <XCircle className="h-4 w-4 text-[var(--danger)] " />
+                    ) : isPassed ? (
+                      <CheckCircle2 className="h-4 w-4 text-[var(--ok)] " />
                     ) : isCurrent ? (
-                      <Clock className="h-5 w-5 animate-spin" />
+                      <Clock className="h-4 w-4 text-[var(--brand)] animate-pulse" />
                     ) : (
-                      idx + 1
+                      <span className="h-2 w-2 rounded-full bg-slate-300 " />
                     )}
                   </div>
-
-                  {/* Text Details */}
-                  <div className="space-y-0.5 min-w-0">
-                    <h4 className="font-bold text-xs text-slate-900 dark:text-white leading-tight">
-                      {step.title}
-                    </h4>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
-                      {step.description}
+                  <div>
+                    <h5 className="font-heading font-bold text-xs text-[var(--ink)] ">
+                      {m.name}
+                    </h5>
+                    <p className="text-[0.72rem] text-[var(--ink-soft)] leading-tight mt-0.5">
+                      {m.desc}
                     </p>
-                    <span className="text-[10px] font-mono font-semibold text-blue-600 dark:text-blue-400 block pt-1">
-                      {step.date}
-                    </span>
                   </div>
                 </div>
               );
             })}
           </div>
-        </div>
 
-        {/* Footer Grant Summary Banner */}
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-              <Award className="h-5 w-5" />
+          <div className="mt-4 p-4 rounded-[var(--gs-radius)] bg-[var(--surface)] border border-[var(--line)] flex items-start gap-3 shadow-xs">
+            <div className="h-9 w-9 rounded-[var(--gs-radius-sm)] bg-[var(--brand-soft)] text-[var(--brand)] flex items-center justify-center shrink-0">
+              <ShieldCheck className="h-5 w-5" />
             </div>
-            <div>
-              <p className="font-bold text-slate-800 dark:text-slate-200">
-                Grant Allocation: ₱10,000.00 / Semester
+            <div className="space-y-1.5 flex-1">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <span className="text-[0.72rem] uppercase font-bold text-[var(--ink-soft)] tracking-wider">
+                  Current Validation State & Secretariat Review Notes:
+                </span>
+                <span className="text-[0.72rem] text-[var(--ink-soft)] font-medium">
+                  Synced: {lastSyncTime}
+                </span>
+              </div>
+              <p className="text-xs text-[var(--ink)] font-medium leading-relaxed">
+                {appData.validationRemark}
               </p>
-              <p className="text-slate-500 text-[11px]">
-                Direct payout via Landbank ATM card or verified GCash e-wallet.
-              </p>
+
+              {currentStage >= 6 ? (
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--ok)] font-bold">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ok)] " />
+                    <span>Official Approval & Remittance Status:</span>
+                  </div>
+                  <Badge variant="success" size="sm" className="bg-[var(--ok-soft)] text-[var(--ok)] font-mono font-bold text-[0.72rem]">
+                    {progressPercent === 100
+                      ? 'Grant Disbursed & Released by City Treasury'
+                      : 'Officially Approved — Queued for Treasury Remittance'}
+                  </Badge>
+                </div>
+              ) : appData.statusType === 'revision' ? (
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--danger)] font-bold">
+                    <AlertTriangle className="h-3.5 w-3.5 text-[var(--danger)]" />
+                    <span>Action needed from you</span>
+                  </div>
+                  <Link to="/applications" className="text-sm font-bold text-[var(--brand)] hover:text-[var(--brand-dark)]">
+                    Fix my application
+                  </Link>
+                </div>
+              ) : appData.statusType === 'rejected' ? (
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--danger)] font-bold">
+                    <XCircle className="h-3.5 w-3.5 text-[var(--danger)]" />
+                    <span>Evaluation Decision:</span>
+                  </div>
+                  <Badge variant="destructive" size="sm" className="bg-[var(--danger-soft)] text-[var(--danger)] font-mono font-bold text-[0.72rem]">
+                    Application Disapproved
+                  </Badge>
+                </div>
+              ) : (
+                <div className="pt-2 flex items-center justify-between flex-wrap gap-2 text-xs border-t border-[var(--line-soft)] ">
+                  <div className="flex items-center gap-1.5 text-[var(--brand-dark)] font-bold">
+                    <Clock className="h-3.5 w-3.5 text-[var(--brand)]" />
+                    <span>Expected Verification Status:</span>
+                  </div>
+                  <Badge variant="primary" size="sm" className="bg-[var(--brand-soft)] text-[var(--brand-dark)] font-mono font-bold text-[0.72rem]">
+                    7–10 Business Days (Within {new Date(new Date(appData.dateFiled).getTime() + 10 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})
+                  </Badge>
+                </div>
+              )}
             </div>
           </div>
-
-          <Badge variant="primary" size="sm" className="shrink-0 self-start sm:self-auto">
-            Batch Payout #2 Ready
-          </Badge>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </div>
   );
 };

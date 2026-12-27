@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const communicationService = require('../services/communicationService');
 const authMiddleware = require('../middleware/auth');
+const facebook = require('../services/facebookService');
+const { pool } = require('../config/db');
 
 router.get('/announcements', async (req, res) => {
   try {
@@ -19,6 +21,20 @@ router.post('/announcements', authMiddleware, async (req, res) => {
       return res.status(403).json({ success: false, message: 'Only staff and administrators can broadcast announcements.' });
     }
     const announcement = await communicationService.createAnnouncement(req.body, req.user);
+    if (req.body?.share_facebook && facebook.isEnabled()) {
+      try {
+        const fbId = await facebook.publish({
+          message: [`Announcement: ${announcement.title}`, announcement.message, `More on the EduScholar Newsroom: ${facebook.PUBLIC_APP_URL}/newsroom?tab=announcements`].join('\n\n'),
+          link: `${facebook.PUBLIC_APP_URL}/newsroom?tab=announcements`,
+        });
+        await pool.query('UPDATE announcements SET facebook_post_id = $1, facebook_error = NULL WHERE id = $2', [fbId || 'posted', announcement.id]);
+        announcement.facebook_post_id = fbId || 'posted';
+      } catch (fbErr) {
+        console.warn('[communication] Facebook share failed:', fbErr.message);
+        await pool.query('UPDATE announcements SET facebook_error = $1 WHERE id = $2', [String(fbErr.message).slice(0, 500), announcement.id]).catch(() => {});
+        announcement.facebook_error = fbErr.message;
+      }
+    }
     res.status(201).json({
       success: true,
       message: `Bulk Announcement ${announcement.announcement_code} successfully broadcasted!`,

@@ -11,6 +11,8 @@ export interface AnnouncementItem {
   status: 'active' | 'archived';
   program?: AnnouncementProgram;
   created_at: string;
+  facebook_post_id?: string | null;
+  facebook_error?: string | null;
 }
 
 export type AnnouncementProgram = 'General' | 'Scholarship' | 'Bursary' | 'Work-Study';
@@ -59,6 +61,7 @@ export interface CreateAnnouncementPayload {
   priority: 'normal' | 'high' | 'urgent';
   sent_by?: string;
   program?: AnnouncementProgram;
+  share_facebook?: boolean;
 }
 
 export interface SendMessagePayload {

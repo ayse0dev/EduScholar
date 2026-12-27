@@ -45,11 +45,14 @@ const authMiddleware = async (req, res, next) => {
   }
 };
 
+// Supervisors handle work-study only, so they are in none of these groups. Their routes
+// name them explicitly (work-study jobs, hours, and deciding applicants to their own jobs).
 const ROLES = {
   ADMINS: ['admin', 'system_admin'],
-  STAFF: ['admin', 'system_admin', 'school_coordinator', 'supervisor'],
+  STAFF: ['admin', 'system_admin', 'school_coordinator'],
   FINANCE: ['admin', 'system_admin', 'treasury'],
-  ALL_STAFF: ['admin', 'system_admin', 'school_coordinator', 'supervisor', 'treasury'],
+  ALL_STAFF: ['admin', 'system_admin', 'school_coordinator', 'treasury'],
+  SUPERVISOR: ['supervisor'],
 };
 
 const requireRole = (...allowed) => {

@@ -209,7 +209,7 @@ export const SupportPage: React.FC = () => {
       case 'system_admin':
         return { label: 'Admin Dashboard', path: '/admin/dashboard' };
       case 'supervisor':
-        return { label: 'Supervisor Portal', path: '/supervisor/evaluations' };
+        return { label: 'Supervisor Portal', path: '/supervisor/work-study' };
       case 'treasury':
         return { label: 'Treasury Portal', path: '/treasury/budget' };
       default:

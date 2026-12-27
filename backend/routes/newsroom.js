@@ -46,7 +46,7 @@ router.get('/admin/posts', authMiddleware, requireRole(ROLES.ADMINS), async (req
   }
 });
 
-router.get('/facebook-status', authMiddleware, requireRole(ROLES.ALL_STAFF), (req, res) => {
+router.get('/facebook-status', authMiddleware, requireRole([...ROLES.ALL_STAFF, ...ROLES.SUPERVISOR]), (req, res) => {
   res.json({ success: true, enabled: facebook.isEnabled() });
 });
 

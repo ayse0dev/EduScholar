@@ -1,94 +1,187 @@
-import React from 'react';
-import { Sparkles, Calendar, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CloudSun } from 'lucide-react';
+import type { UserRole } from '../../types';
 
-interface DashboardHeroBannerProps {
-  role: 'student' | 'admin' | 'system_admin' | 'supervisor' | 'school_coordinator' | 'treasury';
-  userName?: string;
+export interface TabOption {
+  id: string;
+  label: string;
+  link?: string;
 }
 
-export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({ role, userName }) => {
-  const getBannerData = () => {
+interface DashboardHeroBannerProps {
+  role: UserRole;
+  userName?: string;
+  activeTab?: string;
+  onTabChange?: (tabId: string) => void;
+}
+
+export const DashboardHeroBanner: React.FC<DashboardHeroBannerProps> = ({
+  role,
+  userName,
+  activeTab: externalActiveTab,
+  onTabChange,
+}) => {
+  const navigate = useNavigate();
+  const [internalActiveTab, setInternalActiveTab] = useState(role === 'student' ? 'applications' : 'all');
+  const activeTab = externalActiveTab || internalActiveTab;
+
+  const displayName = userName && userName.trim() !== '' ? userName : 'Vinzel James Maraño';
+
+  const getRoleConfig = () => {
     switch (role) {
       case 'treasury':
         return {
-          title: 'Treasury & Disbursement Hub',
-          subtitle: 'Fiscal oversight, budget allocation, fund requests, and COA bank reconciliation.',
-          ctaText: 'Financial Overview',
+          welcome: `Welcome, ${displayName}!`,
+          subtitle:
+            'Authorize funding tranches, review incoming Admin Grant Drawdown Requests, and reconcile beneficiary payouts.',
+          tabs: [
+            { id: 'all', label: 'Fiscal Overview', link: '/treasury/dashboard' },
+            { id: 'budget', label: 'Budget & Fund Pools', link: '/treasury/budget' },
+            { id: 'reconciliation', label: 'Disbursement Reconciliation', link: '/treasury/reconciliation' },
+            { id: 'payroll', label: 'Payroll Authorization', link: '/treasury/payroll-authorization' },
+            { id: 'messages', label: 'Inter-Agency Hotline', link: '/messages' },
+          ],
         };
+
       case 'supervisor':
         return {
-          title: 'Supervisor Evaluation Desk',
-          subtitle: 'Student academic retention, term renewals, mentorship, and institution verification.',
-          ctaText: 'View Evaluations',
+          welcome: `Welcome, ${displayName}!`,
+          subtitle:
+            'Perform student performance evaluations, monitor assigned scholars, and verify university enrollment status.',
+          tabs: [
+            { id: 'all', label: 'Supervision Hub', link: '/supervisor/dashboard' },
+            { id: 'evaluations', label: 'Student Evaluations', link: '/supervisor/evaluations' },
+            { id: 'verification', label: 'Enrollment Verification', link: '/supervisor/enrollment-verification' },
+            { id: 'assigned', label: 'Assigned Scholars', link: '/supervisor/assigned-students' },
+            { id: 'messages', label: 'Messages & Support', link: '/messages' },
+          ],
         };
+
       case 'school_coordinator':
         return {
-          title: 'School Partner Portal',
-          subtitle: 'Academic monitoring, registrar verification, official endorsements, and grade auditing.',
-          ctaText: 'School Roster',
+          welcome: `Welcome, ${displayName}!`,
+          subtitle:
+            'Batch verify enrolled scholars, certify university masterlists, monitor academic records, and track retention.',
+          tabs: [
+            { id: 'all', label: 'Registrar Hub', link: '/school/dashboard' },
+            { id: 'endorsements', label: 'Review Endorsements', link: '/school/endorsements' },
+            { id: 'batch', label: 'Batch Verification', link: '/school/batch-verification' },
+            { id: 'academic', label: 'Academic Monitoring', link: '/school/academic-monitoring' },
+            { id: 'reports', label: 'Education Reports', link: '/admin/education-reports' },
+            { id: 'contact', label: 'Help Desk', link: '/contact' },
+          ],
         };
-      case 'system_admin':
+
       case 'admin':
+      case 'system_admin':
         return {
-          title: 'Scholarship Operations Center',
-          subtitle: 'City-wide application screening, fraud monitoring, partner schools, and fund management.',
-          ctaText: 'System Operations',
+          welcome: `Welcome, ${displayName}!`,
+          subtitle:
+            'Monitor active scholarship review queues, financial disbursement batches, partner school compliance, and budget metrics.',
+          tabs: [
+            { id: 'all', label: 'All Operations', link: '/admin/dashboard' },
+            { id: 'review', label: 'Scholarships Queue', link: '/admin/application-review' },
+            { id: 'schools', label: 'Partner Schools', link: '/admin/partner-schools' },
+            { id: 'distribution', label: 'School Aid Distribution', link: '/admin/school-aid-distribution' },
+            { id: 'registry', label: 'Student Registry', link: '/admin/student-registry' },
+            { id: 'analytics', label: 'Advanced Analytics', link: '/admin/analytics' },
+          ],
         };
+
+      case 'student':
       default:
         return {
-          title: 'Quezon City Scholar Portal',
-          subtitle: 'Welcome to the unified scholarship portal. Track requirements, review status, and stay updated.',
-          ctaText: 'View Guidelines',
+          welcome: `Welcome, ${displayName}!`,
+          subtitle: 'See where your applications stand and read the latest news from the scholarship office.',
+          tabs: [
+            { id: 'applications', label: 'My progress', link: '/dashboard' },
+            { id: 'announcements', label: 'Announcements', link: '/dashboard' },
+            { id: 'documents', label: 'Document Vault', link: '/documents' },
+          ],
         };
     }
   };
 
-  const data = getBannerData();
-  const displayName = userName || 'Pia Marie Tiburcio Faner';
+  const config = getRoleConfig();
+
+  const handleTabClick = (tab: TabOption) => {
+    setInternalActiveTab(tab.id);
+    if (onTabChange) {
+      onTabChange(tab.id);
+    }
+    if (role === 'student' && (tab.id === 'applications' || tab.id === 'announcements')) {
+      const target = tab.id === 'applications' ? 'my-progress' : 'announcements';
+      const jump = () => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.location.pathname === '/dashboard') {
+        jump();
+      } else {
+        navigate('/dashboard');
+        setTimeout(jump, 150);
+      }
+      return;
+    }
+    if (tab.link && tab.link !== window.location.pathname) {
+      navigate(tab.link);
+    }
+  };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-900 text-white p-6 sm:p-8 lg:p-10 shadow-medium">
-      {/* Background Decorative Glow */}
-      <div className="absolute top-0 right-0 -mt-8 -mr-8 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 -mb-12 w-48 h-48 bg-blue-400/20 rounded-full blur-xl pointer-events-none" />
+    <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0d1f3f] via-[#152e5a] to-[#1c3b73] p-6 sm:p-8 md:p-10 text-white shadow-[var(--shadow-lg)] border border-white/10 transition-all duration-300">
+      <div className="pointer-events-none absolute right-[-40px] top-1/2 -translate-y-1/2 h-[150%] w-auto opacity-15 mix-blend-screen select-none hidden md:block">
+        <img
+          src="/lgu_qc_seal.webp"
+          alt="Quezon City Seal"
+          className="h-full w-auto object-contain filter drop-shadow-md"
+          onError={(e) => {
+            (e.target as HTMLImageElement).style.display = 'none';
+          }}
+        />
+      </div>
 
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-2xl space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-blue-200">
-            <span className="flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full backdrop-blur-xs">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              Official Portal • Academic Year 2026–2027
-            </span>
+      <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />
+
+      <div className="relative z-10 flex items-center justify-end">
+        <div className="inline-flex items-center gap-3 rounded-[var(--gs-radius)] border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur-md shadow-sm w-fit">
+          <CloudSun className="h-5 w-5 text-amber-300 shrink-0 animate-pulse" />
+          <div className="text-left">
+            <div className="text-[0.72rem] font-bold tracking-widest text-blue-200 uppercase">
+              QUEZON CITY
+            </div>
+            <div className="text-xs font-semibold text-white">
+              Partly Cloudy • 28°C
+            </div>
           </div>
-
-          <h2 className="font-heading font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight">
-            Welcome back, <span className="text-amber-300">{displayName}</span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal">
-            {data.subtitle}
-          </p>
         </div>
+      </div>
 
-        <div className="flex flex-row md:flex-col items-start md:items-end justify-between gap-3 shrink-0">
-          <div className="text-left md:text-right">
-            <span className="text-[10px] sm:text-xs text-blue-200 uppercase tracking-widest font-semibold block">
-              Today's Date
-            </span>
-            <span className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 mt-0.5">
-              <Calendar className="h-4 w-4 text-blue-300" />
-              {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-            </span>
-          </div>
+      <div className="relative z-10 mt-6 sm:mt-8">
+        <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight drop-shadow-sm">
+          {config.welcome}
+        </h1>
+        <p className="mt-2.5 max-w-3xl text-sm sm:text-base font-normal leading-relaxed text-blue-100/90">
+          {config.subtitle}
+        </p>
+      </div>
 
-          <button
-            type="button"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-blue-900 font-bold text-xs shadow-soft hover:bg-blue-50 transition-all hover:scale-105 cursor-pointer"
-          >
-            <span>{data.ctaText}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </div>
+      <div className="relative z-10 mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+        {config.tabs.map((tab) => {
+          const isSelected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => handleTabClick(tab)}
+              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all duration-200 cursor-pointer ${
+ isSelected
+ ? 'bg-[#09152b] text-white border border-white/30 shadow-[var(--shadow)] scale-105 ring-2 ring-white/10'
+                  : 'bg-white/10 hover:bg-white/20 text-blue-100 hover:text-white border border-white/15 backdrop-blur-md'
+              }`}
+            >
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

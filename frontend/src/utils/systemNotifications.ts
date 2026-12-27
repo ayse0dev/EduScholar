@@ -289,9 +289,9 @@ export const getNotificationDestination = (
     }
     if (userRole === 'supervisor') {
       return {
-        link: '/supervisor/endorsements',
-        actionLabel: 'View Endorsement Queue →',
-        contextHint: 'Supervisor Review Portal',
+        link: '/supervisor/work-study',
+        actionLabel: 'Open My Work-Study Jobs →',
+        contextHint: 'Work-Study Supervision',
       };
     }
     return {

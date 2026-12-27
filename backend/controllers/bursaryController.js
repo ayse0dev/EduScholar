@@ -3,7 +3,7 @@ const { pool } = require('../config/db');
 
 const STATUSES = ['Ongoing', 'Upcoming', 'Closed'];
 const AWARDED = ['approved', 'granted', 'awarded', 'disbursed', 'released', 'paid'];
-const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator', 'supervisor', 'treasury'];
+const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator', 'treasury'];
 
 const isStaff = (req) => STAFF_ROLES.includes(String(req.user?.role || '').toLowerCase());
 

@@ -3,6 +3,14 @@ const { pushNotificationRows } = require('../services/pushNotificationService');
 
 const getMyDocuments = async (req, res) => {
   try {
+    if (req.user.role === 'supervisor') {
+      // Only the documents of one of their own work-study applicants.
+      const studentId = Number(req.query.userId);
+      if (!(await supervisesApplicant(req.user, studentId))) {
+        return res.status(403).json({ message: 'Supervisors can only see documents of applicants to their own work-study jobs.' });
+      }
+      return res.json(await documentModel.findByUser(studentId));
+    }
     if (req.user.role !== 'student') {
       if (req.query.applicationId) {
         const docs = await documentModel.findByApplication(req.query.applicationId);
@@ -45,8 +53,22 @@ const createDocument = async (req, res) => {
   }
 };
 
-const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator', 'supervisor'];
+const STAFF_ROLES = ['admin', 'system_admin', 'school_coordinator'];
 const canAccess = (user, doc) => doc && (Number(doc.user_id) === Number(user.id) || STAFF_ROLES.includes(user.role));
+
+// Supervisors handle work-study only. They may open (never change or delete) the documents
+// of a student who applied to one of the jobs they supervise, to decide that application.
+const supervisesApplicant = async (user, studentId) => {
+  if (user?.role !== 'supervisor' || !studentId) return false;
+  const { pool } = require('../config/db');
+  const r = await pool.query(
+    `SELECT 1 FROM applications a JOIN work_study_jobs j ON j.id = a.job_id
+      WHERE a.user_id = $1 AND LOWER(a.type) = 'work-study' AND j.supervisor_user_id = $2 LIMIT 1`,
+    [studentId, user.id]
+  );
+  return r.rowCount > 0;
+};
+const canRead = async (user, doc) => Boolean(doc) && (canAccess(user, doc) || (await supervisesApplicant(user, doc.user_id)));
 
 const MIME_BY_EXT = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', jfif: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
 
@@ -56,7 +78,7 @@ const getDocumentFile = async (req, res) => {
   try {
     const doc = await documentModel.findById(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Document not found' });
-    if (!canAccess(req.user, doc)) return res.status(403).json({ message: 'You cannot open this document' });
+    if (!(await canRead(req.user, doc))) return res.status(403).json({ message: 'You cannot open this document' });
 
     const raw = String(doc.file_data || '');
     if (!raw) return res.status(404).json({ message: 'No file was stored for this document', code: 'NO_FILE' });
@@ -112,7 +134,7 @@ const getDocumentById = async (req, res) => {
   try {
     const doc = await documentModel.findById(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Document not found' });
-    if (!canAccess(req.user, doc)) return res.status(403).json({ message: 'You cannot open this document' });
+    if (!(await canRead(req.user, doc))) return res.status(403).json({ message: 'You cannot open this document' });
     res.json(doc);
   } catch (error) {
     console.error('[documentController] getDocumentById error:', error);
@@ -125,7 +147,7 @@ const getDocumentHistory = async (req, res) => {
   try {
     const doc = await documentModel.findById(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Document not found' });
-    if (!canAccess(req.user, doc)) return res.status(403).json({ message: 'You cannot open this document' });
+    if (!(await canRead(req.user, doc))) return res.status(403).json({ message: 'You cannot open this document' });
 
     const entityIds = [String(doc.id)];
     if (doc.resubmission_of_id) entityIds.push(String(doc.resubmission_of_id));

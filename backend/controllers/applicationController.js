@@ -199,9 +199,20 @@ const checkAwardCapacity = async (id, { assignedProgramId, assignedAmount }) => 
   return null;
 };
 
+// Supervisors handle work-study only: they see applications to the jobs they supervise.
+const supervisedJobIds = async (userId) =>
+  new Set((await pool.query('SELECT id FROM work_study_jobs WHERE supervisor_user_id = $1', [userId])).rows.map((r) => String(r.id)));
+const isSupervisedWorkStudy = (app, jobIds) =>
+  String(app?.type || '').toLowerCase() === 'work-study' && app.job_id != null && jobIds.has(String(app.job_id));
+
 const getMyApplications = async (req, res) => {
   try {
     const filters = { status: req.query.status, type: req.query.type };
+    if (req.user.role === 'supervisor') {
+      const jobIds = await supervisedJobIds(req.user.id);
+      const allApps = await applicationModel.findAll(filters);
+      return res.json(allApps.filter((app) => isSupervisedWorkStudy(app, jobIds)));
+    }
     if (req.user.role !== 'student') {
       const allApps = await applicationModel.findAll(filters);
       return res.json(allApps);
@@ -223,6 +234,9 @@ const getApplicationById = async (req, res) => {
     if (req.user.role === 'student' && application.user_id !== req.user.id) {
       return res.status(403).json({ message: 'Unauthorized access to application' });
     }
+    if (req.user.role === 'supervisor' && !isSupervisedWorkStudy(application, await supervisedJobIds(req.user.id))) {
+      return res.status(403).json({ message: 'Supervisors can only open applications to the work-study jobs they supervise.' });
+    }
     res.json(application);
   } catch (error) {
     console.error('[applicationController] getApplicationById error:', error);
@@ -232,6 +246,9 @@ const getApplicationById = async (req, res) => {
 
 const createApplication = async (req, res) => {
   try {
+    if (req.user?.role === 'supervisor') {
+      return res.status(403).json({ message: 'Supervisors handle work-study only and cannot file applications.' });
+    }
     if (req.user?.role === 'student') {
       const portalSettingsModel = require('../models/portalSettingsModel');
       const portalSettings = await portalSettingsModel.getPortalSettings();
@@ -564,6 +581,9 @@ const updateStatus = async (req, res) => {
 
     const target = await applicationModel.findById(req.params.id);
     if (!target) return res.status(404).json({ message: 'Application not found' });
+    if (req.user.role === 'supervisor' && String(target.type || '').toLowerCase() !== 'work-study') {
+      return res.status(403).json({ message: 'Supervisors handle work-study applications only.' });
+    }
     if (String(target.type || '').toLowerCase() === 'work-study') {
       const job = target.job_id
         ? (await pool.query('SELECT supervisor_user_id FROM work_study_jobs WHERE id = $1', [target.job_id])).rows[0]
@@ -759,6 +779,9 @@ const resubmitDocument = async (req, res) => {
     const application = appRes.rows[0];
     if (req.user.role === 'student' && application.user_id !== req.user.id) {
       return res.status(403).json({ message: 'Unauthorized' });
+    }
+    if (req.user.role === 'supervisor') {
+      return res.status(403).json({ message: "Supervisors cannot change an applicant's documents." });
     }
 
     let mimeType = 'application/pdf';

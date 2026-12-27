@@ -196,13 +196,13 @@ export function App() {
               <Route path="/recommendations" element={<SmartRecommendationsPage />} />
               <Route path="/surveys" element={<SurveysPage />} />
 
-              <Route element={<ProtectedRoute allowedRoles={['admin', 'supervisor', 'system_admin', 'school_coordinator']} />}>
+              <Route element={<ProtectedRoute allowedRoles={['admin', 'system_admin', 'school_coordinator']} />}>
                 <Route path="/admin/partner-schools" element={<AdminPartnerSchoolsPage />} />
                 <Route path="/admin/partners" element={<AdminPartnerSchoolsPage />} />
                 <Route path="/school/partner-schools" element={<AdminPartnerSchoolsPage />} />
               </Route>
 
-              <Route element={<ProtectedRoute allowedRoles={['admin', 'supervisor', 'system_admin']} />}>
+              <Route element={<ProtectedRoute allowedRoles={['admin', 'system_admin']} />}>
                 <Route path="/admin/review-queue" element={<ApplicationReviewQueuePage />} />
                 <Route path="/admin/application-review" element={<ApplicationReviewQueuePage />} />
                 <Route path="/admin/review" element={<ApplicationReviewQueuePage />} />
@@ -222,10 +222,15 @@ export function App() {
                 <Route path="/analytics" element={<AdvancedAnalyticsPage />} />
               </Route>
 
+              {/* Supervisors handle work-study only. */}
               <Route element={<ProtectedRoute allowedRoles={['supervisor', 'admin', 'system_admin']} />}>
-                <Route path="/supervisor/evaluations" element={<StudentEvaluationsPage />} />
                 <Route path="/supervisor/work-study" element={<SupervisorWorkStudyPage />} />
                 <Route path="/work-study/applicants/:id" element={<ApplicantReviewPage />} />
+              </Route>
+
+              {/* Scholarship evaluation and enrollment pages: admins only. */}
+              <Route element={<ProtectedRoute allowedRoles={['admin', 'system_admin']} />}>
+                <Route path="/supervisor/evaluations" element={<StudentEvaluationsPage />} />
                 <Route path="/supervisor/enrollment-verification" element={<EnrollmentVerificationPage />} />
                 <Route path="/supervisor/enrollment" element={<EnrollmentVerificationPage />} />
                 <Route path="/supervisor/assigned-students" element={<MyAssignedStudentsPage />} />
@@ -234,7 +239,7 @@ export function App() {
                 <Route path="/supervisor/batch-verification" element={<BatchVerificationPage />} />
               </Route>
 
-              <Route element={<ProtectedRoute allowedRoles={['school_coordinator', 'system_admin', 'admin', 'supervisor']} />}>
+              <Route element={<ProtectedRoute allowedRoles={['school_coordinator', 'system_admin', 'admin']} />}>
                 <Route path="/school/portal" element={<EnrollmentVerificationPage />} />
                 <Route path="/school/enrollment" element={<EnrollmentVerificationPage />} />
                 <Route path="/school/batch-verification" element={<BatchVerificationPage />} />

@@ -1,72 +1,60 @@
-# Modern Dashboard UI Template
+# EduScholar Dashboard — UI template
 
-A clean, standalone React + Vite + Tailwind CSS dashboard UI template cloned from GovServe / EduScholar.
+A standalone copy of the EduScholar portal dashboard. It runs with no backend and no database: every screen uses built-in demo data.
 
-## Features
-- **5-in-1 Role-Based Views**: Student, Admin, System Admin, Supervisor, School Coordinator, and Treasury views built-in.
-- **Role Switcher**: Real-time dropdown selector in the top bar to preview any dashboard view instantly.
-- **Light & Dark Mode**: Built-in 1-click theme switcher with full dark mode variables.
-- **Responsive Navigation**: Desktop sidebar + mobile slide-over drawer with touch support.
-- **Reusable UI Components**:
-  - `Card`, `CardHeader`, `CardTitle`, `CardContent`
-  - `Badge` (primary, success, warning, destructive, outline)
-  - `Button` (primary, secondary, outline, ghost, destructive)
-  - `DashboardHeroBanner` (ambient glow, role-specific titles, live date)
-  - `ApplicationProgressTracker` (step-by-step qualification pipeline)
+## What's included
 
----
+- **The portal shell**: collapsible sidebar, top bar, notification bell, account menu, light/dark theme toggle, language switcher, and mobile bottom navigation with a "More" sheet.
+- **Dashboards for every role**: Student, Admin, System admin, Supervisor, School coordinator and Treasury. Use the **Demo role** pill in the bottom-left corner to switch.
+- **Student dashboard**: hero banner, scholarship progress tracker, bursary and work-study status, and the announcements feed with program filters.
+- **Kiko, the chat assistant** (student role): drag him around, open the chat panel, and ask about programs, grants or requirements. Replies type out while Kiko talks. Answers come from the built-in FAQ because there's no AI server.
 
-## Quick Start (How to Run Locally)
+## Animations
 
-1. Make sure you have **Node.js** installed (v18 or higher recommended).
-2. Open your terminal in this directory:
-   ```bash
-   cd dashboard-ui-template
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start development server:
-   ```bash
-   npm run dev
-   ```
-5. Open your browser at `http://localhost:3000`.
+- The sidebar collapses and expands with GSAP: the width eases and the labels fade and slide.
+- Pages fade and slide in on navigation, and sections reveal as you scroll.
+- Cards lift on hover, and their icons scale.
+- The weather icon in the hero banner pulses, and active tabs scale up.
+- Kiko idles, talks and thinks, and his chat panel springs open.
+- Menus and the mobile sheet pop in.
 
----
+All motion respects the operating system's "reduce motion" setting.
 
-## Project Structure
-```
-dashboard-ui-template/
-├── src/
-│   ├── components/
-│   │   ├── dashboard/
-│   │   │   └── DashboardHeroBanner.tsx
-│   │   ├── layout/
-│   │   │   ├── AppHeader.tsx
-│   │   │   ├── AppLayout.tsx
-│   │   │   └── AppSidebar.tsx
-│   │   ├── student/
-│   │   │   └── ApplicationProgressTracker.tsx
-│   │   └── ui/
-│   │       ├── Badge.tsx
-│   │       ├── Button.tsx
-│   │       └── Card.tsx
-│   ├── pages/
-│   │   └── DashboardPage.tsx
-│   ├── utils/
-│   │   └── cn.ts
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
+## Run it
+
+You need **Node.js 20.19 or newer** (Node 22 or 24 recommended).
+
+```bash
+npm install
+npm run dev
 ```
 
----
+Open http://localhost:3000.
 
-## How to Customize
-- **Change Brand / Colors**: Open `src/index.css` and adjust `--primary`, `--background`, and Tailwind tokens.
-- **Add New Pages / Widgets**: Check `src/pages/DashboardPage.tsx` and duplicate cards or grid sections.
+To build static files for hosting (Vercel, Netlify or any static host):
+
+```bash
+npm run build
+```
+
+The output goes to `dist/`. Configure the host to serve `index.html` for every route, because the app uses client-side routing.
+
+## Where things live
+
+```
+src/
+  pages/DashboardPage.tsx          role dashboards
+  components/dashboard/            hero banner
+  components/navigation/           sidebar, top bar, menus, mobile nav
+  components/student/              progress tracker, aid status, announcements
+  components/layout/AIChatWidget   Kiko chat assistant
+  hooks/useSidebarChrome.ts        GSAP sidebar animation
+  components/ui/anim.tsx           GSAP helpers (magnetic, count-up, rotating text)
+  styles/govserve/                 design tokens, components, dark theme
+  api/  utils/systemNotifications  demo data (swap these for real API calls)
+  demo/                            role switcher (not part of the real portal)
+```
+
+To connect real data, replace the functions in `src/api/` with calls to your own server. They return the same shapes as the real EduScholar API.
+
+Links to screens outside the dashboard open a "not in the demo" page.

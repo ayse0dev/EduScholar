@@ -343,58 +343,84 @@
 .animate-popup-slide-in {
   animation: popupSlideUpIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.parrot-alive .parrot-bird,
-.parrot-alive .parrot-tail,
-.parrot-alive .parrot-wing,
-.parrot-alive .parrot-head,
-.parrot-alive .parrot-eye,
-.parrot-alive .parrot-beak-lower,
-.parrot-alive .parrot-beak-upper {
+.owl-icon {
+  --owl-brand: var(--primary, var(--brand, #1870d5));
+  --owl-deep: color-mix(in srgb, var(--owl-brand) 48%, #091834);
+  --owl-mid: color-mix(in srgb, var(--owl-brand) 78%, #0f2c59);
+  --owl-light: color-mix(in srgb, var(--owl-brand) 14%, #f8fafc);
+  --owl-face: color-mix(in srgb, var(--owl-brand) 6%, #ffffff);
+  --owl-marking: color-mix(in srgb, var(--owl-brand) 42%, #94a3b8);
+  --owl-gold: var(--gold, #f1c40f);
+  --owl-beak: color-mix(in srgb, var(--owl-gold) 70%, #d97706);
+  --owl-beak-dark: #b45309;
+}
+
+.owl-alive .owl-bird,
+.owl-alive .owl-tail,
+.owl-alive .owl-wing,
+.owl-alive .owl-wing-left,
+.owl-alive .owl-sparkle,
+.owl-alive .owl-head,
+.owl-alive .owl-eye,
+.owl-alive .owl-beak-lower,
+.owl-alive .owl-beak-upper {
   transform-box: view-box;
 }
-.parrot-alive .parrot-bird { transform-origin: 31px 52px; animation: parrot-bob 2.6s ease-in-out infinite; }
-.parrot-alive .parrot-tail { transform-origin: 27px 47px; animation: parrot-tail 1.9s ease-in-out infinite; }
-.parrot-alive .parrot-wing { transform-origin: 25px 32px; animation: parrot-wing 2.6s ease-in-out infinite; }
-.parrot-alive .parrot-head { transform-origin: 36px 27px; animation: parrot-head 5.5s ease-in-out infinite; }
-.parrot-alive .parrot-eye { transform-origin: 41px 17.5px; animation: parrot-blink 4.2s infinite; }
+.owl-alive .owl-bird { transform-origin: 32px 52px; animation: owl-bob 2.8s ease-in-out infinite; }
+.owl-alive .owl-tail { transform-origin: 25px 48px; animation: owl-tail 2.1s ease-in-out infinite; }
+.owl-alive .owl-wing { transform-origin: 42px 34px; animation: owl-wing 2.8s ease-in-out infinite; }
+.owl-alive .owl-wing-left { transform-origin: 22px 34px; animation: owl-wing-left 2.8s ease-in-out infinite; }
+.owl-alive .owl-sparkle { transform-origin: 54.5px 25px; animation: owl-sparkle 2.4s ease-in-out infinite; }
+.owl-alive .owl-head { transform-origin: 32px 26px; animation: owl-head 5.5s ease-in-out infinite; }
+.owl-alive .owl-eye { transform-origin: 32px 21.8px; animation: owl-blink 4.2s infinite; }
 
-.parrot-launcher:hover .parrot-alive .parrot-wing,
-.parrot-launcher:focus-visible .parrot-alive .parrot-wing { animation: parrot-flap 0.35s ease-in-out infinite; }
-.parrot-launcher:hover .parrot-alive .parrot-bird,
-.parrot-launcher:focus-visible .parrot-alive .parrot-bird { animation: parrot-hop 0.7s ease-in-out infinite; }
-.parrot-launcher[data-dragging="true"] .parrot-alive .parrot-wing { animation: parrot-flap 0.18s ease-in-out infinite; }
+.owl-launcher:hover .owl-alive .owl-wing,
+.owl-launcher:focus-visible .owl-alive .owl-wing { animation: owl-flap 0.4s ease-in-out infinite; }
+.owl-launcher:hover .owl-alive .owl-wing-left,
+.owl-launcher:focus-visible .owl-alive .owl-wing-left { animation: owl-flap-left 0.4s ease-in-out infinite; }
+.owl-launcher:hover .owl-alive .owl-bird,
+.owl-launcher:focus-visible .owl-alive .owl-bird { animation: owl-hop 0.7s ease-in-out infinite; }
+.owl-launcher[data-dragging="true"] .owl-alive .owl-wing { animation: owl-flap 0.2s ease-in-out infinite; }
+.owl-launcher[data-dragging="true"] .owl-alive .owl-wing-left { animation: owl-flap-left 0.2s ease-in-out infinite; }
 
-.parrot-alive .parrot-beak-lower { transform-origin: 46.5px 24px; }
-.parrot-alive .parrot-beak-upper { transform-origin: 47px 18px; }
-.parrot-alive.parrot-talking .parrot-beak-lower { animation: parrot-jaw 0.22s ease-in-out infinite; }
-.parrot-alive.parrot-talking .parrot-beak-upper { animation: parrot-upper 0.22s ease-in-out infinite; }
-.parrot-alive.parrot-talking .parrot-head { animation: parrot-chatter 0.9s ease-in-out infinite; }
-@keyframes parrot-jaw { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg); } }
-@keyframes parrot-upper { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
-@keyframes parrot-chatter { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(4deg); } }
-.parrot-alive.parrot-thinking .parrot-head { animation: parrot-think 1.4s ease-in-out infinite; }
-@keyframes parrot-think { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
-.parrot-caret { display: inline-block; width: 0.45em; animation: parrot-caret 0.8s steps(1) infinite; }
-@keyframes parrot-caret { 50% { opacity: 0; } }
+.owl-alive .owl-beak-lower { transform-origin: 32px 25.4px; }
+.owl-alive .owl-beak-upper { transform-origin: 32px 23.6px; }
+.owl-alive.owl-talking .owl-beak-lower { animation: owl-jaw 0.24s ease-in-out infinite; }
+.owl-alive.owl-talking .owl-beak-upper { animation: owl-upper 0.24s ease-in-out infinite; }
+.owl-alive.owl-talking .owl-head { animation: owl-chatter 0.9s ease-in-out infinite; }
+.owl-alive.owl-talking .owl-sparkle { animation: owl-sparkle 0.7s ease-in-out infinite; }
+@keyframes owl-jaw { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(1.2px) scaleY(1.15); } }
+@keyframes owl-upper { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.5px); } }
+@keyframes owl-chatter { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4.5deg); } 75% { transform: rotate(4.5deg); } }
+.owl-alive.owl-thinking .owl-head { animation: owl-think 1.4s ease-in-out infinite; }
+.owl-alive.owl-thinking .owl-sparkle { animation: owl-sparkle 0.8s ease-in-out infinite; }
+@keyframes owl-think { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+.owl-caret { display: inline-block; width: 0.45em; animation: owl-caret 0.8s steps(1) infinite; }
+@keyframes owl-caret { 50% { opacity: 0; } }
 
-@keyframes parrot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
-@keyframes parrot-hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(-4deg); } }
-@keyframes parrot-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
-@keyframes parrot-wing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
-@keyframes parrot-flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
-@keyframes parrot-head { 0%, 30%, 100% { transform: rotate(0); } 38%, 55% { transform: rotate(-10deg); } 63%, 80% { transform: rotate(6deg); } }
-@keyframes parrot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-@keyframes parrot-bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
-.parrot-bubble { animation: parrot-bubble-in 0.22s ease-out both; }
+@keyframes owl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes owl-hop { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(-3deg); } }
+@keyframes owl-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+@keyframes owl-wing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+@keyframes owl-wing-left { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(5deg); } }
+@keyframes owl-flap { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-20deg); } }
+@keyframes owl-flap-left { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(20deg); } }
+@keyframes owl-sparkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; } 50% { transform: scale(1.22) rotate(12deg); opacity: 1; } }
+@keyframes owl-head { 0%, 30%, 100% { transform: rotate(0); } 38%, 55% { transform: rotate(-9deg); } 63%, 80% { transform: rotate(6deg); } }
+@keyframes owl-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes owl-bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: none; } }
+.owl-bubble { animation: owl-bubble-in 0.22s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .parrot-alive .parrot-bird,
-  .parrot-alive .parrot-tail,
-  .parrot-alive .parrot-wing,
-  .parrot-alive .parrot-head,
-  .parrot-alive .parrot-eye,
-  .parrot-alive .parrot-beak-lower,
-  .parrot-alive .parrot-beak-upper,
-  .parrot-caret,
-  .parrot-bubble { animation: none !important; }
+  .owl-alive .owl-bird,
+  .owl-alive .owl-tail,
+  .owl-alive .owl-wing,
+  .owl-alive .owl-wing-left,
+  .owl-alive .owl-sparkle,
+  .owl-alive .owl-head,
+  .owl-alive .owl-eye,
+  .owl-alive .owl-beak-lower,
+  .owl-alive .owl-beak-upper,
+  .owl-caret,
+  .owl-bubble { animation: none !important; }
 }

@@ -31,6 +31,7 @@ import {
   type ConversationThread,
   type ChatMessageItem,
 } from '../api/communication';
+import { getFacebookStatus } from '../api/newsroom';
 import { AdminLiveChatDashboard } from '../components/admin/AdminLiveChatDashboard';
 
 export const getPhilippineTimeInfo = () => {
@@ -90,6 +91,21 @@ export const MessagesPage: React.FC = () => {
   const [annProgram, setAnnProgram] = useState<AnnouncementProgram>('General');
   const [annMessage, setAnnMessage] = useState('');
   const [isBroadcasting, setIsBroadcasting] = useState(false);
+  const [fbEnabled, setFbEnabled] = useState(false);
+  const [shareFb, setShareFb] = useState(false);
+
+  useEffect(() => {
+    if (!showBulkModal) return;
+    let alive = true;
+    getFacebookStatus()
+      .then((res) => {
+        if (alive) setFbEnabled(Boolean(res.data.enabled));
+      })
+      .catch((err) => console.warn('[Messages] Facebook status unavailable', err?.message));
+    return () => {
+      alive = false;
+    };
+  }, [showBulkModal]);
 
   const [mainTab, setMainTab] = useState<'live_dashboard' | 'direct_chat'>(isAdminOrStaff ? 'live_dashboard' : 'direct_chat');
   const [conversations, setConversations] = useState<ConversationThread[]>([]);
@@ -101,14 +117,15 @@ export const MessagesPage: React.FC = () => {
   const [activeTabFilter, setActiveTabFilter] = useState<'all' | 'active'>('all');
   const [isSending, setIsSending] = useState(false);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messageListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     selectedConvRef.current = selectedConv;
   }, [selectedConv]);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const list = messageListRef.current;
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -296,10 +313,17 @@ export const MessagesPage: React.FC = () => {
         priority: priority,
         program: annProgram,
         sent_by: `${user?.name || 'Admin'} (QCYDO Desk)`,
+        share_facebook: fbEnabled && shareFb,
       });
 
       if (res.data) {
-        toast.success(`Announcement broadcasted to ${targetGroup}!`);
+        const fb = res.data.data;
+        if (fbEnabled && shareFb && fb?.facebook_error) {
+          toast.warning(`Announcement sent, but Facebook did not accept it: ${fb.facebook_error}`, { duration: 10000 });
+        } else {
+          toast.success(fbEnabled && shareFb ? `Announcement broadcasted to ${targetGroup} and posted on Facebook!` : `Announcement broadcasted to ${targetGroup}!`);
+        }
+        setShareFb(false);
         setShowBulkModal(false);
         setAnnTitle('');
         setAnnMessage('');
@@ -530,8 +554,8 @@ export const MessagesPage: React.FC = () => {
         )}
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[580px]">
-        <Card className="p-3.5 space-y-3 flex flex-col border border-[var(--line)] bg-[var(--surface)] ">
+      <div className="grid grid-cols-1 grid-rows-[380px_540px] md:grid-cols-3 md:grid-rows-1 gap-6 md:h-[580px]">
+        <Card className="min-h-0 p-3.5 space-y-3 flex flex-col border border-[var(--line)] bg-[var(--surface)] ">
           <div className="flex items-center justify-between px-1">
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink-soft)]">
               {isTreasury
@@ -587,7 +611,7 @@ export const MessagesPage: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-1.5 flex-1 overflow-y-auto pr-1">
+          <div className="space-y-1.5 flex-1 min-h-0 overflow-y-auto pr-1">
             {filteredConversations.length === 0 ? (
               <div className="p-6 text-center text-xs text-[var(--ink-soft)] space-y-2">
                 <MessageSquare className="h-6 w-6 mx-auto text-slate-300 opacity-60" />
@@ -667,7 +691,7 @@ export const MessagesPage: React.FC = () => {
           </div>
         </Card>
 
-        <Card className="md:col-span-2 p-4 flex flex-col justify-between border border-[var(--line)] bg-[var(--surface)] ">
+        <Card className="md:col-span-2 min-h-0 p-4 flex flex-col justify-between border border-[var(--line)] bg-[var(--surface)] ">
           <div className="border-b border-[var(--line-soft)] pb-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="h-10 w-10 rounded-full font-bold flex items-center justify-center text-sm shadow-xs shrink-0 bg-[var(--brand)] text-white">
@@ -738,7 +762,7 @@ export const MessagesPage: React.FC = () => {
             </div>
           )}
 
-          <div className="flex-1 p-3 space-y-3 overflow-y-auto text-xs my-2">
+          <div ref={messageListRef} className="flex-1 min-h-0 p-3 space-y-3 overflow-y-auto text-xs my-2">
             {isLoadingMessages ? (
               <div className="flex items-center justify-center h-full text-[var(--ink-soft)] font-medium text-xs">
                 Loading messages...
@@ -789,7 +813,6 @@ export const MessagesPage: React.FC = () => {
                 );
               })
             )}
-            <div ref={messagesEndRef} />
           </div>
 
           <div className="pt-2 border-t border-[var(--line-soft)] flex gap-2">
@@ -922,6 +945,16 @@ export const MessagesPage: React.FC = () => {
                 className="w-full p-3 text-xs bg-[var(--surface-2)] border border-[var(--line)] text-[var(--ink)] rounded-[var(--gs-radius-sm)] focus:outline-none focus:border-[var(--brand)] font-medium placeholder:text-[var(--ink-soft)]"
               />
             </div>
+
+            {fbEnabled && (
+              <label className="flex items-start gap-2 text-xs text-[var(--ink)] cursor-pointer">
+                <input type="checkbox" checked={shareFb} onChange={(e) => setShareFb(e.target.checked)} className="mt-0.5" />
+                <span>
+                  <span className="font-bold">Also post to the office Facebook Page</span>
+                  <span className="block text-[11px] text-[var(--ink-soft)]">Only tick this for news meant for the public. It will be visible to everyone.</span>
+                </span>
+              </label>
+            )}
 
             <div className="flex justify-end gap-2 pt-2 border-t border-[var(--line-soft)] ">
               <Button variant="outline" size="sm" type="button" onClick={() => setShowBulkModal(false)}>
