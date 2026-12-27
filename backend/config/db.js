@@ -806,16 +806,24 @@ async function ensureTables() {
 }
 
 let dbInitialized = false;
+let initPromise = null;
 
 async function initDb() {
   if (dbInitialized) return;
-  try {
-    await ensureDatabaseExists();
-    await ensureTables();
-    dbInitialized = true;
-  } catch (err) {
-    console.warn('[db] initDb warning:', err.message);
+  if (!initPromise) {
+    initPromise = (async () => {
+      try {
+        await ensureDatabaseExists();
+        await ensureTables();
+        dbInitialized = true;
+      } catch (err) {
+        console.warn('[db] initDb warning:', err.message);
+      } finally {
+        initPromise = null;
+      }
+    })();
   }
+  return initPromise;
 }
 
 const getDb = () => pool;

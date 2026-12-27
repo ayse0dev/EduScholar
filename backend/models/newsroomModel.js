@@ -60,6 +60,20 @@ const SEED_POSTS = [
   },
 ];
 
+const SEED_LOCK_ID = 78421093;
+
+async function seedDefaultPosts(queryFn) {
+  const { rows } = await queryFn('SELECT COUNT(*)::int AS n FROM newsroom_posts');
+  if (rows[0].n > 0) return;
+  for (const p of SEED_POSTS) {
+    await queryFn(
+      `INSERT INTO newsroom_posts (kind, title, title_tl, body, body_tl, place, event_date, image_url, image_alt, status)
+       VALUES ('project', $1, $2, $3, $4, $5, $6, $7, $8, 'published')`,
+      [p.title, p.title_tl, p.body, p.body_tl, p.place, p.event_date, p.image_url, p.image_alt]
+    );
+  }
+}
+
 async function ensureNewsroomTable(pool) {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS newsroom_posts (
@@ -86,14 +100,21 @@ async function ensureNewsroomTable(pool) {
     await pool.query(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS facebook_post_id VARCHAR(120)`);
     await pool.query(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS facebook_error TEXT`);
   }
-  const { rows } = await pool.query('SELECT COUNT(*)::int AS n FROM newsroom_posts');
-  if (rows[0].n > 0) return;
-  for (const p of SEED_POSTS) {
-    await pool.query(
-      `INSERT INTO newsroom_posts (kind, title, title_tl, body, body_tl, place, event_date, image_url, image_alt, status)
-       VALUES ('project', $1, $2, $3, $4, $5, $6, $7, $8, 'published')`,
-      [p.title, p.title_tl, p.body, p.body_tl, p.place, p.event_date, p.image_url, p.image_alt]
-    );
+  if (typeof pool.connect === 'function') {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('SELECT pg_advisory_xact_lock($1)', [SEED_LOCK_ID]);
+      await seedDefaultPosts((sql, params) => client.query(sql, params));
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  } else {
+    await seedDefaultPosts((sql, params) => pool.query(sql, params));
   }
 }
 
