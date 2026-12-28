@@ -1,4 +1,5 @@
 const interopService = require('../services/interopService');
+const fundManagementService = require('../services/fundManagementService');
 
 const getCatalog = async (req, res) => {
   try {
@@ -52,6 +53,17 @@ const checkSocialWelfare = async (req, res) => {
   }
 };
 
+const getDisbursementsForTreasury = async (req, res) => {
+  try {
+    const limit = Math.min(parseInt(req.query.limit, 10) || 200, 500);
+    const result = await interopService.getReleasedDisbursementsForTreasury({ limit });
+    res.json(result);
+  } catch (err) {
+    console.error('[interopController] getDisbursementsForTreasury error:', err);
+    res.status(500).json({ success: false, message: 'Failed to export released disbursements for Treasury' });
+  }
+};
+
 const reconcileTreasury = async (req, res) => {
   try {
     const { batchId, settlementHash, bankReference, approvedByOfficer } = req.body;
@@ -67,10 +79,72 @@ const reconcileTreasury = async (req, res) => {
       bankReference,
       approvedByOfficer: approvedByOfficer || req.user?.name || 'City Treasurer Office'
     });
+    if (!result.success) {
+      return res.status(result.statusCode || 404).json(result);
+    }
     res.json(result);
   } catch (err) {
     console.error('[interopController] reconcileTreasury error:', err);
     res.status(500).json({ success: false, message: 'Treasury payout reconciliation failed' });
+  }
+};
+
+const getDrawdownsForTreasury = async (req, res) => {
+  try {
+    const limit = Math.min(parseInt(req.query.limit, 10) || 100, 500);
+    const result = await interopService.getDrawdownsForTreasury({ limit });
+    res.json(result);
+  } catch (err) {
+    console.error('[interopController] getDrawdownsForTreasury error:', err);
+    res.status(500).json({ success: false, message: 'Failed to load drawdown requests for Treasury' });
+  }
+};
+
+const decideDrawdownFromTreasury = async (req, res) => {
+  try {
+    const { action, notes, approvedByOfficer } = req.body || {};
+    const result = await fundManagementService.applyTreasuryDrawdownDecision(req.params.id, {
+      action,
+      notes,
+      approvedByOfficer: approvedByOfficer || req.user?.name || 'City Treasury Officer',
+    });
+    res.json(result);
+  } catch (err) {
+    console.error('[interopController] decideDrawdownFromTreasury error:', err);
+    res.status(err.status || 500).json({
+      success: false,
+      message: err.status ? err.message : 'Failed to apply Treasury drawdown decision',
+    });
+  }
+};
+
+const getTreasurySefSummary = async (_req, res) => {
+  try {
+    const result = await interopService.fetchTreasurySefSummary();
+    if (!result.success) {
+      return res.status(result.statusCode || 502).json(result);
+    }
+    res.json(result);
+  } catch (err) {
+    console.error('[interopController] getTreasurySefSummary error:', err);
+    res.status(500).json({ success: false, message: 'Failed to retrieve SEF summary from Treasury' });
+  }
+};
+
+const checkTreasuryRpt = async (req, res) => {
+  try {
+    const { ownerName, tdn, pin } = req.body || {};
+    if (!ownerName && !tdn && !pin) {
+      return res.status(400).json({ success: false, message: 'ownerName, tdn, or pin is required' });
+    }
+    const result = await interopService.verifyRptStanding({ ownerName, tdn, pin });
+    if (!result.success) {
+      return res.status(result.statusCode || 502).json(result);
+    }
+    res.json(result);
+  } catch (err) {
+    console.error('[interopController] checkTreasuryRpt error:', err);
+    res.status(500).json({ success: false, message: 'RPTax verification failed' });
   }
 };
 
@@ -165,7 +239,12 @@ module.exports = {
   getLogs,
   verifyCitizenRecord,
   checkSocialWelfare,
+  getDisbursementsForTreasury,
   reconcileTreasury,
+  getDrawdownsForTreasury,
+  decideDrawdownFromTreasury,
+  getTreasurySefSummary,
+  checkTreasuryRpt,
   ingestDrrmAlert,
   receiveWebhook,
   simulateIntegration

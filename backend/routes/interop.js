@@ -10,6 +10,16 @@ const allowInteropKeyOrAdmin = (req, res, next) => {
   return authMiddleware(req, res, (err) => (err ? next(err) : requireRole(ROLES.ADMINS)(req, res, next)));
 };
 
+const allowInteropKeyOrFinance = (req, res, next) => {
+  const expected = process.env.INTEROP_API_KEY;
+  const fallbackDisbKey = process.env.REVENUE_TREASURY_DISBURSEMENT_KEY;
+  const providedInterop = req.headers['x-interop-key'];
+  const providedApi = req.headers['x-api-key'];
+  if (expected && (providedInterop === expected || providedApi === expected)) return next();
+  if (fallbackDisbKey && providedApi === fallbackDisbKey) return next();
+  return authMiddleware(req, res, (err) => (err ? next(err) : requireRole(ROLES.FINANCE)(req, res, next)));
+};
+
 
 router.get('/catalog', authMiddleware, interopController.getCatalog);
 
@@ -20,7 +30,12 @@ router.post('/citizen/verify', authMiddleware, requireRole(ROLES.ALL_STAFF), int
 
 router.post('/social-welfare/check', authMiddleware, requireRole(ROLES.ALL_STAFF), interopController.checkSocialWelfare);
 
-router.post('/treasury/reconcile', authMiddleware, requireRole(ROLES.FINANCE), interopController.reconcileTreasury);
+router.get('/disbursements', allowInteropKeyOrFinance, interopController.getDisbursementsForTreasury);
+router.post('/treasury/reconcile', allowInteropKeyOrFinance, interopController.reconcileTreasury);
+router.get('/drawdowns', allowInteropKeyOrFinance, interopController.getDrawdownsForTreasury);
+router.post('/drawdowns/:id/decision', allowInteropKeyOrFinance, interopController.decideDrawdownFromTreasury);
+router.get('/treasury/sef-summary', authMiddleware, requireRole(ROLES.ALL_STAFF), interopController.getTreasurySefSummary);
+router.post('/treasury/rpt-check', authMiddleware, requireRole(ROLES.ALL_STAFF), interopController.checkTreasuryRpt);
 
 router.post('/drrm/calamity-alert', allowInteropKeyOrAdmin, interopController.ingestDrrmAlert);
 

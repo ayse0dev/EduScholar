@@ -27,6 +27,9 @@ async function ensureDisbursementTable(targetPool = pool) {
     ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS user_id INTEGER;
     ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS released_by VARCHAR(100);
     ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS reconciled_at TIMESTAMPTZ;
+    ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS reconciled_by VARCHAR(150);
+    ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS settlement_hash VARCHAR(255);
+    ALTER TABLE disbursements ADD COLUMN IF NOT EXISTS batch_id VARCHAR(100);
     CREATE INDEX IF NOT EXISTS idx_disbursements_student_term ON disbursements(student_id, term, type);
     CREATE INDEX IF NOT EXISTS idx_disbursements_status ON disbursements(status);
   `);

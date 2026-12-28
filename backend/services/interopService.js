@@ -1,5 +1,10 @@
-const { getPool } = require('../config/db');
+const { pool, getDb } = require('../config/db');
 const qcIdService = require('./qcIdService');
+const { ensureDisbursementTable } = require('../models/disbursementModel');
+
+function getPool() {
+  return typeof getDb === 'function' ? getDb() : pool;
+}
 
 async function ensureInteropTables() {
   const pool = getPool();
@@ -266,25 +271,295 @@ async function verifySocialWelfareStatus({ qcitizenId, studentName, requestedAid
   return response;
 }
 
-async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference, approvedByOfficer }) {
+function mapAssistanceType(type) {
+  switch (String(type || '').toUpperCase()) {
+    case 'WORK_STUDY':
+      return 'Educational Work-Study Payroll';
+    case 'BURSARY':
+      return 'Educational Bursary Assistance';
+    default:
+      return 'Educational Scholarship Assistance';
+  }
+}
+
+function mapDisbursementForTreasury(row) {
+  const applicantName = String(
+    row.student_name || row.applicant_name || row.student_id || 'EduScholar Beneficiary'
+  ).trim();
+  const payoutLocation = row.bank_reference
+    ? `EduScholar (${row.bank_reference})`
+    : 'EduScholar / Landbank / GCash';
+
+  return {
+    disbursementId: row.disbursement_id,
+    applicantName,
+    assistanceType: mapAssistanceType(row.type),
+    releaseBenefits: Number(row.amount || 0),
+    payoutLocation,
+    status: row.status === 'RECONCILED' ? 'Reconciled' : 'Released',
+    sourceSystem: 'EduScholar Revise',
+    bankReference: row.bank_reference || null,
+    term: row.term || null,
+    releasedAt: row.released_at || null,
+  };
+}
+
+async function getReleasedDisbursementsForTreasury({ limit = 200 } = {}) {
+  await ensureDisbursementTable();
   const pool = getPool();
-  
-  let affectedRecords = 0;
+  const res = await pool.query(
+    `SELECT d.*, COALESCE(u.name, sr.full_name, d.student_id) AS student_name
+     FROM disbursements d
+     LEFT JOIN users u ON u.id = d.user_id
+     LEFT JOIN student_registry sr ON sr.student_id = d.student_id
+     WHERE d.status IN ('RELEASED', 'RECONCILED')
+     ORDER BY COALESCE(d.released_at, d.initiated_at) DESC, d.id DESC
+     LIMIT $1`,
+    [limit]
+  );
+
+  const records = res.rows.map(mapDisbursementForTreasury);
+  return {
+    success: true,
+    source_system: 'SYS-05: EduScholar Revise',
+    count: records.length,
+    records,
+  };
+}
+
+function getTreasuryConfig() {
+  const baseUrl = String(process.env.REVENUE_TREASURY_URL || '').trim().replace(/\/+$/, '');
+  const apiKey = String(
+    process.env.REVENUE_TREASURY_DISBURSEMENT_KEY ||
+      process.env.DISBURSEMENT_API_KEY ||
+      process.env.INTEROP_API_KEY ||
+      ''
+  ).trim();
+  return { baseUrl, apiKey, configured: Boolean(baseUrl && apiKey) };
+}
+
+async function callRevenueTreasury(path, { method = 'GET', body, eventType, logPayload } = {}) {
+  const { baseUrl, apiKey, configured } = getTreasuryConfig();
+  if (!configured) {
+    return {
+      ok: false,
+      skipped: true,
+      status: 503,
+      error: 'REVENUE_TREASURY_URL or REVENUE_TREASURY_DISBURSEMENT_KEY is not configured.',
+    };
+  }
+
   try {
-    const res = await pool.query(
-      `UPDATE disbursements 
-       SET status = 'RECONCILED', 
-           bank_reference = $1, 
-           settlement_hash = $2, 
-           reconciled_at = NOW(), 
-           reconciled_by = $3
-       WHERE batch_id = $4 OR disbursement_id = $4
-       RETURNING *`,
-      [bankReference, settlementHash, approvedByOfficer || 'CTO-Treasury-Daemon', batchId]
-    );
-    affectedRecords = res.rowCount;
+    const response = await fetch(`${baseUrl}${path}`, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'x-api-key': apiKey,
+        'x-interop-key': apiKey,
+      },
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      signal: AbortSignal.timeout(6000),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (eventType) {
+      await logInteropEvent(
+        'SYS-05: EduScholar Revise',
+        eventType,
+        logPayload ?? body ?? { path },
+        { httpStatus: response.status, data },
+        response.ok ? 'SUCCESS' : 'FAILED'
+      );
+    }
+
+    return { ok: response.ok, status: response.status, data };
   } catch (err) {
-    console.warn('[interopService] DB update notice:', err.message);
+    if (eventType) {
+      await logInteropEvent(
+        'SYS-05: EduScholar Revise',
+        eventType,
+        logPayload ?? body ?? { path },
+        { error: err.message },
+        'FAILED'
+      );
+    }
+    return { ok: false, status: 502, error: err.message };
+  }
+}
+
+async function pushDisbursementToTreasury(disbursementRow) {
+  if (!disbursementRow) {
+    return { pushed: false, skipped: true, reason: 'disbursementRow is required' };
+  }
+
+  const pool = getPool();
+  let studentName = disbursementRow.student_name || null;
+  if (!studentName) {
+    try {
+      const lookup = await pool.query(
+        `SELECT COALESCE(u.name, sr.full_name, $2::text) AS resolved_name
+         FROM (SELECT 1) AS dummy
+         LEFT JOIN users u ON u.id = $1
+         LEFT JOIN student_registry sr ON sr.student_id = $2
+         LIMIT 1`,
+        [disbursementRow.user_id ?? null, String(disbursementRow.student_id || '')]
+      );
+      studentName = lookup.rows[0]?.resolved_name || null;
+    } catch {
+      studentName = null;
+    }
+  }
+
+  const payload = mapDisbursementForTreasury({
+    ...disbursementRow,
+    student_name: studentName,
+  });
+
+  const res = await callRevenueTreasury('/disbursements', {
+    method: 'POST',
+    body: payload,
+    eventType: 'TREASURY_DISBURSEMENT_PUSH',
+    logPayload: payload,
+  });
+  if (!res.ok && !res.skipped) {
+    console.warn(`[interopService] Treasury push HTTP ${res.status}:`, res.data?.message || res.error);
+  }
+  return { pushed: res.ok, skipped: Boolean(res.skipped), status: res.status, data: res.data, error: res.error };
+}
+
+function mapDrawdownForTreasury(row) {
+  return {
+    drawdownId: row.id,
+    fundId: row.fund_id,
+    fundName: row.fund_name,
+    funderAgency: row.funder_agency,
+    trancheName: row.tranche_name,
+    requestedAmount: Number(row.requested_amount || 0),
+    justification: row.justification,
+    requestedBy: row.requested_by,
+    requestedDate: row.requested_date,
+    voucherNumber: row.voucher_number,
+    status: row.status,
+    approvalNotes: row.approval_notes || null,
+    sourceSystem: 'EduScholar Revise',
+  };
+}
+
+async function getDrawdownsForTreasury({ limit = 100 } = {}) {
+  const pool = getPool();
+  const res = await pool.query(
+    `SELECT * FROM treasury_drawdown_requests ORDER BY created_at DESC LIMIT $1`,
+    [limit]
+  );
+  const records = res.rows.map(mapDrawdownForTreasury);
+  return {
+    success: true,
+    source_system: 'SYS-05: EduScholar Revise',
+    count: records.length,
+    records,
+  };
+}
+
+async function pushDrawdownToTreasury(drawdownRow) {
+  if (!drawdownRow) {
+    return { pushed: false, skipped: true };
+  }
+  const payload = mapDrawdownForTreasury(drawdownRow);
+  const res = await callRevenueTreasury('/api/interop/drawdowns', {
+    method: 'POST',
+    body: payload,
+    eventType: 'TREASURY_DRAWDOWN_PUSH',
+    logPayload: payload,
+  });
+  return { pushed: res.ok, skipped: Boolean(res.skipped), status: res.status, data: res.data, error: res.error };
+}
+
+async function fetchTreasurySefSummary() {
+  const res = await callRevenueTreasury('/api/interop/sef-summary', {
+    method: 'GET',
+    eventType: 'TREASURY_SEF_SUMMARY_CHECK',
+    logPayload: { subsystem: 'SYS-08' },
+  });
+  if (!res.ok) {
+    return {
+      success: false,
+      statusCode: res.status,
+      message: res.data?.message || res.error || 'Could not retrieve SEF summary from Revenue Treasury.',
+    };
+  }
+  return {
+    success: true,
+    subsystem: 'SYS-08: Revenue Collection & Treasury Services',
+    ...res.data,
+  };
+}
+
+async function verifyRptStanding({ ownerName, tdn, pin }) {
+  const params = new URLSearchParams();
+  if (ownerName) params.set('ownerName', String(ownerName).trim());
+  if (tdn) params.set('tdn', String(tdn).trim());
+  if (pin) params.set('pin', String(pin).trim());
+
+  const res = await callRevenueTreasury(`/api/interop/rpt-check?${params.toString()}`, {
+    method: 'GET',
+    eventType: 'TREASURY_RPT_LOW_INCOME_CHECK',
+    logPayload: { ownerName: ownerName || null, tdn: tdn || null, pin: pin || null },
+  });
+
+  if (!res.ok) {
+    return {
+      success: false,
+      statusCode: res.status,
+      message: res.data?.message || res.error || 'RPTax verification against Revenue Treasury failed.',
+    };
+  }
+
+  const totalAssessedValue = Number(res.data?.totalAssessedValue || 0);
+  const propertyCount = Number(res.data?.propertyCount || 0);
+  return {
+    success: true,
+    subsystem: 'SYS-08: Revenue Collection & Treasury Services',
+    ...res.data,
+    lowIncomePropertyCleared: propertyCount === 0 || (propertyCount <= 1 && totalAssessedValue <= 500000),
+  };
+}
+
+async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference, approvedByOfficer }) {
+  await ensureDisbursementTable();
+  const pool = getPool();
+
+  const res = await pool.query(
+    `UPDATE disbursements
+     SET status = 'RECONCILED',
+         bank_reference = $1,
+         settlement_hash = $2,
+         reconciled_at = NOW(),
+         reconciled_by = $3
+     WHERE (batch_id = $4 OR disbursement_id = $4)
+       AND status IN ('RELEASED', 'RECONCILED')
+     RETURNING *`,
+    [bankReference, settlementHash, approvedByOfficer || 'CTO-Treasury-Daemon', batchId]
+  );
+
+  const affectedRecords = res.rowCount || 0;
+  if (affectedRecords === 0) {
+    const existing = await pool.query(
+      `SELECT disbursement_id, status FROM disbursements WHERE batch_id = $1 OR disbursement_id = $1 LIMIT 1`,
+      [batchId]
+    );
+    if (existing.rows.length === 0) {
+      return {
+        success: false,
+        statusCode: 404,
+        message: `Disbursement or batch "${batchId}" was not found in EduScholar.`,
+      };
+    }
+    return {
+      success: false,
+      statusCode: 409,
+      message: `Disbursement "${batchId}" is currently ${existing.rows[0].status}; only RELEASED payouts can be reconciled.`,
+    };
   }
 
   const response = {
@@ -298,7 +573,7 @@ async function reconcileTreasuryPayout({ batchId, settlementHash, bankReference,
       settlement_channel: bankReference.startsWith('GC-') ? 'GCash Automated Disbursement' : 'Landbank Link.BizPortal',
       reconciled_at: new Date().toISOString(),
       officer: approvedByOfficer || 'City Treasurer / Authorized Disbursing Officer',
-      updated_scholar_ledgers: affectedRecords || 1
+      updated_scholar_ledgers: affectedRecords
     },
     status: 'SETTLED_AND_LIQUIDATED'
   };
@@ -359,6 +634,12 @@ module.exports = {
   getIntegrationCatalog,
   verifyCitizen,
   verifySocialWelfareStatus,
+  getReleasedDisbursementsForTreasury,
+  pushDisbursementToTreasury,
+  getDrawdownsForTreasury,
+  pushDrawdownToTreasury,
+  fetchTreasurySefSummary,
+  verifyRptStanding,
   reconcileTreasuryPayout,
   receiveDrrmAlert,
   getRecentInteropLogs,

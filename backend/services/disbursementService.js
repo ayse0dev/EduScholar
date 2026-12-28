@@ -1,5 +1,6 @@
 const { pool } = require('../config/db');
 const { ensureDisbursementTable } = require('../models/disbursementModel');
+const interopService = require('./interopService');
 
 class PayoutError extends Error {
   constructor(message, status = 400) {
@@ -144,7 +145,13 @@ async function transitionWithClient(client, disbursementId, to, actor, { notes, 
   return updated;
 }
 
-const transition = (disbursementId, to, actor, opts) => withTx((client) => transitionWithClient(client, disbursementId, to, actor, opts));
+const transition = async (disbursementId, to, actor, opts) => {
+  const updated = await withTx((client) => transitionWithClient(client, disbursementId, to, actor, opts));
+  if (updated && updated.status === 'RELEASED') {
+    await interopService.pushDisbursementToTreasury(updated).catch(() => undefined);
+  }
+  return updated;
+};
 
 async function pendingWorkStudyHours() {
   await ensureDisbursementTable();
@@ -218,7 +225,7 @@ async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
   const scholar = await findScholar(scholarKey);
   if (!scholar) return null;
 
-  return withTx(async (client) => {
+  const updated = await withTx(async (client) => {
     const existing = await findTermDisbursement(client, scholar);
 
     if (disbursementStatus === 'Approved for Payout' || disbursementStatus === 'Authorized') {
@@ -282,6 +289,11 @@ async function syncFromRegistry(scholarKey, disbursementStatus, actor) {
     }
     return existing;
   });
+
+  if (updated && updated.status === 'RELEASED') {
+    await interopService.pushDisbursementToTreasury(updated).catch(() => undefined);
+  }
+  return updated;
 }
 
 async function list({ status, type, search } = {}) {
