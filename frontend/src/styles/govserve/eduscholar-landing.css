@@ -254,25 +254,13 @@
   z-index: 1;
 }
 .landing-cartoon-wrap {
-  width: min(520px, 100%);
-  aspect-ratio: 600 / 440;
-  filter: drop-shadow(0 24px 44px rgba(15, 44, 89, 0.14));
-}
-:root[data-theme="dark"] .landing-cartoon-wrap {
-  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.45));
+  width: min(580px, 100%);
+  aspect-ratio: 640 / 440;
 }
 .landing-cartoon-svg {
   display: block;
   width: 100%;
   height: 100%;
-}
-.landing-cartoon-frame {
-  fill: var(--surface);
-}
-.landing-cartoon-stroke {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 2;
 }
 
 /* 4-column Quick-Action Dock using GovServe surface/line tokens */
