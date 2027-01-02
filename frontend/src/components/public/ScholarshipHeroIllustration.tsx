@@ -13,7 +13,7 @@ export const ScholarshipHeroIllustration: React.FC<{ className?: string }> = ({ 
       aria-label="Illustration of a Quezon City scholarship campus building, graduation cap, books, and scholars under a sunny sky"
     >
       <svg
-        viewBox="0 0 640 440"
+        viewBox="28 24 584 394"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="landing-cartoon-svg"

@@ -202,7 +202,7 @@ export const LandingPage: React.FC = () => {
           });
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       alive = false;
     };
@@ -379,14 +379,6 @@ export const LandingPage: React.FC = () => {
                 <Link to="/e-scholar">E-SCHOLAR Hub</Link>
                 <Link to="/bursary-programs">{L('Bursaries', 'Mga Bursary')}</Link>
                 <Link to="/scholar-eguide">{L('Scholar E-Guide', 'Gabay ng Iskolar')}</Link>
-              </div>
-
-              <div className="landing-trust-row">
-                <Link className="landing-trust-mark" to="/privacy">
-                  <span className="landing-trust-dot" /> {L('Your data is protected under RA 10173', 'Protektado ang iyong datos sa ilalim ng RA 10173')}
-                </Link>
-                <span className="landing-trust-separator" />
-                <span className="muted small">{L('For Quezon City residents', 'Para sa mga residente ng Lungsod Quezon')}</span>
               </div>
             </div>
 
