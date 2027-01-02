@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Bell, CalendarDays, MapPin, MessageCircleQuestion, Newspaper, Rocket, Trophy, Users, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Bell, CalendarDays, Globe, MapPin, Megaphone, MessageCircleQuestion, Newspaper, Phone, Rocket, Trophy, Users, type LucideIcon } from 'lucide-react';
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicPageHero } from '../../components/public/PublicPageHero';
 import { PublicFooter } from '../../components/layout/PublicFooter';
@@ -128,6 +128,40 @@ export function NewsroomPage() {
     update: L('No system updates posted yet.', 'Wala pang naka-post na update sa sistema.'),
   };
 
+  const CHANNELS = [
+    {
+      href: 'https://www.facebook.com/share/1AibfJmCmh/',
+      external: true,
+      icon: Megaphone,
+      title: L('QC Campus Aid Hub on Facebook', 'QC Campus Aid Hub sa Facebook'),
+      body: L(
+        'Official announcements, application opening dates and community live Q&A sessions.',
+        'Mga opisyal na anunsyo, petsa ng pagbubukas ng aplikasyon at community live Q&A.',
+      ),
+      more: L('Follow the page', 'I-follow ang page'),
+    },
+    {
+      to: '/campus-aid-hub',
+      icon: Globe,
+      title: 'QC Campus Aid Hub',
+      body: L(
+        'Check official new applicant and renewal requirements, schedules, and disbursement information.',
+        'Tingnan ang opisyal na requirements para sa bago at renewal, iskedyul, at impormasyon sa disbursement.',
+      ),
+      more: L('View requirements', 'Tingnan ang requirements'),
+    },
+    {
+      href: 'tel:122',
+      icon: Phone,
+      title: L('Call Helpline 122', 'Tumawag sa Helpline 122'),
+      body: L(
+        'Talk to City Hall assistance officers about scholarship inquiries, follow-ups and urgent concerns.',
+        'Makipag-usap sa mga officer ng City Hall para sa mga tanong, follow-up at agarang concern sa iskolarship.',
+      ),
+      more: L('Call 122', 'Tumawag sa 122'),
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[var(--surface-2)] text-[var(--ink)] font-sans transition-colors duration-200 flex flex-col gs-particle-page">
       <InteractiveBackground />
@@ -210,6 +244,52 @@ export function NewsroomPage() {
             description={L('Official notices on application periods, deadlines, payouts and schedule changes. Newest first.', 'Opisyal na abiso tungkol sa aplikasyon, deadline, payout at pagbabago ng iskedyul. Pinakabago muna.')}
           />
         )}
+
+        <section aria-label={L('Announcements and support', 'Mga anunsyo at suporta')} className="space-y-4">
+          <div className="landing-section-heading">
+            <span className="section-eyebrow">{L('Stay updated', 'Manatiling updated')}</span>
+            <h2 className="m-0 font-heading font-bold text-xl sm:text-2xl text-[var(--heading)]">
+              {L('Announcements and support', 'Mga anunsyo at suporta')}
+            </h2>
+            <p className="m-0 mt-1 text-sm text-[var(--ink-soft)]">
+              {L('The latest on application periods, requirements and deadlines.', 'Pinakabagong balita sa petsa ng aplikasyon, mga kailangan at deadline.')}
+            </p>
+          </div>
+          <div className="landing-feature-grid">
+            {CHANNELS.map(({ to, href, external, icon: Icon, title, body, more }, i) => {
+              const inner = (
+                <>
+                  <div className="landing-feature-top">
+                    <span className="landing-feature-number">0{i + 1}</span>
+                    <span className="portal-tab-icon">
+                      <Icon size={20} />
+                    </span>
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                  <span className="landing-feature-more">
+                    {more} <ArrowUpRight size={15} />
+                  </span>
+                  <span className="landing-feature-line" />
+                </>
+              );
+              return to ? (
+                <Link className="landing-feature-card" to={to} key={title}>
+                  {inner}
+                </Link>
+              ) : (
+                <a
+                  className="landing-feature-card"
+                  href={href}
+                  key={title}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {inner}
+                </a>
+              );
+            })}
+          </div>
+        </section>
 
         <section aria-label={L('Stay updated', 'Manatiling updated')} className="grid gap-4 sm:grid-cols-2">
           <div className="flex gap-3 rounded-[var(--gs-radius)] border border-[var(--line)] bg-[var(--surface)] p-4">
