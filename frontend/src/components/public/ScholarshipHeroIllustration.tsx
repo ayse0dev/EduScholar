@@ -1,284 +1,348 @@
 import React from 'react';
 
 /**
- * Large, open flat-vector Education & Scholarship illustration modeled after GovServe DRRM's
- * composition: tall landmark on the left, modern Scholarship Center with waving PH flag,
- * scholar shuttle, students receiving grants, and feathered horizon that tucks behind the dock.
+ * Editorial flat-vector Education & Scholarship illustration inspired by the GovServe
+ * Quezon City landmark aesthetic: crisp arched sky dome, distant hills & campus skyline,
+ * towering faceted Scholarship Monument crowned with golden academic torches & PH flag,
+ * shaded trees, pointed foreground leaves, and a stylized QC Scholar Shuttle + scholars.
  */
 export const ScholarshipHeroIllustration: React.FC<{ className?: string }> = ({ className = '' }) => {
   return (
     <div
       className={`landing-cartoon-wrap ${className}`}
       role="img"
-      aria-label="Illustration of the Quezon City Scholarship Center with Philippine flag, academic clock tower, campus shuttle, and students receiving scholarship awards"
+      aria-label="Editorial vector illustration of a monumental Quezon City Education and Scholarship Hall with golden academic torches, Philippine flag, campus trees, and scholar shuttle"
     >
       <svg
-        viewBox="0 0 760 470"
+        viewBox="0 0 820 500"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="landing-cartoon-svg"
       >
         <defs>
-          {/* Large arched sky dome behind the center */}
-          <radialGradient id="eduDomeSky" cx="52%" cy="62%" r="48%">
-            <stop offset="0%" stopColor="#9ed0fc" stopOpacity="0.92" />
-            <stop offset="68%" stopColor="#c9e5ff" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#e8f3ff" stopOpacity="0" />
-          </radialGradient>
+          {/* Crisp editorial sky dome gradient */}
+          <linearGradient id="edSkyDome" x1="410" y1="68" x2="410" y2="395" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8cc4fa" />
+            <stop offset="55%" stopColor="#b9dcfa" />
+            <stop offset="100%" stopColor="#dff0fe" />
+          </linearGradient>
 
-          {/* Horizontal edge feather mask so left/right edges dissolve smoothly into the hero */}
-          <linearGradient id="eduEdgeFadeX" x1="0" y1="0" x2="760" y2="0" gradientUnits="userSpaceOnUse">
+          {/* Subtle horizontal feather only at far outer edges so the dome stays crisp */}
+          <linearGradient id="edFadeX" x1="0" y1="0" x2="820" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
-            <stop offset="8%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="92%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="6%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="94%" stopColor="#ffffff" stopOpacity="1" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
-
-          <mask id="eduHorizonMask">
-            <rect x="0" y="0" width="760" height="470" fill="url(#eduEdgeFadeX)" />
+          <mask id="edOuterMask">
+            <rect x="0" y="0" width="820" height="500" fill="url(#edFadeX)" />
           </mask>
 
-          <linearGradient id="eduSunGrad" x1="510" y1="115" x2="600" y2="225" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#fde047" />
-            <stop offset="100%" stopColor="#f59e0b" />
+          <linearGradient id="edSun" x1="560" y1="110" x2="640" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#ffe066" />
+            <stop offset="100%" stopColor="#f7b731" />
           </linearGradient>
 
-          <linearGradient id="eduLawnGrad" x1="380" y1="318" x2="380" y2="370" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#a7d792" />
-            <stop offset="100%" stopColor="#77be66" />
+          <linearGradient id="edLawn" x1="410" y1="366" x2="410" y2="412" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8cd470" />
+            <stop offset="100%" stopColor="#58ab54" />
           </linearGradient>
 
-          <linearGradient id="eduRoadGrad" x1="380" y1="364" x2="380" y2="418" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#52647a" />
-            <stop offset="100%" stopColor="#3c4c60" />
+          <linearGradient id="edRoad" x1="410" y1="406" x2="410" y2="460" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#3b5e82" />
+            <stop offset="100%" stopColor="#264563" />
           </linearGradient>
 
-          <linearGradient id="eduShuttleGrad" x1="175" y1="318" x2="335" y2="384" gradientUnits="userSpaceOnUse">
+          <linearGradient id="edStoneLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#fffdf7" />
+            <stop offset="100%" stopColor="#ede7da" />
+          </linearGradient>
+
+          <linearGradient id="edGoldTorch" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#fbbf24" />
             <stop offset="100%" stopColor="#d97706" />
           </linearGradient>
+
+          <linearGradient id="edShuttleBody" x1="210" y1="358" x2="385" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#f97316" />
+            <stop offset="100%" stopColor="#dc2626" />
+          </linearGradient>
         </defs>
 
-        <g mask="url(#eduHorizonMask)">
-          {/* Soft Sky Dome */}
-          <path d="M125 335 C125 170 245 78 395 78 C545 78 655 170 655 335 Z" fill="url(#eduDomeSky)" />
+        <g mask="url(#edOuterMask)">
+          {/* ===== SEMI-CIRCULAR SKY DOME ===== */}
+          <path d="M136 408 C136 205 262 72 430 72 C598 72 724 205 724 408 Z" fill="url(#edSkyDome)" />
 
-          {/* Big Warm Golden Sun peeking behind upper-right of the building */}
-          <circle cx="536" cy="176" r="64" fill="url(#eduSunGrad)" />
+          {/* Distant Soft Mountain / Ridge Silhouette inside dome */}
+          <path
+            d="M148 366 L265 288 L358 334 L506 238 L675 338 L718 366 Z"
+            fill="#a7d0f4"
+            opacity="0.55"
+          />
 
-          {/* Soft Skyline Silhouettes */}
-          <g fill="#b4cce4" opacity="0.72">
-            <rect x="148" y="216" width="32" height="118" rx="3" />
-            <rect x="186" y="246" width="24" height="88" rx="3" />
-            <rect x="216" y="198" width="36" height="136" rx="3" />
-            <rect x="530" y="206" width="34" height="128" rx="3" />
-            <rect x="570" y="178" width="40" height="156" rx="3" />
-            <rect x="616" y="226" width="30" height="108" rx="3" />
-          </g>
-          {/* Skyline Window Grid */}
-          <g fill="#e3effc" opacity="0.88">
-            <rect x="223" y="210" width="7" height="9" rx="1" />
-            <rect x="237" y="210" width="7" height="9" rx="1" />
-            <rect x="223" y="226" width="7" height="9" rx="1" />
-            <rect x="237" y="226" width="7" height="9" rx="1" />
-            <rect x="578" y="192" width="8" height="10" rx="1" />
-            <rect x="594" y="192" width="8" height="10" rx="1" />
-            <rect x="578" y="210" width="8" height="10" rx="1" />
-            <rect x="594" y="210" width="8" height="10" rx="1" />
-            <rect x="578" y="228" width="8" height="10" rx="1" />
-            <rect x="594" y="228" width="8" height="10" rx="1" />
-          </g>
+          {/* Big Golden Sun behind right towers */}
+          <circle cx="578" cy="178" r="68" fill="url(#edSun)" />
 
-          {/* Fluffy Clouds */}
-          <g fill="#ffffff" fillOpacity="0.95">
-            <path d="M84 188c0-10 8-18 18-18 3.2 0 6.2.8 8.8 2.2C115 162 124 156 135 156c14 0 25.5 11 26 24.8 8.4 1.3 14.8 8.6 14.8 17.4 0 9.8-7.9 17.8-17.8 17.8H102c-9.9 0-18-8-18-18z" />
-            <path d="M270 132c0-6.5 5.2-11.8 11.8-11.8 2.1 0 4 .5 5.8 1.5 2.7-6 8.8-10.2 15.8-10.2 9.4 0 17.2 7.4 17.6 16.8 5.8.9 10.2 5.9 10.2 12 0 6.7-5.4 12.2-12.2 12.2h-37c-6.6 0-12-5.4-12-12z" />
-            <path d="M585 166c0-7.5 6-13.5 13.5-13.5 2.4 0 4.6.6 6.5 1.7 3-6.8 9.8-11.5 17.7-11.5 10.6 0 19.3 8.4 19.7 18.9 6.5 1 11.4 6.6 11.4 13.4 0 7.5-6.1 13.5-13.6 13.5h-41.7c-7.5 0-13.5-6-13.5-13.5z" />
-          </g>
-
-          {/* Flying Birds */}
-          <g stroke="#1e3a5f" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.82">
-            <path d="M276 96c4.5-5.5 10.5-5.5 15 0 4.5-5.5 10.5-5.5 15 0" />
-            <path d="M322 108c4-4.5 9-4.5 13 0 4-4.5 9-4.5 13 0" />
-            <path d="M612 96c4.5-5.5 10.5-5.5 15 0 4.5-5.5 10.5-5.5 15 0" />
-          </g>
-
-          {/* ===== LEFT LANDMARK: ACADEMIC CLOCK & BEACON TOWER (balances DRRM tower) ===== */}
-          <g transform="translate(154, 114)">
-            {/* Tower Beacon Waves (Digital E-Scholar Hub signal) */}
-            <circle cx="38" cy="14" r="6" fill="#1870d5" />
-            <path d="M23 4 C16 10 16 18 23 24" stroke="#1870d5" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M14 -3 C4 7 4 21 14 31" stroke="#3b82f6" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M53 4 C60 10 60 18 53 24" stroke="#1870d5" strokeWidth="3.2" strokeLinecap="round" />
-            <path d="M62 -3 C72 7 72 21 62 31" stroke="#3b82f6" strokeWidth="3.2" strokeLinecap="round" />
-            {/* Tower Spire & Structure */}
-            <path d="M38 22 L12 222 M38 22 L64 222" stroke="#0f2c59" strokeWidth="4.5" strokeLinecap="round" />
-            <path d="M32 64 H44 M27 98 H49 M22 136 H54 M17 176 H59 M13 214 H63" stroke="#1870d5" strokeWidth="3" strokeLinecap="round" />
-            <path d="M32 64 L49 98 M44 64 L27 98 M27 98 L54 136 M49 98 L22 136 M22 136 L59 176 M54 136 L17 176 M17 176 L63 214 M59 176 L13 214" stroke="#1870d5" strokeWidth="2.4" />
-            {/* Clock Emblem inside Tower */}
-            <circle cx="38" cy="118" r="14" fill="#ffffff" stroke="#0f2c59" strokeWidth="3" />
-            <path d="M38 118 V110 M38 118 L44 118" stroke="#1870d5" strokeWidth="2.2" strokeLinecap="round" />
-          </g>
-
-          {/* ===== CENTERPIECE: MODERN QC SCHOLARSHIP CENTER ===== */}
-          {/* Flagpole & Waving Philippine Flag */}
-          <rect x="424" y="82" width="4" height="92" rx="2" fill="#64748b" />
-          <circle cx="426" cy="80" r="5.5" fill="#facc15" />
-          <g transform="translate(428, 86)">
-            <path d="M0 0 C22 -5 44 6 66 0 V42 C44 48 22 37 0 42 Z" fill="#ffffff" />
-            <path d="M0 0 C22 -5 44 6 66 0 V21 C44 27 22 16 0 21 Z" fill="#1d4ed8" />
-            <path d="M0 21 C22 16 44 27 66 21 V42 C44 48 22 37 0 42 Z" fill="#dc2626" />
-            <polygon points="0,0 28,21 0,42" fill="#ffffff" />
-            <circle cx="10" cy="21" r="4.5" fill="#facc15" />
-          </g>
-
-          {/* Upper Center Penthouse */}
-          <rect x="352" y="172" width="152" height="62" rx="4" fill="#f8fafc" />
-          <rect x="344" y="166" width="168" height="10" rx="3" fill="#1d4ed8" />
-          {/* Penthouse Windows + Scholar Crest Shield */}
-          <rect x="370" y="188" width="22" height="28" rx="3" fill="#60a5fa" />
-          <rect x="464" y="188" width="22" height="28" rx="3" fill="#60a5fa" />
-          <g transform="translate(428, 202)">
-            <path d="M-16 -14 H16 V2 C16 14 0 22 0 22 C0 22 -16 14 -16 2 Z" fill="#1870d5" />
-            {/* Graduation cap inside shield */}
-            <path d="M-10 -2 L0 -7 L10 -2 L0 3 Z" fill="#ffffff" />
-            <path d="M-5 1 V5 C-5 7 5 7 5 5 V1 L0 3.5 Z" fill="#dbeafe" />
-          </g>
-
-          {/* Main Scholarship Hall Body */}
-          <rect x="292" y="232" width="272" height="114" rx="4" fill="#ffffff" />
-          <rect x="282" y="226" width="292" height="11" rx="3" fill="#1d4ed8" />
-
-          {/* Classroom / Office Windows */}
-          <g fill="#7cb6fa">
-            <rect x="312" y="248" width="22" height="26" rx="2" />
-            <rect x="344" y="248" width="22" height="26" rx="2" />
-            <rect x="312" y="284" width="22" height="26" rx="2" />
-            <rect x="344" y="284" width="22" height="26" rx="2" />
-
-            <rect x="490" y="248" width="22" height="26" rx="2" />
-            <rect x="522" y="248" width="22" height="26" rx="2" />
-            <rect x="490" y="284" width="22" height="26" rx="2" />
-            <rect x="522" y="284" width="22" height="26" rx="2" />
-          </g>
-          {/* Window Highlights */}
-          <g fill="#dbeafe" opacity="0.8">
-            <rect x="316" y="252" width="6" height="18" rx="1" />
-            <rect x="348" y="252" width="6" height="18" rx="1" />
-            <rect x="494" y="252" width="6" height="18" rx="1" />
-            <rect x="526" y="252" width="6" height="18" rx="1" />
-          </g>
-
-          {/* Warm Amber Entrance Awning & Glass Double Doors */}
-          <path d="M376 266 L384 252 H472 L480 266 Z" fill="#f59e0b" />
-          <rect x="390" y="266" width="76" height="72" fill="#0f2c59" />
-          <rect x="396" y="272" width="30" height="66" rx="2" fill="#60a5fa" />
-          <rect x="430" y="272" width="30" height="66" rx="2" fill="#60a5fa" />
-          <rect x="380" y="338" width="96" height="8" rx="2" fill="#cbd5e1" />
-
-          {/* Green Campus Lawn Strip */}
-          <rect x="0" y="324" width="760" height="46" fill="url(#eduLawnGrad)" />
-
-          {/* Campus Trees Left & Right */}
+          {/* Flat-Bottomed Editorial Clouds (left extends cleanly past the dome edge) */}
           <g>
-            {/* Left Trees */}
-            <rect x="92" y="294" width="6" height="42" fill="#78350f" />
-            <circle cx="95" cy="274" r="30" fill="#4aa366" />
-            <circle cx="88" cy="268" r="18" fill="#6bc484" />
+            {/* Left overlapping cloud */}
+            <path
+              d="M66 218 H222 C222 204 210 194 196 194 C191 194 186 195.5 182 198 C176 181 160 169 141 169 C119 169 101 185 98 206 C81 206 66 211 66 218 Z"
+              fill="#ffffff"
+            />
+            <path d="M66 218 H222 C220 222 214 224 206 224 H80 C72 224 67 221 66 218 Z" fill="#dbeafe" opacity="0.85" />
 
-            <rect x="136" y="302" width="5" height="36" fill="#78350f" />
-            <circle cx="138" cy="288" r="24" fill="#3d8b56" />
+            {/* Lower-left small cloud */}
+            <path
+              d="M136 266 H244 C244 256 235 248 224 248 C220 248 216 249.5 213 251.5 C208 239 196 230 182 230 C166 230 153 242 151 257 C142 257 136 261 136 266 Z"
+              fill="#ffffff"
+              opacity="0.92"
+            />
 
-            <rect x="174" y="306" width="5" height="32" fill="#78350f" />
-            <circle cx="176" cy="296" r="20" fill="#5eb978" />
+            {/* Right cloud cutting across lower sun */}
+            <path
+              d="M524 234 H696 C696 220 684 210 670 210 C665 210 660 211.5 656 214 C649 194 630 180 607 180 C582 180 562 198 559 221 C540 221 524 226 524 234 Z"
+              fill="#ffffff"
+            />
+          </g>
+
+          {/* Stylized Editorial Campus & City Skyline */}
+          <g fill="#95bfe7" opacity="0.72">
+            {/* Left cluster */}
+            <rect x="172" y="290" width="32" height="82" rx="2" />
+            <rect x="210" y="254" width="36" height="118" rx="2" />
+            <rect x="252" y="276" width="26" height="96" rx="2" />
+            <rect x="284" y="242" width="34" height="130" rx="2" />
+            {/* Right cluster */}
+            <rect x="536" y="264" width="32" height="108" rx="2" />
+            <rect x="574" y="236" width="38" height="136" rx="2" />
+            <rect x="618" y="270" width="32" height="102" rx="2" />
+            <rect x="656" y="298" width="26" height="74" rx="2" />
+          </g>
+          {/* Crisp Skyline Windows */}
+          <g fill="#dbeafe" opacity="0.85">
+            <rect x="218" y="264" width="6" height="8" rx="1" />
+            <rect x="231" y="264" width="6" height="8" rx="1" />
+            <rect x="218" y="280" width="6" height="8" rx="1" />
+            <rect x="231" y="280" width="6" height="8" rx="1" />
+            <rect x="292" y="252" width="6" height="8" rx="1" />
+            <rect x="305" y="252" width="6" height="8" rx="1" />
+            <rect x="292" y="268" width="6" height="8" rx="1" />
+            <rect x="305" y="268" width="6" height="8" rx="1" />
+
+            <rect x="583" y="248" width="7" height="9" rx="1" />
+            <rect x="598" y="248" width="7" height="9" rx="1" />
+            <rect x="583" y="266" width="7" height="9" rx="1" />
+            <rect x="598" y="266" width="7" height="9" rx="1" />
+            <rect x="583" y="284" width="7" height="9" rx="1" />
+            <rect x="598" y="284" width="7" height="9" rx="1" />
+          </g>
+
+          {/* Crisp Flying V-Birds */}
+          <g stroke="#244a6e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <path d="M276 142 C281 136 286 138 289 144 C293 137 299 135 305 140" />
+            <path d="M312 118 C316 113 320 115 322 120 C325 114 330 112 335 116" />
+            <path d="M318 156 C321 152 325 153 327 157 C330 152 334 151 338 154" />
+            <path d="M582 96 C587 90 593 92 596 98 C600 91 607 89 613 94" />
+          </g>
+
+          {/* ===== CENTERPIECE: MONUMENTAL QC EDUCATION & SCHOLARSHIP HALL (3-Pylon Landmark Vibe) ===== */}
+          <g>
+            {/* Left Academic Pylon */}
+            <g transform="translate(332, 92)">
+              {/* Golden Winged Wisdom / Scholar Torch Finial */}
+              <path d="M18 0 L24 22 L30 0 L38 6 L34 32 H14 L10 6 Z" fill="url(#edGoldTorch)" />
+              <circle cx="24" cy="10" r="5" fill="#fde047" />
+              {/* Tapered Cream Stone Shaft */}
+              <polygon points="8,32 40,32 46,232 2,232" fill="url(#edStoneLight)" />
+              <polygon points="24,32 40,32 46,232 24,232" fill="#e5dfd2" />
+              {/* Vertical Architectural Flutes */}
+              <path d="M15 44 V224 M24 44 V224 M33 44 V224" stroke="#cfc7b8" strokeWidth="1.8" />
+              {/* Horizontal Stone Bands */}
+              <rect x="6" y="88" width="36" height="5" fill="#d8d1c3" />
+              <rect x="5" y="138" width="38" height="5" fill="#d8d1c3" />
+            </g>
+
+            {/* Right Academic Pylon */}
+            <g transform="translate(466, 92)">
+              <path d="M18 0 L24 22 L30 0 L38 6 L34 32 H14 L10 6 Z" fill="url(#edGoldTorch)" />
+              <circle cx="24" cy="10" r="5" fill="#fde047" />
+              <polygon points="8,32 40,32 46,232 2,232" fill="url(#edStoneLight)" />
+              <polygon points="24,32 40,32 46,232 24,232" fill="#e5dfd2" />
+              <path d="M15 44 V224 M24 44 V224 M33 44 V224" stroke="#cfc7b8" strokeWidth="1.8" />
+              <rect x="6" y="88" width="36" height="5" fill="#d8d1c3" />
+              <rect x="5" y="138" width="38" height="5" fill="#d8d1c3" />
+            </g>
+
+            {/* Center Tallest Academic Pylon (with Graduation Cap Emblem + PH Flag) */}
+            <g transform="translate(396, 68)">
+              {/* Tall Golden Scholar Crest & Laurel Finial */}
+              <path d="M21 0 L27 24 L33 0 L43 8 L38 36 H16 L11 8 Z" fill="url(#edGoldTorch)" />
+              <circle cx="27" cy="11" r="6" fill="#fde047" />
+              {/* Tapered Cream Stone Shaft */}
+              <polygon points="8,36 46,36 53,248 1,248" fill="#fffdf8" />
+              <polygon points="27,36 46,36 53,248 27,248" fill="#ebe5d8" />
+              <path d="M17 48 V240 M27 48 V240 M37 48 V240" stroke="#d5cdbf" strokeWidth="1.8" />
+              <rect x="6" y="96" width="42" height="5" fill="#d8d1c3" />
+              <rect x="4" y="148" width="46" height="5" fill="#d8d1c3" />
+
+              {/* Iconic Graduation Cap Crest Above Flag */}
+              <g transform="translate(27, 68)">
+                <path d="M-16 0 L0 -8 L16 0 L0 8 Z" fill="#0f2c59" />
+                <path d="M-8 4 V9 C-8 12 8 12 8 9 V4 L0 8 Z" fill="#1870d5" />
+                <path d="M13 1 V11" stroke="#f59e0b" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="13" cy="12" r="2" fill="#f59e0b" />
+              </g>
+
+              {/* Vertical Philippine Flag Banner Centered on Monument */}
+              <g transform="translate(13, 108)">
+                <polygon points="0,0 28,0 28,96 14,82 0,96" fill="#ffffff" />
+                <polygon points="0,0 14,0 14,82 0,96" fill="#1d4ed8" />
+                <polygon points="14,0 28,0 28,96 14,82" fill="#dc2626" />
+                <polygon points="0,0 28,0 14,32" fill="#ffffff" />
+                <circle cx="14" cy="14" r="4.5" fill="#facc15" />
+              </g>
+            </g>
+
+            {/* Monumental Stepped Campus Base & Portico */}
+            {/* Curved Side Academic Wings */}
+            <path d="M294 316 L350 300 V356 H294 Z" fill="#4f6d8f" />
+            <path d="M552 316 L496 300 V356 H552 Z" fill="#3a5678" />
+            <path d="M294 316 L350 300 V308 L294 324 Z" fill="#9fb7d0" />
+            <path d="M552 316 L496 300 V308 L552 324 Z" fill="#829ebb" />
+
+            {/* Central Stone Portico & Grand Entrance */}
+            <polygon points="354,288 492,288 504,358 342,358" fill="#efe9dc" />
+            <polygon points="423,288 492,288 504,358 423,358" fill="#dfd7c6" />
+            {/* Inner Archway Frame */}
+            <rect x="378" y="302" width="90" height="56" rx="2" fill="#f8f4eb" stroke="#c8bfae" strokeWidth="2" />
+            <rect x="394" y="314" width="58" height="44" fill="#143258" />
+            {/* Steps */}
+            <rect x="330" y="356" width="186" height="7" fill="#e5dfd2" />
+            <rect x="316" y="363" width="214" height="8" fill="#cbc3b4" />
+          </g>
+
+          {/* ===== GRASS LAWN & SHADED MULTI-TONE TREES ===== */}
+          <rect x="44" y="368" width="732" height="42" fill="url(#edLawn)" />
+
+          {/* Left Trees (Darker back canopy + brighter front highlight + slim dark trunks) */}
+          <g>
+            {/* Far left */}
+            <rect x="148" y="330" width="6" height="44" fill="#1e463a" />
+            <circle cx="151" cy="306" r="34" fill="#2d7a55" />
+            <circle cx="144" cy="298" r="22" fill="#59b874" />
+
+            {/* Mid left 1 */}
+            <rect x="206" y="318" width="7" height="58" fill="#1e463a" />
+            <circle cx="209" cy="294" r="38" fill="#3a9262" />
+            <circle cx="200" cy="286" r="25" fill="#6ac77d" />
+
+            {/* Mid left 2 */}
+            <rect x="266" y="328" width="6" height="46" fill="#1e463a" />
+            <circle cx="269" cy="308" r="30" fill="#2d7a55" />
+            <circle cx="262" cy="302" r="19" fill="#59b874" />
 
             {/* Right Trees */}
-            <rect x="652" y="294" width="6" height="44" fill="#78350f" />
-            <circle cx="655" cy="274" r="30" fill="#4aa366" />
-            <circle cx="648" cy="268" r="18" fill="#6bc484" />
+            <rect x="572" y="326" width="6" height="48" fill="#1e463a" />
+            <circle cx="575" cy="304" r="32" fill="#2d7a55" />
+            <circle cx="568" cy="298" r="20" fill="#59b874" />
 
-            <rect x="696" y="304" width="5" height="34" fill="#78350f" />
-            <circle cx="698" cy="292" r="22" fill="#3d8b56" />
+            <rect x="630" y="314" width="7" height="62" fill="#1e463a" />
+            <circle cx="633" cy="290" r="40" fill="#3a9262" />
+            <circle cx="624" cy="282" r="26" fill="#6ac77d" />
+
+            <rect x="688" y="332" width="6" height="42" fill="#1e463a" />
+            <circle cx="691" cy="312" r="30" fill="#26684a" />
           </g>
 
-          {/* Green Verified Scholar / Campus Signpost (echoing DRRM green badge sign) */}
-          <g transform="translate(592, 246)">
-            <rect x="20" y="38" width="5" height="58" fill="#475569" />
-            <rect x="0" y="0" width="44" height="44" rx="8" fill="#15803d" stroke="#ffffff" strokeWidth="2.5" />
-            {/* Graduation cap icon inside sign */}
-            <path d="M9 20 L22 13 L35 20 L22 27 Z" fill="#ffffff" />
-            <path d="M15 24 V30 C15 33 29 33 29 30 V24 L22 27.5 Z" fill="#dcfce7" />
-            <path d="M32 21 V30" stroke="#fde047" strokeWidth="2" strokeLinecap="round" />
-          </g>
+          {/* ===== CAMPUS ROAD ===== */}
+          <rect x="40" y="406" width="740" height="52" fill="url(#edRoad)" />
+          <path d="M56 432 H764" stroke="#85a8ca" strokeOpacity="0.55" strokeWidth="2.5" strokeDasharray="34 26" strokeLinecap="round" />
 
-          {/* Students & Scholarship Officer on Right Lawn */}
-          <g transform="translate(486, 294)">
-            {/* Officer / Coordinator with Gold Cap */}
-            <rect x="8" y="36" width="6" height="18" rx="3" fill="#0f2c59" />
-            <rect x="16" y="36" width="6" height="18" rx="3" fill="#0f2c59" />
-            <rect x="6" y="16" width="18" height="22" rx="6" fill="#f97316" />
-            <circle cx="15" cy="8" r="7.5" fill="#fed7aa" />
-            <path d="M7 6 H23 L21 2 H9 Z" fill="#facc15" />
-
-            {/* Stack of Scholarship Kits / Books */}
-            <rect x="28" y="36" width="18" height="12" rx="2" fill="#d97706" />
-            <rect x="48" y="36" width="18" height="12" rx="2" fill="#f59e0b" />
-            <rect x="38" y="23" width="18" height="12" rx="2" fill="#fbbf24" />
-
-            {/* Two Smiling Scholars */}
-            <g transform="translate(76, 4)">
-              <rect x="6" y="32" width="5" height="18" rx="2.5" fill="#1e293b" />
-              <rect x="14" y="32" width="5" height="18" rx="2.5" fill="#1e293b" />
-              <rect x="4" y="13" width="17" height="21" rx="6" fill="#6366f1" />
-              <circle cx="12.5" cy="6" r="7" fill="#a16207" />
-              {/* Tiny grad cap */}
-              <path d="M4 1 L12.5 -3 L21 1 L12.5 5 Z" fill="#0f2c59" />
+          {/* ===== FOREGROUND SCHOLAR SHUTTLE & SCHOLARS WITH BOOKS/GRAD CAPS ===== */}
+          {/* Stylized Editorial QC Scholar Shuttle (matching the jeepney energy & crisp proportions) */}
+          <g transform="translate(238, 352)">
+            <ellipse cx="86" cy="70" rx="82" ry="6" fill="#12273c" fillOpacity="0.35" />
+            {/* Roof Rack + Tiny Mortarboard Crest */}
+            <rect x="14" y="6" width="114" height="7" rx="3.5" fill="#fef3c7" />
+            <g transform="translate(68, 2)">
+              <path d="M-12 2 L0 -3 L12 2 L0 7 Z" fill="#0f2c59" />
+              <rect x="-6" y="4" width="12" height="4" rx="1" fill="#1870d5" />
             </g>
-            <g transform="translate(100, 14)">
-              <rect x="4" y="24" width="4.5" height="14" rx="2.2" fill="#1e293b" />
-              <rect x="11" y="24" width="4.5" height="14" rx="2.2" fill="#1e293b" />
-              <rect x="3" y="10" width="14" height="16" rx="5" fill="#ec4899" />
-              <circle cx="10" cy="4.5" r="5.5" fill="#a16207" />
+            {/* Main Cab & Body */}
+            <path
+              d="M8 20 C8 14 13 11 19 11 H134 C142 11 148 15 152 22 L166 44 C170 49 172 54 172 59 V63 C172 67 169 69 164 69 H14 C10 69 8 66 8 61 Z"
+              fill="url(#edShuttleBody)"
+            />
+            {/* Yellow & White Signature Stripes */}
+            <rect x="8" y="47" width="164" height="6" fill="#fbbf24" />
+            <rect x="8" y="55" width="164" height="4" fill="#fef08a" />
+            {/* Passenger Windows */}
+            <g fill="#dff0fe">
+              <rect x="16" y="18" width="18" height="17" rx="2" />
+              <rect x="38" y="18" width="18" height="17" rx="2" />
+              <rect x="60" y="18" width="18" height="17" rx="2" />
+              <rect x="82" y="18" width="18" height="17" rx="2" />
+              <rect x="104" y="18" width="18" height="17" rx="2" />
+              <path d="M126 18 H141 L151 35 H126 Z" />
             </g>
-          </g>
-
-          {/* Horizontal Campus Road */}
-          <rect x="0" y="362" width="760" height="58" fill="url(#eduRoadGrad)" />
-          <path d="M18 392 H742" stroke="#cbd5e1" strokeOpacity="0.7" strokeWidth="3" strokeDasharray="24 22" strokeLinecap="round" />
-
-          {/* Foreground Dark Green Ground & Decorative Leaves (tucks under dock) */}
-          <rect x="0" y="414" width="760" height="56" fill="#14532d" />
-          <g fill="#22c55e" opacity="0.68">
-            <path d="M84 426 C68 408 58 392 70 384 C82 394 92 410 84 426 Z" />
-            <path d="M92 426 C94 404 106 390 118 394 C112 408 104 420 92 426 Z" />
-            <path d="M552 426 C538 408 532 392 544 386 C556 396 560 412 552 426 Z" />
-            <path d="M564 426 C566 404 578 390 590 394 C584 408 576 420 564 426 Z" />
-          </g>
-
-          {/* Vibrant QC SCHOLAR Campus Shuttle on Road */}
-          <g transform="translate(186, 314)">
-            <ellipse cx="82" cy="70" rx="78" ry="6" fill="#0f172a" fillOpacity="0.28" />
-            {/* Roof Light */}
-            <rect x="108" y="4" width="22" height="8" rx="4" fill="#38bdf8" />
-            {/* Body */}
-            <path d="M10 20 C10 14 15 10 21 10 H122 C131 10 138 14 143 22 L156 44 C159 48 160 53 160 58 V62 C160 66 157 68 152 68 H16 C12 68 10 65 10 60 Z" fill="url(#eduShuttleGrad)" />
-            {/* Civic Blue Stripe & Label */}
-            <rect x="10" y="48" width="150" height="8" fill="#1870d5" />
-            <text x="64" y="42" textAnchor="middle" fill="#ffffff" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="13" letterSpacing="1.2">
-              SCHOLAR
-            </text>
-            {/* Windows */}
-            <rect x="18" y="16" width="24" height="14" rx="3" fill="#e0f2fe" />
-            <rect x="47" y="16" width="24" height="14" rx="3" fill="#e0f2fe" />
-            <rect x="76" y="16" width="24" height="14" rx="3" fill="#e0f2fe" />
-            <path d="M106 16 H125 L136 30 H106 Z" fill="#e0f2fe" />
-            {/* Headlight */}
-            <rect x="152" y="54" width="8" height="6" rx="2" fill="#fef08a" />
+            {/* Front Bumper & Headlight */}
+            <rect x="164" y="51" width="9" height="6" rx="2" fill="#fef08a" />
+            <rect x="158" y="62" width="16" height="5" rx="2.5" fill="#e2e8f0" />
             {/* Wheels */}
-            <circle cx="44" cy="68" r="12" fill="#0f172a" stroke="#e2e8f0" strokeWidth="3" />
-            <circle cx="44" cy="68" r="4.5" fill="#cbd5e1" />
-            <circle cx="126" cy="68" r="12" fill="#0f172a" stroke="#e2e8f0" strokeWidth="3" />
-            <circle cx="126" cy="68" r="4.5" fill="#cbd5e1" />
+            <circle cx="42" cy="68" r="12" fill="#182436" stroke="#f8fafc" strokeWidth="3" />
+            <circle cx="42" cy="68" r="5" fill="#94a3b8" />
+            <circle cx="136" cy="68" r="12" fill="#182436" stroke="#f8fafc" strokeWidth="3" />
+            <circle cx="136" cy="68" r="5" fill="#94a3b8" />
+          </g>
+
+          {/* Right Plaza: Two Scholars Holding Diploma Scroll + Books & Oversized Scholarship Crest */}
+          <g transform="translate(466, 336)">
+            <ellipse cx="44" cy="70" rx="40" ry="5" fill="#12273c" fillOpacity="0.25" />
+            {/* Scholar 1 (Graduating student in blue toga/sash) */}
+            <rect x="10" y="42" width="6" height="24" rx="3" fill="#0f2c59" />
+            <rect x="20" y="42" width="6" height="24" rx="3" fill="#0f2c59" />
+            <rect x="7" y="18" width="22" height="26" rx="7" fill="#1870d5" />
+            <path d="M11 19 L25 41" stroke="#fbbf24" strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="18" cy="10" r="8" fill="#fed7aa" />
+            <path d="M7 4 L18 -1 L29 4 L18 9 Z" fill="#0f2c59" />
+            <path d="M27 5 V12" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" />
+            {/* Diploma scroll */}
+            <rect x="28" y="24" width="16" height="5" rx="2.5" transform="rotate(-22 28 24)" fill="#ffffff" />
+            <rect x="34" y="23" width="3" height="6" transform="rotate(-22 34 23)" fill="#f59e0b" />
+
+            {/* Stack of Books + Gold Verified Scholar Seal */}
+            <g transform="translate(52, 26)">
+              <rect x="0" y="28" width="52" height="11" rx="3" fill="#1d4ed8" />
+              <rect x="5" y="30" width="42" height="7" rx="1.5" fill="#eff6ff" />
+              <rect x="4" y="17" width="46" height="11" rx="3" fill="#059669" />
+              <rect x="9" y="19" width="36" height="7" rx="1.5" fill="#ecfdf5" />
+              <circle cx="48" cy="24" r="10" fill="#fbbf24" stroke="#ffffff" strokeWidth="2" />
+              <path d="M44 24 L47 27 L52.5 21.5" stroke="#0f2c59" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+          </g>
+
+          {/* ===== FOREGROUND DEEP EMERALD BUSHES & SHARP BOTANICAL LEAVES (Tucks behind dock) ===== */}
+          <g>
+            {/* Left bush cluster */}
+            <path d="M46 472 C52 424 94 398 144 406 C174 374 226 382 248 418 C272 412 296 428 300 472 Z" fill="#174d44" />
+            <path d="M72 472 C84 438 118 424 152 436 C172 412 214 418 228 450 L248 472 Z" fill="#206357" />
+            {/* Right bush cluster */}
+            <path d="M490 472 C504 426 544 412 574 426 C600 382 658 372 692 406 C734 396 768 424 776 472 Z" fill="#174d44" />
+            <path d="M524 472 C540 438 574 432 602 444 C626 410 676 414 700 448 L724 472 Z" fill="#206357" />
+
+            {/* Crisp Pointed Green Leaf Clusters */}
+            <g fill="#5cb86d">
+              {/* Left leaves */}
+              <path d="M188 458 C174 436 164 416 178 408 C190 420 198 440 188 458 Z" />
+              <path d="M196 458 C198 432 212 412 226 418 C218 436 208 450 196 458 Z" />
+              <path d="M174 462 C152 448 140 434 152 424 C166 432 178 446 174 462 Z" />
+
+              {/* Right leaves */}
+              <path d="M542 456 C528 434 518 414 532 406 C544 418 552 438 542 456 Z" />
+              <path d="M550 456 C552 430 566 410 580 416 C572 434 562 448 550 456 Z" />
+              <path d="M562 458 C578 444 592 432 600 442 C588 454 574 460 562 458 Z" />
+            </g>
           </g>
         </g>
       </svg>
