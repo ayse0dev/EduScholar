@@ -11,11 +11,7 @@ import { HUB_URL } from '../../config/site';
 import { ProgramsMenu } from './ProgramsMenu';
 import { programLinks } from './programLinks';
 
-interface PublicHeaderProps {
-  variant?: 'default' | 'citizen';
-}
-
-export function PublicHeader({ variant = 'default' }: PublicHeaderProps) {
+export function PublicHeader() {
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { isTagalog } = useLanguage();
@@ -90,11 +86,10 @@ export function PublicHeader({ variant = 'default' }: PublicHeaderProps) {
     { to: '/contact', label: L('Contact', 'Kontak') },
   ];
 
-  const isCitizen = variant === 'citizen';
   const moreActive = pathname === '/mobile-app' || pathname === '/campus-aid-hub';
 
   return (
-    <header className={`gs site-header${isCitizen ? ' is-citizen-header' : ''}`}>
+    <header className="gs site-header">
       <div ref={barRef} className="gs-container header-bar">
         <Link to="/" className="brand" aria-label="GOVSERVE Quezon City home">
           <span className="system-brand">
@@ -198,7 +193,7 @@ export function PublicHeader({ variant = 'default' }: PublicHeaderProps) {
           {user ? (
             <UserMenu dashboardLink />
           ) : (
-            <Link className={isCitizen ? 'btn citizen-signin-btn btn-sm' : 'btn btn-primary btn-sm'} to="/login">
+            <Link className="btn btn-primary btn-sm" to="/login">
               {L('Sign In', 'Mag-sign In')}
             </Link>
           )}

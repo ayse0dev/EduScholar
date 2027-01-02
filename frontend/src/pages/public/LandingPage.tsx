@@ -299,28 +299,28 @@ export const LandingPage: React.FC = () => {
       <InteractiveBackground />
       <ScrollMotion />
       <AIChatWidget />
-      <PublicHeader variant="citizen" />
+      <PublicHeader />
 
       <main id="main">
         <section className="landing-hero citizen-hero" data-scroll-skip>
-          <div className="gs-container citizen-hero-grid">
-            <div className="citizen-hero-copy landing-hero-gsap">
-              <div className="citizen-location-pill">
+          <div className="gs-container landing-hero-grid citizen-hero-grid">
+            <div className="landing-hero-copy landing-hero-gsap">
+              <span className="landing-kicker">
                 <svg className="citizen-flag-icon" viewBox="0 0 24 16" aria-hidden="true">
                   <rect width="24" height="8" fill="#0038a8" />
                   <rect y="8" width="24" height="8" fill="#ce1126" />
                   <polygon points="0,0 11,8 0,16" fill="#ffffff" />
                   <circle cx="4.2" cy="8" r="1.9" fill="#fcd116" />
                 </svg>
-                <span>{L('Quezon City, Philippines', 'Lungsod Quezon, Pilipinas')}</span>
-              </div>
+                {L('Quezon City Scholarship Program', 'Programa ng Iskolarship ng Lungsod Quezon')}
+              </span>
 
-              <h1 className="citizen-hero-title">
-                {L('Education & aid,', 'Edukasyon at tulong,')}
-                <span>{L('within reach.', 'abot-kamay mo.')}</span>
+              <h1>
+                {L('Education & scholarship', 'Edukasyon at iskolarship')}{' '}
+                <em>{L('within reach.', 'abot-kamay mo.')}</em>
               </h1>
 
-              <p className="citizen-hero-lead">
+              <p className="landing-hero-lead">
                 {L(
                   'Find requirements, apply for scholarships or track your grant with Quezon City’s education & scholarship portal.',
                   'Hanapin ang mga kailangan, mag-aplay ng iskolarship o subaybayan ang iyong grant sa portal ng Edukasyon at Iskolarship ng Lungsod Quezon.',
@@ -347,7 +347,7 @@ export const LandingPage: React.FC = () => {
                     placeholder={L('Search for a scholarship, bursary, or requirement', 'Maghanap ng iskolarship, bursary, o requirement')}
                     aria-label={L('Search for a scholarship, bursary, or requirement', 'Maghanap ng iskolarship, bursary, o requirement')}
                   />
-                  <button type="submit" className="citizen-search-btn">
+                  <button type="submit" className="btn btn-primary citizen-search-btn">
                     <span>{L('Search', 'Hanapin')}</span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </button>
@@ -374,11 +374,19 @@ export const LandingPage: React.FC = () => {
               </form>
 
               <div className="citizen-popular-row">
-                <span className="citizen-popular-label">{L('Popular', 'Sikat')}</span>
+                <span className="citizen-popular-label">{L('Popular:', 'Sikat:')}</span>
                 <Link to="/scholar-prog-available?category=tertiary">QC Excel Scholarship</Link>
                 <Link to="/e-scholar">E-SCHOLAR Hub</Link>
                 <Link to="/bursary-programs">{L('Bursaries', 'Mga Bursary')}</Link>
                 <Link to="/scholar-eguide">{L('Scholar E-Guide', 'Gabay ng Iskolar')}</Link>
+              </div>
+
+              <div className="landing-trust-row">
+                <Link className="landing-trust-mark" to="/privacy">
+                  <span className="landing-trust-dot" /> {L('Your data is protected under RA 10173', 'Protektado ang iyong datos sa ilalim ng RA 10173')}
+                </Link>
+                <span className="landing-trust-separator" />
+                <span className="muted small">{L('For Quezon City residents', 'Para sa mga residente ng Lungsod Quezon')}</span>
               </div>
             </div>
 
@@ -403,10 +411,8 @@ export const LandingPage: React.FC = () => {
               ))}
             </nav>
           </div>
-        </section>
 
-        <section className="landing-stats-band">
-          <div className="gs-container landing-stats">
+          <div className="gs-container landing-stats landing-hero-gsap">
             {[
               { value: stats.totalScholars, label: L('Scholars supported since 2019', 'Mga iskolar na natulungan mula 2019') },
               { value: stats.maxGrant, label: L('Maximum annual grant per scholar', 'Pinakamataas na taunang grant') },
