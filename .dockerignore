@@ -1,0 +1,43 @@
+# Dependencies
+**/node_modules
+node_modules
+
+# Build outputs
+**/dist
+build
+
+# Environment & secret files (never bake local env files into the image)
+**/.env
+**/.env.*
+!**/.env.example
+
+# VCS, IDE, and deployment metadata
+.git
+.gitignore
+.github
+.vercel
+.vscode
+.idea
+.agents
+.neon
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs
+
+# Large/non-runtime root assets, backups, and scratch directories
+*.apk
+*.zip
+/scratch
+/scratch Trenton
+/ID CAPSTONE MEMBERS
+/EduScholar Projects
+/EduScholar_UI_Template
+/dashboard-ui-template
+/govserve-ui-standard
+/Scholar ID
+/backend/scratch

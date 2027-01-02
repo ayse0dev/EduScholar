@@ -16,7 +16,7 @@ import {
   PenLine,
   type LucideIcon,
 } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { useAuth } from '../../context/AuthContext';
@@ -348,7 +348,21 @@ export const ScholarProgAvailablePage: React.FC = () => {
   const [eservicesOpen, setEservicesOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
-  const [activeCategoryId, setActiveCategoryId] = useState<string>(SCHOLARSHIP_DATA[0].id);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeCategoryId = React.useMemo(() => {
+    const cat = (searchParams.get('category') || '').toLowerCase();
+    const q = (searchParams.get('q') || '').toLowerCase();
+    if (cat && SCHOLARSHIP_DATA.some((c) => c.id === cat)) return cat;
+    if (q) {
+      const matched = SCHOLARSHIP_DATA.find((c) => {
+        const hay = `${c.title} ${c.shortTitle} ${c.summary} ${c.subCategories.map((s) => s.title).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      if (matched) return matched.id;
+    }
+    return SCHOLARSHIP_DATA[0].id;
+  }, [searchParams]);
+  const setActiveCategoryId = (id: string) => setSearchParams({ category: id }, { replace: true });
   const activeCategory = SCHOLARSHIP_DATA.find((c) => c.id === activeCategoryId) ?? SCHOLARSHIP_DATA[0];
   const [blockedModalOpen, setBlockedModalOpen] = useState(false);
 

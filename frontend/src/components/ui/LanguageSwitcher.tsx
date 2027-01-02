@@ -6,7 +6,7 @@ import { cn } from '../../utils/cn';
 
 interface LanguageSwitcherProps {
   className?: string;
-  variant?: 'compact' | 'pill' | 'expanded';
+  variant?: 'compact' | 'pill' | 'expanded' | 'segmented';
 }
 
 export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className, variant = 'compact' }) => {
@@ -56,25 +56,64 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className, v
 
   return (
     <div ref={rootRef} className="relative inline-flex" translate="no">
-      <button
-        ref={buttonRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        title={label}
-        aria-label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        className={cn(
-          variant === 'compact' && cn('theme-toggle', language !== 'en' && 'is-tagalog'),
-          variant !== 'compact' &&
-            'inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer',
-          className,
-        )}
-      >
-        {variant === 'expanded' ? <Languages size={16} aria-hidden="true" /> : <Globe size={16} aria-hidden="true" />}
-        {variant === 'pill' && <span className="uppercase">{current.code}</span>}
-        {variant === 'expanded' && <span>{current.name}</span>}
-      </button>
+      {variant === 'segmented' ? (
+        <div className={cn('language-switch inline-flex', className)} role="group" aria-label="Language">
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            title={label}
+            aria-label={label}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            className="language-switch-more"
+          >
+            <Languages size={15} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              if (language !== 'en') setLanguage('en');
+            }}
+            aria-pressed={language === 'en'}
+            className={cn('language-switch-option', language === 'en' && 'is-active')}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              if (language !== 'tl') setLanguage('tl');
+            }}
+            aria-pressed={language === 'tl'}
+            className={cn('language-switch-option', language === 'tl' && 'is-active')}
+          >
+            Filipino
+          </button>
+        </div>
+      ) : (
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          title={label}
+          aria-label={label}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          className={cn(
+            variant === 'compact' && cn('theme-toggle', language !== 'en' && 'is-tagalog'),
+            variant !== 'compact' &&
+              'inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface-2)] cursor-pointer',
+            className,
+          )}
+        >
+          {variant === 'expanded' ? <Languages size={16} aria-hidden="true" /> : <Globe size={16} aria-hidden="true" />}
+          {variant === 'pill' && <span className="uppercase">{current.code}</span>}
+          {variant === 'expanded' && <span>{current.name}</span>}
+        </button>
+      )}
 
       {open && (
         <div

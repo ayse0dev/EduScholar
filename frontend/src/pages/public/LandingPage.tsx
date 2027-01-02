@@ -1,32 +1,35 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  BadgeCheck,
   BookOpen,
   CalendarCheck,
+  ChevronRight,
   Compass,
-  FileText,
   FolderLock,
   Globe,
   GraduationCap,
   Megaphone,
+  MessageSquareText,
   Phone,
+  Search,
   ShieldCheck,
-  Sparkles,
   WalletCards,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { PublicHeader } from '../../components/public/PublicHeader';
 import { PublicFooter } from '../../components/layout/PublicFooter';
-import { CountUp, Magnetic, RotatingText } from '../../components/ui/anim';
+import { CountUp } from '../../components/ui/anim';
 import { InteractiveBackground } from '../../components/public/InteractiveBackground';
 import { ScrollMotion } from '../../components/public/ScrollMotion';
 import { AIChatWidget } from '../../components/layout/AIChatWidget';
 import { CampusAidPreview } from '../../components/public/CampusAidPreview';
 import { ProjectsShowcase } from '../../components/public/ProjectsShowcase';
+import { ScholarshipHeroIllustration } from '../../components/public/ScholarshipHeroIllustration';
 import { useLanguage } from '../../context/LanguageContext';
 import api from '../../services/api';
 
@@ -95,11 +98,11 @@ const CHANNELS = [
     more: 'Follow the page',
   },
   {
-    to: '/',
+    to: '/campus-aid-hub',
     icon: Globe,
-    title: 'GOVSERVE Quezon City',
-    body: 'One portal for permits, city registries and citizen programs across Quezon City.',
-    more: 'Visit GOVSERVE',
+    title: 'QC Campus Aid Hub',
+    body: 'Check official new applicant and renewal requirements, schedules, and disbursement information.',
+    more: 'View requirements',
   },
   {
     href: 'tel:122',
@@ -110,13 +113,80 @@ const CHANNELS = [
   },
 ];
 
+interface SearchItem {
+  label: string;
+  hint: string;
+  to: string;
+  keywords: string;
+}
+
+const SEARCH_DIRECTORY: SearchItem[] = [
+  {
+    label: 'QC Excel & Tertiary Scholarships',
+    hint: 'College tuition grants up to ₱110,000 + ₱50,000 stipend',
+    to: '/scholar-prog-available?category=tertiary',
+    keywords: 'excel college tertiary university tuition academic economic athletic youth leaders',
+  },
+  {
+    label: 'Senior High School (SHS) Scholarships',
+    hint: 'Grades 11 & 12 academic, specialized, arts & youth tracks',
+    to: '/scholar-prog-available?category=shs',
+    keywords: 'shs senior high school grade 11 12 academic specialized',
+  },
+  {
+    label: 'Postgraduate & Thesis Grants',
+    hint: 'Masteral, doctorate, and thesis/dissertation aid',
+    to: '/scholar-prog-available?category=postgrad',
+    keywords: 'postgraduate masteral masters phd thesis dissertation',
+  },
+  {
+    label: 'Vocational & Board Review Grants',
+    hint: 'Short courses, TESDA, and bar/board exam support',
+    to: '/scholar-prog-available?category=continuing-vocational',
+    keywords: 'vocational tesda short course board bar review',
+  },
+  {
+    label: 'Bursaries & Emergency Aid',
+    hint: 'Need-based financial aid and emergency student assistance',
+    to: '/bursary-programs',
+    keywords: 'bursary bursaries emergency aid financial assistance indigent',
+  },
+  {
+    label: 'Work-Study Campus Opportunities',
+    hint: 'Paid part-time campus jobs for QC scholars',
+    to: '/work-study-programs',
+    keywords: 'work study job part time campus internship',
+  },
+  {
+    label: 'Scholar E-Guide & Requirements',
+    hint: 'Grant matrix, COR, COG, QCitizen ID, GWA & retention policies',
+    to: '/scholar-eguide',
+    keywords: 'eguide guide handbook requirements cor cog soa gwa qcitizen id renewal',
+  },
+  {
+    label: 'E-SCHOLAR Hub & Renewal',
+    hint: 'Apply online, renew your scholarship, or submit alumni tracer',
+    to: '/e-scholar',
+    keywords: 'escholar hub apply renewal status track alumni',
+  },
+  {
+    label: 'Contact Scholarship Help Desk',
+    hint: 'Message QCYDO staff or check announcements',
+    to: '/contact',
+    keywords: 'contact support help desk inquiry qcydo',
+  },
+];
+
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
   const { isTagalog } = useLanguage();
   const L = (en: string, tl: string) => (isTagalog ? tl : en);
   const navigate = useNavigate();
   const rootRef = useRef<HTMLDivElement>(null);
+  const searchWrapRef = useRef<HTMLFormElement>(null);
   const [stats, setStats] = useState(FALLBACK_STATS);
+  const [query, setQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -146,14 +216,80 @@ export const LandingPage: React.FC = () => {
     const root = rootRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo('.landing-hero-gsap', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.09, ease: 'power2.out', clearProps: 'transform' });
+      gsap.fromTo('.landing-hero-gsap', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out', clearProps: 'transform' });
     }, root);
     return () => {
       ctx.revert();
     };
   }, []);
 
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, []);
+
+  const searchMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter(Boolean);
+    return SEARCH_DIRECTORY.filter((item) => {
+      const hay = `${item.label} ${item.hint} ${item.keywords}`.toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    }).slice(0, 5);
+  }, [query]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = query.trim();
+    setSearchFocused(false);
+    if (!cleaned) {
+      navigate('/scholar-prog-available');
+      return;
+    }
+    if (searchMatches.length > 0) {
+      navigate(searchMatches[0].to);
+      return;
+    }
+    navigate(`/scholar-prog-available?q=${encodeURIComponent(cleaned)}`);
+  };
+
   const startHref = user ? '/dashboard' : '/signup';
+
+  const dockItems = [
+    {
+      to: '/scholar-prog-available',
+      icon: GraduationCap,
+      tone: 'is-blue',
+      title: L('Apply for scholarship', 'Mag-aplay ng iskolarship'),
+      sub: L('Browse tracks & requirements', 'Tingnan ang mga programa'),
+    },
+    {
+      to: user ? '/applications' : '/e-scholar',
+      icon: BadgeCheck,
+      tone: 'is-green',
+      title: L('Track application', 'Subaybayan ang aplikasyon'),
+      sub: L('Check review & payout status', 'Tingnan ang status at payout'),
+    },
+    {
+      to: '/scholar-eguide',
+      icon: BookOpen,
+      tone: 'is-amber',
+      title: L('Scholar e-guide', 'Gabay ng iskolar'),
+      sub: L('Grants, GWA & guidelines', 'Grant, GWA at mga patakaran'),
+    },
+    {
+      to: '/bursary-programs',
+      icon: MessageSquareText,
+      tone: 'is-indigo',
+      title: L('Bursary & work-study', 'Bursary at work-study'),
+      sub: L('Emergency aid & campus jobs', 'Tulong at trabaho sa kampus'),
+    },
+  ];
 
   return (
     <div ref={rootRef} className="gs landing-root gs-particle-page">
@@ -163,112 +299,119 @@ export const LandingPage: React.FC = () => {
       <InteractiveBackground />
       <ScrollMotion />
       <AIChatWidget />
-      <PublicHeader />
+      <PublicHeader variant="citizen" />
 
       <main id="main">
-        <section className="landing-hero" data-scroll-skip>
-          <div className="gs-container landing-hero-grid">
-            <div className="landing-hero-copy landing-hero-gsap">
-              <span className="landing-kicker">
-                <Sparkles size={14} /> Quezon City Scholarship Program
-              </span>
-              <h1>
-                Education &amp; scholarship for{' '}
-                <em>
-                  <RotatingText words={['every scholar.', 'every dream.', 'every future.']} />
-                </em>
-              </h1>
-              <p className="landing-hero-lead">
-                Education is the great equalizer, and Quezon City makes sure every young QCitizen has a fair shot at their
-                future: scholarships, bursaries and work-study, applied for and tracked in one place.
-              </p>
-              <div className="hero-actions landing-actions">
-                <Magnetic>
-                  <Link className="btn btn-primary btn-lg" to={startHref}>
-                    {user ? 'Open your portal' : 'Create your account'} <ArrowRight size={18} />
-                  </Link>
-                </Magnetic>
-                <Link className="btn btn-outline btn-lg" to="/scholar-prog-available">
-                  Browse programs
-                </Link>
+        <section className="landing-hero citizen-hero" data-scroll-skip>
+          <div className="gs-container citizen-hero-grid">
+            <div className="citizen-hero-copy landing-hero-gsap">
+              <div className="citizen-location-pill">
+                <svg className="citizen-flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="8" fill="#0038a8" />
+                  <rect y="8" width="24" height="8" fill="#ce1126" />
+                  <polygon points="0,0 11,8 0,16" fill="#ffffff" />
+                  <circle cx="4.2" cy="8" r="1.9" fill="#fcd116" />
+                </svg>
+                <span>{L('Quezon City, Philippines', 'Lungsod Quezon, Pilipinas')}</span>
               </div>
-              <div className="landing-trust-row">
-                <Link className="landing-trust-mark" to="/privacy">
-                  <span className="landing-trust-dot" /> Your data is protected under RA 10173
-                </Link>
-                <span className="landing-trust-separator" />
-                <span className="muted small">For Quezon City residents</span>
+
+              <h1 className="citizen-hero-title">
+                {L('Education & aid,', 'Edukasyon at tulong,')}
+                <span>{L('within reach.', 'abot-kamay mo.')}</span>
+              </h1>
+
+              <p className="citizen-hero-lead">
+                {L(
+                  'Find requirements, apply for scholarships or track your grant with Quezon City’s education & scholarship portal.',
+                  'Hanapin ang mga kailangan, mag-aplay ng iskolarship o subaybayan ang iyong grant sa portal ng Edukasyon at Iskolarship ng Lungsod Quezon.',
+                )}
+              </p>
+
+              <form
+                ref={searchWrapRef}
+                className="citizen-search-wrap"
+                role="search"
+                aria-label={L('Search scholarships and requirements', 'Maghanap ng iskolarship at requirements')}
+                onSubmit={handleSearchSubmit}
+              >
+                <div className="citizen-search-box">
+                  <Search size={18} className="citizen-search-icon" aria-hidden="true" />
+                  <input
+                    type="search"
+                    value={query}
+                    onFocus={() => setSearchFocused(true)}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setSearchFocused(true);
+                    }}
+                    placeholder={L('Search for a scholarship, bursary, or requirement', 'Maghanap ng iskolarship, bursary, o requirement')}
+                    aria-label={L('Search for a scholarship, bursary, or requirement', 'Maghanap ng iskolarship, bursary, o requirement')}
+                  />
+                  <button type="submit" className="citizen-search-btn">
+                    <span>{L('Search', 'Hanapin')}</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+
+                {searchFocused && searchMatches.length > 0 && (
+                  <div className="citizen-search-dropdown" role="listbox" aria-label={L('Suggested matches', 'Mga tugmang resulta')}>
+                    {searchMatches.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="citizen-search-result"
+                        onClick={() => setSearchFocused(false)}
+                      >
+                        <div>
+                          <strong>{item.label}</strong>
+                          <small>{item.hint}</small>
+                        </div>
+                        <ChevronRight size={15} aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </form>
+
+              <div className="citizen-popular-row">
+                <span className="citizen-popular-label">{L('Popular', 'Sikat')}</span>
+                <Link to="/scholar-prog-available?category=tertiary">QC Excel Scholarship</Link>
+                <Link to="/e-scholar">E-SCHOLAR Hub</Link>
+                <Link to="/bursary-programs">{L('Bursaries', 'Mga Bursary')}</Link>
+                <Link to="/scholar-eguide">{L('Scholar E-Guide', 'Gabay ng Iskolar')}</Link>
               </div>
             </div>
 
-            <div className="landing-hero-visual landing-hero-gsap" role="img" aria-label="Scholarship desk preview">
-              <div className="landing-orb landing-orb-one" />
-              <div className="landing-orb landing-orb-two" />
-              <div className="landing-preview-card">
-                <div className="landing-preview-topline">
-                  <span className="landing-preview-status">
-                    <span /> Open
-                  </span>
-                  <span className="landing-preview-caption">Scholarship desk</span>
-                </div>
-                <div className="landing-preview-title">
-                  <span className="portal-tab-icon">
-                    <FileText size={20} />
-                  </span>
-                  <div>
-                    <span className="small muted">Campus Aid Hub</span>
-                    <strong>What would you like to do today?</strong>
-                  </div>
-                </div>
-                <div className="landing-preview-list">
-                  <Link to="/scholar-prog-available">
-                    <span className="landing-preview-number">01</span>
-                    <span>Apply for a scholarship</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                  <a href="#campus-aid">
-                    <span className="landing-preview-number">02</span>
-                    <span>Find a bursary or work-study</span>
-                    <ArrowRight size={15} />
-                  </a>
-                  <Link to={user ? '/applications' : '/login'}>
-                    <span className="landing-preview-number">03</span>
-                    <span>Track your application</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                </div>
-                <div className="landing-preview-footer">
-                  <span>Quezon City Youth Development Office</span>
-                  <span className="landing-preview-seal">QC</span>
-                </div>
-              </div>
-              <div className="landing-float-card landing-float-card-top">
-                <span className="landing-float-icon">
-                  <CalendarCheck size={16} />
-                </span>
-                <span>
-                  <strong>Real-time tracking</strong>
-                  <small>From submission to payout</small>
-                </span>
-              </div>
-              <div className="landing-float-card landing-float-card-bottom">
-                <span className="landing-float-icon is-gold">
-                  <WalletCards size={16} />
-                </span>
-                <span>
-                  <strong>GCash or Landbank</strong>
-                  <small>Electronic payouts</small>
-                </span>
-              </div>
+            <div className="citizen-hero-visual landing-hero-gsap">
+              <ScholarshipHeroIllustration />
             </div>
           </div>
 
-          <div className="gs-container landing-stats landing-hero-gsap">
+          <div className="gs-container landing-hero-gsap">
+            <nav className="citizen-dock" aria-label={L('Quick scholarship actions', 'Mabilis na aksyon sa iskolarship')}>
+              {dockItems.map(({ to, icon: Icon, tone, title, sub }) => (
+                <Link key={to} to={to} className="citizen-dock-item">
+                  <span className={`citizen-dock-icon ${tone}`} aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <span className="citizen-dock-text">
+                    <strong>{title}</strong>
+                    <small>{sub}</small>
+                  </span>
+                  <ChevronRight size={16} className="citizen-dock-chevron" aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </section>
+
+        <section className="landing-stats-band">
+          <div className="gs-container landing-stats">
             {[
-              { value: stats.totalScholars, label: 'Scholars supported since 2019' },
-              { value: stats.maxGrant, label: 'Maximum annual grant per scholar' },
-              { value: String(stats.activeProgramsCount), label: 'Active scholarship tracks' },
-              { value: stats.digitalProcessing, label: 'Applications processed online' },
+              { value: stats.totalScholars, label: L('Scholars supported since 2019', 'Mga iskolar na natulungan mula 2019') },
+              { value: stats.maxGrant, label: L('Maximum annual grant per scholar', 'Pinakamataas na taunang grant') },
+              { value: String(stats.activeProgramsCount), label: L('Active scholarship tracks', 'Mga aktibong track ng iskolarship') },
+              { value: stats.digitalProcessing, label: L('Applications processed online', 'Aplikasyong pinoproseso online') },
             ].map((s, i) => (
               <div className="landing-stat" key={s.label}>
                 <span className="landing-stat-index">0{i + 1}</span>
@@ -284,9 +427,9 @@ export const LandingPage: React.FC = () => {
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
-              <span className="section-eyebrow">Official QC scholarship hub</span>
-              <h2>Education &amp; scholarship services</h2>
-              <p>Choose a portal to explore programs, submit an application or read the official guidelines.</p>
+              <span className="section-eyebrow">{L('Official QC scholarship hub', 'Opisyal na QC scholarship hub')}</span>
+              <h2>{L('Education & scholarship services', 'Mga serbisyo sa edukasyon at iskolarship')}</h2>
+              <p>{L('Choose a portal to explore programs, submit an application or read the official guidelines.', 'Pumili ng portal upang tuklasin ang mga programa, magsumite ng aplikasyon o basahin ang mga opisyal na gabay.')}</p>
             </div>
             <div className="landing-feature-grid">
               {GATEWAYS.map(({ to, icon: Icon, title, body, more }, i) => (
@@ -312,9 +455,9 @@ export const LandingPage: React.FC = () => {
         <section id="campus-aid" className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
-              <span className="section-eyebrow">More ways to fund your studies</span>
-              <h2>Bursaries &amp; work-study</h2>
-              <p>Need help now, or want to earn while you study? See what is open today.</p>
+              <span className="section-eyebrow">{L('More ways to fund your studies', 'Iba pang paraan para suportahan ang pag-aaral')}</span>
+              <h2>{L('Bursaries & work-study', 'Mga bursary at work-study')}</h2>
+              <p>{L('Need help now, or want to earn while you study? See what is open today.', 'Kailangan ng tulong ngayon, o gustong kumita habang nag-aaral? Tingnan ang bukas ngayon.')}</p>
             </div>
             <CampusAidPreview />
           </div>
@@ -323,9 +466,9 @@ export const LandingPage: React.FC = () => {
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
-              <span className="section-eyebrow">Built for students and the city</span>
-              <h2>Financial assistance, end to end</h2>
-              <p>Designed for students, financial aid officers and school coordinators.</p>
+              <span className="section-eyebrow">{L('Built for students and the city', 'Ginawa para sa mga estudyante at lungsod')}</span>
+              <h2>{L('Financial assistance, end to end', 'Kumpletong tulong-pinansyal mula umpisa hanggang dulo')}</h2>
+              <p>{L('Designed for students, financial aid officers and school coordinators.', 'Idinisenyo para sa mga estudyante, scholarship officer at school coordinator.')}</p>
             </div>
             <div className="landing-feature-grid">
               {FEATURES.map(({ icon: Icon, title, body }, i) => (
@@ -348,9 +491,9 @@ export const LandingPage: React.FC = () => {
         <section className="landing-section landing-section-alt landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
-              <span className="section-eyebrow">How to apply</span>
-              <h2>Three steps, all online</h2>
-              <p>The whole application runs through the QC e-services website.</p>
+              <span className="section-eyebrow">{L('How to apply', 'Paano mag-aplay')}</span>
+              <h2>{L('Three steps, all online', 'Tatlong hakbang, lahat online')}</h2>
+              <p>{L('The whole application runs through the QC e-services website.', 'Ang buong aplikasyon ay tumatakbo sa website ng QC e-services.')}</p>
             </div>
             <div className="landing-steps">
               {STEPS.map(({ icon: Icon, title, body }, i) => (
@@ -370,9 +513,9 @@ export const LandingPage: React.FC = () => {
         <section className="landing-section landing-section-gsap">
           <div className="gs-container">
             <div className="landing-section-heading">
-              <span className="section-eyebrow">Stay updated</span>
-              <h2>Announcements and support</h2>
-              <p>The latest on application periods, requirements and deadlines.</p>
+              <span className="section-eyebrow">{L('Stay updated', 'Manatiling updated')}</span>
+              <h2>{L('Announcements and support', 'Mga anunsyo at suporta')}</h2>
+              <p>{L('The latest on application periods, requirements and deadlines.', 'Pinakabagong balita sa petsa ng aplikasyon, mga kailangan at deadline.')}</p>
             </div>
             <div className="landing-feature-grid">
               {CHANNELS.map(({ to, href, external, icon: Icon, title, body, more }, i) => {
@@ -419,7 +562,7 @@ export const LandingPage: React.FC = () => {
               <p>
                 {L(
                   'We go to campuses and city events to explain the programs, help with requirements and answer questions face to face, so no qualified student misses out.',
-                  'Pumupunta kami sa mga kampus at event ng lungsod para ipaliwanag ang mga programa, tumulong sa requirements at sumagot ng tanong nang harapan, para walang kwalipikadong estudyanteng maiwan.'
+                  'Pumupunta kami sa mga kampus at event ng lungsod para ipaliwanag ang mga programa, tumulong sa requirements at sumagot ng tanong nang harapan, para walang kwalipikadong estudyanteng maiwan.',
                 )}
               </p>
             </div>
@@ -441,17 +584,17 @@ export const LandingPage: React.FC = () => {
           <div className="gs-container">
             <div className="cta-band landing-cta">
               <div>
-                <span className="section-eyebrow section-eyebrow-light">Ready when you are</span>
-                <h2>Start your scholarship application</h2>
-                <p>Create an account with your email, then apply, upload documents and track every step online.</p>
+                <span className="section-eyebrow section-eyebrow-light">{L('Ready when you are', 'Handa na anumang oras')}</span>
+                <h2>{L('Start your scholarship application', 'Simulan ang iyong aplikasyon sa iskolarship')}</h2>
+                <p>{L('Create an account with your email, then apply, upload documents and track every step online.', 'Gumawa ng account gamit ang email, mag-aplay, mag-upload ng dokumento at subaybayan ang bawat hakbang online.')}</p>
               </div>
               <div className="hero-actions">
                 <Link className="btn btn-primary btn-lg" to={startHref}>
-                  {user ? 'Open your portal' : 'Create your account'} <ArrowRight size={17} />
+                  {user ? L('Open your portal', 'Buksan ang portal') : L('Create your account', 'Gumawa ng account')} <ArrowRight size={17} />
                 </Link>
                 {!user && (
                   <Link className="btn btn-ghost btn-lg" to="/login">
-                    Sign in
+                    {L('Sign in', 'Mag-sign in')}
                   </Link>
                 )}
               </div>
