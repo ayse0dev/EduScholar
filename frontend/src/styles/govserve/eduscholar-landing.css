@@ -110,24 +110,23 @@
   margin-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid var(--line);
 }
 
-/* Natural GovServe Hero with Search, Cartoon Illustration & Quick-Action Dock */
+/* Natural GovServe Hero with Solid Header/Surface Harmony, Large Cartoon & Overlapping Dock */
 .landing-hero.citizen-hero {
   position: relative;
   overflow: visible;
-  padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(2rem, 3.5vw, 2.75rem);
-  background:
-    radial-gradient(760px 360px at 8% -10%, color-mix(in srgb, var(--brand) 12%, transparent) 0%, transparent 65%),
-    radial-gradient(640px 320px at 96% 0%, color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 60%),
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 60%, transparent) 0%, transparent 100%);
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2rem, 3.5vw, 2.75rem);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .citizen-hero-grid {
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: end;
 }
 .landing-hero-copy {
   position: relative;
   z-index: 3;
+  padding-block-end: clamp(1.5rem, 3vw, 2.75rem);
 }
 .citizen-flag-icon {
   width: 18px;
@@ -249,14 +248,16 @@
 
 .citizen-hero-visual {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-end;
   position: relative;
   z-index: 1;
 }
 .landing-cartoon-wrap {
-  width: min(680px, 108%);
-  aspect-ratio: 584 / 394;
+  width: min(820px, 118%);
+  aspect-ratio: 760 / 470;
+  margin-inline-end: clamp(-1rem, -2vw, -3rem);
+  margin-block-end: -2.25rem;
 }
 .landing-cartoon-svg {
   display: block;
@@ -264,19 +265,17 @@
   height: 100%;
 }
 
-/* 4-column Quick-Action Dock using GovServe surface/line tokens */
+/* 4-column Quick-Action Dock overlapping the bottom edge of the illustration like DRRM */
 .citizen-dock {
   position: relative;
-  z-index: 4;
+  z-index: 6;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-block-start: clamp(1.75rem, 3.5vw, 2.5rem);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  margin-block-start: -0.75rem;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--gs-radius-lg);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px) saturate(1.15);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 .citizen-dock-item {
@@ -374,6 +373,20 @@
 @media (max-width: 880px) {
   .citizen-hero-grid {
     grid-template-columns: 1fr;
+  }
+  .landing-hero-copy {
+    padding-block-end: 0;
+  }
+  .citizen-hero-visual {
+    justify-content: center;
+  }
+  .landing-cartoon-wrap {
+    width: 100%;
+    margin-inline-end: 0;
+    margin-block-end: -1rem;
+  }
+  .citizen-dock {
+    margin-block-start: 0;
   }
 }
 @media (max-width: 560px) {

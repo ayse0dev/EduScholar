@@ -553,16 +553,14 @@ export const ScholarProgAvailablePage: React.FC = () => {
                     aria-pressed={selected}
                     aria-controls="scholarship-tracks"
                     onClick={() => setActiveCategoryId(cat.id)}
-                    className={`snap-start shrink-0 lg:shrink w-[220px] lg:w-full flex items-center gap-3 p-3 rounded-[var(--gs-radius)] border text-left transition-all cursor-pointer ${
-                      selected
-                        ? 'text-[color:var(--on-brand)] bg-[var(--brand)] border-[var(--brand)] shadow-[var(--shadow)]'
-                        : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:border-[color-mix(in_srgb,var(--brand)_40%,var(--line))] hover:bg-[var(--brand-soft)]'
-                    }`}
+                    className={`snap-start shrink-0 lg:shrink w-[220px] lg:w-full flex items-center gap-3 p-3 rounded-[var(--gs-radius)] border text-left transition-all cursor-pointer ${selected
+                      ? 'text-[color:var(--on-brand)] bg-[var(--brand)] border-[var(--brand)] shadow-[var(--shadow)]'
+                      : 'bg-[var(--surface)] border-[var(--line)] text-[var(--ink)] hover:border-[color-mix(in_srgb,var(--brand)_40%,var(--line))] hover:bg-[var(--brand-soft)]'
+                      }`}
                   >
                     <span
-                      className={`h-10 w-10 rounded-[var(--gs-radius-sm)] flex items-center justify-center shrink-0 ${
-                        selected ? 'bg-white/20' : 'bg-[var(--brand-soft)] text-[var(--brand)]'
-                      }`}
+                      className={`h-10 w-10 rounded-[var(--gs-radius-sm)] flex items-center justify-center shrink-0 ${selected ? 'bg-white/20' : 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                        }`}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
